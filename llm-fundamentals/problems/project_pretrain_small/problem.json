@@ -1,0 +1,22 @@
+{
+  "title": "Project: pretrain a small model and fit its scaling law",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "pretraining",
+    "scaling laws"
+  ],
+  "items": [
+    "Train a BPE tokenizer (or use GPT-2's) and tokenize the corpus into a binary file of token ids",
+    "Implement or adapt a nanoGPT-style training loop with AdamW, warmup and cosine decay, BF16 autocast and gradient clipping",
+    "Measure your MFU and get it above 30%",
+    "Train models of about 10M, 30M and 100M parameters on about 20 tokens per parameter each",
+    "Plot validation loss against training FLOPs for the three runs and fit a power law",
+    "Use the fit to predict the loss of a 300M model and state your uncertainty",
+    "Sample from each model and compare the samples with the losses",
+    "Write a one-page report: setup, MFU, the plot, the fit, and what you would change with ten times the compute"
+  ]
+}

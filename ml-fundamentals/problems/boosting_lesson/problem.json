@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: trees that learn from their mistakes",
+  "difficulty": "easy",
+  "summary": "A lesson: gradient boosting as functional gradient descent, XGBoost's leaf weights and split gain, histogram splits, random-forest variance, and feature importance and Shapley values done right.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "gradient boosting",
+    "XGBoost",
+    "LightGBM",
+    "random forest",
+    "variance reduction",
+    "feature importance",
+    "SHAP"
+  ]
+}

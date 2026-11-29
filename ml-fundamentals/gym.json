@@ -2,7 +2,13 @@
   "schema": 1,
   "id": "ml-fundamentals",
   "title": "ML fundamentals",
-  "description": "The breadth interview: learning paradigms, linear models, trees and ensembles, optimization, evaluation, unsupervised learning, regularization, data handling, deep learning and statistics. Quick questions, small calculations and short written answers.",
+  "description": "The breadth interview: learning paradigms, linear models, trees and ensembles, optimization, evaluation, unsupervised learning, regularization, data handling, deep learning and statistics. Quick questions, small calculations and short written answers, then deep dives on training dynamics, probability and calibration, experiments and significance, boosting and interpretability, and why deep networks work, with small Python exercises and a capstone breadth round.",
+  "runtime": "gymkit",
+  "requires": {
+    "gpu": false
+  },
+  "order": 4,
+  "publish": "upload",
   "sources": [
     {
       "title": "AIMLInterviews (Alireza Dirafzoon, MIT)",
@@ -13,15 +19,96 @@
       "title": "AIMLInterviews: ML fundamentals syllabus",
       "url": "https://github.com/alirezadir/AIMLInterviews/blob/main/src/ml-fundamental.md",
       "note": "The topic list. Questions and rubrics here were written for this course."
+    },
+    {
+      "title": "Deep Learning (Goodfellow, Bengio and Courville)",
+      "url": "https://www.deeplearningbook.org/",
+      "note": "Optimization and regularization chapters."
+    },
+    {
+      "title": "Understanding the difficulty of training deep feedforward neural networks (Glorot and Bengio)",
+      "url": "https://proceedings.mlr.press/v9/glorot10a.html",
+      "note": "Xavier initialization."
+    },
+    {
+      "title": "Delving Deep into Rectifiers (He et al.)",
+      "url": "https://arxiv.org/abs/1502.01852",
+      "note": "He initialization."
+    },
+    {
+      "title": "Accurate, Large Minibatch SGD (Goyal et al.)",
+      "url": "https://arxiv.org/abs/1706.02677",
+      "note": "The linear scaling rule and warmup."
+    },
+    {
+      "title": "An Empirical Model of Large-Batch Training (McCandlish et al.)",
+      "url": "https://arxiv.org/abs/1812.06162",
+      "note": "The critical batch size."
+    },
+    {
+      "title": "Pattern Recognition and Machine Learning (Bishop)",
+      "url": "https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/",
+      "note": "Likelihoods, priors and conjugacy."
+    },
+    {
+      "title": "Probabilistic Machine Learning (Murphy)",
+      "url": "https://probml.github.io/pml-book/",
+      "note": "The probabilistic view of ML."
+    },
+    {
+      "title": "On Calibration of Modern Neural Networks (Guo et al.)",
+      "url": "https://arxiv.org/abs/1706.04599",
+      "note": "ECE and temperature scaling."
+    },
+    {
+      "title": "Trustworthy Online Controlled Experiments (Kohavi, Tang and Xu)",
+      "url": "https://experimentguide.com/",
+      "note": "A/B testing."
+    },
+    {
+      "title": "An Empirical Investigation of Statistical Significance in NLP (Berg-Kirkpatrick et al.)",
+      "url": "https://aclanthology.org/D12-1091/",
+      "note": "The paired bootstrap."
+    },
+    {
+      "title": "Controlling the False Discovery Rate (Benjamini and Hochberg)",
+      "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+      "note": "The BH procedure."
+    },
+    {
+      "title": "Greedy Function Approximation: A Gradient Boosting Machine (Friedman)",
+      "url": "https://doi.org/10.1214/aos/1013203451",
+      "note": "Gradient boosting."
+    },
+    {
+      "title": "XGBoost (Chen and Guestrin)",
+      "url": "https://arxiv.org/abs/1603.02754",
+      "note": "Second-order split gain."
+    },
+    {
+      "title": "A Unified Approach to Interpreting Model Predictions (Lundberg and Lee)",
+      "url": "https://arxiv.org/abs/1705.07874",
+      "note": "SHAP values."
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition (He et al.)",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "note": "Residual connections."
+    },
+    {
+      "title": "Deep Double Descent (Nakkiran et al.)",
+      "url": "https://arxiv.org/abs/1912.02292",
+      "note": "Double descent."
     }
   ],
-  "publish": "upload",
-  "runtime": "gymkit",
-  "requires": {
-    "gpu": false
-  },
-  "order": 4,
-  "langs": [],
+  "langs": [
+    {
+      "id": "python",
+      "label": "Python",
+      "editor": "python",
+      "file": "solution.py"
+    }
+  ],
   "tracks": [
     {
       "name": "Learning paradigms",
@@ -123,6 +210,94 @@
         "pvalue_meaning",
         "distance_when",
         "cosine_calc"
+      ]
+    },
+    {
+      "name": "Deep dive: optimization and training dynamics",
+      "summary": "Why training converges, stalls or blows up: curvature and the largest stable step, momentum, initialization that keeps signals alive, batch size and noise, and reading a loss curve like a diagnosis.",
+      "exercises": [
+        "dynamics_lesson",
+        "max_stable_lr",
+        "gd_steps_quadratic",
+        "he_init_std",
+        "loss_curve_causes",
+        "linear_scaling",
+        "dynamics_truths",
+        "explain_warmup"
+      ]
+    },
+    {
+      "name": "Deep dive: probability, information and calibration",
+      "summary": "The probabilistic view behind every loss: likelihoods and the losses they imply, priors as regularizers, entropy and KL divergence in both directions, conjugate updates, and whether a model's probabilities can be trusted.",
+      "exercises": [
+        "probability_lesson",
+        "likelihood_losses",
+        "prior_penalty",
+        "kl_calc",
+        "entropy_bits",
+        "forward_reverse_kl",
+        "beta_posterior",
+        "ece_score",
+        "temperature_fit",
+        "explain_calibration"
+      ]
+    },
+    {
+      "name": "Deep dive: experiments and statistical evaluation",
+      "summary": "Is the improvement real? Confidence intervals for metrics, paired comparisons and the bootstrap, A/B test sizing, many comparisons at once, leakage, distribution shift and Simpson's paradox.",
+      "exercises": [
+        "experiments_lesson",
+        "accuracy_interval",
+        "paired_bootstrap",
+        "ab_sample_size",
+        "benjamini_hochberg",
+        "spot_leakage",
+        "shift_types",
+        "simpson_models",
+        "offline_online_gap"
+      ]
+    },
+    {
+      "name": "Deep dive: boosting, forests and interpretability",
+      "summary": "Tabular data's best models from the inside: boosting as gradient descent on functions, XGBoost's split gain, why averaging trees cuts variance, and explaining predictions honestly.",
+      "exercises": [
+        "boosting_lesson",
+        "xgb_leaf_weight",
+        "xgb_split_gain",
+        "forest_variance",
+        "bagging_vs_boosting",
+        "shapley_exact",
+        "importance_truths",
+        "tabular_model_choice"
+      ]
+    },
+    {
+      "name": "Deep dive: why deep networks work",
+      "summary": "The questions behind the architectures: inductive biases, receptive fields, why residual connections and normalization make depth trainable, double descent, and what self-supervised objectives teach a model.",
+      "exercises": [
+        "deep_theory_lesson",
+        "receptive_field",
+        "conv_output_size",
+        "conv_params",
+        "norm_choice",
+        "residual_gradient",
+        "double_descent",
+        "ssl_objectives",
+        "explain_inductive_bias"
+      ]
+    },
+    {
+      "name": "Capstone: the breadth round, end to end",
+      "summary": "Answer like a senior candidate: a method for open questions, decisions with costs, a bias-variance decomposition you compute yourself, mixed rapid-fire questions, and two projects that turn the theory into evidence.",
+      "exercises": [
+        "breadth_round_lesson",
+        "cost_threshold",
+        "bias_variance_measure",
+        "rare_event_metric",
+        "rapid_fire",
+        "debug_overfitting",
+        "project_double_descent",
+        "project_defensible_classifier"
       ]
     }
   ]

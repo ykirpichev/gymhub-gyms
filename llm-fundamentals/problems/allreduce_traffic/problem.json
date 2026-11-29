@@ -1,0 +1,12 @@
+{
+  "title": "Traffic of a ring all-reduce",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "all-reduce",
+    "data parallelism"
+  ],
+  "placeholder": "GB, e.g. 20"
+}

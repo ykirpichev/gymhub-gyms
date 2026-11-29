@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: counting parameters, FLOPs, bytes and seconds",
+  "difficulty": "easy",
+  "summary": "A lesson: parameter counts from a config, 6ND training FLOPs, the 16 bytes per parameter of mixed-precision Adam, MFU, and the roofline of prefill and decode.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "parameter count",
+    "training FLOPs",
+    "MFU",
+    "training memory",
+    "roofline",
+    "prefill",
+    "decode"
+  ]
+}

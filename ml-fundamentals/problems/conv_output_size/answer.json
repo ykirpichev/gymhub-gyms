@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "112"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "`floor((W + 2P − K) / S) + 1 = floor((224 + 6 − 7) / 2) + 1 = 111 + 1 = 112`. Padding `(K − 1) / 2` keeps the size at\nstride 1 (\"same\" padding); stride 2 halves it. This is the first layer of a ResNet, followed by a stride-2 max pool to\n56."
+}

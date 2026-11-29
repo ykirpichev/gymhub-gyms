@@ -1,0 +1,12 @@
+{
+  "title": "Priors and penalties",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 3,
+  "concepts": [
+    "MAP",
+    "regularization"
+  ],
+  "text": "MAP estimation with a Gaussian prior on the weights is the same as adding an [[b1]] penalty, and a\nLaplace prior gives an [[b2]] penalty. Making the prior's variance smaller makes the regularization\n[[b3]]."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Mean completion time",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "continuous batching",
+    "latency"
+  ],
+  "placeholder": "steps, e.g. 7.5"
+}

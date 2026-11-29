@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.001"
+  ],
+  "match": "number",
+  "tolerance": 1e-05,
+  "explanation": "`m̂ = 0.1 · 50 / (1 − 0.9) = 50` and `v̂ = 0.001 · 2500 / (1 − 0.999) = 2500`, so the update is\n`0.001 · 50 / (√2500 + 1e-8) ≈ 0.001`. The gradient's size cancels: Adam's first step moves every parameter by about\n`lr`. Without bias correction the update would be `0.001 · 5 / √2.5 ≈ 0.0032`, and in general the uncorrected first\nsteps are badly scaled. This is one reason for warmup: large first steps on every parameter at once can wreck a\nfreshly initialized network."
+}

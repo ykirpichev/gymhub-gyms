@@ -1,0 +1,30 @@
+{
+  "title": "Simpson's paradox in a model comparison",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "Simpson's paradox",
+    "segmentation"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "A is better: it is right on 67% of its examples against 48% for B."
+    },
+    {
+      "id": "b",
+      "text": "The models are equivalent: both were tested on 300 examples, so the totals already account for the difficulty mix."
+    },
+    {
+      "id": "c",
+      "text": "B is better on easy examples and A on hard ones."
+    },
+    {
+      "id": "d",
+      "text": "B is better on both easy and hard examples; A's total is higher only because its examples were mostly easy."
+    }
+  ],
+  "multiple": false
+}

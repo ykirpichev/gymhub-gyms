@@ -1,0 +1,14 @@
+{
+  "title": "Explain learning-rate warmup",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 8,
+  "concepts": [
+    "warmup",
+    "curvature",
+    "Adam"
+  ],
+  "min_words": 60,
+  "max_words": 250
+}

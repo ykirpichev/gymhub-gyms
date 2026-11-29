@@ -1,0 +1,12 @@
+{
+  "title": "A Beta posterior",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "conjugate prior",
+    "Bayesian update"
+  ],
+  "placeholder": "e.g. 0.6"
+}

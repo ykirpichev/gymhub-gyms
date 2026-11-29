@@ -1,0 +1,12 @@
+{
+  "title": "A preference probability",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "Bradley-Terry",
+    "reward model"
+  ],
+  "placeholder": "a probability, e.g. 0.7"
+}

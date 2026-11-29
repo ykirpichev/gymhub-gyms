@@ -1,0 +1,38 @@
+{
+  "title": "Spot the leakage",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "leakage",
+    "evaluation"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Fitting a `StandardScaler` on the full dataset before splitting it"
+    },
+    {
+      "id": "b",
+      "text": "Choosing hyperparameters on a validation split and reporting the score on a separate test split"
+    },
+    {
+      "id": "c",
+      "text": "Randomly splitting a year of daily sales data to forecast sales"
+    },
+    {
+      "id": "d",
+      "text": "Removing exact duplicates across the train and test splits before training"
+    },
+    {
+      "id": "e",
+      "text": "Including a feature \"days until the account was closed\" in a churn model"
+    },
+    {
+      "id": "f",
+      "text": "Putting different X-rays of the same patient in the train and the test split"
+    }
+  ],
+  "multiple": true
+}

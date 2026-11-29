@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.179"
+  ],
+  "match": "number",
+  "tolerance": 0.002,
+  "explanation": "`(p − 1) / (m + p − 1) = 7 / 39 ≈ 0.18`. With 8 micro-batches it would be `7 / 15 ≈ 0.47`: almost half the cluster\nidle. More micro-batches mean a larger global batch (or smaller micro-batches, which use the GPU less well), so the\nbubble is a real cost, and interleaved schedules that give each GPU several smaller stages cut it by the number of\nchunks."
+}

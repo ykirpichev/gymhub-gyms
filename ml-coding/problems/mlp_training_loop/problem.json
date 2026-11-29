@@ -1,0 +1,13 @@
+{
+  "title": "A training loop you can check",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "training loop",
+    "backpropagation",
+    "softmax",
+    "gradient descent"
+  ]
+}

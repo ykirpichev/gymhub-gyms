@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "5.5"
+  ],
+  "match": "number",
+  "tolerance": 0.01,
+  "explanation": "Slot A runs the 10-step request (done at 10). Slot B runs the three short ones back to back: done at 2, 4 and 6. Mean\n`(10 + 2 + 4 + 6) / 4 = 5.5`. With static batches of two, the second batch waits for the 10-step request: completion\ntimes `10, 10, 12, 12` (mean 11) if results are released when the batch ends, or `10, 2, 12, 12` (mean 9) if each\nresult streams out when done. Either way short requests pay for the long one."
+}

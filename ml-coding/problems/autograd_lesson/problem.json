@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: gradients by machine",
+  "difficulty": "easy",
+  "summary": "A lesson: reverse-mode differentiation on a tape, gradients through broadcasting, gradient checks, and the optimizer step from SGD to AdamW.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "autograd",
+    "reverse mode",
+    "chain rule",
+    "broadcasting",
+    "gradient check",
+    "Adam",
+    "AdamW",
+    "schedules"
+  ]
+}

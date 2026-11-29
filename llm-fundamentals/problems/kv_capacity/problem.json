@@ -1,0 +1,12 @@
+{
+  "title": "How many sequences fit?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 12,
+  "concepts": [
+    "KV cache",
+    "concurrency",
+    "capacity planning"
+  ]
+}

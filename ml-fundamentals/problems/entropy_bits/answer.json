@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.75"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "`0.5 · 1 + 0.25 · 2 + 0.125 · 3 + 0.125 · 3 = 1.75` bits. A Huffman code with lengths 1, 2, 3, 3 achieves it exactly,\nbecause every probability is a power of two. A uniform source over four symbols needs 2 bits: skewed distributions are\ncheaper to encode, and a language model's cross-entropy in bits per token is the same quantity measured on text."
+}

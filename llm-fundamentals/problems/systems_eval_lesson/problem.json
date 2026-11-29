@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: systems around the model, and how to measure them",
+  "difficulty": "easy",
+  "summary": "A lesson: a RAG pipeline stage by stage, long context versus retrieval, the agent loop, tools and failure modes, and evaluation with pass@k, LLM judges, arena ratings and contamination checks.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "RAG",
+    "chunking",
+    "long context",
+    "agents",
+    "tool use",
+    "pass@k",
+    "LLM-as-judge",
+    "contamination"
+  ]
+}

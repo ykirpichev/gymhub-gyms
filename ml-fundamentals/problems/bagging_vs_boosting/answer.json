@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "a",
+    "p3": "c",
+    "p4": "a",
+    "p5": "a"
+  },
+  "explanation": "Bagging averages high-variance, low-bias learners trained on bootstrap samples; adding trees never overfits more, it\njust stops helping. Boosting adds weak, high-bias learners sequentially, each correcting the ensemble, so too many\nrounds overfit and the number of rounds is tuned with early stopping."
+}

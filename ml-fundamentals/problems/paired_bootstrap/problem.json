@@ -1,0 +1,12 @@
+{
+  "title": "A paired bootstrap",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "bootstrap",
+    "paired comparison",
+    "confidence interval"
+  ]
+}

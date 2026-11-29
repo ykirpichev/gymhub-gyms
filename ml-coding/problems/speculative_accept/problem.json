@@ -1,0 +1,11 @@
+{
+  "title": "Speculative decoding: accept or resample",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "speculative decoding",
+    "rejection sampling"
+  ]
+}

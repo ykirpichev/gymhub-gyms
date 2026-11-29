@@ -1,0 +1,34 @@
+{
+  "title": "Judge biases",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "LLM-as-judge",
+    "evaluation"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Preferring the answer in a particular position (first or second)"
+    },
+    {
+      "id": "b",
+      "text": "Preferring the answer with fewer factual errors"
+    },
+    {
+      "id": "c",
+      "text": "Preferring longer, more detailed-looking answers"
+    },
+    {
+      "id": "d",
+      "text": "Preferring answers written by the same model family as the judge"
+    },
+    {
+      "id": "e",
+      "text": "Refusing to compare answers on technical topics"
+    }
+  ],
+  "multiple": true
+}

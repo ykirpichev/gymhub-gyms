@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "e"
+  ],
+  "explanation": "The acceptance rule makes speculative decoding exactly equal in distribution to the target. Paging avoids reserving\nunused memory; it does not compress anything. Shared blocks need identical keys and values, so the whole prefix must\nmatch and the block must be complete. Verification scores all proposals at once, like a short prefill. Chat models\nsample: beam search's high-likelihood text is repetitive and bland."
+}

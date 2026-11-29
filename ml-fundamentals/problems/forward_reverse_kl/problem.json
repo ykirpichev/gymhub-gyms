@@ -1,0 +1,30 @@
+{
+  "title": "Forward or reverse KL",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "KL divergence",
+    "mode seeking"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Minimizing `KL(q ‖ p)` puts `q` between the two modes, covering both."
+    },
+    {
+      "id": "b",
+      "text": "Both directions give the same `q`, because KL is zero only when `p = q`."
+    },
+    {
+      "id": "c",
+      "text": "Minimizing `KL(p ‖ q)` makes `q` broad enough to cover both modes, including the gap."
+    },
+    {
+      "id": "d",
+      "text": "Maximum likelihood minimizes `KL(q ‖ p)`, which is why fitted models cover every mode."
+    }
+  ],
+  "multiple": false
+}

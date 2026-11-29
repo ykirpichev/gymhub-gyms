@@ -1,0 +1,24 @@
+{
+  "title": "Project: adapt an open model with LoRA and DPO",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "LoRA",
+    "SFT",
+    "DPO",
+    "evaluation"
+  ],
+  "items": [
+    "Choose a task with a measurable outcome (for example concise, cited answers to questions about a document set) and build a held-out test set of 200 items",
+    "Measure the base model with prompting alone",
+    "Run LoRA SFT on 2,000 to 10,000 demonstrations with the prompt tokens masked from the loss; report the trainable parameter count",
+    "Build a preference set (pairs of good and bad answers, from a stronger model's judgments or your own) and run DPO from the SFT model",
+    "Evaluate base, SFT and DPO models with a judge calibrated against your own labels on 50 items, swapping answer order",
+    "Check for regressions on a general benchmark and for length inflation after DPO",
+    "Merge the adapter, quantize to INT4 or FP8, and measure the quality change",
+    "Write a one-page report with a table of every model's scores, a sample of outputs, and the failure that surprised you"
+  ]
+}

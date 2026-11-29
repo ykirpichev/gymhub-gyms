@@ -1,0 +1,13 @@
+{
+  "title": "How long does the run take?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "training FLOPs",
+    "MFU",
+    "cluster time"
+  ],
+  "placeholder": "days, e.g. 3.5"
+}

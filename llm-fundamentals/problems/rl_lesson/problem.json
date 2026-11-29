@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: the losses of post-training",
+  "difficulty": "easy",
+  "summary": "A lesson: SFT's masked loss, Bradley-Terry reward models, PPO's clipped objective and KL penalty, DPO's closed form, GRPO's group advantages, verifiable rewards, reward hacking, distillation and test-time compute.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "SFT",
+    "reward model",
+    "PPO",
+    "KL penalty",
+    "DPO",
+    "GRPO",
+    "reward hacking",
+    "test-time compute"
+  ]
+}

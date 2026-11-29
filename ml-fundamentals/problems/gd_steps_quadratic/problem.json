@@ -1,0 +1,12 @@
+{
+  "title": "Steps to converge, with and without momentum",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "gradient descent",
+    "momentum",
+    "condition number"
+  ]
+}

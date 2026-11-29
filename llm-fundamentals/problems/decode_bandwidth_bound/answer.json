@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "24"
+  ],
+  "match": "number",
+  "tolerance": 1,
+  "explanation": "Each token requires reading all 140 GB of weights once: `3.35e12 / 140e9 ≈ 24` tokens per second, whatever the FLOP/s.\nQuantizing to 4 bits makes it about four times faster, sharding across four GPUs with tensor parallelism multiplies the\nbandwidth by four, and batching serves more sequences from the same weight read. A 1B-parameter model reaches\nabout 1,600 tokens per second on the same GPU, which is why small draft models are cheap."
+}

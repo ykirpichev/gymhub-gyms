@@ -1,0 +1,9 @@
+{
+  "answers": [
+    "295"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "rel_tolerance": 0.1,
+  "explanation": "The intensity is `2NB / 2N = B` FLOPs per byte, and the ridge point is `989 / 3.35 ≈ 295`. Below that batch, adding\nsequences is almost free: the weights are read once either way. In practice the KV cache (read in full for every\nsequence at every step) adds bytes per sequence and keeps long-context decode memory-bound at any batch size, which\nis why GQA, MLA and KV quantization matter as much as weight quantization."
+}

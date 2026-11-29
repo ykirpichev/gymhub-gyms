@@ -1,0 +1,11 @@
+{
+  "order": [
+    "d",
+    "a",
+    "b",
+    "e",
+    "c",
+    "f"
+  ],
+  "explanation": "The tape is in topological order, so walking it backwards guarantees that an entry's output gradient is complete\n(every later use has already contributed) before it is pushed to the inputs. The contributions are added, never\nassigned, because a value used twice receives a gradient from each use."
+}

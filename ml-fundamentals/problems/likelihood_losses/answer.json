@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "d",
+    "p3": "e",
+    "p4": "b",
+    "p5": "f"
+  },
+  "explanation": "Each loss is the negative log of a density with the constant terms dropped. The hinge loss is the distractor: it comes\nfrom the maximum-margin view of the SVM, not from any likelihood, and its outputs are not probabilities."
+}

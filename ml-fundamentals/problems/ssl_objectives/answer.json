@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "d",
+    "p2": "e",
+    "p3": "a",
+    "p4": "b",
+    "p5": "c"
+  },
+  "explanation": "Next-token prediction is generative and left-to-right; masked modeling sees both sides and is better for\nunderstanding tasks; MAE masks 75% of the patches so the task is not trivial; CLIP is contrastive across modalities;\nDINO is self-distillation. Supervised ImageNet training is the distractor: it uses human labels."
+}

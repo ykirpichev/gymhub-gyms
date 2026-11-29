@@ -1,0 +1,13 @@
+{
+  "title": "A scalar autograd engine",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "autograd",
+    "reverse mode",
+    "chain rule",
+    "tape"
+  ]
+}

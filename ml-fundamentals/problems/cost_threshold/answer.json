@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.0099"
+  ],
+  "match": "number",
+  "tolerance": 0.0002,
+  "explanation": "Block when `p · 100 > (1 − p) · 1`, i.e. `p > 1 / 101 ≈ 0.0099`. The threshold is far below 0.5 because the costs are\nlopsided. If the model is not calibrated, `p = 0.0099` does not mean a 1% chance and the rule fails: calibrate first,\nor tune the threshold directly on validation data with the cost as the metric."
+}

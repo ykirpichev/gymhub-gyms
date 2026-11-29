@@ -1,0 +1,12 @@
+{
+  "title": "BM25 scores",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "BM25",
+    "sparse retrieval",
+    "inverted index"
+  ]
+}

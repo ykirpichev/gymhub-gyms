@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about serving are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "quantization",
+    "tensor parallelism",
+    "batching",
+    "KV cache"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Tensor parallelism lowers time per output token because each GPU reads fewer weight bytes per step."
+    },
+    {
+      "id": "b",
+      "text": "Pipeline parallelism is the best way to lower a single request's latency."
+    },
+    {
+      "id": "c",
+      "text": "INT4 weight-only quantization speeds up large-batch, compute-bound serving the most."
+    },
+    {
+      "id": "d",
+      "text": "An FP8 KV cache roughly doubles the number of concurrent sequences at a given context length."
+    },
+    {
+      "id": "e",
+      "text": "Raising the batch size raises throughput and, beyond some point, the time per output token."
+    },
+    {
+      "id": "f",
+      "text": "Prefix caching speeds up decode steps rather than prefill."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Explain inductive bias",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 8,
+  "concepts": [
+    "inductive bias",
+    "CNN",
+    "transformer"
+  ],
+  "min_words": 60,
+  "max_words": 250
+}

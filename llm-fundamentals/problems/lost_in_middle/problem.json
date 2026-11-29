@@ -1,0 +1,30 @@
+{
+  "title": "Where to put the evidence",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "long context",
+    "context assembly"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "At the very beginning of the context"
+    },
+    {
+      "id": "b",
+      "text": "Around the middle of the passages"
+    },
+    {
+      "id": "c",
+      "text": "At the very end, just before the question"
+    },
+    {
+      "id": "d",
+      "text": "The position does not matter for modern models"
+    }
+  ],
+  "multiple": false
+}

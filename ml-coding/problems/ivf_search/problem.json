@@ -1,0 +1,12 @@
+{
+  "title": "Search an IVF index",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "IVF",
+    "approximate nearest neighbours",
+    "recall"
+  ]
+}

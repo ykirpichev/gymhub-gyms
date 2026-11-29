@@ -1,0 +1,11 @@
+{
+  "title": "Per-channel int8 quantization",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "quantization",
+    "int8"
+  ]
+}

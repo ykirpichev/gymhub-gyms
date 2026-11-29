@@ -1,0 +1,15 @@
+{
+  "title": "Plan the parallel layout",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 12,
+  "concepts": [
+    "3D parallelism",
+    "FSDP",
+    "tensor parallelism",
+    "pipeline parallelism"
+  ],
+  "min_words": 100,
+  "max_words": 350
+}

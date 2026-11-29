@@ -1,0 +1,12 @@
+{
+  "title": "Latent compression",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "latent diffusion",
+    "autoencoder"
+  ],
+  "placeholder": "e.g. 16"
+}

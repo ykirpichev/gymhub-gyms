@@ -1,0 +1,13 @@
+{
+  "title": "One outlier, one scale",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "quantization",
+    "int4",
+    "group size"
+  ],
+  "placeholder": "a whole number"
+}

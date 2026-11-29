@@ -1,0 +1,31 @@
+{
+  "title": "Double descent",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "double descent",
+    "overparameterization",
+    "implicit regularization"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Test error falls monotonically, because larger models always generalize better."
+    },
+    {
+      "id": "b",
+      "text": "Test error is U-shaped: it falls, then rises for every model larger than the optimum."
+    },
+    {
+      "id": "c",
+      "text": "Test error peaks near the size where the model can just fit every training label, then falls again for larger models."
+    },
+    {
+      "id": "d",
+      "text": "Test error is highest for the smallest models, because they underfit, and flattens out once the model fits the training data."
+    }
+  ],
+  "multiple": false
+}

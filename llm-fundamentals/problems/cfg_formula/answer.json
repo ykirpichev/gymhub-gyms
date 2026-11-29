@@ -1,0 +1,30 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "conditional",
+        "cond"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "unconditional",
+        "uncond"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "1"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b4": {
+      "answers": [
+        "2",
+        "two"
+      ]
+    }
+  },
+  "explanation": "`ε̂ = ε̂_u + w (ε̂_c − ε̂_u)`. At `w = 1` the unconditional terms cancel. Larger `w` extrapolates past the conditional\nprediction, sharpening prompt adherence at the cost of diversity. The two passes (with and without the prompt) are\nusually batched together; distilled models learn the guided output directly and need one."
+}

@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "d"
+  ],
+  "explanation": "Position, verbosity and self-preference biases are well documented. Mitigations: run each comparison in both orders\nand count a win only if it holds both times, control for length or ask for concise answers, use a judge from another\nmodel family, and measure agreement with human labels on a sample. Preferring fewer errors is the behaviour you want,\nnot a bias."
+}

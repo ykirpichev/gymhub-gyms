@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: architecture is a prior",
+  "difficulty": "easy",
+  "summary": "A lesson: inductive biases of MLPs, CNNs, RNNs and transformers, receptive fields, residual connections and gradient flow, the normalization family, double descent, and self-supervised objectives.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "inductive bias",
+    "receptive field",
+    "residual connections",
+    "normalization",
+    "double descent",
+    "self-supervised learning"
+  ]
+}

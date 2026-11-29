@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.333"
+  ],
+  "match": "number",
+  "tolerance": 0.002,
+  "explanation": "`0.25 / 0.75 = 1/3`: the noise variance is three times the signal's, and the signal's amplitude is\n`sqrt(0.25) = 0.5`. Schedules are often compared by their log-SNR curve. Higher resolutions keep more information at\na given SNR (neighbouring pixels average the noise away), which is why their schedules are shifted toward lower SNR."
+}

@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "On easy examples B scores 95% against A's 90%; on hard ones, 25% against 20%. The totals reverse because A was tested\non two easy examples for every hard one and B on the opposite mix. The fix is to compare on the same examples, or to\nweight each segment by its share in the target population."
+}

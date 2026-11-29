@@ -1,0 +1,22 @@
+{
+  "title": "Project: a classifier you can defend",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "evaluation",
+    "calibration",
+    "significance"
+  ],
+  "items": [
+    "Split by time (or by group, if rows share an entity) and justify the split",
+    "Train a logistic-regression baseline and a gradient-boosted model, with all preprocessing fitted on training data only",
+    "Report PR-AUC and precision at a fixed recall, each with a paired-bootstrap 95% interval for the difference between the two models",
+    "Plot a reliability diagram and compute ECE before and after temperature or Platt scaling fitted on validation data",
+    "Choose a threshold from stated costs and report the expected cost per 1,000 transactions",
+    "Compute permutation importance and SHAP values, and name one feature you would remove or investigate for leakage",
+    "Write a one-page report a product manager can read: what the model does, how good it is with uncertainty, and the risks"
+  ]
+}

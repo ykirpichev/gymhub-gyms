@@ -1,0 +1,11 @@
+{
+  "title": "Bias and variance, measured",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "bias-variance decomposition",
+    "ensembles"
+  ]
+}

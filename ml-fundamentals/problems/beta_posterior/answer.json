@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.2909"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "The posterior is Beta(2 + 30, 8 + 70) = Beta(32, 78), with mean `32 / 110 ≈ 0.291`. The prior counts as 10 pseudo\nimpressions with a mean of 0.2, so it pulls the raw rate of 0.3 down only a little. With 3 clicks in 10 impressions the\nsame prior would give `5 / 20 = 0.25`, a much stronger pull: this is how Bayesian averages keep new items with few\nobservations from topping a ranking."
+}

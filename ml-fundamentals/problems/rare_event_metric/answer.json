@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "With 999 negatives per positive, a tiny false-positive rate is still many false alarms, and ROC curves hide that\nbecause the FPR divides by the huge negative count. Precision (alerts that are fraud) reacts to it directly. Accuracy\nis 99.9% for a model that flags nothing, and a balanced resample changes the base rate the alerts will face."
+}

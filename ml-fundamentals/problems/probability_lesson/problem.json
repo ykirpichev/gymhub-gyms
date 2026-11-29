@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: losses are likelihoods",
+  "difficulty": "easy",
+  "summary": "A lesson: losses as negative log-likelihoods, priors as regularizers, entropy, cross-entropy and KL in both directions, conjugate posteriors, and calibration with ECE and temperature scaling.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "maximum likelihood",
+    "MAP",
+    "entropy",
+    "KL divergence",
+    "conjugate prior",
+    "calibration",
+    "temperature scaling"
+  ]
+}

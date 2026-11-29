@@ -1,0 +1,12 @@
+{
+  "title": "The time of one decode step",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "roofline",
+    "decode",
+    "KV cache"
+  ]
+}

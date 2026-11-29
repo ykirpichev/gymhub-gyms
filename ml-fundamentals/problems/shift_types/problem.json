@@ -1,0 +1,46 @@
+{
+  "title": "Name the shift",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "distribution shift"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "A skin-lesion model is deployed with a new camera model in every clinic"
+    },
+    {
+      "id": "p2",
+      "text": "Fraud doubles during the holidays, but each fraud looks like it always did"
+    },
+    {
+      "id": "p3",
+      "text": "Users start calling a product \"sick\" to mean it is great"
+    },
+    {
+      "id": "p4",
+      "text": "A model trained on English reviews is used on Spanish reviews"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "No shift"
+    },
+    {
+      "id": "b",
+      "text": "Covariate shift"
+    },
+    {
+      "id": "c",
+      "text": "Concept drift"
+    },
+    {
+      "id": "d",
+      "text": "Label shift"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Unbroadcast a gradient",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "broadcasting",
+    "autograd",
+    "NumPy"
+  ]
+}

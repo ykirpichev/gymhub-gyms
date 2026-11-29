@@ -1,0 +1,11 @@
+def solve(rel, sim, k, lam):
+    selected = []
+    rest = list(range(len(rel)))
+    while len(selected) < k:
+        def value(i):
+            penalty = max((sim[i][j] for j in selected), default=0.0)
+            return lam * rel[i] - (1 - lam) * penalty
+        best = max(rest, key=lambda i: (value(i), -i))
+        selected.append(best)
+        rest.remove(best)
+    return selected

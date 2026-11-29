@@ -1,0 +1,12 @@
+{
+  "title": "Model FLOPs utilization",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "MFU",
+    "throughput"
+  ],
+  "placeholder": "percent, e.g. 40"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Time of a ring all-reduce",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 12,
+  "concepts": [
+    "all-reduce",
+    "latency",
+    "bandwidth"
+  ]
+}

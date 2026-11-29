@@ -1,0 +1,22 @@
+{
+  "title": "Project: a miniature inference server",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "serving",
+    "KV cache",
+    "speculative decoding"
+  ],
+  "items": [
+    "Generate with a KV cache and check that every token matches generation without the cache",
+    "Replace the per-request cache with your paged allocator (block size 16) and serve 32 concurrent requests of random lengths",
+    "Implement continuous batching with a slot limit and compare throughput and mean latency against static batching on the same trace",
+    "Add prefix caching for a shared system prompt and report the share of prefill tokens it saved",
+    "Implement speculative decoding with a smaller draft model, check over 1,000 samples that the token distribution matches the target's, and report the acceptance rate and tokens per target pass",
+    "Quantize the weights to int8 per channel and report the change in perplexity on held-out text",
+    "Write a one-page report: the trace, each technique's effect on throughput and latency, and what limited the gains"
+  ]
+}

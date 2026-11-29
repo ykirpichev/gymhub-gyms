@@ -1,0 +1,11 @@
+{
+  "title": "Reciprocal rank fusion",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "code",
+  "minutes": 10,
+  "concepts": [
+    "RRF",
+    "hybrid search"
+  ]
+}

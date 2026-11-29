@@ -13,7 +13,7 @@ Attention by itself is **permutation-invariant**: shuffle the tokens and each ou
 
 $$2 \times n_\text{layers} \times n_\text{kv heads} \times d_\text{head} \times \text{bytes per value}.$$
 
-For a 32-layer model with 32 KV heads of width 128 in FP16, that is $2 \times 32 \times 32 \times 128 \times 2 = 524{,}288$ bytes, half a megabyte per token. A batch of 32 conversations with 8K tokens each then needs 128 GiB, more than the model's weights. The KV cache, not the weights, usually limits how many requests a server can batch.
+For a 32-layer model with 32 KV heads of width 128 in FP16, that is ${2 \times 32 \times 32 \times 128 \times 2 = 524{,}288}$ bytes, half a megabyte per token. A batch of 32 conversations with 8K tokens each then needs 128 GiB, more than the model's weights. The KV cache, not the weights, usually limits how many requests a server can batch.
 
 **Sharing keys and values across heads** shrinks it:
 

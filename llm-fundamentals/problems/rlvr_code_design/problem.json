@@ -1,0 +1,15 @@
+{
+  "title": "Design an RL pipeline for code",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 12,
+  "concepts": [
+    "RLVR",
+    "GRPO",
+    "reward design",
+    "evaluation"
+  ],
+  "min_words": 100,
+  "max_words": 350
+}

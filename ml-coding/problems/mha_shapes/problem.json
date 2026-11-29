@@ -1,0 +1,12 @@
+{
+  "title": "Shapes through multi-head attention",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 4,
+  "concepts": [
+    "multi-head attention",
+    "shapes"
+  ],
+  "text": "After `Q = x @ Wq` the shape is [[b1]]. After `Q.reshape(T, H, d).transpose(1, 0, 2)` it\nis [[b2]]. The score tensor `Q @ K.transpose(0, 2, 1)` is\n[[b3]], and after `P @ V` and the merge the output before `Wo` is\n[[b4]]."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "AdamW, step by step",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "AdamW",
+    "weight decay",
+    "bias correction"
+  ]
+}

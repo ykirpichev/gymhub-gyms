@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about generative models are true?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "diffusion",
+    "DDIM",
+    "guidance",
+    "VLM"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Diffusion training must run the noising process step by step up to `t` for every example."
+    },
+    {
+      "id": "b",
+      "text": "DDIM can sample with far fewer steps than the model was trained with."
+    },
+    {
+      "id": "c",
+      "text": "A very high guidance weight trades diversity for prompt adherence and can oversaturate images."
+    },
+    {
+      "id": "d",
+      "text": "In LLaVA-style VLMs, the language model reads image features only through cross-attention layers."
+    },
+    {
+      "id": "e",
+      "text": "Latent diffusion models decode the final latent to pixels with the autoencoder's decoder."
+    },
+    {
+      "id": "f",
+      "text": "Flow matching is incompatible with transformer backbones."
+    }
+  ],
+  "multiple": true
+}

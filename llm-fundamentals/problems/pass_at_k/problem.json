@@ -1,0 +1,12 @@
+{
+  "title": "The unbiased pass@k",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "pass@k",
+    "evaluation",
+    "combinatorics"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.942"
+  ],
+  "match": "number",
+  "tolerance": 0.002,
+  "explanation": "`1 − 0.7⁸ ≈ 0.942`. Eight samples turn a 30% model into a 94% system, if the verifier is perfect. With a learned reward\nmodel instead, the gain flattens and eventually reverses as `n` grows, because the best-scoring sample is increasingly\none that exploits the reward model's errors: reward hacking at inference time."
+}

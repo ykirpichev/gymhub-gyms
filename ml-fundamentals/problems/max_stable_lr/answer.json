@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.5"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "The stiffest direction has `λ = 4`, so `η` must stay below `2 / 4 = 0.5`; the flat direction alone would allow 4. The\nlargest curvature limits the step, and the smallest decides how long training takes: at `η = 0.4` the flat direction\nshrinks by only `1 − 0.4 · 0.5 = 0.8` per step. That gap is the condition number, here 8."
+}

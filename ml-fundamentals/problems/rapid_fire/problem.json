@@ -1,0 +1,38 @@
+{
+  "title": "Rapid fire",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 6,
+  "concepts": [
+    "breadth",
+    "mixed"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Increasing `k` in k-nearest neighbours lowers variance and raises bias."
+    },
+    {
+      "id": "b",
+      "text": "L1 regularization is preferred over L2 when features are highly correlated."
+    },
+    {
+      "id": "c",
+      "text": "A model can have a lower training loss and a higher validation loss than another model with the same architecture."
+    },
+    {
+      "id": "d",
+      "text": "Adding more training data reduces bias."
+    },
+    {
+      "id": "e",
+      "text": "Dropout is active at inference time, which is why predictions vary between calls."
+    },
+    {
+      "id": "f",
+      "text": "Standardizing features changes the solution of ridge regression but not of an unregularized least-squares fit's predictions."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "51"
+  ],
+  "match": "number",
+  "tolerance": 1,
+  "explanation": "`6 · 7e9 · 12,000 = 5.04e14` FLOP/s, which is 51% of `9.89e14`. MFU counts only the model's FLOPs (`6N` per token).\n**Hardware** FLOPs utilization also counts the recomputation of activation checkpointing, so HFU is higher than MFU\nfor the same run; quote MFU when comparing runs. Above about 60% on H100 is exceptional; below 30% usually means\ncommunication or the data pipeline is the bottleneck."
+}

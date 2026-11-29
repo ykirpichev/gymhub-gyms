@@ -1,0 +1,39 @@
+{
+  "title": "Which statements about feature importance are true?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "feature importance",
+    "permutation importance",
+    "SHAP"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Impurity-based importance tends to favour features with many distinct values, even random ones."
+    },
+    {
+      "id": "b",
+      "text": "Permutation importance on validation data cannot be fooled by correlated features."
+    },
+    {
+      "id": "c",
+      "text": "If two features are near-copies, dropping one may barely change accuracy even if the model relies on it."
+    },
+    {
+      "id": "d",
+      "text": "A large SHAP value for a feature shows that changing that feature in the real world would change the outcome."
+    },
+    {
+      "id": "e",
+      "text": "Shapley values of the features of one prediction can sum to any number."
+    },
+    {
+      "id": "f",
+      "text": "Permutation importance can be computed for any model, including a neural network."
+    }
+  ],
+  "multiple": true
+}

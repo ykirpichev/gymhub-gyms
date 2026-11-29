@@ -1,0 +1,12 @@
+{
+  "title": "The best split by XGBoost's gain",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "XGBoost",
+    "split finding",
+    "gradient boosting"
+  ]
+}

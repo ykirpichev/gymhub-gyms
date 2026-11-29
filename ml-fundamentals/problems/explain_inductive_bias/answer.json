@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Defines inductive bias as the assumptions an architecture or algorithm builds in, which determine what it learns easily from limited data.\n2. Says a CNN assumes locality and translation equivariance through small shared kernels.\n3. Says a transformer assumes little: global attention between all tokens, with positions added explicitly.\n4. Concludes that CNNs are more sample-efficient with limited data, while transformers win with large data or pretraining.",
+  "pass_score": 0.7
+}

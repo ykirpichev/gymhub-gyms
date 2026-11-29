@@ -1,0 +1,59 @@
+{
+  "title": "Match the loss curve to its cause",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 5,
+  "concepts": [
+    "debugging",
+    "loss curves"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "The loss is NaN within the first 50 steps"
+    },
+    {
+      "id": "p2",
+      "text": "Training loss falls, validation loss rises after epoch 3"
+    },
+    {
+      "id": "p3",
+      "text": "The loss stays exactly at its initial value"
+    },
+    {
+      "id": "p4",
+      "text": "Training loss is near zero after a few hundred steps on a hard task"
+    },
+    {
+      "id": "p5",
+      "text": "Both losses plateau at a high value"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Underfitting: too small a model or too little training"
+    },
+    {
+      "id": "b",
+      "text": "Learning rate too high with no warmup"
+    },
+    {
+      "id": "c",
+      "text": "Label leakage into the inputs"
+    },
+    {
+      "id": "d",
+      "text": "Overfitting"
+    },
+    {
+      "id": "e",
+      "text": "A well-tuned run"
+    },
+    {
+      "id": "f",
+      "text": "The graph is detached, or the learning rate is zero"
+    }
+  ]
+}

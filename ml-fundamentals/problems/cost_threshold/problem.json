@@ -1,0 +1,12 @@
+{
+  "title": "The cost-optimal threshold",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "decision threshold",
+    "cost-sensitive classification"
+  ],
+  "placeholder": "e.g. 0.05"
+}

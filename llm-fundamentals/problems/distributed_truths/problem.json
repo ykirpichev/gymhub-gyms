@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about distributed training are true?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "tensor parallelism",
+    "FSDP",
+    "pipeline parallelism",
+    "all-reduce"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Tensor parallelism is usually spread across nodes because it communicates least."
+    },
+    {
+      "id": "b",
+      "text": "ZeRO stage 1 shards the optimizer state with no more communication than plain data parallelism."
+    },
+    {
+      "id": "c",
+      "text": "In Megatron-style tensor parallelism, an MLP needs one all-reduce in the forward pass."
+    },
+    {
+      "id": "d",
+      "text": "The bytes each GPU sends in a ring all-reduce grow linearly with the number of GPUs."
+    },
+    {
+      "id": "e",
+      "text": "More micro-batches per step shrink the pipeline bubble."
+    },
+    {
+      "id": "f",
+      "text": "FSDP removes the need for activation checkpointing because weights are sharded."
+    }
+  ],
+  "multiple": true
+}

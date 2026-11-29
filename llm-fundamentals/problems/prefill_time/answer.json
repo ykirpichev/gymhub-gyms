@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "65"
+  ],
+  "match": "number",
+  "tolerance": 2,
+  "explanation": "`2 · 8e9 · 2000 = 3.2e13` FLOPs at `4.9e14` FLOP/s is about 65 ms. TTFT grows linearly with the prompt (plus the\nquadratic attention term for long prompts): a 32k-token prompt takes over a second on one GPU, which is why long-context\nendpoints use tensor or context parallelism for prefill, prefix caching, or both."
+}

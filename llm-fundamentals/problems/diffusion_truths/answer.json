@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "e"
+  ],
+  "explanation": "The closed form samples any `x_t` directly. DDIM steps between any two noise levels. High guidance extrapolates far\nfrom the unconditional prediction. LLaVA projects patch features into the LLM's embedding space and puts them in the\nsequence; cross-attention is Flamingo's design. The decoder turns latents back into pixels. Flow matching is an\nobjective, and Stable Diffusion 3 and Flux train transformers with it."
+}

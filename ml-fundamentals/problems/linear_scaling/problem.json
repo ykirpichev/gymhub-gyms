@@ -1,0 +1,12 @@
+{
+  "title": "Batch size and learning rate",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "batch size",
+    "linear scaling rule"
+  ],
+  "placeholder": "e.g. 0.01"
+}

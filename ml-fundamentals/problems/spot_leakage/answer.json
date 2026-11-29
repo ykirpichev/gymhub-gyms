@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "e",
+    "f"
+  ],
+  "explanation": "The scaler sees test statistics; a random split of time-ordered data trains on the future; \"days until closed\" is\ncomputed from the outcome; one patient's images share anatomy and scanner, so the test set measures memorization of\npatients. Tuning on validation and reporting on test is the correct protocol, and deduplicating across splits removes\nleakage rather than adding it."
+}

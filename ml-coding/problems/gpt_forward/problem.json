@@ -1,0 +1,14 @@
+{
+  "title": "A GPT forward pass",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 60,
+  "concepts": [
+    "GPT",
+    "transformer",
+    "LayerNorm",
+    "GELU",
+    "weight tying"
+  ]
+}

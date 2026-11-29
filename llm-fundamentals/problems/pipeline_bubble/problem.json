@@ -1,0 +1,12 @@
+{
+  "title": "The pipeline bubble",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "pipeline parallelism",
+    "bubble"
+  ],
+  "placeholder": "a fraction, e.g. 0.25"
+}

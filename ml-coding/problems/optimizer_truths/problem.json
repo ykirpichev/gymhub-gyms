@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about optimizers are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "Adam",
+    "AdamW",
+    "momentum",
+    "schedules"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Adding `wd * w` to the gradient before Adam is the same as AdamW's weight decay."
+    },
+    {
+      "id": "b",
+      "text": "Without bias correction, Adam's `m` underestimates the average gradient in the first steps."
+    },
+    {
+      "id": "c",
+      "text": "Momentum SGD needs two state tensors per parameter, as Adam does."
+    },
+    {
+      "id": "d",
+      "text": "Adam's update size is, to first order, invariant to multiplying the loss by a constant."
+    },
+    {
+      "id": "e",
+      "text": "Clipping each tensor's gradient to a maximum norm keeps the direction of the overall update."
+    },
+    {
+      "id": "f",
+      "text": "Adam keeps two extra floats per parameter, so its state is twice the size of the weights in the same dtype."
+    }
+  ],
+  "multiple": true
+}

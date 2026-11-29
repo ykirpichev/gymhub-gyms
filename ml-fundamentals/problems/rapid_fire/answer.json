@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "f"
+  ],
+  "explanation": "A larger `k` averages more neighbours: smoother, more biased, less variable. With correlated features L1 picks one\narbitrarily, and L2 (or elastic net) spreads the weight, which is more stable. Overfitting is exactly lower training\nand higher validation loss. More data reduces variance; bias is a property of the model family. Dropout is turned off\nat inference (with inverted dropout, no rescaling is needed then). Least squares is invariant to rescaling features\n(the weights rescale), but the ridge penalty treats all weights alike, so the scale changes which weights are\npenalized."
+}

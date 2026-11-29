@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Defines calibration: among examples scored near p, about a fraction p are positive.\n2. Says accuracy does not imply calibration; a model can be accurate and overconfident.\n3. Connects it to the decision: the 0.9 threshold only means \"90% likely fraud\" if the scores are calibrated, which matters for cost-based thresholds.\n4. Names a check (reliability diagram, ECE, Brier score) on held-out data.\n5. Names a fix (temperature or Platt scaling, isotonic regression) fitted on validation data.",
+  "pass_score": 0.7
+}

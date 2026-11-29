@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.8176"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "`σ(2.0 − 0.5) = σ(1.5) = 1 / (1 + e^{−1.5}) ≈ 0.818`, and the training loss on this pair is `−log 0.818 ≈ 0.20`.\nAdding any constant to both rewards leaves the probability unchanged: only differences are identified, which is why\nrewards are normalized (for example to zero mean over a batch) before they are used as RL signals."
+}

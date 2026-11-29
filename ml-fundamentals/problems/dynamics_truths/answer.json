@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "e"
+  ],
+  "explanation": "The largest eigenvalue limits the step (`η < 2/λmax`); the smallest limits speed. Momentum sums a geometric series,\n`1/(1 − μ) = 10`. Linear scaling stops working above the critical batch size. Variance multiplies by a constant per\nlayer, so it grows or decays exponentially. Gradient noise is part of SGD's implicit regularization. Adam's early\nsecond-moment estimates are noisy, which is one of the main reasons transformers use warmup with it."
+}

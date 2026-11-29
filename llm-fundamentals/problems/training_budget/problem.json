@@ -1,0 +1,12 @@
+{
+  "title": "A training budget",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "training FLOPs",
+    "MFU",
+    "budget"
+  ]
+}

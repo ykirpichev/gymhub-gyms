@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: what gradient descent actually does",
+  "difficulty": "easy",
+  "summary": "A lesson: curvature and the stable learning rate, condition number, momentum, initialization variance, batch size and gradient noise, and the loss curves that each failure produces.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "curvature",
+    "condition number",
+    "learning rate",
+    "momentum",
+    "initialization",
+    "batch size",
+    "loss curves"
+  ]
+}

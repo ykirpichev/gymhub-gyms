@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "576"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "`336 / 14 = 24` patches per side, `24² = 576` tokens. Tiling a high-resolution image into four tiles plus a thumbnail\nmakes it about 2,900 tokens, so a few images dominate the context and the prefill cost. That is why VLMs pool or merge\npatches (a 2 × 2 pixel shuffle divides the count by 4) and why video models sample frames sparsely."
+}

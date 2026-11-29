@@ -7,7 +7,7 @@ Full fine-tuning updates every weight and needs optimizer state for all of them:
 $$W' = W + \frac{\alpha}{r} B A, \qquad A \in \mathbb{R}^{r \times d_\text{in}},\; B \in \mathbb{R}^{d_\text{out} \times r},\; r \ll d.$$
 
 - $B$ starts at zero, so training starts exactly from the base model.
-- Trainable parameters per matrix: $r(d_\text{in} + d_\text{out})$ instead of $d_\text{in} d_\text{out}$. For a $4096 \times 4096$ matrix with $r = 16$, that is 131K instead of 16.8M.
+- Trainable parameters per matrix: $r(d_\text{in} + d_\text{out})$ instead of $d_\text{in} d_\text{out}$. For a ${4096 \times 4096}$ matrix with $r = 16$, that is 131K instead of 16.8M.
 - After training, $BA$ can be merged into $W$, so inference costs nothing extra; or kept separate, so one base model can serve many adapters.
 - Usually applied to the attention projections, often also to the MLP.
 

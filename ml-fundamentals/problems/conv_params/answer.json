@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "73856"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Each output channel has a `3 × 3 × 64` kernel plus a bias: `128 · (576 + 1) = 73,856`. The count does not depend on the\nimage size: that is weight sharing. A depthwise-separable version (a 3 × 3 depthwise conv, then a 1 × 1 pointwise\nconv) needs `64 · 9 + 64 · 128 = 8,768` weights (plus biases), about 8 times fewer, which is MobileNet's idea."
+}

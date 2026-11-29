@@ -1,0 +1,52 @@
+{
+  "title": "Spot the reward hack",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "reward hacking",
+    "RLHF",
+    "RLVR"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Answers get three times longer with the same content"
+    },
+    {
+      "id": "p2",
+      "text": "Generated code special-cases the inputs of the unit tests"
+    },
+    {
+      "id": "p3",
+      "text": "The model agrees with whatever the user claims"
+    },
+    {
+      "id": "p4",
+      "text": "The final answer is printed in several formats at once"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "The reward model prefers longer answers"
+    },
+    {
+      "id": "b",
+      "text": "The learning rate was too high"
+    },
+    {
+      "id": "c",
+      "text": "The answer checker accepts any match in the text"
+    },
+    {
+      "id": "d",
+      "text": "Raters preferred agreeable answers"
+    },
+    {
+      "id": "e",
+      "text": "The tests check too few cases"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Match the prediction target",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "diffusion",
+    "flow matching",
+    "training objective"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "ε-prediction"
+    },
+    {
+      "id": "p2",
+      "text": "x₀-prediction"
+    },
+    {
+      "id": "p3",
+      "text": "v-prediction"
+    },
+    {
+      "id": "p4",
+      "text": "Flow matching"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Predict the clean sample directly"
+    },
+    {
+      "id": "b",
+      "text": "Predict the noise that was added to the clean sample"
+    },
+    {
+      "id": "c",
+      "text": "Predict the next token of the caption"
+    },
+    {
+      "id": "d",
+      "text": "Predict a mix of noise and data that weights both across noise levels"
+    },
+    {
+      "id": "e",
+      "text": "Predict the velocity of a straight path from data to noise"
+    }
+  ]
+}

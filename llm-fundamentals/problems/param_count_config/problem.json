@@ -1,0 +1,13 @@
+{
+  "title": "Count a model's parameters",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "parameter count",
+    "GQA",
+    "SwiGLU",
+    "tied embeddings"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Parameters of a convolution",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "convolution",
+    "parameter count"
+  ],
+  "placeholder": "e.g. 10000"
+}

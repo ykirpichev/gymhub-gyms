@@ -1,0 +1,13 @@
+{
+  "title": "Lesson: answering a breadth question",
+  "difficulty": "easy",
+  "summary": "A lesson: a five-part structure for open ML questions, how to turn costs into thresholds, and how interviewers grade depth.",
+  "kind": "lesson",
+  "minutes": 12,
+  "concepts": [
+    "ML interview",
+    "breadth round",
+    "communication",
+    "decision thresholds"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Exact Shapley values",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "Shapley values",
+    "SHAP",
+    "interpretability"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "How much does averaging help?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "random forest",
+    "variance",
+    "correlation"
+  ],
+  "placeholder": "e.g. 1.5"
+}

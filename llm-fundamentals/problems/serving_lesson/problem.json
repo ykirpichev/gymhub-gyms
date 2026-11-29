@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: from a model to an endpoint",
+  "difficulty": "easy",
+  "summary": "A lesson: TTFT, TPOT and goodput, KV-cache capacity and concurrency, prefill and decode costs, speculative decoding's speedup, FP8 and INT4, parallelism for serving, and disaggregated prefill and decode.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "TTFT",
+    "TPOT",
+    "goodput",
+    "KV cache",
+    "concurrency",
+    "speculative decoding",
+    "FP8",
+    "disaggregated serving"
+  ]
+}

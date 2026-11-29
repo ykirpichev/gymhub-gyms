@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "48"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "`512 · 512 · 3 = 786,432` values become `64 · 64 · 4 = 16,384`: a factor of 48. The diffusion transformer or U-Net\nworks on the latent, so every step is far cheaper, and the decoder restores textures the latent does not store. Newer\nautoencoders use 16 channels to keep more detail at the same spatial size."
+}

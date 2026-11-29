@@ -1,0 +1,20 @@
+{
+  "title": "Project: watch bias, variance and double descent happen",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 180,
+  "concepts": [
+    "practice",
+    "bias-variance",
+    "double descent"
+  ],
+  "items": [
+    "Generate a 1D regression task (a smooth function plus Gaussian noise) with 40 training points and a large test set",
+    "Fit polynomials of degree 1 to 20 on 100 independent training sets and plot bias², variance and test error against degree with your bias-variance code",
+    "Fit random-feature regression (random ReLU features, minimum-norm least squares with `np.linalg.lstsq`) for 10 to 400 features and plot test error against the number of features",
+    "Find the interpolation peak near 40 features and show that it grows when you add label noise",
+    "Add a small ridge penalty and show that the peak flattens",
+    "Write a one-page note with the three plots and two sentences on what each shows"
+  ]
+}

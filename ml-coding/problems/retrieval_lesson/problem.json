@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: from a query to a ranked list",
+  "difficulty": "easy",
+  "summary": "A lesson: sparse and dense retrieval, BM25, IVF and product quantization, rank fusion, MMR, and how two-tower models are trained and corrected for popularity.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "BM25",
+    "dense retrieval",
+    "IVF",
+    "product quantization",
+    "RRF",
+    "MMR",
+    "two-tower",
+    "in-batch negatives"
+  ]
+}

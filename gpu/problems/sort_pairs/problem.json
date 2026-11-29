@@ -1,0 +1,6 @@
+{
+  "title": "Sort key-value pairs",
+  "difficulty": "hard",
+  "summary": "A stable radix sort of integer keys that carries a payload along.",
+  "kind": "code"
+}

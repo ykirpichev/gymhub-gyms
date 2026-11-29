@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "a"
+  ],
+  "explanation": "An event recorded in one stream and waited on in another is a dependency edge that lives entirely on the device side.\n`cudaStreamSynchronize` gives the right order but blocks the host thread. The driver knows nothing about which\npointers a kernel dereferences. The legacy default stream would wait for the copy, and for everything else too."
+}

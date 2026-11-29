@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "`__shfl_down_sync` reads lane `i + delta`. When that lane does not exist, the lane gets its own value back; there is no\nwrap-around and no zero fill. That is why the upper lanes of a shuffle-down reduction hold doubled garbage and only\nlane 0 holds the sum. A wrap-around is what `__shfl_sync(mask, v, (lane + 4) % 32)` does."
+}

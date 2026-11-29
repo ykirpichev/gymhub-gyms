@@ -1,0 +1,34 @@
+{
+  "title": "Pinned memory and copies",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "pinned memory",
+    "asynchronous copies"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`cudaMemcpyAsync` from pageable host memory can block the caller while the data is staged into a pinned buffer."
+    },
+    {
+      "id": "b",
+      "text": "Pinned memory makes kernels faster because the GPU reads host pages directly while it computes."
+    },
+    {
+      "id": "c",
+      "text": "Pinning every buffer of a large application can hurt, because locked pages cannot be swapped and allocation is slow."
+    },
+    {
+      "id": "d",
+      "text": "A host timer around a kernel launch measures the kernel's run time."
+    },
+    {
+      "id": "e",
+      "text": "`non_blocking=True` on a PyTorch `.to(device)` only helps when the source tensor is in pinned memory."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "The mask `0xffffffff` promises that all 32 lanes will execute this shuffle. The lanes that skipped the branch never\narrive, so the result is undefined and the kernel may hang; the fix is to reduce `x[i] > 0 ? x[i] : 0` outside the branch. `__syncthreads()` in a branch is itself an error, and\n`__activemask()` only reports which lanes happen to run together at that moment, which the scheduler is free to\nchange. Feed the identity value from the lanes that do not contribute and call the reduction unconditionally (or build\nthe mask with `__ballot_sync` before branching and use a reduction written for a partial mask)."
+}

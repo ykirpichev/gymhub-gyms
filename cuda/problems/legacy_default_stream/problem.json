@@ -1,0 +1,12 @@
+{
+  "title": "The legacy default stream",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "streams",
+    "default stream",
+    "scheduling"
+  ]
+}

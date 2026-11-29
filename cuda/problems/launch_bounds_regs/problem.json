@@ -1,0 +1,13 @@
+{
+  "title": "Registers for full occupancy",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "registers",
+    "occupancy",
+    "launch bounds"
+  ],
+  "placeholder": "a whole number"
+}

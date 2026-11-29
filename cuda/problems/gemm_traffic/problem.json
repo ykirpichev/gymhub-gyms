@@ -1,0 +1,13 @@
+{
+  "title": "A GEMM traffic model",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "GEMM",
+    "block tile",
+    "register tile",
+    "arithmetic intensity"
+  ]
+}

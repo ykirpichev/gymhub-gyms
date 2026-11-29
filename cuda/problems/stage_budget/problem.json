@@ -1,0 +1,12 @@
+{
+  "title": "How many stages fit?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "pipelines",
+    "shared memory"
+  ],
+  "placeholder": "a whole number"
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Match the symptom to the fix",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 6,
+  "concepts": [
+    "Nsight Compute",
+    "stall reasons"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Long scoreboard dominates; memory throughput is 95% of peak"
+    },
+    {
+      "id": "p2",
+      "text": "Long scoreboard dominates; memory throughput is 20% of peak; 32 sectors per request"
+    },
+    {
+      "id": "p3",
+      "text": "Short scoreboard is high and the bank-conflict counter is large"
+    },
+    {
+      "id": "p4",
+      "text": "Barrier stalls dominate a reduction kernel"
+    },
+    {
+      "id": "p5",
+      "text": "`LDL` and `STL` appear in the hot loop"
+    },
+    {
+      "id": "p6",
+      "text": "Theoretical occupancy 100%, achieved 20%, the grid has 12 blocks"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Pad or swizzle the shared-memory tile"
+    },
+    {
+      "id": "b",
+      "text": "Add a `__syncthreads()` after every shared-memory write"
+    },
+    {
+      "id": "c",
+      "text": "Make the loads contiguous (structure of arrays, stride 1)"
+    },
+    {
+      "id": "d",
+      "text": "Reduce live values or allow more registers per thread"
+    },
+    {
+      "id": "e",
+      "text": "Reduce inside warps with shuffles and keep one barrier"
+    },
+    {
+      "id": "f",
+      "text": "Give the launch more blocks or batch more work into it"
+    },
+    {
+      "id": "g",
+      "text": "Move fewer bytes: fuse with a neighbouring op or lower the precision"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Simulate an mbarrier",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "mbarrier",
+    "phases",
+    "TMA"
+  ]
+}

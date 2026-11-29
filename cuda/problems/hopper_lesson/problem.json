@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: how a Hopper kernel is put together",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "mbarrier",
+    "TMA",
+    "wgmma",
+    "warp specialization",
+    "setmaxnreg",
+    "clusters",
+    "tcgen05",
+    "block scaling"
+  ]
+}

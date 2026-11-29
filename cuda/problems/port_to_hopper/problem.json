@@ -1,0 +1,16 @@
+{
+  "title": "Port a GEMM from Ampere to Hopper",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 25,
+  "concepts": [
+    "Hopper",
+    "TMA",
+    "wgmma",
+    "warp specialization",
+    "kernel design"
+  ],
+  "min_words": 150,
+  "max_words": 450
+}

@@ -1,0 +1,31 @@
+{
+  "title": "A small output with a long K",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "split-K",
+    "stream-K",
+    "scheduling"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "K is too large for shared memory, so stages spill; use a smaller `BK` so that each stage fits."
+    },
+    {
+      "id": "b",
+      "text": "The output tiles thrash the L2 cache; visit them in grouped order so that tiles are reused."
+    },
+    {
+      "id": "c",
+      "text": "256 is not a multiple of the Tensor Core tile, so most of each instruction computes padding."
+    },
+    {
+      "id": "d",
+      "text": "Only four blocks have work, one per output tile; split the K range over many blocks."
+    }
+  ],
+  "multiple": false
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Compact with a ballot",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "ballot",
+    "popcount",
+    "stream compaction"
+  ]
+}

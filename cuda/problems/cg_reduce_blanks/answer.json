@@ -1,0 +1,32 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "this_thread_block"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "tiled_partition"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "32"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b4": {
+      "answers": [
+        "reduce"
+      ]
+    },
+    "b5": {
+      "answers": [
+        "plus"
+      ]
+    }
+  },
+  "explanation": "`cg::this_thread_block()` is the handle for the calling thread's block; `cg::tiled_partition<32>` splits it into tiles\nof 32 consecutive threads, which are the warps; `cg::reduce(group, value, op)` runs the shuffle reduction and returns\nthe result to every member. The operators are `cg::plus`, `cg::less` (minimum), `cg::greater` (maximum),\n`cg::bit_and`, `cg::bit_or` and `cg::bit_xor`."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Plain, padded or swizzled",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "bank conflicts",
+    "padding",
+    "swizzle"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: everything is a queue",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "streams",
+    "default stream",
+    "events",
+    "pinned memory",
+    "CUDA Graphs",
+    "MPS and MIG",
+    "multi-GPU",
+    "all-reduce"
+  ]
+}

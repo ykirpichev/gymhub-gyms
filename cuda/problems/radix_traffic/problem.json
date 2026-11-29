@@ -1,0 +1,12 @@
+{
+  "title": "Memory traffic of a radix sort",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "radix sort",
+    "memory traffic"
+  ],
+  "placeholder": "GB, one decimal"
+}

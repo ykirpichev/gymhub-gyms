@@ -1,0 +1,39 @@
+{
+  "title": "Which statements about tuning are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "occupancy",
+    "registers",
+    "measurement"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Higher occupancy always makes a kernel faster."
+    },
+    {
+      "id": "b",
+      "text": "A thread that issues four independent loads before using them hides latency about as well as four warps issuing one each."
+    },
+    {
+      "id": "c",
+      "text": "Capping registers per thread can raise occupancy and still slow the kernel down, through spills."
+    },
+    {
+      "id": "d",
+      "text": "Kernel durations measured under Nsight Compute are accurate wall-clock times."
+    },
+    {
+      "id": "e",
+      "text": "A host timer around a launch, without synchronization, overestimates the kernel's time."
+    },
+    {
+      "id": "f",
+      "text": "Dividing by a value unknown at compile time costs far more than a shift or a multiply."
+    }
+  ],
+  "multiple": true
+}

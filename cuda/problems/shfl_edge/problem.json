@@ -1,0 +1,29 @@
+{
+  "title": "A shuffle off the end",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 2,
+  "concepts": [
+    "shuffle"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Lane 2's `v`: the source lane wraps around the warp"
+    },
+    {
+      "id": "b",
+      "text": "Zero"
+    },
+    {
+      "id": "c",
+      "text": "Lane 30's own `v`"
+    },
+    {
+      "id": "d",
+      "text": "An undefined value, because lane 34 is not in the mask"
+    }
+  ],
+  "multiple": false
+}

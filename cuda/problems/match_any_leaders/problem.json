@@ -1,0 +1,12 @@
+{
+  "title": "Group equal keys in a warp",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "match_any",
+    "atomics",
+    "hashing"
+  ]
+}

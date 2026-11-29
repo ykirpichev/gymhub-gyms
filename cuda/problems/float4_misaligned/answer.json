@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "17"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Aligned, 32 × 16 = 512 bytes are exactly 16 sectors. Shifted by 8 bytes they cover bytes 8 to 519: sectors 0 to\n16, which is 17. Half of the lanes also straddle two sectors each. Vector loads want 16-byte alignment, and whole tiles\nwant 32- or 128-byte alignment."
+}

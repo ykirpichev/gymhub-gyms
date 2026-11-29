@@ -1,0 +1,39 @@
+{
+  "title": "Tensor Memory, true or false",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "Blackwell",
+    "tcgen05",
+    "Tensor Memory"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Tensor Memory is a larger shared memory: ordinary loads and stores can address it."
+    },
+    {
+      "id": "b",
+      "text": "One thread issues the MMA; the instruction does not need a warp or a warpgroup."
+    },
+    {
+      "id": "c",
+      "text": "Because the accumulator is not in registers, the epilogue of one tile can overlap the MMAs of the next."
+    },
+    {
+      "id": "d",
+      "text": "Each thread of the block still holds 128 accumulator registers during the main loop."
+    },
+    {
+      "id": "e",
+      "text": "FP4 operands need no scale factors, because the Tensor Core normalizes each block itself."
+    },
+    {
+      "id": "f",
+      "text": "Two blocks of a cluster can issue one MMA across two SMs."
+    }
+  ],
+  "multiple": true
+}

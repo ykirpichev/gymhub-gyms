@@ -1,0 +1,12 @@
+{
+  "title": "Stages of a prefetch pipeline",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "cp.async",
+    "pipelines",
+    "double buffering"
+  ]
+}

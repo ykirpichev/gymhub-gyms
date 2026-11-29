@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "128"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "64 × 256 = 16,384 accumulator elements over 4 warps × 32 = 128 threads: 128 registers each. Add loop counters and\naddresses and a consumer thread needs well over the default allocation, which is the reason for `setmaxnreg`."
+}

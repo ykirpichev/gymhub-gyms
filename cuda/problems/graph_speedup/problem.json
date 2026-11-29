@@ -1,0 +1,12 @@
+{
+  "title": "When launches are the bottleneck",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "CUDA Graphs",
+    "launch overhead"
+  ],
+  "placeholder": "e.g. 1.5"
+}

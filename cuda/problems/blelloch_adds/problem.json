@@ -1,0 +1,11 @@
+{
+  "title": "Additions in an up-sweep",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "Blelloch scan"
+  ],
+  "placeholder": "a whole number"
+}

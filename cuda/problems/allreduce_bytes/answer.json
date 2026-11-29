@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.75"
+  ],
+  "match": "number",
+  "tolerance": 0.01,
+  "explanation": "The vector is cut into 8 chunks of 1/8 GB. Each phase has `P − 1 = 7` steps in which every GPU sends one chunk: 2 × 7 ×\n1/8 = 1.75 GB. For large `P` this tends to twice the vector, the minimum possible, and every link carries data in\nevery step."
+}

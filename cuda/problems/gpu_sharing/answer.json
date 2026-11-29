@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "d",
+    "p3": "c",
+    "p4": "f",
+    "p5": "b"
+  },
+  "explanation": "Streams and graphs organize work **inside** one process. Between processes, the default is time slicing (one context\nruns at a time); MPS funnels several processes into one context so that their kernels overlap; MIG splits the hardware\ninto isolated instances with their own SMs and memory. Clusters are a kernel-level feature and have nothing to do with\nsharing."
+}

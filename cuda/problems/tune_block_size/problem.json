@@ -1,0 +1,13 @@
+{
+  "title": "Sweep the launch configuration",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "occupancy",
+    "autotuning",
+    "registers",
+    "shared memory"
+  ]
+}

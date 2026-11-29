@@ -1,0 +1,77 @@
+{
+  "title": "Match the instruction to its job",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 5,
+  "concepts": [
+    "PTX",
+    "TMA",
+    "wgmma",
+    "tcgen05"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Copy a tile described by a tensor map from global to shared memory"
+    },
+    {
+      "id": "p2",
+      "text": "Announce the bytes a pending copy will deliver, and arrive"
+    },
+    {
+      "id": "p3",
+      "text": "Test whether a stage's barrier phase has completed"
+    },
+    {
+      "id": "p4",
+      "text": "Multiply two shared-memory tiles into register accumulators"
+    },
+    {
+      "id": "p5",
+      "text": "Wait until earlier asynchronous MMAs have finished"
+    },
+    {
+      "id": "p6",
+      "text": "Move register budget from the producer warps to the consumers"
+    },
+    {
+      "id": "p7",
+      "text": "Copy a finished accumulator from Tensor Memory into registers"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`cp.async.bulk.tensor`"
+    },
+    {
+      "id": "b",
+      "text": "`wgmma.wait_group`"
+    },
+    {
+      "id": "c",
+      "text": "`ldmatrix`"
+    },
+    {
+      "id": "d",
+      "text": "`mbarrier.try_wait.parity`"
+    },
+    {
+      "id": "e",
+      "text": "`wgmma.mma_async`"
+    },
+    {
+      "id": "f",
+      "text": "`mbarrier.arrive.expect_tx`"
+    },
+    {
+      "id": "g",
+      "text": "`setmaxnreg`"
+    },
+    {
+      "id": "h",
+      "text": "`tcgen05.ld`"
+    }
+  ]
+}

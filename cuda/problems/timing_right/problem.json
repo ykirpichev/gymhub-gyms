@@ -1,0 +1,36 @@
+{
+  "title": "Order a correct benchmark",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "benchmarking"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Record a start event on the stream (or synchronize, then read the clock)"
+    },
+    {
+      "id": "b",
+      "text": "Run the kernel many times"
+    },
+    {
+      "id": "c",
+      "text": "Allocate and fill the inputs"
+    },
+    {
+      "id": "d",
+      "text": "Run the kernel a few times without timing, to warm up"
+    },
+    {
+      "id": "e",
+      "text": "Report the median time per run next to the roofline bound"
+    },
+    {
+      "id": "f",
+      "text": "Record a stop event and synchronize on it"
+    }
+  ]
+}

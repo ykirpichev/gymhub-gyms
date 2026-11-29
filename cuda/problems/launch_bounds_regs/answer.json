@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "32"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Two blocks of 1024 threads are 2,048 threads (64 warps): 65,536 / 2,048 = 32 registers each. If the kernel needs more\nlive values than that, the compiler spills to local memory to honour the bound, and you should check the SASS for\n`LDL` and `STL` before celebrating the higher occupancy."
+}

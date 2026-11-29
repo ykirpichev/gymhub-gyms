@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: irregular work on a regular machine",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "Blelloch scan",
+    "decoupled look-back",
+    "compaction",
+    "radix sort",
+    "merge path",
+    "top-k",
+    "CUB"
+  ]
+}

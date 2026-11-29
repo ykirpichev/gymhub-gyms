@@ -1,0 +1,11 @@
+{
+  "pairs": {
+    "p1": "f",
+    "p2": "a",
+    "p3": "b",
+    "p4": "c",
+    "p5": "g",
+    "p6": "d"
+  },
+  "explanation": "Compaction is a scan of flags plus a scatter. Numeric keys sort fastest by radix; a comparator needs a comparison\nsort, which on a GPU is a merge sort partitioned by merge path. Offsets from lengths are the definition of an exclusive\nscan. Top-k needs a selection, which touches the data about once, not a sort that moves it four times."
+}

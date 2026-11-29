@@ -1,0 +1,36 @@
+{
+  "title": "Order a graph capture",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "CUDA Graphs"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Call `cudaStreamBeginCapture` on the stream"
+    },
+    {
+      "id": "b",
+      "text": "Issue the step's launches and copies on that stream: they are recorded, not executed"
+    },
+    {
+      "id": "c",
+      "text": "Call `cudaGraphInstantiate` to build an executable graph"
+    },
+    {
+      "id": "d",
+      "text": "Call `cudaStreamEndCapture` to obtain the graph"
+    },
+    {
+      "id": "e",
+      "text": "Run the step once normally, so that lazy allocations and library initialization are done"
+    },
+    {
+      "id": "f",
+      "text": "Call `cudaGraphLaunch` for every repetition of the step"
+    }
+  ]
+}

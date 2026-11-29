@@ -1,0 +1,11 @@
+{
+  "order": [
+    "e",
+    "a",
+    "b",
+    "d",
+    "c",
+    "f"
+  ],
+  "explanation": "Capture records whatever is issued on the stream between begin and end, so anything that should not be part of every\nstep (allocations, one-time setup) has to happen before. Instantiation is the expensive part and happens once; a\nlaunch is then a single cheap call. If shapes or pointers change, update the node parameters or capture another graph."
+}

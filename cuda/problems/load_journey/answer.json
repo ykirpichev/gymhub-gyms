@@ -1,0 +1,11 @@
+{
+  "order": [
+    "d",
+    "c",
+    "f",
+    "b",
+    "e",
+    "a"
+  ],
+  "explanation": "The unit below the SM is the sector, not the float: the request is formed once per warp and travels down the hierarchy\nuntil something holds the data. While it travels the warp is not ready, and the scheduler runs other warps: that is the\nlatency hiding that occupancy buys."
+}

@@ -1,0 +1,7 @@
+{
+  "answers": [
+    "25",
+    "25%"
+  ],
+  "explanation": "Without multicast: 2 tiles of A + 2 of B = 4 fetches per step. With it: 1 + 2 = 3, a 25% reduction. A 2 × 2 cluster\n(sharing A along one direction and B along the other) fetches 4 tiles instead of 8: 50%. The saving is L2 and HBM\ntraffic; shared memory per block is unchanged."
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Ways to share a GPU",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "MPS",
+    "MIG",
+    "time slicing",
+    "streams"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Eight small inference processes should run their kernels at the same time on one GPU"
+    },
+    {
+      "id": "p2",
+      "text": "Two tenants must not see or slow down each other on one GPU"
+    },
+    {
+      "id": "p3",
+      "text": "One process overlaps its copies with its kernels"
+    },
+    {
+      "id": "p4",
+      "text": "One process submits 500 tiny kernels per step with one call"
+    },
+    {
+      "id": "p5",
+      "text": "Two processes use the GPU with no configuration at all"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "MPS"
+    },
+    {
+      "id": "b",
+      "text": "Time slicing"
+    },
+    {
+      "id": "c",
+      "text": "Streams"
+    },
+    {
+      "id": "d",
+      "text": "MIG"
+    },
+    {
+      "id": "e",
+      "text": "Thread block clusters"
+    },
+    {
+      "id": "f",
+      "text": "A CUDA Graph"
+    }
+  ]
+}

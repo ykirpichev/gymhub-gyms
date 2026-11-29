@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: from a profile to a fix",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "benchmarking",
+    "Nsight Compute",
+    "stall reasons",
+    "occupancy",
+    "registers",
+    "SASS",
+    "floating point"
+  ]
+}

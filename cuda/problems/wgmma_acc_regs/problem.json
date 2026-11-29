@@ -1,0 +1,12 @@
+{
+  "title": "Accumulator registers of a wgmma",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "wgmma",
+    "registers"
+  ],
+  "placeholder": "a whole number"
+}

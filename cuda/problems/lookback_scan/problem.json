@@ -1,0 +1,11 @@
+{
+  "title": "Decoupled look-back",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "single-pass scan",
+    "decoupled look-back"
+  ]
+}

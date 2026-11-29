@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "f"
+  ],
+  "explanation": "Tensor Memory is separate from shared memory and is reached only through `tcgen05` instructions: MMAs write\naccumulators there and `tcgen05.ld` reads them back. Moving the accumulator out of the registers is the point: it\nfrees registers and lets several accumulators be alive at once, so storing one tile and computing the next overlap.\nBlock-scaled formats come with explicit per-block scales that the kernel supplies; the hardware applies them."
+}

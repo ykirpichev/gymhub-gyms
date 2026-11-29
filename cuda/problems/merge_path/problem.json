@@ -1,0 +1,11 @@
+{
+  "title": "Split a merge with merge path",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "merge path",
+    "binary search"
+  ]
+}

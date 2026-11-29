@@ -1,0 +1,11 @@
+{
+  "title": "A ballot as a number",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "ballot"
+  ],
+  "placeholder": "hex, like 0x0000ffff"
+}

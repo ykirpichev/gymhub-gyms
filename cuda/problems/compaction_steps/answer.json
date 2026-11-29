@@ -1,0 +1,9 @@
+{
+  "order": [
+    "d",
+    "a",
+    "b",
+    "c"
+  ],
+  "explanation": "The exclusive scan of the flags counts the kept elements before each position, which is exactly the output index.\nLibraries fuse the four steps into one pass: flags and a local scan per tile, tile offsets by decoupled look-back,\nthen the scatter."
+}

@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "e"
+  ],
+  "explanation": "Pinned (page-locked) memory lets the copy engine read host pages by DMA, so the copy is truly asynchronous and\nfaster. It does nothing for kernels, which only see device memory. A launch returns as soon as the work is enqueued:\ntime kernels with events or synchronize before reading the clock."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Fill in a WMMA multiply",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 5,
+  "concepts": [
+    "Tensor Cores",
+    "wmma"
+  ],
+  "code": true,
+  "text": "wmma::fragment<wmma::matrix_a, 16, 16, 16, half, wmma::row_major> a;\nwmma::fragment<wmma::matrix_b, 16, 16, 16, half, wmma::col_major> b;\nwmma::fragment<wmma::[[b1]], 16, 16, 16, float> c;\n\nwmma::[[b2]](c, 0.0f);\nfor (int k = 0; k < K; k += 16) {\n    wmma::[[b3]](a, A + row * lda + k, lda);\n    wmma::load_matrix_sync(b, B + col * ldb + k, ldb);\n    wmma::[[b4]](c, a, b, c);\n}\nwmma::[[b5]](C + row * ldc + col, c, ldc, wmma::mem_row_major);"
+}

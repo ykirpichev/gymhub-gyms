@@ -1,0 +1,12 @@
+{
+  "title": "Who holds which element?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "Tensor Cores",
+    "mma.sync",
+    "fragments"
+  ]
+}

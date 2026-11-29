@@ -1,0 +1,13 @@
+{
+  "title": "Quantize a block to FP4",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "FP4",
+    "block scaling",
+    "MXFP4",
+    "NVFP4"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "f"
+  ],
+  "explanation": "Occupancy helps only latency-bound kernels, and only until enough work is in flight; compute-bound kernels prefer few\nwarps with many registers. Profilers add overhead, so use them for ratios and counters and time separately. An\nunsynchronized host timer measures the enqueue and *under*estimates. Integer division is a multi-cycle operation on a\nshared unit."
+}

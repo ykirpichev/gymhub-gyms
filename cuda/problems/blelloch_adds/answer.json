@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1023"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The up-sweep is a tree reduction that keeps its partial sums: 512 + 256 + … + 1 = `n − 1` additions. The down-sweep\ndoes another `n − 1`, so the whole scan costs `2(n − 1)` additions against about `n log₂ n` = 10,240 for Hillis–Steele\nat this size. Fewer operations matter once the lanes are not free, which is the case beyond one warp."
+}

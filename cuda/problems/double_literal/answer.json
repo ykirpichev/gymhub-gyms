@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "`F2F` converts between floating-point widths and `DFMA` is a double-precision FMA: the expression was promoted to\n`double` by the unsuffixed literals. An FMA *was* generated, in the wrong precision. Spills appear as `LDL` and `STL`,\nand nothing in the listing says anything about coalescing. FP64 throughput is a small fraction of FP32 on consumer\nGPUs, so a memory-bound kernel becomes compute-bound."
+}

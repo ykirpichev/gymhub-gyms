@@ -1,0 +1,68 @@
+{
+  "title": "Pick the primitive",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "CUB",
+    "Thrust",
+    "algorithm choice"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Drop the masked-out tokens of a batch, keeping their order"
+    },
+    {
+      "id": "p2",
+      "text": "Order 100 million `uint32` ids"
+    },
+    {
+      "id": "p3",
+      "text": "Order records with a custom comparison on two fields"
+    },
+    {
+      "id": "p4",
+      "text": "Turn CSR row lengths into row start offsets"
+    },
+    {
+      "id": "p5",
+      "text": "Sum values that share a key, keys already grouped"
+    },
+    {
+      "id": "p6",
+      "text": "Find the 50 largest of 150,000 logits"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "LSD radix sort (`cub::DeviceRadixSort::SortKeys`)"
+    },
+    {
+      "id": "b",
+      "text": "Merge sort (`cub::DeviceMergeSort`)"
+    },
+    {
+      "id": "c",
+      "text": "Exclusive prefix sum (`cub::DeviceScan::ExclusiveSum`)"
+    },
+    {
+      "id": "d",
+      "text": "Radix select, then a small sort"
+    },
+    {
+      "id": "e",
+      "text": "A full sort followed by a full scan"
+    },
+    {
+      "id": "f",
+      "text": "Stream compaction (`cub::DeviceSelect::Flagged`)"
+    },
+    {
+      "id": "g",
+      "text": "Reduce by key (`cub::DeviceReduce::ReduceByKey`)"
+    }
+  ]
+}

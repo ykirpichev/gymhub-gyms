@@ -1,0 +1,66 @@
+{
+  "title": "Match the cooperative group",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "cooperative groups"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "A barrier for all threads of the block"
+    },
+    {
+      "id": "p2",
+      "text": "Reduce over 8 consecutive threads at a time"
+    },
+    {
+      "id": "p3",
+      "text": "Shuffle among only the lanes that entered this branch"
+    },
+    {
+      "id": "p4",
+      "text": "Let threads with the same key cooperate"
+    },
+    {
+      "id": "p5",
+      "text": "A barrier across every block of the launch"
+    },
+    {
+      "id": "p6",
+      "text": "Synchronize neighbouring blocks that share distributed shared memory"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`cg::this_thread_block()`"
+    },
+    {
+      "id": "b",
+      "text": "`cg::this_cluster()`"
+    },
+    {
+      "id": "c",
+      "text": "`cg::this_grid()`"
+    },
+    {
+      "id": "d",
+      "text": "`cg::this_device()`"
+    },
+    {
+      "id": "e",
+      "text": "`cg::coalesced_threads()`"
+    },
+    {
+      "id": "f",
+      "text": "`cg::labeled_partition(warp, key)`"
+    },
+    {
+      "id": "g",
+      "text": "`cg::tiled_partition<8>(block)`"
+    }
+  ]
+}

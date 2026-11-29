@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "cuda",
   "title": "CUDA, from first kernel to Blackwell",
-  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Every track ends by pointing to the GPU gym, where you write the same kernels in CUDA and Triton and benchmark them on a real GPU. - [cuBLAS](https://docs.nvidia.com/cuda/cublas/) and [cuDNN](https://docs.nvidia.com/deeplearning/cudnn/): vendor libraries for GEMM and deep learning",
+  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Seven deep-dive tracks then go further, for readers who want to know how things really work: memory access (sectors, caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale (decoupled look-back, radix sort, merge path), the anatomy of a GEMM (register tiles, Tensor Core fragments, split-K and stream-K), Hopper and Blackwell kernels (mbarriers, TMA, wgmma, warp specialization, Tensor Memory, block-scaled FP4), the host side (streams, events, CUDA Graphs, MPS and MIG, multi-GPU all-reduce), and profiling and tuning (Nsight Compute sections, stall reasons, register pressure, SASS). Every track ends by pointing to the GPU gym, where you write the same kernels in CUDA and Triton and benchmark them on a real GPU.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -99,6 +99,46 @@
       "title": "Outperforming cuBLAS on H100 (Pranjal Shankhdhar)",
       "url": "https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog",
       "note": "a Hopper GEMM worklog with TMA, wgmma and clusters"
+    },
+    {
+      "title": "cuBLAS",
+      "url": "https://docs.nvidia.com/cuda/cublas/",
+      "note": "the vendor library for GEMM"
+    },
+    {
+      "title": "cuDNN",
+      "url": "https://docs.nvidia.com/deeplearning/cudnn/",
+      "note": "the vendor library for deep learning primitives"
+    },
+    {
+      "title": "Using CUDA Warp-Level Primitives (NVIDIA blog)",
+      "url": "https://developer.nvidia.com/blog/using-cuda-warp-level-primitives/",
+      "note": "masks, shuffles, ballots and the rules of the _sync intrinsics"
+    },
+    {
+      "title": "Single-pass Parallel Prefix Scan with Decoupled Look-back (Merrill, Garland)",
+      "url": "https://research.nvidia.com/publication/2016-03_single-pass-parallel-prefix-scan-decoupled-look-back",
+      "note": "the scan behind CUB"
+    },
+    {
+      "title": "Stream-K: work-centric parallel decomposition for dense matrix multiplication (Osama, Merrill, and others)",
+      "url": "https://arxiv.org/abs/2301.03598",
+      "note": "split-K and stream-K scheduling"
+    },
+    {
+      "title": "FlashAttention-3 (Shah and others)",
+      "url": "https://arxiv.org/abs/2407.08608",
+      "note": "warp specialization and asynchrony on Hopper"
+    },
+    {
+      "title": "Getting Started with CUDA Graphs (NVIDIA blog)",
+      "url": "https://developer.nvidia.com/blog/cuda-graphs/",
+      "note": "capture and replay for launch-bound workloads"
+    },
+    {
+      "title": "NCCL documentation",
+      "url": "https://docs.nvidia.com/deeplearning/nccl/",
+      "note": "all-reduce and friends across GPUs"
     }
   ],
   "langs": [
@@ -228,6 +268,111 @@
         "kernel_time",
         "plan_fused_kernel",
         "real_gpu_path"
+      ]
+    },
+    {
+      "name": "Deep dive: memory access",
+      "summary": "What really happens on a load: sectors, alignment and wide loads, caches, bank conflicts for any element size, swizzled tiles, and asynchronous copies that overlap loading with math.",
+      "exercises": [
+        "access_lesson",
+        "load_journey",
+        "float4_misaligned",
+        "access_truths",
+        "banks_any_size",
+        "swizzle_layout",
+        "cache_sim",
+        "prefetch_pipeline"
+      ]
+    },
+    {
+      "name": "Deep dive: warp-level programming",
+      "summary": "The 32 lanes of a warp as one small parallel machine: masks and the `_sync` rules, shuffles, ballots, matches, sorting networks, and cooperative groups as the typed way to write all of it.",
+      "exercises": [
+        "warp_lesson",
+        "ballot_mask",
+        "shfl_edge",
+        "mask_bug",
+        "ballot_compact",
+        "match_any_leaders",
+        "warp_bitonic",
+        "cg_reduce_blanks",
+        "cg_groups"
+      ]
+    },
+    {
+      "name": "Deep dive: scan, sort and select at scale",
+      "summary": "From one warp to a billion elements: work-efficient scans, the single-pass scan with decoupled look-back, radix sort pass by pass, merge path, and selecting the top k without sorting.",
+      "exercises": [
+        "scale_lesson",
+        "blelloch_adds",
+        "compaction_steps",
+        "radix_pass",
+        "radix_traffic",
+        "lookback_scan",
+        "merge_path",
+        "radix_select",
+        "pick_primitive"
+      ]
+    },
+    {
+      "name": "Deep dive: GEMM, from tiles to Tensor Cores",
+      "summary": "The kernel that everything else is measured against: reuse at every level of the hierarchy, register tiles, Tensor Core fragments, the pipelined main loop, and what to do when the shape does not fit the hardware.",
+      "exercises": [
+        "gemm_lesson",
+        "thread_tile_ratio",
+        "stage_budget",
+        "mma_fragments",
+        "wmma_blanks",
+        "gemm_traffic",
+        "split_k_why",
+        "mma_loop_order",
+        "stream_k"
+      ]
+    },
+    {
+      "name": "Deep dive: Hopper and Blackwell kernels",
+      "summary": "The mechanisms behind the fastest kernels of the last two generations: mbarriers, TMA, asynchronous warpgroup MMAs, warp-specialized pipelines, clusters with multicast, Tensor Memory, and block-scaled FP4.",
+      "exercises": [
+        "hopper_lesson",
+        "wgmma_acc_regs",
+        "setmaxnreg_budget",
+        "multicast_saving",
+        "mbarrier_sim",
+        "nvfp4_block",
+        "hopper_instructions",
+        "tmem_truths",
+        "port_to_hopper"
+      ]
+    },
+    {
+      "name": "Deep dive: streams, graphs and many GPUs",
+      "summary": "The host side of a fast program: what streams really order, events and pinned memory, CUDA Graphs for launch-bound workloads, sharing one GPU, and moving data between several.",
+      "exercises": [
+        "async_lesson",
+        "event_dependency",
+        "legacy_default_stream",
+        "graph_speedup",
+        "graph_steps",
+        "pinned_truths",
+        "gpu_sharing",
+        "allreduce_bytes",
+        "ring_allreduce"
+      ]
+    },
+    {
+      "name": "Deep dive: profiling and tuning",
+      "summary": "From a number to a fix: measuring correctly, reading every section of an Nsight Compute report, stall reasons, register pressure and occupancy trade-offs, the code-level traps, and a little SASS.",
+      "exercises": [
+        "tuning_lesson",
+        "sectors_ratio",
+        "double_literal",
+        "launch_bounds_regs",
+        "stall_fix",
+        "tuning_truths",
+        "timing_right",
+        "sass_audit",
+        "tune_block_size",
+        "deep_dive_practice"
       ]
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "order": [
+    "c",
+    "d",
+    "a",
+    "b",
+    "f",
+    "e"
+  ],
+  "explanation": "Setup and warm-up stay outside the timed region. Events (or a synchronize on both sides) put the measurement on the\nGPU's timeline. Many runs and a median remove noise, and the bound says how much is left to gain."
+}

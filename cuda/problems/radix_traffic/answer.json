@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "12.9"
+  ],
+  "match": "number",
+  "tolerance": 0.2,
+  "explanation": "The keys are 2²⁸ × 4 B ≈ 1.07 GB. Four passes, three sweeps each: 12 × 1.07 ≈ 12.9 GB. At 2 TB/s that is at least\n6.4 ms, however fast the arithmetic is. Computing all four histograms in one read up front (Onesweep) cuts the\nsweeps from 12 to 9. The count of sweeps over the data is the first thing to optimize in any sort."
+}

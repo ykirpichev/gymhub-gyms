@@ -1,0 +1,12 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "f",
+    "p3": "d",
+    "p4": "e",
+    "p5": "b",
+    "p6": "g",
+    "p7": "h"
+  },
+  "explanation": "TMA copies are `cp.async.bulk`; their completion is counted in bytes on an mbarrier, which waiters test by parity.\n`wgmma` is Hopper's warpgroup MMA, asynchronous and grouped with `commit_group` and `wait_group`. `setmaxnreg`\nchanges a warp's register allocation at run time. On Blackwell the accumulator is in Tensor Memory until `tcgen05.ld`\nreads it for the epilogue. `ldmatrix` belongs to the Ampere path: it loads `mma.sync` fragments into registers, which\n`wgmma` and `tcgen05` no longer need."
+}

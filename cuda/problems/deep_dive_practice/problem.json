@@ -1,0 +1,21 @@
+{
+  "title": "Deep-dive practice on a real GPU",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice"
+  ],
+  "items": [
+    "[Transpose](#/gym/gpu/transpose): run it with a plain, a padded and an XOR-swizzled tile, and compare the bank-conflict counter in Nsight Compute",
+    "[Reduction](#/gym/gpu/reduction): rewrite it with `cg::tiled_partition<32>` and `cg::reduce`, and compare the SASS with your shuffle version",
+    "[Top-k](#/gym/gpu/top_k): keep each warp's candidates sorted with a bitonic network in registers",
+    "[Prefix sum](#/gym/gpu/prefix_sum): implement a Blelloch scan per block, then a single-pass scan with look-back between blocks",
+    "[Sort](#/gym/gpu/sort): write an LSD radix sort and count its sweeps over the data",
+    "[Matmul](#/gym/gpu/matmul): add 8 × 8 register tiles, then a second shared-memory stage with asynchronous copies",
+    "[FP16 GEMM](#/gym/gpu/gemm_fp16): write it with `wmma`, then with `mma.sync` and `ldmatrix`",
+    "Put a loop of 200 small kernels in a CUDA Graph and measure the step time with and without it",
+    "Profile one kernel with `ncu --set full`, name its top stall reason, fix it, and profile again"
+  ]
+}

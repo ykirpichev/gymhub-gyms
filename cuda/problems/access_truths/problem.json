@@ -1,0 +1,39 @@
+{
+  "title": "Which statements about memory access are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "caches",
+    "coalescing",
+    "bank conflicts"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "L1 is shared by all SMs, which is why neighbouring blocks reuse each other's tiles."
+    },
+    {
+      "id": "b",
+      "text": "Thirty-two lanes reading 32 consecutive `char`s from shared memory cause no bank conflict."
+    },
+    {
+      "id": "c",
+      "text": "A `float4` load moves fewer sectors than four `float` loads of the same bytes."
+    },
+    {
+      "id": "d",
+      "text": "Reserving more shared memory per block leaves less L1 cache on the SM."
+    },
+    {
+      "id": "e",
+      "text": "With two or more pipeline stages, the time per tile tends to max(load, math) instead of load + math."
+    },
+    {
+      "id": "f",
+      "text": "A bank conflict happens whenever two lanes read the same shared-memory word."
+    }
+  ],
+  "multiple": true
+}

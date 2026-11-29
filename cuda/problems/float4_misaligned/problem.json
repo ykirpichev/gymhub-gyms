@@ -1,0 +1,12 @@
+{
+  "title": "A misaligned float4 load",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "alignment",
+    "vector loads"
+  ],
+  "placeholder": "a whole number"
+}

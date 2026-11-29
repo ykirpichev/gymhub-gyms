@@ -1,0 +1,30 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "accumulator"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "fill_fragment"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "load_matrix_sync"
+      ]
+    },
+    "b4": {
+      "answers": [
+        "mma_sync"
+      ]
+    },
+    "b5": {
+      "answers": [
+        "store_matrix_sync"
+      ]
+    }
+  },
+  "explanation": "A fragment is the warp's share of a matrix; the accumulator is FP32 even with `half` inputs. `fill_fragment` zeroes\nit, `load_matrix_sync` reads a 16 × 16 tile with a given leading dimension, `mma_sync(d, a, b, c)` computes\n`d = a × b + c`, and `store_matrix_sync` writes the tile out. Every function ends in `_sync` because all 32 lanes of\nthe warp must call it together."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "The setmaxnreg budget",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "setmaxnreg",
+    "warp specialization"
+  ],
+  "placeholder": "a whole number"
+}

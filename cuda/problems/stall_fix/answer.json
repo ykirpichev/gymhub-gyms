@@ -1,0 +1,11 @@
+{
+  "pairs": {
+    "p1": "g",
+    "p2": "c",
+    "p3": "a",
+    "p4": "e",
+    "p5": "d",
+    "p6": "f"
+  },
+  "explanation": "The same stall reason leads to different fixes depending on the neighbouring numbers: long scoreboard near peak\nthroughput is a finished memory-bound kernel, at low throughput it is wasted traffic. Bank conflicts stall on the\nshort scoreboard. Barriers are removed by doing more inside a warp. Local-memory instructions are spills. A grid of 12\nblocks cannot fill a hundred SMs whatever the block does."
+}

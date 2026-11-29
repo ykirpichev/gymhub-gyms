@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: the life of a load",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "sectors",
+    "alignment",
+    "vector loads",
+    "L1 and L2",
+    "bank conflicts",
+    "swizzle",
+    "cp.async",
+    "pipelines"
+  ]
+}

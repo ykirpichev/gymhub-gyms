@@ -1,0 +1,37 @@
+{
+  "title": "Put a load's journey in order",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "sectors",
+    "L1 and L2"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Each lane's register receives its 4 bytes and the warp becomes ready again"
+    },
+    {
+      "id": "b",
+      "text": "The sectors are looked up in the GPU-wide L2 cache and missed"
+    },
+    {
+      "id": "c",
+      "text": "The SM merges the 32 addresses into a request for distinct 32-byte sectors"
+    },
+    {
+      "id": "d",
+      "text": "Each lane computes its byte address"
+    },
+    {
+      "id": "e",
+      "text": "The sectors are read from HBM and fill L2 and L1 on the way back"
+    },
+    {
+      "id": "f",
+      "text": "The sectors are looked up in the SM's L1 cache and missed"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "7"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "A stage is 2 × 8192 × 2 B = 32 KB, and 227 / 32 = 7.09, so 7 stages (224 KB). In practice a few hundred bytes also go\nto barriers. FP8 operands would halve the stage and allow 14, or a larger tile. This arithmetic, not taste, is where\nthe stage counts in CUTLASS configurations come from."
+}

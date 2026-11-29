@@ -1,0 +1,12 @@
+{
+  "title": "Bytes sent in a ring all-reduce",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "all-reduce",
+    "multi-GPU"
+  ],
+  "placeholder": "GB"
+}

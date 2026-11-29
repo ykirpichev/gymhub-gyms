@@ -1,0 +1,12 @@
+{
+  "title": "Audit a SASS listing",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "SASS",
+    "spills",
+    "double precision"
+  ]
+}

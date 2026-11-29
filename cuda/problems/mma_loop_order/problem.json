@@ -1,0 +1,38 @@
+{
+  "title": "Order a Tensor Core main loop",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "order",
+  "minutes": 4,
+  "concepts": [
+    "mma.sync",
+    "cp.async",
+    "pipelines"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Start the asynchronous copy that refills the stage just consumed"
+    },
+    {
+      "id": "b",
+      "text": "Prologue: start asynchronous copies that fill the first shared-memory stages"
+    },
+    {
+      "id": "c",
+      "text": "Wait for the oldest stage's copies to arrive and pass the block barrier"
+    },
+    {
+      "id": "d",
+      "text": "`mma.sync`: multiply-accumulate into the accumulator fragments held in registers"
+    },
+    {
+      "id": "e",
+      "text": "`ldmatrix`: load the A and B fragments of the warp from that stage"
+    },
+    {
+      "id": "f",
+      "text": "Epilogue: convert the accumulators and store the block's tile of C"
+    }
+  ]
+}

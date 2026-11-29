@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "8"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "A warp of 32 floats is 128 bytes: 4 sectors when contiguous and aligned. At 32 sectors per request every lane touches\nits own sector and uses 4 of its 32 bytes, so the kernel moves 8 times the bytes it needs. This one number, read next\nto a low memory throughput, is the signature of an array-of-structures layout or a strided access."
+}

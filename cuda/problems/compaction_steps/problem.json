@@ -1,0 +1,29 @@
+{
+  "title": "Order a stream compaction",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "stream compaction",
+    "scan"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Compute the exclusive prefix sum of the flags"
+    },
+    {
+      "id": "b",
+      "text": "Read the output size as the last prefix plus the last flag"
+    },
+    {
+      "id": "c",
+      "text": "Each kept element writes itself to the output at the index given by its prefix"
+    },
+    {
+      "id": "d",
+      "text": "Evaluate the predicate for every element and store a 0 or 1 flag"
+    }
+  ]
+}

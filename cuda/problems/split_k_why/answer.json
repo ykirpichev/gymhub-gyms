@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "Parallelism in a tile-per-block GEMM comes from the number of output tiles: here 2 × 2. Four blocks walk a very long K\nloop while 128 SMs idle. Split-K gives each output tile several blocks, each covering a slice of K, and adds their\npartial results at the end; stream-K divides all iterations evenly over the SMs for any shape. `BK` does not depend on K, 256 is\na multiple of every Tensor Core tile, and four tiles of C fit in L2 trivially."
+}

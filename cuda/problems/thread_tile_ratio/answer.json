@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.25"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "16 loads for 64 FMAs: 0.25, or `1/TM + 1/TN`. Without a register tile every FMA needs 2 loads, so the 8 × 8 tile cuts\nshared-memory traffic by 8. A 4 × 4 tile gives 0.5; rectangular tiles such as 8 × 4 give 0.375. The limit is\nregisters: 64 accumulators already cost occupancy."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Fill in a cooperative-groups reduction",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 5,
+  "concepts": [
+    "cooperative groups"
+  ],
+  "code": true,
+  "text": "#include <cooperative_groups.h>\n#include <cooperative_groups/reduce.h>\nnamespace cg = cooperative_groups;\n\n__device__ float my_warp_sum(float v) {\n    cg::thread_block block = cg::[[b1]]();\n    auto warp = cg::[[b2]]<[[b3]]>(block);\n    return cg::[[b4]](warp, v, cg::[[b5]]<float>());\n}"
+}

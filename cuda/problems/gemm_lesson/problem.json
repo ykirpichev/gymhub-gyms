@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: anatomy of a fast GEMM",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "GEMM",
+    "block tile",
+    "register tile",
+    "mma.sync",
+    "wmma",
+    "epilogue",
+    "split-K",
+    "stream-K"
+  ]
+}

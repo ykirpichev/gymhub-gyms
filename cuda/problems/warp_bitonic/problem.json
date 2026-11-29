@@ -1,0 +1,11 @@
+{
+  "title": "A bitonic sort in one warp",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "sorting networks",
+    "shuffle xor"
+  ]
+}

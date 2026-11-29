@@ -1,0 +1,11 @@
+{
+  "title": "Banks for any element size",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "bank conflicts",
+    "element size"
+  ]
+}

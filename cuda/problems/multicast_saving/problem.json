@@ -1,0 +1,12 @@
+{
+  "title": "What multicast saves",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "clusters",
+    "TMA multicast"
+  ],
+  "placeholder": "percent"
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "232"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "384 × 168 = 64,512 registers. The producer keeps 128 × 40 = 5,120, leaving 59,392 for 256 consumer threads: 232 each.\n`setmaxnreg` works in multiples of 8, and both numbers are. These are the values you will find in CUTLASS's\nwarp-specialized Hopper kernels."
+}

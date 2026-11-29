@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: programming one warp",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "warp intrinsics",
+    "masks",
+    "shuffle",
+    "ballot",
+    "match",
+    "bitonic sort",
+    "cooperative groups"
+  ]
+}

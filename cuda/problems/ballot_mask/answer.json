@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0x11111111",
+    "11111111h",
+    "286331153"
+  ],
+  "explanation": "Bit `j` is set when lane `j`'s predicate holds: lanes 0, 4, 8, …, 28. One set bit in every group of four bits is the\nhex digit 1, eight times. `__popc` of it is 8, the number of lanes that passed."
+}

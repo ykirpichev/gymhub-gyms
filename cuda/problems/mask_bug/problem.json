@@ -1,0 +1,30 @@
+{
+  "title": "The reduction in a branch",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "masks",
+    "independent thread scheduling"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Nothing: the hardware ignores lanes that skip the branch, so the sum covers exactly the lanes that took it."
+    },
+    {
+      "id": "b",
+      "text": "Lanes named in the mask never execute the shuffle, so the behaviour is undefined."
+    },
+    {
+      "id": "c",
+      "text": "The branch needs a `__syncthreads()` before the call so that the lanes of the warp reconverge."
+    },
+    {
+      "id": "d",
+      "text": "The mask should be `__activemask()`, which is guaranteed to name the lanes that took the branch."
+    }
+  ],
+  "multiple": false
+}

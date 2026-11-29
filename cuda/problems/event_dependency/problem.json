@@ -1,0 +1,30 @@
+{
+  "title": "Wait for another stream without blocking",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "events",
+    "streams"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`cudaEventRecord(e, a)`, then `cudaStreamWaitEvent(b, e)`"
+    },
+    {
+      "id": "b",
+      "text": "`cudaStreamSynchronize(a)`, then launch the kernel in `b`"
+    },
+    {
+      "id": "c",
+      "text": "Nothing: the driver tracks which buffers a kernel reads and orders them"
+    },
+    {
+      "id": "d",
+      "text": "Launch the kernel on the legacy default stream instead of `b`"
+    }
+  ],
+  "multiple": false
+}

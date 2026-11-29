@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "e"
+  ],
+  "explanation": "L2 is the GPU-wide cache; L1 is per SM and shares its SRAM with shared memory. The 32 chars sit in 8 words, each in its\nown bank, and lanes that share a word are served together. A wide load moves the same sectors with fewer instructions.\nLanes reading the same word are a broadcast, not a conflict: conflicts need *different* words in one bank."
+}

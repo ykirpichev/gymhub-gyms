@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.95"
+  ],
+  "match": "number",
+  "tolerance": 0.05,
+  "explanation": "Without the graph, launch `i` returns at `10 i` µs and its kernel (5 µs) is done before the next launch arrives: the\nstep ends at 4,000 + 5 = 4,005 µs, and the GPU is idle half of the time. With the graph: 50 + 400 × 5 = 2,050 µs.\nThe ratio is 1.95. No kernel got faster; the GPU just stopped waiting for the host. The faster the kernels, the larger\nthe gain, which is why graphs matter most for small models and small batches."
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The slow line",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "floating point",
+    "SASS"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The loads are not coalesced; `x` should be read as `float4` so that a warp covers whole sectors."
+    },
+    {
+      "id": "b",
+      "text": "The compiler failed to contract the multiply and the add into one FMA; allow contraction."
+    },
+    {
+      "id": "c",
+      "text": "The literals are `double`, so every element is computed in FP64; write `0.5f` and `1.0f`."
+    },
+    {
+      "id": "d",
+      "text": "`F2F` is a register spill to local memory; raise the register limit with `--maxrregcount`."
+    }
+  ],
+  "multiple": false
+}

@@ -1,0 +1,11 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "g",
+    "p3": "e",
+    "p4": "f",
+    "p5": "c",
+    "p6": "b"
+  },
+  "explanation": "Each group names a set of threads that may synchronize and exchange values. Tiled partitions are power-of-two slices\nof a block; `coalesced_threads()` captures the lanes active together at the call; `labeled_partition` groups by value\n(it is `match_any` underneath). Grid-wide `sync()` needs a cooperative launch whose blocks all fit on the device at\nonce; clusters are the Hopper feature for blocks that run on neighbouring SMs. There is no `this_device()` group."
+}

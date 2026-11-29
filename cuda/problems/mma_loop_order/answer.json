@@ -1,0 +1,11 @@
+{
+  "order": [
+    "b",
+    "c",
+    "e",
+    "d",
+    "a",
+    "f"
+  ],
+  "explanation": "The loop consumes the oldest stage while copies for later stages are in flight, so loading and math overlap. Fragments\ncome from shared memory in one instruction per 8 × 8 block; the accumulators never leave registers until the epilogue.\nHopper keeps this structure and changes the actors: TMA instead of `cp.async`, `wgmma` reading shared memory directly\ninstead of `ldmatrix` plus `mma.sync`, and mbarriers instead of `__syncthreads()`."
+}

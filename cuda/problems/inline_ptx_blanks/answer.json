@@ -1,0 +1,34 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "asm"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "0"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b3": {
+      "answers": [
+        "2"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b4": {
+      "answers": [
+        "=r"
+      ]
+    },
+    "b5": {
+      "answers": [
+        "r"
+      ]
+    }
+  },
+  "explanation": "Operands are numbered through the outputs first and then the inputs: `hi` is `%0`, `a` is `%1`, `b` is `%2`. `r` asks\nfor a 32-bit integer register and `=` marks the operand as written. (CUDA already has `__umulhi` for this; the pattern\nis what matters for instructions that have no intrinsic.)"
+}

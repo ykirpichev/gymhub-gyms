@@ -1,0 +1,42 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "ctaid"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "ntid"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "tid"
+      ]
+    },
+    "b4": {
+      "answers": [
+        "4"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b5": {
+      "answers": [
+        "global"
+      ]
+    },
+    "b6": {
+      "answers": [
+        "fma"
+      ]
+    },
+    "b7": {
+      "answers": [
+        "f32"
+      ]
+    }
+  },
+  "explanation": "`%ctaid`, `%ntid` and `%tid` are the block index, block size and thread index. A `float` is 4 bytes, so the index is\nwidened and multiplied by 4. The load and the store name their state space (`global`) and their type (`f32`), and the\nmultiply-add is contracted into one `fma`."
+}

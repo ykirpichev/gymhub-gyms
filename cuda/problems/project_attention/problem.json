@@ -1,0 +1,24 @@
+{
+  "title": "Project: FlashAttention",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "FlashAttention"
+  ],
+  "items": [
+    "Baseline A: the materialized form with two `torch.bmm` calls; record its time and its peak memory on `16 × 2048 × 64`",
+    "Baseline B: `torch.nn.functional.scaled_dot_product_attention(…, is_causal=True)`, in FP32 and in FP16",
+    "v1: online softmax per query row in [attention](#/gym/gpu/attention); all tests pass",
+    "v2: query and key tiles in shared memory; the benchmark now reports TFLOP/s instead of a share of bandwidth",
+    "v3: [causal attention](#/gym/gpu/causal_attention) that never loads a tile above the diagonal, longest tiles first",
+    "Target met in FP32: faster than baseline A",
+    "v4: [FP16 causal attention](#/gym/gpu/attention_fp16) with the scores on Tensor Cores (bronze)",
+    "v5: `P V` on Tensor Cores with a lazy rescale (silver: faster than your FP32 kernel)",
+    "v6: several warps per block sharing staged `K` and `V` tiles (gold: 3× the FP32 reference)",
+    "Target met in FP16: at least a third of the speed of baseline B on FP16 tensors",
+    "Write the one-page report, with the tile sizes you swept and the efficiency each one gives"
+  ]
+}

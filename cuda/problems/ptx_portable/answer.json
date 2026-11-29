@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "SASS for an older architecture is accepted by newer ones, so the kernel runs as built. Nothing is recompiled: the\nJIT path starts from PTX, which this binary does not carry, and no stage ever replaces one instruction family with a\nnewer one for you. To get architecture-specific code, add a `-gencode` pair for that architecture."
+}

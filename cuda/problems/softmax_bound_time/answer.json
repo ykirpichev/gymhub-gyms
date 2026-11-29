@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.3355"
+  ],
+  "match": "number",
+  "tolerance": 0.005,
+  "explanation": "`8192 × 4096 = 33,554,432` elements, each read once and written once: `8 × 33,554,432 ≈ 268.4 MB`. At 800 GB/s that\nis `0.2684 / 800 s ≈ 0.336 ms`. A three-pass kernel that re-reads global memory moves twice the bytes and cannot beat\n0.67 ms unless the caches serve the extra reads."
+}

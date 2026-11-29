@@ -1,0 +1,59 @@
+{
+  "title": "Match the project to its bound and baseline",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "roofline",
+    "baselines"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Fused softmax, FP32, `rows × cols`"
+    },
+    {
+      "id": "p2",
+      "text": "LayerNorm, FP16 in and out"
+    },
+    {
+      "id": "p3",
+      "text": "Causal attention, FP16, `G × T × d`"
+    },
+    {
+      "id": "p4",
+      "text": "Full attention, FP32, materialized"
+    },
+    {
+      "id": "p5",
+      "text": "Linear layer with bias and ReLU, FP16"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "8 bytes per element over the copy bandwidth; `torch.softmax`"
+    },
+    {
+      "id": "b",
+      "text": "4 bytes per element over the copy bandwidth; `layer_norm` on FP16 tensors"
+    },
+    {
+      "id": "c",
+      "text": "`2 G T² d` FLOPs over the FP16 Tensor Core rate; `scaled_dot_product_attention` on FP16 tensors"
+    },
+    {
+      "id": "d",
+      "text": "`4 G T² d` FLOPs over the FP32 rate, plus `T²` elements of traffic per head; two `torch.bmm` calls"
+    },
+    {
+      "id": "e",
+      "text": "16 bytes per element over the copy bandwidth; `torch.softmax`"
+    },
+    {
+      "id": "f",
+      "text": "`2 M N K` FLOPs over the FP16 Tensor Core rate; cuBLASLt with a fused epilogue"
+    }
+  ]
+}

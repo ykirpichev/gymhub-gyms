@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "e"
+  ],
+  "explanation": "The sanitizer instruments at run time, needs no rebuild and is slow: use small inputs. `racecheck` covers shared\nmemory only; races between blocks on global memory are outside it. Like any dynamic tool it reports on the paths that\nran, not on all inputs. Unoptimized code has different timing and often hides races."
+}

@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "b",
+    "p3": "c",
+    "p4": "d",
+    "p5": "f"
+  },
+  "explanation": "Elementwise and row-wise kernels are bounded by the bytes they must move: one read and one write per element, 8 bytes\nin FP32 and 4 in FP16. Matrix products are bounded by FLOPs at the rate of the data type, and the causal mask halves\nthe count. The baseline always uses the same data type, and for a fused kernel it is the library's fused form when\none exists. Sixteen bytes per element is what an unfused three-pass softmax moves, not a bound."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Write inline PTX",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 5,
+  "concepts": [
+    "inline PTX"
+  ],
+  "code": true,
+  "text": "__device__ unsigned mul_hi(unsigned a, unsigned b) {\n    unsigned hi;\n    [[b1]] volatile(\"mul.hi.u32 %[[b2]], %1, %[[b3]];\"\n                 : \"[[b4]]\"(hi)\n                 : \"[[b5]]\"(a), \"r\"(b));\n    return hi;\n}"
+}

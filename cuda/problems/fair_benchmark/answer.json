@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "a",
+    "b",
+    "d",
+    "f"
+  ],
+  "explanation": "A different data type changes both the bytes and the FLOP rate, so it measures the type. First calls include\nallocation, plan selection and compilation. An unsynchronized timer measures the launch. And an optimized kernel that\nwas never checked at the benchmark size may be fast because it skips work. Synchronizing on both sides and reporting\nmedians on identical inputs is exactly what a fair comparison does."
+}

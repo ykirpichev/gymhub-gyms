@@ -1,0 +1,38 @@
+{
+  "title": "A fair comparison",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "benchmarking",
+    "baselines"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Your kernel takes FP16 tensors and the PyTorch call was timed on FP32 tensors."
+    },
+    {
+      "id": "b",
+      "text": "The PyTorch time includes its first call."
+    },
+    {
+      "id": "c",
+      "text": "Both were timed with `torch.cuda.synchronize()` before starting and before stopping the clock."
+    },
+    {
+      "id": "d",
+      "text": "Your timing stops when `solve` returns, and `solve` does not synchronize."
+    },
+    {
+      "id": "e",
+      "text": "Both ran on the same GPU with the same shapes, and the medians of 50 runs are reported."
+    },
+    {
+      "id": "f",
+      "text": "Your kernel was checked for correctness only on a `16 × 16` input."
+    }
+  ],
+  "multiple": true
+}

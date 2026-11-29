@@ -1,0 +1,12 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "d",
+    "p3": "c",
+    "p4": "h",
+    "p5": "g",
+    "p6": "b",
+    "p7": "f"
+  },
+  "explanation": "Selection, sorting and block-level reductions are CUB's (Thrust's `copy_if` and `sort_by_key` call the same code).\nMany small products need a batched interface, because one tiny GEMM cannot occupy a GPU and 100,000 launches cost more\nthan the math. cuBLASLt's epilogues exist for neural-network layers. `transform_reduce` fuses the map into the\nreduction. A fusion nobody ships yet is where Triton earns its place."
+}

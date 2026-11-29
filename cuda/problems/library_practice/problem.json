@@ -1,0 +1,21 @@
+{
+  "title": "Library practice on a real GPU",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice"
+  ],
+  "items": [
+    "[Stream compaction](#/gym/gpu/compact) against `cub::DeviceSelect::If` (or `torch.masked_select`)",
+    "[Key-value radix sort](#/gym/gpu/sort_pairs) against `cub::DeviceRadixSort::SortPairs` (or `torch.sort`)",
+    "[Merge path](#/gym/gpu/merge_sorted) against `thrust::merge`",
+    "[Prefix sum](#/gym/gpu/prefix_sum) against `cub::DeviceScan::InclusiveSum`",
+    "[Channels-last conversion](#/gym/gpu/nchw_to_nhwc) against `x.contiguous(memory_format=torch.channels_last)`",
+    "[Fused FP16 linear layer](#/gym/gpu/linear_fp16) against `torch.relu(torch.nn.functional.linear(x, w, b))` on FP16 tensors",
+    "Rewrite your [reduction](#/gym/gpu/reduction) with `cub::BlockReduce` and compare the SASS of the two",
+    "Write the linear layer in Triton and sweep `BLOCK_M`, `BLOCK_N`, `BLOCK_K`, `num_warps` and `num_stages`",
+    "Build the first CuTe tutorial GEMM from the CUTLASS repository and change its tile shape"
+  ]
+}

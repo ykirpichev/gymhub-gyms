@@ -1,0 +1,30 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "nullptr"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "ExclusiveSum"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "cudaMalloc"
+      ]
+    },
+    "b4": {
+      "answers": [
+        "temp_bytes"
+      ]
+    },
+    "b5": {
+      "answers": [
+        "DeviceScan"
+      ]
+    }
+  },
+  "explanation": "The null pointer turns the first call into a size query that writes `temp_bytes`. The buffer is then allocated with\nexactly that size and the identical call is repeated to do the work. `cub::DeviceScan` also offers `InclusiveSum`\nand the general `ExclusiveScan` and `InclusiveScan` with your own operator."
+}

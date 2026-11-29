@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: from C++ to SASS and back",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "nvcc",
+    "PTX",
+    "SASS",
+    "inline PTX",
+    "compute-sanitizer",
+    "cuda-gdb",
+    "debugging"
+  ]
+}

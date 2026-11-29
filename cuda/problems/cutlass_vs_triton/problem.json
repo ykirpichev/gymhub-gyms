@@ -1,0 +1,39 @@
+{
+  "title": "CUTLASS and Triton, compared",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "CUTLASS",
+    "CuTe",
+    "Triton"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "In Triton you describe one tile's computation and the compiler chooses the threads, staging and register layout."
+    },
+    {
+      "id": "b",
+      "text": "A CuTe `Layout` stores the tensor's data together with its shape."
+    },
+    {
+      "id": "c",
+      "text": "In CuTe, replacing `cp.async` by TMA is mostly a change of the copy atom and layouts, not of the main loop."
+    },
+    {
+      "id": "d",
+      "text": "Triton kernels cannot use Tensor Cores, which is why GEMM is written in CUTLASS."
+    },
+    {
+      "id": "e",
+      "text": "CUTLASS exposes the number of pipeline stages and the scheduler; cuBLAS decides them for you."
+    },
+    {
+      "id": "f",
+      "text": "Because CUTLASS is header-only, its kernels need no tuning per architecture."
+    }
+  ],
+  "multiple": true
+}

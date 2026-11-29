@@ -1,0 +1,12 @@
+{
+  "title": "Slice a tile out of a layout",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "CuTe",
+    "layouts",
+    "tiling"
+  ]
+}

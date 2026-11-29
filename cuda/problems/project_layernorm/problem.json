@@ -1,0 +1,22 @@
+{
+  "title": "Project: LayerNorm",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "LayerNorm"
+  ],
+  "items": [
+    "Record the bound and the `torch.nn.functional.layer_norm` time on `4096 × 4096`",
+    "v1: one block per row, mean and variance by block-wide reductions; all tests pass",
+    "Add your own test: a row with mean 1000 and standard deviation 0.01, compared with a float64 reference",
+    "v2: stage the row; compute the mean, then the centered sum of squares from the staged copy",
+    "v3: shuffle reductions, one `rsqrtf` per row, multiply instead of divide",
+    "v4: `float4` loads and stores",
+    "Time each version against PyTorch, synchronized, median of 50 runs",
+    "Target met: at least 70% of the copy bandwidth, faster than PyTorch, and correct on the offset row",
+    "Write the one-page report, including what the offset test showed for the one-pass formula"
+  ]
+}

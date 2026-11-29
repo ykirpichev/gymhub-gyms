@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Near 10⁶ an FP32 value has a resolution of about 0.06, far coarser than the true variance of 10⁻⁴, so the difference\nis noise of either sign. Centering before squaring keeps every term small. With the row staged in shared memory the\nsecond pass reads no global memory. Nothing overflows (10⁶ times a few thousand elements is far below FP32's limit),\nand a larger `eps` would hide the NaN while leaving the output wrong."
+}

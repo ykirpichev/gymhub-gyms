@@ -1,0 +1,31 @@
+{
+  "title": "Why the variance came out negative",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "LayerNorm",
+    "numerical stability",
+    "floating point"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The sum overflows FP32; accumulate in FP16 so that the values stay small."
+    },
+    {
+      "id": "b",
+      "text": "The threads race on the shared accumulator; add a barrier before the division."
+    },
+    {
+      "id": "c",
+      "text": "Two numbers near 10⁶ are subtracted, leaving only rounding error; stage the row and sum `(x − mean)²`."
+    },
+    {
+      "id": "d",
+      "text": "`eps` is too small for rows of this magnitude; raise it until the square root has a positive argument."
+    }
+  ],
+  "multiple": false
+}

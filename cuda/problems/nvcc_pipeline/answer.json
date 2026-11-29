@@ -1,0 +1,11 @@
+{
+  "order": [
+    "b",
+    "f",
+    "e",
+    "a",
+    "c",
+    "d"
+  ],
+  "explanation": "Only the last two compile-time stages know the real architecture: everything up to PTX is portable. That is why\nother compilers target PTX, and why a binary with embedded PTX can still run on a GPU released after it was built."
+}

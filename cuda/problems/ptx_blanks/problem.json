@@ -1,0 +1,12 @@
+{
+  "title": "Read the PTX",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 5,
+  "concepts": [
+    "PTX"
+  ],
+  "code": true,
+  "text": "mov.u32         %r1, %[[b1]].x;          // blockIdx.x\nmov.u32         %r2, %[[b2]].x;           // blockDim.x\nmov.u32         %r3, %[[b3]].x;            // threadIdx.x\nmad.lo.s32      %r4, %r1, %r2, %r3;\nmul.wide.s32    %rd3, %r4, [[b4]];           // byte offset of element i\nadd.s64         %rd4, %rd1, %rd3;\nadd.s64         %rd5, %rd2, %rd3;\nld.[[b5]].f32   %f3, [%rd4];\n[[b6]].rn.f32      %f4, %f1, %f3, %f2;\nst.global.[[b7]]   [%rd5], %f4;"
+}

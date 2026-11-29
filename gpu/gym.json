@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "gpu",
   "title": "GPU gym",
-  "description": "Write GPU kernels in CUDA, Triton or PyTorch: indexing warm-ups, coalescing and shared memory, reductions and scans, the kernels around a transformer layer, tiled matmul, flash attention, MoE, sparse rows, sorting, and FP16 Tensor Core and int8 kernels. Checked against PyTorch and benchmarked against your GPU's bandwidth or FLOP/s.",
+  "description": "Write GPU kernels in CUDA, Triton or PyTorch: indexing warm-ups, coalescing and shared memory, reductions and scans, the kernels around a transformer layer, tiled matmul, flash attention, MoE, sparse rows, sorting, FP16 Tensor Core and int8 kernels, and a track of library-grade kernels with speed targets (channels-last layout, compaction, merge path, key-value radix sort, a fused FP16 linear layer and FP16 flash attention). Checked against PyTorch and benchmarked against your GPU's bandwidth or FLOP/s.",
   "sources": [
     {
       "title": "LeetGPU",
@@ -68,6 +68,16 @@
       "title": "RoFormer: rotary position embedding (Su et al., 2021)",
       "url": "https://arxiv.org/abs/2104.09864",
       "note": "The rotation in rope."
+    },
+    {
+      "title": "CUB (NVIDIA CCCL)",
+      "url": "https://github.com/NVIDIA/cccl",
+      "note": "The library versions of compact, merge_sorted and sort_pairs: DeviceSelect, DeviceMerge and DeviceRadixSort."
+    },
+    {
+      "title": "FlashAttention-2 (Dao, 2023)",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "note": "Fewer rescales and better work partitioning: the road to the gold tier of attention_fp16."
     }
   ],
   "runtime": "gpu_gym",
@@ -171,6 +181,18 @@
       "exercises": [
         "gemm_fp16",
         "int8_matvec"
+      ]
+    },
+    {
+      "name": "Advanced: library-grade kernels",
+      "summary": "The kernels inside CUB, cuBLAS and an inference engine, each with bronze, silver and gold speed targets: layout conversion, stream compaction, merge path, key-value radix sort, a fused Tensor Core linear layer and FP16 flash attention.",
+      "exercises": [
+        "nchw_to_nhwc",
+        "compact",
+        "merge_sorted",
+        "sort_pairs",
+        "linear_fp16",
+        "attention_fp16"
       ]
     }
   ],

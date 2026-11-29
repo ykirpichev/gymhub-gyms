@@ -1,0 +1,37 @@
+{
+  "title": "Order the attention ladder",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "order",
+  "minutes": 4,
+  "concepts": [
+    "FlashAttention",
+    "optimization"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "FP16 operands on Tensor Cores with the softmax state in FP32"
+    },
+    {
+      "id": "b",
+      "text": "Stop each query tile at the diagonal and mask only the diagonal tile"
+    },
+    {
+      "id": "c",
+      "text": "Materialize `Q Kᵀ` with a batched GEMM, apply the mask and softmax, multiply by `V`: the reference"
+    },
+    {
+      "id": "d",
+      "text": "Online softmax per query row, so that the `T × T` matrix is never stored"
+    },
+    {
+      "id": "e",
+      "text": "Query tiles and key tiles staged in shared memory, so that `K` and `V` are loaded once per tile"
+    },
+    {
+      "id": "f",
+      "text": "Rescale the accumulator only when a maximum changed, and move `P V` onto Tensor Cores"
+    }
+  ]
+}

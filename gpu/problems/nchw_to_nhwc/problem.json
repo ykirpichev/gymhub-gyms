@@ -1,0 +1,6 @@
+{
+  "title": "Channels last",
+  "difficulty": "medium",
+  "summary": "Reorder an image batch from NCHW to NHWC at close to the speed of a copy.",
+  "kind": "code"
+}

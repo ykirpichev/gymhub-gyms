@@ -1,0 +1,30 @@
+{
+  "title": "Spot the precision bug in PTX",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "PTX",
+    "floating point"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The compiler spilled a register to local memory."
+    },
+    {
+      "id": "b",
+      "text": "The load is not aligned, so it was split in two."
+    },
+    {
+      "id": "c",
+      "text": "FMA contraction was disabled for this file."
+    },
+    {
+      "id": "d",
+      "text": "The source multiplies by a `double` literal such as `0.5`."
+    }
+  ],
+  "multiple": false
+}

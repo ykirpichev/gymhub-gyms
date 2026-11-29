@@ -1,0 +1,12 @@
+{
+  "title": "Where an accumulator element lives",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "inline PTX",
+    "Tensor Cores",
+    "mma.sync"
+  ]
+}

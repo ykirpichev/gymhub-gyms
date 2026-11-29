@@ -1,0 +1,76 @@
+{
+  "title": "Which tool finds it?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 5,
+  "concepts": [
+    "compute-sanitizer",
+    "cuda-gdb",
+    "debugging"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "A kernel writes one element past the end of its output for some sizes"
+    },
+    {
+      "id": "p2",
+      "text": "A block reduction gives slightly different sums from run to run"
+    },
+    {
+      "id": "p3",
+      "text": "Results depend on what a freshly allocated device buffer happened to contain"
+    },
+    {
+      "id": "p4",
+      "text": "A `__syncthreads()` sits inside an `if` that only some threads take"
+    },
+    {
+      "id": "p5",
+      "text": "An \"illegal memory access\" is reported by a `cudaMemcpy` far from any kernel"
+    },
+    {
+      "id": "p6",
+      "text": "You want the value of a local variable in thread 3 of block 17"
+    },
+    {
+      "id": "p7",
+      "text": "You want to know whether the inner loop was contracted into FMAs"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`compute-sanitizer --tool memcheck`"
+    },
+    {
+      "id": "b",
+      "text": "`nvcc -ptx` or `cuobjdump -sass`"
+    },
+    {
+      "id": "c",
+      "text": "`CUDA_LAUNCH_BLOCKING=1`"
+    },
+    {
+      "id": "d",
+      "text": "`nvidia-smi`"
+    },
+    {
+      "id": "e",
+      "text": "`cuda-gdb` with `-g -G`"
+    },
+    {
+      "id": "f",
+      "text": "`compute-sanitizer --tool initcheck`"
+    },
+    {
+      "id": "g",
+      "text": "`compute-sanitizer --tool racecheck`"
+    },
+    {
+      "id": "h",
+      "text": "`compute-sanitizer --tool synccheck`"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "e"
+  ],
+  "explanation": "A layout is only a map from coordinates to offsets (a shape and a stride); a `Tensor` pairs it with a pointer.\nTriton's `tl.dot` compiles to Tensor Core instructions when the types allow it. CUTLASS ships different kernels and\ntile shapes per architecture precisely because tuning does not transfer. The trade is control against effort:\nTriton's compiler makes the choices that CUTLASS makes you spell out."
+}

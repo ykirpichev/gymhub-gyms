@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "The value is converted to `f64`, multiplied by a 64-bit constant (`0d…` is a double written in hex; this one is 0.5)\nand converted back. In the source that is `x * 0.5` instead of `x * 0.5f`. Spills are decided later, by `ptxas`, and\nshow up in SASS as `LDL` and `STL`; nothing here concerns alignment or contraction."
+}

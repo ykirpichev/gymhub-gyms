@@ -1,0 +1,30 @@
+{
+  "title": "What the driver can JIT",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 2,
+  "concepts": [
+    "PTX",
+    "fat binary"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "It fails to load: the binary has no image for that architecture and no PTX to compile."
+    },
+    {
+      "id": "b",
+      "text": "It runs the `sm_80` SASS, which newer GPUs accept, without newer instructions."
+    },
+    {
+      "id": "c",
+      "text": "The driver recompiles the SASS into the new architecture's machine code and caches it."
+    },
+    {
+      "id": "d",
+      "text": "It runs, and `ptxas` on the machine upgrades the kernels to `wgmma` where it helps."
+    }
+  ],
+  "multiple": false
+}

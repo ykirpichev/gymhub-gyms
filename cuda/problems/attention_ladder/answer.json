@@ -1,0 +1,11 @@
+{
+  "order": [
+    "c",
+    "d",
+    "e",
+    "b",
+    "a",
+    "f"
+  ],
+  "explanation": "Correctness first, then memory (the quadratic matrix, then the reloads), then wasted work (the masked half), then the\nFLOP rate (Tensor Cores), then what is left around them. Each step only pays off once the earlier ones are in place:\nTensor Cores do nothing for a kernel that is still waiting for global memory."
+}

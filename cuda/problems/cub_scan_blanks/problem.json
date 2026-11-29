@@ -1,0 +1,12 @@
+{
+  "title": "Fill in a CUB scan",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 5,
+  "concepts": [
+    "CUB"
+  ],
+  "code": true,
+  "text": "#include <cub/cub.cuh>\n\nvoid exclusive_sum(const int* d_in, int* d_out, int n) {\n    void*  d_temp = [[b1]];\n    size_t temp_bytes = 0;\n    cub::DeviceScan::[[b2]](d_temp, temp_bytes, d_in, d_out, n);\n    [[b3]](&d_temp, [[b4]]);\n    cub::[[b5]]::ExclusiveSum(d_temp, temp_bytes, d_in, d_out, n);\n    cudaFree(d_temp);\n}"
+}

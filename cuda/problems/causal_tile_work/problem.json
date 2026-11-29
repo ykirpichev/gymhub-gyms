@@ -1,0 +1,12 @@
+{
+  "title": "Count the work of a causal tiling",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "FlashAttention",
+    "causal mask",
+    "tiling"
+  ]
+}

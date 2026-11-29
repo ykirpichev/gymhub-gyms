@@ -1,0 +1,78 @@
+{
+  "title": "Pick the library call",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 5,
+  "concepts": [
+    "CUB",
+    "Thrust",
+    "cuBLAS",
+    "cuBLASLt",
+    "Triton"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Keep the positive elements of an array, in order"
+    },
+    {
+      "id": "p2",
+      "text": "Sort 16 million `(key, value)` pairs of 32-bit integers"
+    },
+    {
+      "id": "p3",
+      "text": "Sum inside your own kernel, one result per block"
+    },
+    {
+      "id": "p4",
+      "text": "100,000 independent 8 × 8 matrix products stored in one buffer"
+    },
+    {
+      "id": "p5",
+      "text": "An FP16 GEMM with the bias and ReLU fused in"
+    },
+    {
+      "id": "p6",
+      "text": "Sum of squares of a device vector, with no temporary array"
+    },
+    {
+      "id": "p7",
+      "text": "A new attention variant with a custom mask, needed this week"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`cub::DeviceSelect::If`"
+    },
+    {
+      "id": "b",
+      "text": "`thrust::transform_reduce`"
+    },
+    {
+      "id": "c",
+      "text": "`cub::BlockReduce`"
+    },
+    {
+      "id": "d",
+      "text": "`cub::DeviceRadixSort::SortPairs`"
+    },
+    {
+      "id": "e",
+      "text": "`cublasSgemm` called once per matrix in a host loop"
+    },
+    {
+      "id": "f",
+      "text": "a Triton kernel"
+    },
+    {
+      "id": "g",
+      "text": "`cublasLtMatmul` with an epilogue"
+    },
+    {
+      "id": "h",
+      "text": "`cublasSgemmStridedBatched`"
+    }
+  ]
+}

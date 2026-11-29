@@ -1,0 +1,6 @@
+{
+  "title": "Merge two sorted arrays",
+  "difficulty": "hard",
+  "summary": "Merge two sorted arrays into one with merge path, so that every thread gets an equal share.",
+  "kind": "code"
+}

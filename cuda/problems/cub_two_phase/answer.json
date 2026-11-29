@@ -1,0 +1,11 @@
+{
+  "order": [
+    "d",
+    "a",
+    "b",
+    "e",
+    "c",
+    "f"
+  ],
+  "explanation": "The first call is a size query, recognized by the null pointer. Separating it from the work lets the caller decide\nwhere the scratch memory comes from and reuse it across calls, which matters when the sort runs every iteration."
+}

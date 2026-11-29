@@ -1,0 +1,12 @@
+{
+  "title": "Address a strided batch",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "cuBLAS",
+    "batched GEMM"
+  ],
+  "placeholder": "a whole number"
+}

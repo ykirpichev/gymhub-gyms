@@ -1,0 +1,37 @@
+{
+  "title": "What the sanitizer can and cannot do",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "compute-sanitizer"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`compute-sanitizer` works on a binary that was not rebuilt for it; debug information only improves the report."
+    },
+    {
+      "id": "b",
+      "text": "`racecheck` reports two blocks that write the same element of a global array."
+    },
+    {
+      "id": "c",
+      "text": "`-G` disables device optimizations, so a race may disappear when the code is built for the debugger."
+    },
+    {
+      "id": "d",
+      "text": "A clean `memcheck` run proves that the kernel has no out-of-bounds access for any input."
+    },
+    {
+      "id": "e",
+      "text": "`initcheck` flags a kernel that reads a `cudaMalloc`ed buffer nothing has written."
+    },
+    {
+      "id": "f",
+      "text": "Sanitizer runs are close to full speed, so benchmark inputs are the right ones to use."
+    }
+  ],
+  "multiple": true
+}

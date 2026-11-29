@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: calling the libraries like someone who wrote them",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "CUB",
+    "Thrust",
+    "cuBLAS",
+    "cuBLASLt",
+    "CUTLASS",
+    "CuTe",
+    "Triton",
+    "library design"
+  ]
+}

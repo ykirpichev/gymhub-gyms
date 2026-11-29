@@ -1,0 +1,29 @@
+{
+  "title": "The slow Thrust loop",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 2,
+  "concepts": [
+    "Thrust"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Each `v[i]` is its own transfer from device memory to the host."
+    },
+    {
+      "id": "b",
+      "text": "`device_vector` stores its elements on the host and copies all of them to the GPU on every access."
+    },
+    {
+      "id": "c",
+      "text": "The loop is compiled into a kernel that runs with a single thread per block."
+    },
+    {
+      "id": "d",
+      "text": "Thrust sorts the vector before every read so that accesses are coalesced."
+    }
+  ],
+  "multiple": false
+}

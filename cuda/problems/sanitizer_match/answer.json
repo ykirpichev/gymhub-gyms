@@ -1,0 +1,12 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "g",
+    "p3": "f",
+    "p4": "h",
+    "p5": "c",
+    "p6": "e",
+    "p7": "b"
+  },
+  "explanation": "Each sanitizer tool watches one class of bug: bounds (memcheck), shared-memory hazards between barriers (racecheck),\nuninitialized device memory (initcheck) and barrier misuse (synccheck). Asynchronous error reporting is cured by\nblocking launches, a specific thread's state is a debugger question, and what the compiler generated is answered by\nreading its output."
+}

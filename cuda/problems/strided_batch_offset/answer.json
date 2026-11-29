@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "8389"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Matrix 2 starts at `2 × 4096 = 8192`. Inside a column-major matrix, element `(r, c)` is at `r + c × lda = 5 + 3 × 64\n= 197`. Together: 8389. The leading dimension may exceed the row count (here 64 against 48) and the stride may exceed\n`lda × k` (here 4096 against 2048): both are ways of addressing a sub-block of a larger allocation without copying."
+}

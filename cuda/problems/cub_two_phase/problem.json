@@ -1,0 +1,36 @@
+{
+  "title": "Order a CUB call",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "CUB"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Call `SortPairs` once: nothing is sorted, `temp_bytes` is filled in"
+    },
+    {
+      "id": "b",
+      "text": "Allocate `temp_bytes` of device memory (or take it from a pool)"
+    },
+    {
+      "id": "c",
+      "text": "Use the sorted keys and values in the output buffers"
+    },
+    {
+      "id": "d",
+      "text": "Set `d_temp = nullptr` and `temp_bytes = 0`"
+    },
+    {
+      "id": "e",
+      "text": "Call `SortPairs` again with the same arguments: the sort runs"
+    },
+    {
+      "id": "f",
+      "text": "Release the temporary storage, or keep it for the next call of the same size"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: how to run a kernel project",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "benchmarking",
+    "roofline",
+    "softmax",
+    "LayerNorm",
+    "FlashAttention",
+    "numerical stability",
+    "baselines"
+  ]
+}

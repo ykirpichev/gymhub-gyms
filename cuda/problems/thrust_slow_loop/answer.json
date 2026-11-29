@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "a"
+  ],
+  "explanation": "Indexing a `device_vector` from host code returns a proxy that performs one small device-to-host copy, a million\ntimes here. Nothing in the loop runs on the GPU. `thrust::reduce(v.begin(), v.end())` does the sum in one kernel and\ntransfers one number."
+}

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "cuda",
   "title": "CUDA, from first kernel to Blackwell",
-  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Seven deep-dive tracks then go further, for readers who want to know how things really work: memory access (sectors, caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale (decoupled look-back, radix sort, merge path), the anatomy of a GEMM (register tiles, Tensor Core fragments, split-K and stream-K), Hopper and Blackwell kernels (mbarriers, TMA, wgmma, warp specialization, Tensor Memory, block-scaled FP4), the host side (streams, events, CUDA Graphs, MPS and MIG, multi-GPU all-reduce), and profiling and tuning (Nsight Compute sections, stall reasons, register pressure, SASS). Every track ends by pointing to the GPU gym, where you write the same kernels in CUDA and Triton and benchmark them on a real GPU.",
+  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Seven deep-dive tracks then go further, for readers who want to know how things really work: memory access (sectors, caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale (decoupled look-back, radix sort, merge path), the anatomy of a GEMM (register tiles, Tensor Core fragments, split-K and stream-K), Hopper and Blackwell kernels (mbarriers, TMA, wgmma, warp specialization, Tensor Memory, block-scaled FP4), the host side (streams, events, CUDA Graphs, MPS and MIG, multi-GPU all-reduce), and profiling and tuning (Nsight Compute sections, stall reasons, register pressure, SASS). Two more deep dives cover the tools and the libraries in code: the toolchain (nvcc, PTX and SASS, inline PTX, compute-sanitizer, cuda-gdb) and calling CUB, Thrust, cuBLAS and cuBLASLt well, with the anatomy of a CUTLASS kernel and the same GEMM in CuTe and Triton. The course closes with three capstone projects (fused softmax, LayerNorm, FlashAttention), each with a bound, a ladder of versions and targets against PyTorch and cuBLAS. Every track ends by pointing to the GPU gym, where you write the same kernels in CUDA and Triton and benchmark them on a real GPU.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -139,6 +139,31 @@
       "title": "NCCL documentation",
       "url": "https://docs.nvidia.com/deeplearning/nccl/",
       "note": "all-reduce and friends across GPUs"
+    },
+    {
+      "title": "PTX ISA reference",
+      "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/",
+      "note": "the virtual instruction set, with the register layouts of mma and ldmatrix"
+    },
+    {
+      "title": "Inline PTX Assembly in CUDA",
+      "url": "https://docs.nvidia.com/cuda/inline-ptx-assembly/",
+      "note": "the asm syntax and its constraint letters"
+    },
+    {
+      "title": "Compute Sanitizer",
+      "url": "https://docs.nvidia.com/compute-sanitizer/",
+      "note": "memcheck, racecheck, initcheck and synccheck"
+    },
+    {
+      "title": "CUDA-GDB",
+      "url": "https://docs.nvidia.com/cuda/cuda-gdb/",
+      "note": "debugging kernels with a kernel, block and thread focus"
+    },
+    {
+      "title": "FlashAttention-2 (Dao)",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "note": "fewer rescales and better work partitioning"
     }
   ],
   "langs": [
@@ -373,6 +398,56 @@
         "sass_audit",
         "tune_block_size",
         "deep_dive_practice"
+      ]
+    },
+    {
+      "name": "Deep dive: the toolchain",
+      "summary": "What happens between your `.cu` file and the GPU, and the tools that let you look at every stage: `nvcc`, PTX and SASS, inline PTX, `compute-sanitizer` and `cuda-gdb`.",
+      "exercises": [
+        "toolchain_lesson",
+        "nvcc_pipeline",
+        "ptx_portable",
+        "ptx_blanks",
+        "ptx_double",
+        "inline_ptx_blanks",
+        "mma_layout",
+        "sanitizer_match",
+        "sanitizer_truths",
+        "racecheck_sim",
+        "toolchain_practice"
+      ]
+    },
+    {
+      "name": "Deep dive: the libraries in code",
+      "summary": "Calling CUB, Thrust, cuBLAS and cuBLASLt correctly and cheaply, what a CUTLASS kernel is made of, and how the same GEMM looks in CuTe and in Triton.",
+      "exercises": [
+        "libcode_lesson",
+        "cub_two_phase",
+        "cub_scan_blanks",
+        "thrust_slow_loop",
+        "reduce_by_key",
+        "strided_batch_offset",
+        "library_call_match",
+        "cutlass_vs_triton",
+        "cute_local_tile",
+        "library_practice"
+      ]
+    },
+    {
+      "name": "Capstone projects: softmax, LayerNorm, FlashAttention",
+      "summary": "Three kernels taken from a first version to a benchmarked result against PyTorch and cuBLAS: a method, the bound for each kernel, the ladder of versions, and a project checklist with targets for the GPU gym.",
+      "exercises": [
+        "projects_lesson",
+        "softmax_bound_time",
+        "layernorm_cancellation",
+        "softmax_merge",
+        "causal_tile_work",
+        "attention_ladder",
+        "project_bounds",
+        "fair_benchmark",
+        "project_softmax",
+        "project_layernorm",
+        "project_attention"
       ]
     }
   ]

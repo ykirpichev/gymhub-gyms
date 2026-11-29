@@ -1,0 +1,38 @@
+{
+  "title": "Order the compilation pipeline",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "nvcc",
+    "PTX",
+    "SASS"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "`ptxas` allocates registers and emits SASS for each requested architecture"
+    },
+    {
+      "id": "b",
+      "text": "`nvcc` separates device code from host code"
+    },
+    {
+      "id": "c",
+      "text": "The SASS images (and optionally the PTX) are embedded in the host object as a fat binary"
+    },
+    {
+      "id": "d",
+      "text": "At load time the driver selects the image for the GPU, or compiles the PTX if none fits"
+    },
+    {
+      "id": "e",
+      "text": "PTX is generated for a virtual GPU"
+    },
+    {
+      "id": "f",
+      "text": "Device code is lowered to NVVM IR and optimized"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Reduce by key, as Thrust does it",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "Thrust",
+    "reduce_by_key",
+    "group by"
+  ]
+}

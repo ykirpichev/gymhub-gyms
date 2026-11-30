@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "a",
+    "p3": "b",
+    "p4": "e"
+  },
+  "explanation": "Tumbling windows partition time; sliding windows overlap so a recent-activity feature updates smoothly; session\nwindows follow the user's own rhythm; cumulative aggregates never reset. A processing-time window measures the\npipeline's speed, not user behaviour."
+}

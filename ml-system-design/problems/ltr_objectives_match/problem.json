@@ -1,0 +1,53 @@
+{
+  "title": "Match the learning-to-rank objective",
+  "difficulty": "medium",
+  "summary": "Pointwise, pairwise and listwise objectives and what each optimises.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "learning to rank",
+    "LambdaMART",
+    "RankNet",
+    "softmax loss"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Pointwise regression on graded labels"
+    },
+    {
+      "id": "p2",
+      "text": "RankNet"
+    },
+    {
+      "id": "p3",
+      "text": "LambdaMART"
+    },
+    {
+      "id": "p4",
+      "text": "Listwise softmax cross-entropy"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Treats the scores of a query's documents as a distribution and matches it to the labels' distribution"
+    },
+    {
+      "id": "b",
+      "text": "Clusters documents by topic before ranking them"
+    },
+    {
+      "id": "c",
+      "text": "Predicts each document's relevance on its own; the order is a side effect"
+    },
+    {
+      "id": "d",
+      "text": "Boosted trees trained on pairwise gradients scaled by the change in NDCG"
+    },
+    {
+      "id": "e",
+      "text": "Log loss on the probability that one document of a pair should rank above the other"
+    }
+  ]
+}

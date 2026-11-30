@@ -1,0 +1,11 @@
+{
+  "order": [
+    "d",
+    "f",
+    "b",
+    "c",
+    "a",
+    "e"
+  ],
+  "explanation": "One definition first, so stream and batch cannot drift apart. The streaming job starts collecting live values early,\nwhich gives the overlap the comparison needs. The backfill must be point-in-time correct (values as of each\ntraining example's timestamp, never later). Comparing backfilled to live values catches the classic skew where the\nbatch job sees late events the stream dropped. Only then does training start, and the launch watches the feature's\ndistribution as well as the model's metrics."
+}

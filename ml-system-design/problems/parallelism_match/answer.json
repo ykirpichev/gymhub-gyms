@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "c",
+    "p3": "e",
+    "p4": "b"
+  },
+  "explanation": "Tensor parallelism splits matrices and pays in collective communication. Pipeline parallelism splits layers and pays\nin latency and bubbles. Expert parallelism places MoE experts on different GPUs and pays in routing traffic and hot\nexperts. Replicas are the simplest way to add throughput but need the model to fit on each. Splitting logits by random\nsubsets is not a technique."
+}

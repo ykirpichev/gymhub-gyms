@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Uses content and creator features that exist at upload time (text, image or video embeddings, creator history, language, topic) so the retrieval and ranking models can score the item without an id embedding.\n2. Describes deliberate exploration for new items: a boost, a reserved share of impressions, or a bandit, so the video collects engagement.\n3. Explains how fresh engagement reaches the model quickly: streaming features or frequent updates of item embeddings and counts.\n4. Limits the cost to users: caps the share of exploratory slots, targets new items to likely audiences, and monitors engagement of exploration traffic.",
+  "pass_score": 0.7
+}

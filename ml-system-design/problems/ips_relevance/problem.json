@@ -1,0 +1,13 @@
+{
+  "title": "Unbiased relevance from biased clicks",
+  "difficulty": "medium",
+  "summary": "Estimate each item's relevance from logged clicks with inverse propensity weighting and a clipped propensity.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "position bias",
+    "inverse propensity scoring",
+    "clipping",
+    "unbiased learning to rank"
+  ]
+}

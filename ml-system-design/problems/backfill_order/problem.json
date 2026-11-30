@@ -1,0 +1,38 @@
+{
+  "title": "Put a feature backfill in order",
+  "difficulty": "medium",
+  "summary": "The safe sequence for adding a new real-time feature to a trained model.",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "backfill",
+    "feature store",
+    "training/serving skew"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Train the model with the feature and evaluate offline"
+    },
+    {
+      "id": "b",
+      "text": "Backfill six months of point-in-time values from the raw event logs"
+    },
+    {
+      "id": "c",
+      "text": "Compare backfilled and live values on the days both exist"
+    },
+    {
+      "id": "d",
+      "text": "Define the feature once in the feature platform, on event time"
+    },
+    {
+      "id": "e",
+      "text": "Launch behind an A/B test and monitor the feature's distribution"
+    },
+    {
+      "id": "f",
+      "text": "Deploy the streaming job and write values to the online store"
+    }
+  ]
+}

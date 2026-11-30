@@ -1,0 +1,16 @@
+{
+  "title": "Critique a flawed design",
+  "difficulty": "hard",
+  "summary": "Capstone: find what is wrong with a proposed ads CTR system and say how to fix it.",
+  "kind": "essay",
+  "minutes": 25,
+  "concepts": [
+    "design review",
+    "leakage",
+    "training/serving skew",
+    "evaluation",
+    "launch process"
+  ],
+  "min_words": 250,
+  "max_words": 700
+}

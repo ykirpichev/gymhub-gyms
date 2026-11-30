@@ -1,0 +1,13 @@
+{
+  "title": "Pace a daily budget",
+  "difficulty": "medium",
+  "summary": "Simulate a re-planning pacing controller that spreads a budget over the day.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "budget pacing",
+    "throttling",
+    "feedback control",
+    "ads"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "In-batch softmax with the logQ correction",
+  "difficulty": "medium",
+  "summary": "The loss a two-tower retriever is trained with: a B x B softmax over the batch, corrected for how often each item is sampled.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "two-tower",
+    "in-batch negatives",
+    "logQ correction",
+    "sampled softmax"
+  ]
+}

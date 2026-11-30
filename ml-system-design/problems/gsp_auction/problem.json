@@ -1,0 +1,13 @@
+{
+  "title": "Run a second-price ad auction",
+  "difficulty": "medium",
+  "summary": "Rank ads by bid times pCTR and charge each winner the generalised second price.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "auctions",
+    "GSP",
+    "eCPM",
+    "reserve price"
+  ]
+}

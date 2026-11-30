@@ -1,0 +1,12 @@
+{
+  "title": "Team-draft interleaving",
+  "difficulty": "medium",
+  "summary": "Merge two rankings by team draft and credit clicks to decide which ranker won.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "interleaving",
+    "online evaluation",
+    "ranking"
+  ]
+}

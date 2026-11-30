@@ -1,0 +1,9 @@
+{
+  "answers": [
+    "32"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "rel_tolerance": 0.01,
+  "explanation": "Each vector becomes 32 one-byte codes: ${10^9 \\times 32 = 3.2 \\times 10^{10}}$ bytes $= 32$ GB, against 512 GB in\nfloat32, a 16× reduction. The codebooks (32 sub-spaces × 256 centroids × 4 dimensions × 4 bytes = 128 KB) are\nnegligible. Recall drops because each sub-vector is snapped to one of 256 centroids, which is why IVF-PQ systems\nre-score the best few hundred candidates with the full vectors fetched from SSD or a second tier."
+}

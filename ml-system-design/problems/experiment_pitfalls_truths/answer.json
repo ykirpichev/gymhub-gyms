@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "e",
+    "f"
+  ],
+  "explanation": "A shrinking lift is the signature of novelty; plot the effect by days since first exposure. With 60 metrics about 3\nfalse positives are expected at 0.05. Views are clustered within users, so the naive variance is too small. A\ncovariate measured during the test can be moved by it, which biases CUPED. In marketplaces, treatment gains partly\ncome from control's share of the supply, which disappears at full launch. Repeated peeking inflates false positives;\nsequential methods fix it."
+}

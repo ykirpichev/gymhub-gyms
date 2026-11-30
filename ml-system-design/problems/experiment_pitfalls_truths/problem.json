@@ -1,0 +1,40 @@
+{
+  "title": "Read an experiment's results",
+  "difficulty": "medium",
+  "summary": "Which conclusions about an experiment's results are justified.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "novelty effect",
+    "multiple testing",
+    "unit of analysis",
+    "interference"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "A lift that is large in week one and shrinks every week after is a sign of a novelty effect."
+    },
+    {
+      "id": "b",
+      "text": "If 3 of 60 metrics are significant at 0.05 and the rest are flat, the change clearly moved those 3 metrics."
+    },
+    {
+      "id": "c",
+      "text": "Computing a per-view click-through rate's variance as if views were independent understates it when users are randomised."
+    },
+    {
+      "id": "d",
+      "text": "CUPED can be applied with any covariate, including one measured during the experiment."
+    },
+    {
+      "id": "e",
+      "text": "In a two-sided marketplace, a user-level A/B test can overstate the effect because treatment and control compete for the same supply."
+    },
+    {
+      "id": "f",
+      "text": "Peeking daily and stopping at the first p below 0.05 raises the false positive rate unless a sequential test is used."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,11 @@
+{
+  "order": [
+    "b",
+    "a",
+    "f",
+    "c",
+    "d",
+    "e"
+  ],
+  "explanation": "Mitigation comes before diagnosis: every hour spent investigating while the bad model serves costs money. The\nrecovery check confirms the model was the cause (if the metric does not recover, look elsewhere). Diagnosis then has\nthe luxury of time. The relaunch goes through the normal gates, and the review turns the incident into a guardrail\nthat catches the next one earlier."
+}

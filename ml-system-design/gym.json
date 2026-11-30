@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "ml-system-design",
   "title": "ML system design interview",
-  "description": "Prepare for the ML system design round: the open-ended interview where you design a recommender, a search ranker, an ads model, a RAG assistant or an LLM serving platform on a whiteboard. Each track opens with a lesson that teaches the theory with diagrams: the answer framework, back-of-the-envelope numbers, data and feature pipelines, retrieval and ranking funnels, evaluation and experiments, LLM serving (KV cache, batching, latency and cost), and RAG. Short questions drill the numbers and trade-offs interviewers probe; Python exercises build the pieces you would sketch (point-in-time joins, ranking metrics, diversity re-ranking, drift checks, rank fusion, a batching simulator and a serving capacity planner), each with an editorial. The last track walks through complete designs and then asks you to write your own. No GPU needed.",
+  "description": "Prepare for the ML system design round: the open-ended interview where you design a recommender, a search ranker, an ads model, a RAG assistant or an LLM serving platform on a whiteboard. Each track opens with a lesson that teaches the theory with diagrams: the answer framework, back-of-the-envelope numbers, data and feature pipelines, retrieval and ranking funnels, evaluation and experiments, LLM serving (KV cache, batching, latency and cost), and RAG. Short questions drill the numbers and trade-offs interviewers probe; Python exercises build the pieces you would sketch (point-in-time joins, ranking metrics, diversity re-ranking, drift checks, rank fusion, a batching simulator and a serving capacity planner), each with an editorial. Worked designs show complete answers. Six deep dives then open the boxes senior interviewers probe: inside a large recommender (logQ-corrected retrieval, IVF and PQ indexes, multi-task rankers, unbiased learning from clicks), search and ads (BM25, LambdaRank, auctions, calibration, pacing), streaming features (event time, watermarks, sketches, backfills), experimentation at scale (CUPED, the delta method, interleaving, false discovery rate, switchbacks), LLM serving internals (paged KV memory, prefix caching, speculative decoding, quantisation, parallelism) and running ML in production (tail latency, cascades, rate limits, canaries, guardrails). A capstone builds a recommender end to end, sizes it, reads its launch experiment, and asks for four full designs and a design review. No GPU needed.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -104,6 +104,96 @@
       "title": "How to Scale Your Model (Google DeepMind)",
       "url": "https://jax-ml.github.io/scaling-book/",
       "note": "Rooflines and inference arithmetic for transformers, with worked numbers."
+    },
+    {
+      "title": "Unbiased Learning-to-Rank with Biased Feedback (Joachims, Swaminathan, Schnabel, WSDM 2017)",
+      "url": "https://arxiv.org/abs/1608.04468",
+      "note": "Inverse propensity weighting of clicks, in ips_relevance."
+    },
+    {
+      "title": "Product Quantization for Nearest Neighbor Search (Jégou, Douze, Schmid, TPAMI 2011)",
+      "url": "https://doi.org/10.1109/TPAMI.2010.57",
+      "note": "The PQ codes behind billion-scale vector indexes."
+    },
+    {
+      "title": "Modeling Task Relationships in Multi-task Learning with Multi-gate Mixture-of-Experts (Ma et al., KDD 2018)",
+      "url": "https://dl.acm.org/doi/10.1145/3219819.3220007",
+      "note": "Multi-task rankers whose tasks conflict."
+    },
+    {
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond (Robertson and Zaragoza)",
+      "url": "https://doi.org/10.1561/1500000019",
+      "note": "BM25, in bm25_rank."
+    },
+    {
+      "title": "From RankNet to LambdaRank to LambdaMART: An Overview (Burges, Microsoft Research)",
+      "url": "https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/",
+      "note": "The lambda gradients in lambdarank_lambdas."
+    },
+    {
+      "title": "Internet Advertising and the Generalized Second-Price Auction (Edelman, Ostrovsky, Schwarz)",
+      "url": "https://doi.org/10.1257/aer.97.1.242",
+      "note": "GSP prices, in gsp_auction."
+    },
+    {
+      "title": "Budget Pacing for Targeted Online Advertisements at LinkedIn (Agarwal et al., KDD 2014)",
+      "url": "https://dl.acm.org/doi/10.1145/2623330.2623366",
+      "note": "Throttling-based pacing, in budget_pacing."
+    },
+    {
+      "title": "The Dataflow Model (Akidau et al., VLDB 2015)",
+      "url": "https://doi.org/10.14778/2824032.2824076",
+      "note": "Event time, windows and watermarks, in windowed_counts."
+    },
+    {
+      "title": "An Improved Data Stream Summary: The Count-Min Sketch (Cormode and Muthukrishnan)",
+      "url": "https://doi.org/10.1016/j.jalgor.2003.12.001",
+      "note": "The sketch in count_min_sketch."
+    },
+    {
+      "title": "Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data (Deng et al., WSDM 2013)",
+      "url": "https://dl.acm.org/doi/10.1145/2433396.2433413",
+      "note": "CUPED, in cuped_adjust."
+    },
+    {
+      "title": "Applying the Delta Method in Metric Analytics (Deng, Knoblich, Lu, KDD 2018)",
+      "url": "https://arxiv.org/abs/1803.06336",
+      "note": "Variance of ratio metrics, in delta_method_ctr."
+    },
+    {
+      "title": "How Does Clickthrough Data Reflect Retrieval Quality? (Radlinski, Kurup, Joachims, CIKM 2008)",
+      "url": "https://dl.acm.org/doi/10.1145/1458082.1458092",
+      "note": "Team-draft interleaving, in team_draft_interleave."
+    },
+    {
+      "title": "Controlling the False Discovery Rate (Benjamini and Hochberg, 1995)",
+      "url": "https://www.jstor.org/stable/2346101",
+      "note": "The procedure in benjamini_hochberg."
+    },
+    {
+      "title": "Design and Analysis of Switchback Experiments (Bojinov, Simchi-Levi, Zhao)",
+      "url": "https://arxiv.org/abs/2009.00148",
+      "note": "Experiments in markets where users interfere."
+    },
+    {
+      "title": "SGLang and RadixAttention (Zheng et al., 2023)",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "note": "Prefix caching as a radix tree, behind prefix_cache_lru."
+    },
+    {
+      "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan, Kalman, Matias, 2023)",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "note": "The acceptance math in speculative_gamma."
+    },
+    {
+      "title": "The Tail at Scale (Dean and Barroso, CACM 2013)",
+      "url": "https://dl.acm.org/doi/10.1145/2408776.2408794",
+      "note": "Fan-out, hedged requests and tail-tolerant serving."
+    },
+    {
+      "title": "FrugalGPT (Chen, Zaharia, Zou, 2023)",
+      "url": "https://arxiv.org/abs/2305.05176",
+      "note": "LLM cascades that cut cost, behind cascade_threshold."
     }
   ],
   "langs": [
@@ -211,6 +301,112 @@
         "design_product_search",
         "design_lora_platform",
         "design_content_moderation"
+      ]
+    },
+    {
+      "name": "Deep dive: recommendation systems at scale",
+      "summary": "Inside a production recommender: training retrieval with sampled softmax and the logQ correction, IVF and PQ indexes, sharded embedding tables, multi-task rankers, unbiased learning from clicks and exploration.",
+      "exercises": [
+        "recsys_deep_lesson",
+        "logq_softmax_loss",
+        "ivf_search",
+        "ips_relevance",
+        "pq_index_memory",
+        "embedding_shards",
+        "multitask_ranking_truths",
+        "exploration_match",
+        "explain_cold_start"
+      ]
+    },
+    {
+      "name": "Deep dive: search and ads ranking",
+      "summary": "The parts of search and ads systems interviewers dig into: BM25 and learning to rank with LambdaRank, the ad auction and its prices, calibration measured by normalised entropy, and pacing a budget through the day.",
+      "exercises": [
+        "search_ads_lesson",
+        "bm25_rank",
+        "lambdarank_lambdas",
+        "gsp_auction",
+        "normalized_entropy",
+        "budget_pacing",
+        "ltr_objectives_match",
+        "ads_calibration_truths",
+        "explain_query_understanding"
+      ]
+    },
+    {
+      "name": "Deep dive: streaming features and data platforms",
+      "summary": "Real-time features without lying to the model: event time and watermarks, windows and sessions, sketches that count at scale, feature hashing, online and offline stores, and safe backfills.",
+      "exercises": [
+        "streaming_lesson",
+        "windowed_counts",
+        "count_min_sketch",
+        "session_windows",
+        "hashing_empty_buckets",
+        "count_min_error",
+        "backfill_order",
+        "window_types_match",
+        "feature_store_truths",
+        "explain_realtime_feature"
+      ]
+    },
+    {
+      "name": "Deep dive: experimentation at scale",
+      "summary": "Experiments the way large platforms run them: variance reduction with CUPED, ratio metrics and the delta method, interleaving for rankers, many metrics at once, and marketplaces where users interfere.",
+      "exercises": [
+        "experiments_deep_lesson",
+        "cuped_adjust",
+        "delta_method_ctr",
+        "team_draft_interleave",
+        "benjamini_hochberg",
+        "cuped_sample_size",
+        "experiment_designs_match",
+        "experiment_pitfalls_truths",
+        "design_marketplace_experiment"
+      ]
+    },
+    {
+      "name": "Deep dive: LLM serving internals",
+      "summary": "What sits inside an inference server: paged KV memory, prefix caching, speculative decoding, quantisation, splitting a model over GPUs, and scheduling for latency targets.",
+      "exercises": [
+        "llm_serving_deep_lesson",
+        "paged_kv_allocator",
+        "prefix_cache_lru",
+        "speculative_gamma",
+        "int4_weight_memory",
+        "tp_allreduce_bytes",
+        "parallelism_match",
+        "serving_internals_truths",
+        "explain_disaggregation"
+      ]
+    },
+    {
+      "name": "Deep dive: reliability, cost and safety in production",
+      "summary": "Keeping an ML system up, affordable and safe once it ships: tail latency under fan-out, model cascades and caches, rate limits, canary analysis, guardrails, and what to do when a model regresses.",
+      "exercises": [
+        "production_deep_lesson",
+        "cascade_threshold",
+        "token_bucket",
+        "canary_decision",
+        "fanout_tail",
+        "semantic_cache_savings",
+        "incident_order",
+        "failure_mitigation_match",
+        "explain_llm_guardrails"
+      ]
+    },
+    {
+      "name": "Capstone: full design reviews",
+      "summary": "Put every track together: build a small two-stage recommender, plan its capacity, read its launch experiment, then write four complete designs and critique a flawed one, each graded against a senior rubric.",
+      "exercises": [
+        "capstone_mlsd_lesson",
+        "mini_recommender",
+        "recsys_capacity",
+        "ab_readout",
+        "capstone_fraud_detection",
+        "capstone_people_you_may_know",
+        "capstone_helpdesk_agent",
+        "capstone_ride_eta",
+        "capstone_design_critique"
       ]
     },
     {

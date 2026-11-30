@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "5"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "${2 \\times 10^9 \\times 64 \\times 2 = 2.56 \\times 10^{11}}$ bytes = 256 GB, and 256 / 60 = 4.27, so 5 GPUs. Adam would\nadd two FP32 moments per number (8 more bytes each, 1.28 TB), which is why embedding tables are trained with\nrow-wise Adagrad or plain SGD, or kept in CPU memory with only hot rows cached on the GPU. The all-to-all that brings\neach batch's rows to the right device is often the training step's bottleneck."
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: search ranking and the ad auction",
+  "difficulty": "easy",
+  "summary": "A lesson: inverted indexes and BM25, pointwise, pairwise and listwise learning to rank, LambdaRank, the generalised second-price auction, calibration and normalised entropy, and budget pacing.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "BM25",
+    "learning to rank",
+    "LambdaRank",
+    "auctions",
+    "eCPM",
+    "calibration",
+    "normalised entropy",
+    "budget pacing"
+  ]
+}

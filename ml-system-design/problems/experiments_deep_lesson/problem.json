@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: experiments beyond the textbook A/B test",
+  "difficulty": "easy",
+  "summary": "A lesson: CUPED, the delta method for ratio metrics, interleaving, multiple testing and false discovery rate, sequential testing, novelty effects, long-term holdouts, and switchback and cluster designs for marketplaces.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "CUPED",
+    "delta method",
+    "interleaving",
+    "false discovery rate",
+    "sequential testing",
+    "novelty effect",
+    "switchback",
+    "network effects"
+  ]
+}

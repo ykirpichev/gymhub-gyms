@@ -1,0 +1,14 @@
+{
+  "title": "A two-stage recommender, end to end",
+  "difficulty": "hard",
+  "summary": "Retrieve by dot product, rank with a small value model, then re-rank with a per-creator cap.",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "candidate generation",
+    "ranking",
+    "re-ranking",
+    "business rules",
+    "two-tower"
+  ]
+}

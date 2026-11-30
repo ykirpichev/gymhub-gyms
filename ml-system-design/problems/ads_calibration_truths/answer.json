@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "e",
+    "f"
+  ],
+  "explanation": "The auction multiplies predictions by bids and divides by them to set prices, so the values matter, not only the\norder: AUC is blind to calibration. Downsampling shifts the probabilities but not their order, and a closed-form\ncorrection undoes it. Delayed conversions are a classic trap; the fixes are waiting windows, delay models, or\nimportance weighting. Isotonic or Platt calibration on fresh data is standard. NE normalises by the day's base rate."
+}

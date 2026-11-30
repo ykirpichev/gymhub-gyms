@@ -1,0 +1,15 @@
+{
+  "title": "Design a real-time item popularity feature",
+  "difficulty": "medium",
+  "summary": "A short answer: compute and serve \"clicks in the last 30 minutes\" for 100 million items.",
+  "kind": "essay",
+  "minutes": 10,
+  "concepts": [
+    "streaming",
+    "sliding windows",
+    "online store",
+    "feature freshness"
+  ],
+  "min_words": 80,
+  "max_words": 300
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Search an IVF index",
+  "difficulty": "medium",
+  "summary": "Probe the nprobe cells nearest the query and return the top-k vectors by dot product.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "IVF",
+    "ANN",
+    "nprobe",
+    "recall"
+  ]
+}

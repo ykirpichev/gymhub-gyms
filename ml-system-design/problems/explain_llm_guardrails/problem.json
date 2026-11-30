@@ -1,0 +1,16 @@
+{
+  "title": "Design guardrails for an LLM assistant",
+  "difficulty": "hard",
+  "summary": "A short design: guardrails for a customer-support assistant that can issue refunds.",
+  "kind": "essay",
+  "minutes": 15,
+  "concepts": [
+    "guardrails",
+    "prompt injection",
+    "tool use",
+    "safety",
+    "monitoring"
+  ],
+  "min_words": 150,
+  "max_words": 450
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Match the experiment design",
+  "difficulty": "medium",
+  "summary": "Which experiment design fits which product change.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "switchback",
+    "cluster randomisation",
+    "interleaving",
+    "holdouts"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "A new surge-pricing model in a ride-hailing city"
+    },
+    {
+      "id": "p2",
+      "text": "A feature that lets friends co-watch videos"
+    },
+    {
+      "id": "p3",
+      "text": "Two candidate search rankers, before a full test"
+    },
+    {
+      "id": "p4",
+      "text": "Measuring the combined effect of a year of ranking launches"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Switchback: alternate the whole city between models in time slices"
+    },
+    {
+      "id": "b",
+      "text": "A long-term holdout kept on the old system"
+    },
+    {
+      "id": "c",
+      "text": "Interleaving on live traffic"
+    },
+    {
+      "id": "d",
+      "text": "Randomise by page view and analyse each view independently"
+    },
+    {
+      "id": "e",
+      "text": "Cluster randomisation over groups of connected users"
+    }
+  ]
+}

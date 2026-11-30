@@ -1,0 +1,15 @@
+{
+  "title": "Design query understanding",
+  "difficulty": "medium",
+  "summary": "A short answer: what happens to a shop query before retrieval, and how you would build it.",
+  "kind": "essay",
+  "minutes": 10,
+  "concepts": [
+    "query understanding",
+    "spelling correction",
+    "query classification",
+    "search"
+  ],
+  "min_words": 80,
+  "max_words": 300
+}

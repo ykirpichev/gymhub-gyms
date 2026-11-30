@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.893"
+  ],
+  "match": "number",
+  "tolerance": 0.003,
+  "explanation": "The baseline loss is ${-0.01 \\ln 0.01 - 0.99 \\ln 0.99 = 0.0461 + 0.0100 = 0.0560}$. NE ${= 0.05 / 0.0560 = 0.893}$:\nthe model removes about 11% of the uncertainty a base-rate predictor leaves. Raw log loss moves with the base CTR (a\nday with more clicks has a higher loss even for the same model); dividing by the base-rate entropy makes days and\nsegments comparable. NE rewards calibration as well as ranking, which AUC does not."
+}

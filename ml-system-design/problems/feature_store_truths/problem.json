@@ -1,0 +1,41 @@
+{
+  "title": "Online and offline features",
+  "difficulty": "medium",
+  "summary": "What a feature platform guarantees and what it does not.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "feature store",
+    "online store",
+    "offline store",
+    "freshness",
+    "skew"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The online store keeps the full history of each feature so training sets can be built from it."
+    },
+    {
+      "id": "b",
+      "text": "Training sets should be built from the offline store with point-in-time joins on each example's timestamp."
+    },
+    {
+      "id": "c",
+      "text": "A feature computed separately in a stream job and a batch job is guaranteed to agree if both read the same events."
+    },
+    {
+      "id": "d",
+      "text": "Logging the feature values actually used at serving time gives training data with no skew for those features."
+    },
+    {
+      "id": "e",
+      "text": "At-least-once processing can double-count events unless writes are deduplicated or idempotent."
+    },
+    {
+      "id": "f",
+      "text": "A fresher feature is only worth its cost if the model's metrics improve with it in an experiment."
+    }
+  ],
+  "multiple": true
+}

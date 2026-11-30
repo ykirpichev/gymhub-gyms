@@ -1,0 +1,13 @@
+{
+  "title": "Lesson: what a senior design answer looks like",
+  "difficulty": "easy",
+  "summary": "A lesson: the signals that separate senior answers, a compressed end-to-end example (notification ranking) with numbers, and how to use the capstone exercises.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "interview strategy",
+    "end-to-end design",
+    "trade-offs",
+    "notifications"
+  ]
+}

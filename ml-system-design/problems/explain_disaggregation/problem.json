@@ -1,0 +1,17 @@
+{
+  "title": "When to disaggregate prefill and decode",
+  "difficulty": "hard",
+  "summary": "A short answer: what separate prefill and decode pools buy, and what they cost.",
+  "kind": "essay",
+  "minutes": 12,
+  "concepts": [
+    "disaggregation",
+    "prefill",
+    "decode",
+    "TTFT",
+    "TPOT",
+    "goodput"
+  ],
+  "min_words": 100,
+  "max_words": 350
+}

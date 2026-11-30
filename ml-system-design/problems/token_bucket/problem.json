@@ -1,0 +1,13 @@
+{
+  "title": "A token-bucket rate limiter",
+  "difficulty": "medium",
+  "summary": "Admit or reject requests with a token bucket that refills continuously.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "rate limiting",
+    "token bucket",
+    "quotas",
+    "overload"
+  ]
+}

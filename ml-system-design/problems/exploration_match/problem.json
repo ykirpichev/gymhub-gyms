@@ -1,0 +1,53 @@
+{
+  "title": "Match the exploration method",
+  "difficulty": "medium",
+  "summary": "Exploration strategies a recommender uses to escape its feedback loop.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "exploration",
+    "bandits",
+    "cold start",
+    "feedback loops"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Epsilon-greedy"
+    },
+    {
+      "id": "p2",
+      "text": "Upper confidence bound"
+    },
+    {
+      "id": "p3",
+      "text": "Thompson sampling"
+    },
+    {
+      "id": "p4",
+      "text": "Fresh-item boost"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Ranks by a random draw from each item's posterior over its engagement rate"
+    },
+    {
+      "id": "b",
+      "text": "Adds a bonus to each prediction that shrinks as the item collects impressions"
+    },
+    {
+      "id": "c",
+      "text": "Shows the best-predicted item most of the time and a random or new one with a small probability"
+    },
+    {
+      "id": "d",
+      "text": "Guarantees new items a fixed number of impressions before the model's score takes over"
+    },
+    {
+      "id": "e",
+      "text": "Shows only the items with the highest predicted click-through rate"
+    }
+  ]
+}

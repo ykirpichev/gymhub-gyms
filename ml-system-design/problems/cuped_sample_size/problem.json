@@ -1,0 +1,13 @@
+{
+  "title": "Users saved by CUPED",
+  "difficulty": "easy",
+  "summary": "Variance reduction turns directly into a smaller sample.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "CUPED",
+    "sample size",
+    "variance reduction"
+  ],
+  "placeholder": "users per arm"
+}

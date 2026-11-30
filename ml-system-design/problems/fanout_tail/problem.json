@@ -1,0 +1,12 @@
+{
+  "title": "Fan-out and the tail",
+  "difficulty": "medium",
+  "summary": "How often a request touching 100 shards meets at least one slow shard.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "tail latency",
+    "fan-out"
+  ],
+  "placeholder": "percent"
+}

@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Explains the interference: prefill is compute-bound and a long prompt in the same batch stalls the decode steps of every running sequence, which raises time per output token.\n2. Explains the benefit: separate pools can each be sized and batched for their own target (time to first token for prefill, time per output token for decode).\n3. Names the cost: the KV cache must be transferred from prefill to decode GPUs over a fast interconnect, plus more complex scheduling and capacity planning for two pools.\n4. Offers a cheaper alternative such as chunked prefill (capping prefill tokens per step) or prioritising decode steps.",
+  "pass_score": 0.7
+}

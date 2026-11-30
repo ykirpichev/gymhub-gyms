@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "b",
+    "p3": "a",
+    "p4": "d"
+  },
+  "explanation": "All four trade some short-term engagement for information. Epsilon-greedy is the simplest and wastes the most;\nUCB and Thompson sampling explore where uncertainty is highest; a fresh-item boost is the product-level version that\nsolves cold start for creators. Always showing the top prediction is pure exploitation: it is what creates the\nfeedback loop."
+}

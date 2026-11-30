@@ -1,0 +1,12 @@
+{
+  "title": "Canary or rollback",
+  "difficulty": "medium",
+  "summary": "Decide from error counts whether a canary model should be promoted, rolled back or watched longer.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "canary analysis",
+    "two-proportion test",
+    "rollout"
+  ]
+}

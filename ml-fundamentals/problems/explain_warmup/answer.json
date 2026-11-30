@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Says early training has high curvature or rapidly changing parameters, so a large step is unstable.\n2. Mentions that adaptive optimizers' statistics (Adam's second moment) are poorly estimated in the first steps.\n3. Describes the failure: divergence, loss spikes or NaN, or the model settling in a worse region.\n4. Says warmup raises the learning rate gradually (linearly) over the first steps before the main schedule.",
+  "pass_score": 0.7
+}

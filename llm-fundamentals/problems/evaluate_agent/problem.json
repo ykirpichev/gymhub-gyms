@@ -1,0 +1,14 @@
+{
+  "title": "Evaluate a support agent",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 12,
+  "concepts": [
+    "agents",
+    "evaluation",
+    "LLM-as-judge"
+  ],
+  "min_words": 100,
+  "max_words": 350
+}

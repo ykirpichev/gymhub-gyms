@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "e"
+  ],
+  "explanation": "TP communicates the most and sits on the critical path, so it stays inside a node on NVLink. ZeRO-1 replaces the\nall-reduce by a reduce-scatter plus all-gather of the same total size. Column-then-row splitting of the two MLP\nmatrices needs a single all-reduce at the end. Ring traffic per GPU is `2(g − 1)/g · S`, nearly constant in `g`. The\nbubble is `(p − 1)/(m + p − 1)`. FSDP shards parameters, gradients and optimizer state, not activations."
+}

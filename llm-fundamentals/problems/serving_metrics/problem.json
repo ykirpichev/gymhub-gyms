@@ -1,0 +1,53 @@
+{
+  "title": "Match the serving metric",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "match",
+  "minutes": 3,
+  "concepts": [
+    "TTFT",
+    "TPOT",
+    "goodput",
+    "throughput"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "TTFT"
+    },
+    {
+      "id": "p2",
+      "text": "TPOT"
+    },
+    {
+      "id": "p3",
+      "text": "Throughput"
+    },
+    {
+      "id": "p4",
+      "text": "Goodput"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Output tokens per second across all requests"
+    },
+    {
+      "id": "b",
+      "text": "The time between two streamed output tokens"
+    },
+    {
+      "id": "c",
+      "text": "Requests per second that meet the latency targets"
+    },
+    {
+      "id": "d",
+      "text": "The share of requests whose output is correct"
+    },
+    {
+      "id": "e",
+      "text": "Queueing plus prefill, until the first token arrives"
+    }
+  ]
+}

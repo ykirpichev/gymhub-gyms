@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "e",
+    "p2": "f",
+    "p3": "b",
+    "p4": "c",
+    "p5": "d"
+  },
+  "explanation": "Each splits one dimension of the computation, and they compose: a run can be TP × PP × DP × EP × CP at once. The\nvocabulary is not a parallelism dimension (though the embedding and unembedding matrices are often split along it\nwithin tensor parallelism, which is a detail of TP)."
+}

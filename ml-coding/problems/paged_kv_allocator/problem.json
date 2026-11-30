@@ -1,0 +1,12 @@
+{
+  "title": "A paged KV-cache allocator",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "PagedAttention",
+    "memory management",
+    "KV cache"
+  ]
+}

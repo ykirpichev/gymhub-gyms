@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1520.5"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "`E_A = 1 / (1 + 10^0.25) ≈ 0.360`, so `R_A = 1500 + 32 · (1 − 0.360) ≈ 1520.5`. An upset moves ratings more than an\nexpected win. Arenas now fit a Bradley-Terry model to all votes at once (with bootstrap intervals) instead of sequential\nElo updates, which depend on the order of the votes; the expected-score formula is the same logistic curve."
+}

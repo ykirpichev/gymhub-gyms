@@ -1,0 +1,12 @@
+{
+  "title": "The first Adam step",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "Adam",
+    "bias correction"
+  ],
+  "placeholder": "a number"
+}

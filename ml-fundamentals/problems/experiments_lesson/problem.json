@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: is the improvement real?",
+  "difficulty": "easy",
+  "summary": "A lesson: the noise in a metric, confidence intervals and the paired bootstrap, sizing an A/B test, multiple comparisons, leakage, distribution shift and Simpson's paradox.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "confidence interval",
+    "bootstrap",
+    "A/B testing",
+    "power",
+    "multiple comparisons",
+    "leakage",
+    "distribution shift"
+  ]
+}

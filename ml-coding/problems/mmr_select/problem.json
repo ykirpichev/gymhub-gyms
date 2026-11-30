@@ -1,0 +1,12 @@
+{
+  "title": "Diversify with MMR",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "MMR",
+    "diversity",
+    "reranking"
+  ]
+}

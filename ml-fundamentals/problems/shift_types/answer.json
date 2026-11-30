@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "b",
+    "p2": "d",
+    "p3": "c",
+    "p4": "b"
+  },
+  "explanation": "A new camera and a new language change the inputs while the input-label relation stays (covariate shift; the\nlanguage one is extreme enough to need new training data). The holiday fraud changes the class prior (label shift: the\nfix is a new threshold or reweighting). A change in what words mean changes `p(y given x)` itself (concept drift: only\nnew labels fix it)."
+}

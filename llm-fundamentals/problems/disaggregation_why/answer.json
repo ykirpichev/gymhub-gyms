@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Prefill is compute-bound and bursty; decode is memory-bound and latency-sensitive. In one batch, a long prompt's\nprefill delays every decoding sequence's next token (a TPOT spike), and the two phases want different parallelism and\nbatch sizes. Separate pools fix both at the cost of shipping the KV cache from prefill to decode. Decode needs fewer\nFLOPs, not more, and both pools run the same model. Chunked prefill is the single-pool alternative."
+}

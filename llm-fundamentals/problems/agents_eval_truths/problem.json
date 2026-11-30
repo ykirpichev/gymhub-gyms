@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about agents and evaluation are true?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "agents",
+    "contamination",
+    "evaluation",
+    "pass@k"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "With 95% success per step, a 20-step agent task succeeds only about a third of the time."
+    },
+    {
+      "id": "b",
+      "text": "`1 − (1 − c/n)^k` is an unbiased estimator of pass@k."
+    },
+    {
+      "id": "c",
+      "text": "A model that scores higher on a public benchmark after more pretraining has necessarily improved."
+    },
+    {
+      "id": "d",
+      "text": "Agent benchmark results should be reported with the cost per task and repeated runs."
+    },
+    {
+      "id": "e",
+      "text": "An LLM judge that agrees with itself when re-run is therefore calibrated to human judgment."
+    },
+    {
+      "id": "f",
+      "text": "Rewritten or newly written versions of benchmark questions can reveal contamination."
+    }
+  ],
+  "multiple": true
+}

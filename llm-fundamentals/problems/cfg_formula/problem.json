@@ -1,0 +1,11 @@
+{
+  "title": "Classifier-free guidance, as a formula",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 3,
+  "concepts": [
+    "classifier-free guidance"
+  ],
+  "text": "With guidance weight `w`, the guided prediction is the unconditional prediction plus `w` times the difference\nbetween the [[b1]] and the [[b2]] predictions. With `w =` [[b3]] it reduces to plain\nconditional sampling, and each guided step needs [[b4]] forward passes of the network."
+}

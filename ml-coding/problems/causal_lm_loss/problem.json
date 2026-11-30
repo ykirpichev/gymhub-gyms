@@ -1,0 +1,12 @@
+{
+  "title": "The next-token loss",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "language modeling loss",
+    "cross-entropy",
+    "padding"
+  ]
+}

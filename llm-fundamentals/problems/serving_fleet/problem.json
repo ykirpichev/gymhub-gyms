@@ -1,0 +1,13 @@
+{
+  "title": "Size a serving fleet",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "capacity planning",
+    "prefill",
+    "decode",
+    "disaggregated serving"
+  ]
+}

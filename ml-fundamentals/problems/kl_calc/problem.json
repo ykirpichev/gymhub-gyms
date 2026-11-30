@@ -1,0 +1,11 @@
+{
+  "title": "A KL divergence",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "KL divergence"
+  ],
+  "placeholder": "nats, e.g. 0.12"
+}

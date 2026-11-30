@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "c",
+    "f"
+  ],
+  "explanation": "High-cardinality features offer many split points, so impurity importance rewards them on training data. Correlated\nfeatures defeat both permutation importance (the twin carries the signal) and drop-column importance, so a relied-upon\nfeature can look unimportant. SHAP explains the model's arithmetic, not causation. Efficiency forces the values to sum\nto the prediction minus the baseline. Permutation importance only needs predictions, so it is model-agnostic."
+}

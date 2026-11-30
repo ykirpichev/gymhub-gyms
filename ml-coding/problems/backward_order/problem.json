@@ -1,0 +1,37 @@
+{
+  "title": "Run a backward pass in order",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "autograd",
+    "reverse mode"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Take the last entry of the tape that has not been processed yet"
+    },
+    {
+      "id": "b",
+      "text": "Read the gradient accumulated so far for that entry's output"
+    },
+    {
+      "id": "c",
+      "text": "Repeat until the first entry has been processed"
+    },
+    {
+      "id": "d",
+      "text": "Set the gradient of the loss to 1 and every other gradient to 0"
+    },
+    {
+      "id": "e",
+      "text": "Add that gradient times the local derivative to the gradient of each of its inputs"
+    },
+    {
+      "id": "f",
+      "text": "Read the gradients of the parameters from the leaves"
+    }
+  ]
+}

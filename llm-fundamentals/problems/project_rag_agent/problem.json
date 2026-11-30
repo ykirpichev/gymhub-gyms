@@ -1,0 +1,22 @@
+{
+  "title": "Project: build and evaluate a RAG agent",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "RAG",
+    "agents",
+    "evaluation"
+  ],
+  "items": [
+    "Chunk and index a document collection with hybrid search and a reranker",
+    "Write 100 questions with reference answers and the supporting passages, including 20 that need two documents and 10 with no answer in the collection",
+    "Measure retrieval recall@10 on the questions with known passages",
+    "Implement the agent loop with validated tool arguments, a step budget and a final answer with citations",
+    "Measure answer correctness, citation faithfulness and the rate of correct \"not found\" answers, over three runs each",
+    "Calibrate an LLM judge against your own labels on 30 answers and report its agreement",
+    "Report cost and latency per question, and the three most common failure modes with one fix each"
+  ]
+}

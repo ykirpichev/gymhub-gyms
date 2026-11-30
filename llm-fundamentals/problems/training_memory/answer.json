@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "112"
+  ],
+  "match": "number",
+  "tolerance": 1,
+  "explanation": "BF16 weights and gradients (2 + 2 bytes), an FP32 master copy (4) and two FP32 Adam moments (4 + 4): 16 bytes per\nparameter, `16 · 7e9 = 112 GB`. Inference in BF16 needs only the 14 GB of weights (plus the KV cache), which is why a\nmodel that serves on one GPU may need a whole node to train. 8-bit optimizers, sharding (ZeRO, FSDP) and LoRA each\nattack a different part of the 16 bytes."
+}

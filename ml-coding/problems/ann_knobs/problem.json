@@ -1,0 +1,52 @@
+{
+  "title": "Match each ANN knob to its effect",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "IVF",
+    "HNSW",
+    "product quantization"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Raise IVF `nprobe`"
+    },
+    {
+      "id": "p2",
+      "text": "Raise PQ `m` (more sub-vectors)"
+    },
+    {
+      "id": "p3",
+      "text": "Raise HNSW `efSearch`"
+    },
+    {
+      "id": "p4",
+      "text": "Raise IVF `nlist` at fixed `nprobe`"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Smaller cells: faster per query, lower recall"
+    },
+    {
+      "id": "b",
+      "text": "Higher recall, more distance computations per query"
+    },
+    {
+      "id": "c",
+      "text": "Exact results, linear time in the number of items"
+    },
+    {
+      "id": "d",
+      "text": "Lower quantization error, more bytes per vector"
+    },
+    {
+      "id": "e",
+      "text": "A wider beam in the graph walk: higher recall, higher latency"
+    }
+  ]
+}

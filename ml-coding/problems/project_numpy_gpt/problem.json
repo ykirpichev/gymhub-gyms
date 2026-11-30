@@ -1,0 +1,24 @@
+{
+  "title": "Project: a GPT in NumPy, trained on your own autograd",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "GPT",
+    "autograd",
+    "training"
+  ],
+  "items": [
+    "Extend your scalar autograd engine to tensors: matmul, add with broadcasting (unbroadcast in backward), tanh or GELU, exp, log, sum, mean, reshape, transpose, indexing",
+    "Gradient-check every op against central differences in float64 (relative error below 1e-6)",
+    "Implement embedding, LayerNorm, causal attention, the MLP, and the tied unembedding on top of it; reuse the forward pass from the GPT exercise as the reference",
+    "Write the shifted next-token loss and AdamW with warmup and cosine decay, and clip by global norm",
+    "Overfit a single batch of 8 sequences to a loss below 0.1",
+    "Train a model of about 100k parameters (2 blocks, D = 64, context 64) and log training and validation loss every 100 steps",
+    "Reach a validation loss below 1.6 nats per character, or explain what limited you",
+    "Sample 500 characters at temperatures 0.5 and 1.0 and compare them",
+    "Write a one-page report: architecture, parameter count, tests, curves, samples, and the three bugs that cost you the most time"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "e",
+    "p2": "c",
+    "p3": "d",
+    "p4": "b"
+  },
+  "explanation": "BatchNorm's statistics are good with large batches and give CNNs a strong boost; with two images per GPU they are too\nnoisy, and GroupNorm computes them per example over groups of channels instead. Sequence models normalize each token\nover its features (LayerNorm), and RMSNorm keeps only the rescaling, which works as well at lower cost. Dropout is a\nregularizer, not a normalization."
+}

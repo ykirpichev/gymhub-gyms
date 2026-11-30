@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Computes or estimates the training state (about 1.1 TB at 16 bytes per parameter) and shows the layout fits it per GPU, including activations with checkpointing.\n2. Keeps tensor parallelism inside a node (degree 8 or less) because of its per-layer all-reduces.\n3. Uses pipeline parallelism across nodes only if needed, and addresses the bubble (enough micro-batches, interleaving).\n4. Uses data parallelism with ZeRO or FSDP over the remaining GPUs, and checks that the product of the degrees is 512.\n5. States the communication of the layout: what crosses nodes and how it overlaps with computation.",
+  "pass_score": 0.7
+}

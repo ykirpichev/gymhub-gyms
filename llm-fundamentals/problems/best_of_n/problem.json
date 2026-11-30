@@ -1,0 +1,13 @@
+{
+  "title": "Best-of-n with a perfect verifier",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "best-of-n",
+    "test-time compute",
+    "pass@k"
+  ],
+  "placeholder": "a probability, e.g. 0.8"
+}

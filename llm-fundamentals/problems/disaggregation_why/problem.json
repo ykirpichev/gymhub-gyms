@@ -1,0 +1,30 @@
+{
+  "title": "Why split prefill from decode?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "disaggregated serving",
+    "chunked prefill"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Decode needs more FLOPs than prefill, so it needs faster GPUs."
+    },
+    {
+      "id": "b",
+      "text": "It removes the need to store a KV cache at all, because each pool recomputes the keys and values it needs from the prompt."
+    },
+    {
+      "id": "c",
+      "text": "The phases have different bottlenecks, and mixing them makes long prefills stall everyone's next token."
+    },
+    {
+      "id": "d",
+      "text": "It allows the decode pool to use a smaller model than the prefill pool."
+    }
+  ],
+  "multiple": false
+}

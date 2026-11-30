@@ -1,0 +1,12 @@
+{
+  "title": "Warmup and cosine decay",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "code",
+  "minutes": 10,
+  "concepts": [
+    "learning-rate schedule",
+    "warmup",
+    "cosine decay"
+  ]
+}

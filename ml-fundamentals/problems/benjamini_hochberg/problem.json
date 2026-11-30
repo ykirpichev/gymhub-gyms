@@ -1,0 +1,11 @@
+{
+  "title": "Benjamini-Hochberg",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "multiple comparisons",
+    "false discovery rate"
+  ]
+}

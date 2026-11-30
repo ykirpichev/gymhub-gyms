@@ -1,0 +1,13 @@
+{
+  "title": "Image tokens for a VLM",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "ViT",
+    "VLM",
+    "token budget"
+  ],
+  "placeholder": "tokens, e.g. 256"
+}

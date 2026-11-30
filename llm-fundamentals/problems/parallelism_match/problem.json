@@ -1,0 +1,61 @@
+{
+  "title": "What each parallelism splits",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "data parallelism",
+    "tensor parallelism",
+    "pipeline parallelism",
+    "expert parallelism"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Data parallelism"
+    },
+    {
+      "id": "p2",
+      "text": "Tensor parallelism"
+    },
+    {
+      "id": "p3",
+      "text": "Pipeline parallelism"
+    },
+    {
+      "id": "p4",
+      "text": "Expert parallelism"
+    },
+    {
+      "id": "p5",
+      "text": "Context parallelism"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "The vocabulary of the tokenizer"
+    },
+    {
+      "id": "b",
+      "text": "The layers, into consecutive stages"
+    },
+    {
+      "id": "c",
+      "text": "The experts of each MoE layer"
+    },
+    {
+      "id": "d",
+      "text": "One long sequence, with keys and values passed around a ring"
+    },
+    {
+      "id": "e",
+      "text": "The examples of the batch"
+    },
+    {
+      "id": "f",
+      "text": "Each weight matrix, by rows or columns"
+    }
+  ]
+}

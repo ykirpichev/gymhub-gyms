@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: noise in, images out; pixels in, tokens out",
+  "difficulty": "easy",
+  "summary": "A lesson: the forward process and signal-to-noise ratio, noise, data and velocity prediction, DDPM and DDIM sampling, classifier-free guidance, latent diffusion, DiT and flow matching, then vision encoders, connectors and token budgets in VLMs.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "diffusion",
+    "noise schedule",
+    "DDIM",
+    "guidance",
+    "latent diffusion",
+    "flow matching",
+    "ViT",
+    "VLM"
+  ]
+}

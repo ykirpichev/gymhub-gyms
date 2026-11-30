@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "e",
+    "p2": "b",
+    "p3": "a",
+    "p4": "c"
+  },
+  "explanation": "TTFT is what a user waits before anything appears; TPOT is the streaming speed; throughput is what the cost per token\nfollows; goodput combines both by counting only requests that met their targets, which is the number to maximize when\ntuning batch sizes. Correctness is a quality metric, measured separately."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Noise an image to step t",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "diffusion",
+    "forward process",
+    "noise schedule"
+  ]
+}

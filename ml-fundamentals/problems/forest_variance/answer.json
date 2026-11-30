@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.256"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "`ρσ² + (1 − ρ)σ²/B = 1.2 + 2.8/50 = 1.256`. With infinitely many trees the variance would still be 1.2: the\ncorrelated part never averages away. Lowering the correlation (fewer features per split, row subsampling) attacks\nthat floor, which is why a random forest beats plain bagging of the same trees."
+}

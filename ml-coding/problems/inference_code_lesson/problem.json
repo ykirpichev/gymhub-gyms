@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: what an inference engine does between two tokens",
+  "difficulty": "easy",
+  "summary": "A lesson: the decode loop and its search strategies, quantization arithmetic, speculative decoding's acceptance rule, paged KV memory, prefix caching and continuous batching.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "beam search",
+    "quantization",
+    "speculative decoding",
+    "PagedAttention",
+    "prefix caching",
+    "continuous batching"
+  ]
+}

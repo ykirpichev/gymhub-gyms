@@ -1,0 +1,12 @@
+{
+  "title": "He initialization",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "initialization",
+    "ReLU"
+  ],
+  "placeholder": "e.g. 0.05"
+}

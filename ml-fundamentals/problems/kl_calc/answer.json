@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.0851"
+  ],
+  "match": "number",
+  "tolerance": 0.0005,
+  "explanation": "`0.7 ln(0.7/0.5) + 0.2 ln(0.2/0.3) + 0.1 ln(0.1/0.2) = 0.2355 − 0.0811 − 0.0693 = 0.0851`. Some terms are negative,\nbut the sum never is (Gibbs' inequality). Swapping the arguments gives `0.0920`, a different number: KL is not a\ndistance. With `log₂` the same divergence is 0.1228 bits."
+}

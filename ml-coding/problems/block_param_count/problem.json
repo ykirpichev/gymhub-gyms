@@ -1,0 +1,13 @@
+{
+  "title": "Parameters of a Llama-style block",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "parameter count",
+    "GQA",
+    "SwiGLU"
+  ],
+  "placeholder": "millions, e.g. 120.5"
+}

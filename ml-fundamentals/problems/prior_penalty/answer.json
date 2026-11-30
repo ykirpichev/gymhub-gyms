@@ -1,0 +1,26 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "L2",
+        "l2",
+        "ridge"
+      ]
+    },
+    "b2": {
+      "answers": [
+        "L1",
+        "l1",
+        "lasso"
+      ]
+    },
+    "b3": {
+      "answers": [
+        "stronger",
+        "larger",
+        "bigger"
+      ]
+    }
+  },
+  "explanation": "The log of a Gaussian density is a negative square, and the log of a Laplace density a negative absolute value. A\nnarrow prior says \"weights are near zero\" more firmly, which is a larger coefficient on the penalty. The Laplace\nprior's sharp peak at zero is why L1 produces exact zeros (sparsity) and L2 only shrinks."
+}

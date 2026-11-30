@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Builds an offline test set of realistic tickets with expected outcomes, including hard and adversarial cases.\n2. Measures task outcomes (resolution correctness, correct tool use, refunds issued correctly) rather than only text quality.\n3. Evaluates components separately: retrieval quality, tool-call validity, and faithfulness of answers to the knowledge base.\n4. Uses LLM judges with mitigations (calibrated against human labels, order swapping) and human review of a sample.\n5. After launch, plans online evaluation: a gradual rollout or A/B test with business metrics (resolution rate, escalations, satisfaction) and monitoring.",
+  "pass_score": 0.7
+}

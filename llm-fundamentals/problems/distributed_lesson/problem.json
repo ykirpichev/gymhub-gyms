@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: splitting a training run across GPUs",
+  "difficulty": "easy",
+  "summary": "A lesson: data parallelism and all-reduce, ZeRO stages and FSDP, tensor parallelism inside a node, pipeline parallelism and its bubble, sequence and expert parallelism, and choosing a 3D layout.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "data parallelism",
+    "ZeRO",
+    "FSDP",
+    "tensor parallelism",
+    "pipeline parallelism",
+    "all-reduce",
+    "3D parallelism"
+  ]
+}

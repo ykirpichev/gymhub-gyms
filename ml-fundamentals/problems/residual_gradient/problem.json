@@ -1,0 +1,30 @@
+{
+  "title": "Why residual connections help",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "residual connections",
+    "gradient flow"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Residual connections add parameters, so the network can fit more functions."
+    },
+    {
+      "id": "b",
+      "text": "Each block's Jacobian is the identity plus a term, so the gradient keeps a direct path to every layer."
+    },
+    {
+      "id": "c",
+      "text": "Residual connections normalize the activations of every block, which removes the need for BatchNorm in deep networks."
+    },
+    {
+      "id": "d",
+      "text": "The skip connections reduce the number of layers that backpropagation must visit."
+    }
+  ],
+  "multiple": false
+}

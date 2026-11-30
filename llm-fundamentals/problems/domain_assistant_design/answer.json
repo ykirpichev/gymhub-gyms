@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Chooses retrieval (RAG) for the changing, citable knowledge, with hybrid search and reranking, and incremental indexing of daily updates.\n2. Considers fine-tuning (for example LoRA SFT) only for format, citation style, legal language or German quality, and justifies it against prompting.\n3. Chooses a self-hosted open-weight model sized to the latency and quality requirements (the privacy constraint rules out external APIs), with a reason for the size.\n4. Defines an evaluation: a labelled question set from lawyers, retrieval recall, citation faithfulness, answer correctness, and German coverage, plus human review.\n5. Sizes serving with numbers: TTFT for long retrieved contexts, quantization or parallelism choices, GPUs for the expected load.",
+  "pass_score": 0.7
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Which normalization?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "normalization"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "An image classifier trained with batches of 256"
+    },
+    {
+      "id": "p2",
+      "text": "A transformer language model where every token is normalized on its own"
+    },
+    {
+      "id": "p3",
+      "text": "A detection network that fits only two images per GPU"
+    },
+    {
+      "id": "p4",
+      "text": "A large LLM where the mean subtraction is dropped to save time"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Dropout"
+    },
+    {
+      "id": "b",
+      "text": "RMSNorm"
+    },
+    {
+      "id": "c",
+      "text": "LayerNorm"
+    },
+    {
+      "id": "d",
+      "text": "GroupNorm"
+    },
+    {
+      "id": "e",
+      "text": "BatchNorm"
+    }
+  ]
+}

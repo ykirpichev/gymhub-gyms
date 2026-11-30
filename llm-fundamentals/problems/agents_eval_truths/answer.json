@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "d",
+    "f"
+  ],
+  "explanation": "`0.95²⁰ ≈ 0.36`. The plug-in formula samples with replacement and is biased; the combinatorial one is unbiased. More\npretraining can raise a benchmark score through contamination. Agent runs are noisy and their cost varies by orders of\nmagnitude, so both belong in the report. Self-consistency is not agreement with humans. A drop on rephrased questions\nis a classic contamination signal."
+}

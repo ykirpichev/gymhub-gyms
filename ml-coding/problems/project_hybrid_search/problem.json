@@ -1,0 +1,23 @@
+{
+  "title": "Project: a hybrid search engine with an evaluation",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 240,
+  "concepts": [
+    "practice",
+    "BM25",
+    "dense retrieval",
+    "evaluation"
+  ],
+  "items": [
+    "Index the passages with your BM25 (an inverted index from term to postings) and measure recall@10 and nDCG@10 on the labelled queries",
+    "Embed the passages with an open sentence-embedding model and search them exactly; measure the same metrics",
+    "Fuse both lists with RRF and measure again",
+    "Build an IVF index over the embeddings and plot recall@10 against nprobe and against query time",
+    "Add PQ compression and report bytes per passage and the recall it costs",
+    "Rerank the top 50 with a cross-encoder and measure the gain and the added latency",
+    "Add MMR on the final list and show two queries where it removed near-duplicates",
+    "Write a one-page report with a table of every stage's metrics and latency, and the configuration you would ship"
+  ]
+}

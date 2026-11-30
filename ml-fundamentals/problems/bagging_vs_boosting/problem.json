@@ -1,0 +1,49 @@
+{
+  "title": "Bagging or boosting?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "bagging",
+    "boosting",
+    "bias",
+    "variance"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Trees are trained independently and can be built in parallel"
+    },
+    {
+      "id": "p2",
+      "text": "Each tree is fitted to the gradient of the loss of the current ensemble"
+    },
+    {
+      "id": "p3",
+      "text": "Mainly reduces variance; deep, unpruned trees are fine"
+    },
+    {
+      "id": "p4",
+      "text": "Mainly reduces bias; shallow trees and a small learning rate"
+    },
+    {
+      "id": "p5",
+      "text": "Needs early stopping on validation data to avoid overfitting as rounds increase"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Gradient boosting"
+    },
+    {
+      "id": "b",
+      "text": "Linear regression"
+    },
+    {
+      "id": "c",
+      "text": "Random forest (bagging)"
+    }
+  ]
+}

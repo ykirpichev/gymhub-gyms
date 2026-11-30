@@ -1,0 +1,14 @@
+{
+  "title": "Validation loss rises: what do you do?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 10,
+  "concepts": [
+    "overfitting",
+    "debugging",
+    "regularization"
+  ],
+  "min_words": 80,
+  "max_words": 300
+}

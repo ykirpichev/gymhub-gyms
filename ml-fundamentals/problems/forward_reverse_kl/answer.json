@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Forward KL weights the log-ratio by `p`, so `q` is punished heavily wherever `p` has mass and `q` has none: it widens to\ncover both modes (and puts mass in the empty middle). Reverse KL weights by `q`, so `q` is punished for putting mass\nwhere `p` has none: it collapses onto one mode. Maximum likelihood is forward KL. The two directions agree only when\n`q` can match `p` exactly."
+}

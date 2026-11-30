@@ -12,6 +12,6 @@ This track builds the pieces of a language model from their definitions, small e
 
 **Sampling.** From logits: divide by the temperature, then **top-k** keeps the $k$ largest, **top-p** keeps the smallest set of tokens whose probabilities reach $p$ (sorted descending, always keeping the first), renormalize, and sample with the given generator.
 
-**The KV cache.** When decoding token $t$, keys and values of tokens $0 \ldots t-1$ are unchanged, so they are appended to a cache instead of recomputed. Attention for the new token uses one query against the whole cache: $O(t)$ work per step instead of $O(t^2)$.
+**The KV cache.** When decoding token $t$, keys and values of tokens ${0 \ldots t-1}$ are unchanged, so they are appended to a cache instead of recomputed. Attention for the new token uses one query against the whole cache: $O(t)$ work per step instead of $O(t^2)$.
 
 **Padding and batching.** Sequences of different lengths are padded to a common length with an attention mask that hides the padding. Grouping similar lengths into the same batch (bucketing) wastes less compute on padding.

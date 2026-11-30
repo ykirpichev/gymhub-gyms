@@ -1,0 +1,59 @@
+{
+  "title": "Match the noise model to its loss",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "maximum likelihood",
+    "losses"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Gaussian noise with a fixed variance"
+    },
+    {
+      "id": "p2",
+      "text": "Laplace noise"
+    },
+    {
+      "id": "p3",
+      "text": "A Bernoulli label with a sigmoid probability"
+    },
+    {
+      "id": "p4",
+      "text": "A count drawn from a Poisson distribution"
+    },
+    {
+      "id": "p5",
+      "text": "One of several classes with softmax probabilities"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Hinge loss"
+    },
+    {
+      "id": "b",
+      "text": "Poisson negative log-likelihood"
+    },
+    {
+      "id": "c",
+      "text": "Mean squared error"
+    },
+    {
+      "id": "d",
+      "text": "Mean absolute error"
+    },
+    {
+      "id": "e",
+      "text": "Binary cross-entropy"
+    },
+    {
+      "id": "f",
+      "text": "Categorical cross-entropy"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.554"
+  ],
+  "match": "number",
+  "tolerance": 0.002,
+  "explanation": "The implicit rewards are `β (−10 + 11) = 0.1` for the chosen and `β (−14 + 12) = −0.2` for the rejected response,\na margin of 0.3, and the loss is `−log σ(0.3) ≈ 0.554`. The policy has moved toward the chosen response relative to the\nreference and away from the rejected one. Note that only relative changes count: both log-probabilities could fall and\nthe loss would still drop, which is DPO's known tendency to push down the likelihood of chosen responses too."
+}

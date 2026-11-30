@@ -1,0 +1,13 @@
+{
+  "title": "Prefill time",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "prefill",
+    "TTFT",
+    "compute-bound"
+  ],
+  "placeholder": "milliseconds, e.g. 100"
+}

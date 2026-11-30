@@ -1,0 +1,12 @@
+{
+  "title": "The PPO clipped objective",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "PPO",
+    "clipping",
+    "policy gradient"
+  ]
+}

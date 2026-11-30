@@ -1,0 +1,12 @@
+{
+  "title": "Signal-to-noise ratio",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "SNR",
+    "noise schedule"
+  ],
+  "placeholder": "e.g. 0.5"
+}

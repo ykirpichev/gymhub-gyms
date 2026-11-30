@@ -1,0 +1,31 @@
+import numpy as np
+
+
+def solve(tokens, w, n_heads):
+    a = lambda v: np.asarray(v, dtype=float)
+    wte, wpe = a(w["wte"]), a(w["wpe"])
+    t = len(tokens)
+    x = wte[np.asarray(tokens)] + wpe[:t]
+    dm = x.shape[1]
+    d = dm // n_heads
+
+    def ln(z, g, b):
+        mu = z.mean(axis=-1, keepdims=True)
+        var = ((z - mu) ** 2).mean(axis=-1, keepdims=True)
+        return (z - mu) / np.sqrt(var + 1e-5) * a(g) + a(b)
+
+    def split(z):
+        return z.reshape(t, n_heads, d).transpose(1, 0, 2)
+
+    mask = np.triu(np.ones((t, t), dtype=bool), 1)
+    for blk in w["blocks"]:
+        n = ln(x, blk["ln1_g"], blk["ln1_b"])
+        q, k, v = split(n @ a(blk["wq"])), split(n @ a(blk["wk"])), split(n @ a(blk["wv"]))
+        s = np.where(mask, -np.inf, q @ k.transpose(0, 2, 1) / np.sqrt(d))
+        p = np.exp(s - s.max(axis=-1, keepdims=True))
+        p /= p.sum(axis=-1, keepdims=True)
+        x = x + (p @ v).transpose(1, 0, 2).reshape(t, dm) @ a(blk["wo"])
+        h = ln(x, blk["ln2_g"], blk["ln2_b"]) @ a(blk["w1"]) + a(blk["b1"])
+        h = 0.5 * h * (1 + np.tanh(np.sqrt(2 / np.pi) * (h + 0.044715 * h ** 3)))
+        x = x + h @ a(blk["w2"]) + a(blk["b2"])
+    return ln(x, w["lnf_g"], w["lnf_b"]) @ wte.T

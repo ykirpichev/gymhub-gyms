@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "e"
+  ],
+  "explanation": "DPO is offline: it learns from fixed pairs. The KL term keeps the policy near the reference, where the reward model was\ntrained and is trustworthy. Prompts are inputs, so their tokens are masked from the SFT loss. GRPO's point is removing\nthe critic. Bradley-Terry only identifies reward differences. Verifiers can be gamed too (format tricks, weak tests),\nthough far less than learned reward models."
+}

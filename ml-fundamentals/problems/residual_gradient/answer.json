@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "With `x_{l+1} = x_l + F(x_l)`, the gradient through `L` blocks is a product of `(I + ∂F/∂x)` terms, which always\ncontains the identity path, so it does not vanish exponentially. Skips add no parameters, do not normalize anything,\nand backpropagation still visits every layer. The plain network's problem is optimization, not capacity: its training\nerror is higher than a shallower network's, which a residual network removes."
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "24.5"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "`2 · (g − 1)/g · S = 2 · 7/8 · 14 = 24.5 GB`: a reduce-scatter (each GPU ends with a reduced shard) and an all-gather\n(everyone collects all shards), each moving `(g − 1)/g` of the buffer. On NVLink at about 450 GB/s per direction that\nis around 55 ms per step, hidden behind the backward pass if the gradients are bucketed. Across nodes at 50 GB/s it\nwould be half a second, which is why gradient compression, larger batches and hierarchical all-reduce exist."
+}

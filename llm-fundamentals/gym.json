@@ -2,7 +2,13 @@
   "schema": 1,
   "id": "llm-fundamentals",
   "title": "LLM and GenAI fundamentals",
-  "description": "Foundation models as breadth: transformer internals, attention variants, KV cache, MoE, tokenization, the training pipeline, post-training methods (SFT, DPO, GRPO, RLVR), PEFT, inference optimization, decoding, evaluation, and multimodal and diffusion models.",
+  "description": "Foundation models as breadth: transformer internals, attention variants, KV cache, MoE, tokenization, the training pipeline, post-training methods (SFT, DPO, GRPO, RLVR), PEFT, inference optimization, decoding, evaluation, and multimodal and diffusion models. Then deep dives with calculations and small Python exercises: the arithmetic of LLMs, distributed training, serving at scale, post-training and RL, RAG, agents and evaluation, and diffusion and multimodal models, ending with a capstone that plans, adapts and ships a model.",
+  "runtime": "gymkit",
+  "requires": {
+    "gpu": false
+  },
+  "order": 5,
+  "publish": "upload",
   "sources": [
     {
       "title": "Attention Is All You Need (Vaswani et al., 2017)",
@@ -43,15 +49,121 @@
       "title": "LoRA (Hu et al., 2021)",
       "url": "https://arxiv.org/abs/2106.09685",
       "note": "Parameter-efficient fine-tuning."
+    },
+    {
+      "title": "Scaling Laws for Neural Language Models (Kaplan et al.)",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "note": "Compute, data and parameters."
+    },
+    {
+      "title": "Training Compute-Optimal Large Language Models (Hoffmann et al.)",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "note": "Chinchilla."
+    },
+    {
+      "title": "PaLM (Chowdhery et al.)",
+      "url": "https://arxiv.org/abs/2204.02311",
+      "note": "Model FLOPs utilization."
+    },
+    {
+      "title": "ZeRO (Rajbhandari et al.)",
+      "url": "https://arxiv.org/abs/1910.02054",
+      "note": "Sharding optimizer state, gradients and weights."
+    },
+    {
+      "title": "Efficient Large-Scale Language Model Training on GPU Clusters (Narayanan et al.)",
+      "url": "https://arxiv.org/abs/2104.04473",
+      "note": "Tensor, pipeline and data parallelism together."
+    },
+    {
+      "title": "PyTorch FSDP (Zhao et al.)",
+      "url": "https://arxiv.org/abs/2304.11277",
+      "note": "Fully sharded data parallelism."
+    },
+    {
+      "title": "DistServe (Zhong et al.)",
+      "url": "https://arxiv.org/abs/2401.09670",
+      "note": "Disaggregated prefill and decode."
+    },
+    {
+      "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al.)",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "note": "Speculative decoding."
+    },
+    {
+      "title": "Proximal Policy Optimization Algorithms (Schulman et al.)",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "note": "The clipped objective."
+    },
+    {
+      "title": "DeepSeek-R1 (DeepSeek-AI)",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "note": "RL with verifiable rewards at scale."
+    },
+    {
+      "title": "DAPO (Yu et al.)",
+      "url": "https://arxiv.org/abs/2503.14476",
+      "note": "Practical GRPO fixes."
+    },
+    {
+      "title": "Retrieval-Augmented Generation (Lewis et al.)",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "note": "RAG."
+    },
+    {
+      "title": "Lost in the Middle (Liu et al.)",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "note": "Where long contexts fail."
+    },
+    {
+      "title": "ReAct (Yao et al.)",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "note": "Reasoning and acting agents."
+    },
+    {
+      "title": "Evaluating Large Language Models Trained on Code (Chen et al.)",
+      "url": "https://arxiv.org/abs/2107.03374",
+      "note": "The unbiased pass@k."
+    },
+    {
+      "title": "Judging LLM-as-a-Judge (Zheng et al.)",
+      "url": "https://arxiv.org/abs/2306.05685",
+      "note": "Judge biases and the arena."
+    },
+    {
+      "title": "Denoising Diffusion Probabilistic Models (Ho et al.)",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "note": "DDPM."
+    },
+    {
+      "title": "Denoising Diffusion Implicit Models (Song et al.)",
+      "url": "https://arxiv.org/abs/2010.02502",
+      "note": "DDIM."
+    },
+    {
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models (Rombach et al.)",
+      "url": "https://arxiv.org/abs/2112.10752",
+      "note": "Latent diffusion."
+    },
+    {
+      "title": "Flow Matching for Generative Modeling (Lipman et al.)",
+      "url": "https://arxiv.org/abs/2210.02747",
+      "note": "Flow matching."
+    },
+    {
+      "title": "Visual Instruction Tuning (Liu et al.)",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "note": "LLaVA-style vision-language models."
     }
   ],
-  "publish": "upload",
-  "runtime": "gymkit",
-  "requires": {
-    "gpu": false
-  },
-  "order": 5,
-  "langs": [],
+  "langs": [
+    {
+      "id": "python",
+      "label": "Python",
+      "editor": "python",
+      "file": "solution.py"
+    }
+  ],
   "tracks": [
     {
       "name": "The transformer block",
@@ -151,6 +263,106 @@
         "vlm_and_vla",
         "classifier_free_scale",
         "diffusion_vs_autoregressive"
+      ]
+    },
+    {
+      "name": "Deep dive: the arithmetic of LLMs",
+      "summary": "The back-of-the-envelope numbers that every LLM design discussion turns on: parameters from a config, training FLOPs and days, memory for training, model FLOPs utilization, and why decoding is limited by memory bandwidth.",
+      "exercises": [
+        "llm_arithmetic_lesson",
+        "param_count_config",
+        "training_days",
+        "training_memory",
+        "mfu_calc",
+        "decode_bandwidth_bound",
+        "decode_ridge_batch",
+        "decode_step_time"
+      ]
+    },
+    {
+      "name": "Deep dive: distributed training",
+      "summary": "How one model is trained on thousands of GPUs: data parallelism and ZeRO/FSDP sharding, tensor and pipeline parallelism, the collectives they rely on, and how to combine them for a given model and cluster.",
+      "exercises": [
+        "distributed_lesson",
+        "zero_memory",
+        "pipeline_bubble",
+        "allreduce_traffic",
+        "allreduce_time",
+        "parallelism_match",
+        "distributed_truths",
+        "plan_parallelism"
+      ]
+    },
+    {
+      "name": "Deep dive: serving LLMs at scale",
+      "summary": "The numbers and mechanisms behind a production LLM endpoint: latency metrics and their targets, how many sequences fit, prefill and decode costs, speculative decoding's real speedup, quantization formats, and splitting prefill from decode.",
+      "exercises": [
+        "serving_lesson",
+        "kv_capacity",
+        "serving_metrics",
+        "prefill_time",
+        "spec_expected_tokens",
+        "speculative_best_k",
+        "disaggregation_why",
+        "serving_truths"
+      ]
+    },
+    {
+      "name": "Deep dive: post-training and reinforcement learning",
+      "summary": "The mechanics behind SFT, reward models, PPO, DPO and GRPO, written as the losses you would implement: preference probabilities, clipped objectives, group advantages, the KL leash, reward hacking, and spending compute at test time.",
+      "exercises": [
+        "rl_lesson",
+        "bradley_terry_prob",
+        "ppo_clip_objective",
+        "dpo_loss_calc",
+        "grpo_advantages",
+        "best_of_n",
+        "reward_hacking_match",
+        "post_training_truths",
+        "rlvr_code_design"
+      ]
+    },
+    {
+      "name": "Deep dive: RAG, agents and evaluation",
+      "summary": "Building LLM systems that use knowledge and tools, and proving they work: chunking and context assembly, long context versus retrieval, the agent loop and its failure modes, pass@k, judges and their biases, arena ratings and contamination.",
+      "exercises": [
+        "systems_eval_lesson",
+        "pass_at_k",
+        "chunk_windows",
+        "lost_in_middle",
+        "judge_biases",
+        "elo_update",
+        "rag_failure_match",
+        "agents_eval_truths",
+        "evaluate_agent"
+      ]
+    },
+    {
+      "name": "Deep dive: diffusion and multimodal models",
+      "summary": "How images are generated and understood: closed-form noising, what the network predicts, DDPM and DDIM sampling, guidance, latent diffusion, flow matching, and image tokens for a language model.",
+      "exercises": [
+        "diffusion_lesson",
+        "ddpm_noising",
+        "ddim_step",
+        "snr_calc",
+        "cfg_formula",
+        "latent_compression",
+        "vit_tokens",
+        "prediction_targets",
+        "diffusion_truths"
+      ]
+    },
+    {
+      "name": "Capstone: plan, adapt and ship a model",
+      "summary": "The whole lifecycle as one design: a training budget and a serving fleet sized from first principles, a written design for a domain assistant, and three projects that pretrain, post-train and evaluate real models.",
+      "exercises": [
+        "llm_design_lesson",
+        "training_budget",
+        "serving_fleet",
+        "domain_assistant_design",
+        "project_pretrain_small",
+        "project_lora_dpo",
+        "project_rag_agent"
       ]
     }
   ]

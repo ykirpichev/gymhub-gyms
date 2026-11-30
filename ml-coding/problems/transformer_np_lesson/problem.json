@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: a decoder block, shape by shape",
+  "difficulty": "easy",
+  "summary": "A lesson: the shapes through a Llama-style block, how heads are split and grouped, rotary positions, RMSNorm and SwiGLU, and the loss with its shift.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "transformer",
+    "multi-head attention",
+    "GQA",
+    "RoPE",
+    "RMSNorm",
+    "SwiGLU",
+    "next-token loss"
+  ]
+}

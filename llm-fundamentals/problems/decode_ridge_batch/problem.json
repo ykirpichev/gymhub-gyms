@@ -1,0 +1,13 @@
+{
+  "title": "Where decode becomes compute-bound",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "roofline",
+    "batching",
+    "arithmetic intensity"
+  ],
+  "placeholder": "sequences, e.g. 100"
+}

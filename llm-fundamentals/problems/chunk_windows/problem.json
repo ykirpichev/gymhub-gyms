@@ -1,0 +1,11 @@
+{
+  "title": "Chunk with overlap",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "code",
+  "minutes": 10,
+  "concepts": [
+    "chunking",
+    "RAG"
+  ]
+}

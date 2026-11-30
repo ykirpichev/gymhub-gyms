@@ -1,0 +1,13 @@
+{
+  "title": "How many users for the A/B test?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 6,
+  "concepts": [
+    "A/B testing",
+    "power",
+    "sample size"
+  ],
+  "placeholder": "users per arm, e.g. 20000"
+}

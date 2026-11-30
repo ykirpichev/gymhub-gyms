@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "`s = 8 / 7 ≈ 1.143`, so `0.1 / s ≈ 0.09`, `−0.2 / s ≈ −0.18` and `0.05 / s ≈ 0.04` all round to 0, and only the\noutlier survives (as 7). With groups of two, `[0.1, −0.2]` gets `s = 0.2 / 7` and quantizes to `[4, −7]` (3.5 rounds\nto the even 4). This is why int4 weights are quantized in groups of 32 to 128, and why methods such as AWQ scale the\nfew salient channels before quantizing."
+}

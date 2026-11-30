@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "2.4"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "The cluster delivers `1024 · 989e12 · 0.4 ≈ 4.05e17` useful FLOP/s, and `8.4e22 / 4.05e17 ≈ 207,000` seconds, about 2.4\ndays. Real schedules add restarts after hardware failures, evaluation and data-pipeline stalls, often 10 to 30% more.\nThe same arithmetic run backwards (a budget in GPU-hours to a model size and token count) is the first slide of every\npretraining proposal."
+}

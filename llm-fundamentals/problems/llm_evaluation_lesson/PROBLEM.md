@@ -4,7 +4,7 @@
 
 - **Recall@k**: the fraction of all relevant documents that appear in the top $k$. In RAG it matters most: if the answer isn't retrieved, the model can't use it.
 - **Precision@k**: the fraction of the top $k$ that is relevant.
-- **MRR** (mean reciprocal rank): $1 / \text{rank}$ of the *first* relevant result, averaged. Good when one right answer is enough.
+- **MRR** (mean reciprocal rank): ${1 / \text{rank}}$ of the *first* relevant result, averaged. Good when one right answer is enough.
 - **nDCG@k**: graded relevance with a log discount by position, $\text{DCG} = \sum_{i=1}^{k} \frac{rel_i}{\log_2(i + 1)}$, divided by the DCG of the ideal order so it lies in $[0, 1]$.
 
 **The RAG triad** evaluates a retrieval-augmented answer in three parts, so you know which component failed:

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3.5"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "The standard error is `√(0.85 · 0.15 / 400) = 0.01785`, and the 95% half-width is `1.96 · 0.01785 ≈ 0.035`, so\n85% ± 3.5 points. A competitor at 86.5% on the same data is not shown to be better by this interval; a paired test on\nthe same examples has more power, because it cancels the variance that the examples' difficulty adds to both models."
+}

@@ -2,7 +2,13 @@
   "schema": 1,
   "id": "ml-coding",
   "title": "ML coding",
-  "description": "ML coding interview practice in Python and NumPy, no GPU needed: classic models, data preparation and metrics, language-model mechanics, GenAI building blocks and the control loop around agents. The LLM gym has batched GPU versions of several of them, with a benchmark.",
+  "description": "ML coding interview practice in Python and NumPy, no GPU needed: classic models, data preparation and metrics, language-model mechanics, GenAI building blocks and the control loop around agents, then deep dives that build autograd and optimizers, a transformer, an inference engine and a search engine from scratch, and capstones: a full GPT forward pass, a training loop and three take-home projects. The LLM gym has batched GPU versions of several of them, with a benchmark.",
+  "runtime": "gymkit",
+  "requires": {
+    "gpu": false
+  },
+  "order": 3,
+  "publish": "upload",
   "sources": [
     {
       "title": "AIMLInterviews (Alireza Dirafzoon, MIT)",
@@ -13,14 +19,88 @@
       "title": "AIMLInterviews: ML coding catalog",
       "url": "https://github.com/alirezadir/AIMLInterviews/blob/main/src/MLC/ml-coding.md",
       "note": "The topic list. Statements, tests and solutions here were written for this gym."
+    },
+    {
+      "title": "micrograd (Andrej Karpathy)",
+      "url": "https://github.com/karpathy/micrograd",
+      "note": "A scalar autograd engine; the idea behind the autograd deep dive."
+    },
+    {
+      "title": "Automatic Differentiation in Machine Learning: a Survey (Baydin et al.)",
+      "url": "https://arxiv.org/abs/1502.05767",
+      "note": "Reverse mode and vector-Jacobian products."
+    },
+    {
+      "title": "Adam (Kingma and Ba, 2014)",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "note": "The optimizer and its bias correction."
+    },
+    {
+      "title": "Decoupled Weight Decay Regularization (Loshchilov and Hutter)",
+      "url": "https://arxiv.org/abs/1711.05101",
+      "note": "AdamW."
+    },
+    {
+      "title": "RoFormer (Su et al.)",
+      "url": "https://arxiv.org/abs/2104.09864",
+      "note": "Rotary position embeddings."
+    },
+    {
+      "title": "GQA (Ainslie et al.)",
+      "url": "https://arxiv.org/abs/2305.13245",
+      "note": "Grouped-query attention."
+    },
+    {
+      "title": "GLU Variants Improve Transformer (Shazeer)",
+      "url": "https://arxiv.org/abs/2002.05202",
+      "note": "SwiGLU."
+    },
+    {
+      "title": "nanoGPT (Andrej Karpathy)",
+      "url": "https://github.com/karpathy/nanoGPT",
+      "note": "A reference GPT for the capstone forward pass and project."
+    },
+    {
+      "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al.)",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "note": "The acceptance rule."
+    },
+    {
+      "title": "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al.)",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "note": "Paged KV cache and block tables."
+    },
+    {
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (Yu et al.)",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "note": "Iteration-level (continuous) batching."
+    },
+    {
+      "title": "The Probabilistic Relevance Framework: BM25 and Beyond (Robertson and Zaragoza)",
+      "url": "https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf",
+      "note": "BM25."
+    },
+    {
+      "title": "Reciprocal Rank Fusion (Cormack et al.)",
+      "url": "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf",
+      "note": "Fusing ranked lists."
+    },
+    {
+      "title": "Product Quantization for Nearest Neighbor Search (Jégou et al.)",
+      "url": "https://ieeexplore.ieee.org/document/5432202",
+      "note": "PQ and asymmetric distances."
+    },
+    {
+      "title": "FAISS wiki",
+      "url": "https://github.com/facebookresearch/faiss/wiki",
+      "note": "IVF and PQ indexes in practice."
+    },
+    {
+      "title": "Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations (Yi et al.)",
+      "url": "https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/",
+      "note": "In-batch negatives and the logQ correction."
     }
   ],
-  "publish": "upload",
-  "runtime": "gymkit",
-  "requires": {
-    "gpu": false
-  },
-  "order": 3,
   "langs": [
     {
       "id": "python",
@@ -104,6 +184,81 @@
         "retry_with_idempotency",
         "sliding_window_memory",
         "bounded_agent_loop"
+      ]
+    },
+    {
+      "name": "Deep dive: autograd and optimizers",
+      "summary": "How a framework turns a forward pass into gradients, and what an optimizer does with them: the tape, vector-Jacobian products, broadcasting, normalization backward passes, Adam and AdamW, schedules and clipping.",
+      "exercises": [
+        "autograd_lesson",
+        "backward_order",
+        "unbroadcast_grad",
+        "scalar_autograd",
+        "adam_first_step",
+        "adamw_steps",
+        "optimizer_truths",
+        "warmup_cosine",
+        "clip_global_norm",
+        "layernorm_backward",
+        "gradcheck_read"
+      ]
+    },
+    {
+      "name": "Deep dive: a transformer from scratch in NumPy",
+      "summary": "Every piece of a modern decoder block written from its definition: multi-head and grouped-query attention, rotary positions, RMSNorm, SwiGLU, the pre-norm block and the shifted next-token loss.",
+      "exercises": [
+        "transformer_np_lesson",
+        "mha_shapes",
+        "rope_apply",
+        "rope_property",
+        "gqa_attention",
+        "block_param_count",
+        "decoder_block_np",
+        "causal_lm_loss",
+        "attention_bugs"
+      ]
+    },
+    {
+      "name": "Deep dive: efficient inference in code",
+      "summary": "The code behind a fast LLM server, written small enough to test: beam search, weight quantization, speculative decoding, a paged KV-cache allocator, prefix caching and continuous batching.",
+      "exercises": [
+        "inference_code_lesson",
+        "beam_search",
+        "int8_per_channel",
+        "outlier_int4",
+        "speculative_accept",
+        "paged_kv_allocator",
+        "prefix_cache",
+        "continuous_batching",
+        "batching_latency",
+        "inference_truths"
+      ]
+    },
+    {
+      "name": "Deep dive: retrieval, ranking and recommendation",
+      "summary": "Search and recommendation from the scoring function up: BM25, approximate nearest neighbours with IVF and product quantization, fusing and diversifying result lists, and training a two-tower model with in-batch negatives.",
+      "exercises": [
+        "retrieval_lesson",
+        "bm25_scores",
+        "rank_fusion",
+        "mmr_select",
+        "ivf_search",
+        "pq_distances",
+        "in_batch_softmax",
+        "ann_knobs",
+        "ann_recall"
+      ]
+    },
+    {
+      "name": "Capstone projects: a GPT, a training loop, a search engine",
+      "summary": "Bigger pieces assembled from the deep dives: a complete GPT forward pass from a weight dictionary, a training loop whose every loss you can predict, and three take-home projects with checklists.",
+      "exercises": [
+        "ml_capstone_lesson",
+        "gpt_forward",
+        "mlp_training_loop",
+        "project_numpy_gpt",
+        "project_hybrid_search",
+        "project_mini_server"
       ]
     }
   ]

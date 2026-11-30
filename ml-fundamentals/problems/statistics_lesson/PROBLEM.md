@@ -8,7 +8,7 @@ $$P(\text{class} \mid x) = \frac{P(x \mid \text{class}) \, P(\text{class})}{P(x)
 
 **MLE and MAP.** Maximum likelihood picks parameters that make the data most probable, $\arg\max_\theta P(\text{data} \mid \theta)$. MAP adds a prior, $\arg\max_\theta P(\text{data} \mid \theta) P(\theta)$. A Gaussian prior on weights gives L2 regularization; a Laplace prior gives L1. With lots of data, MAP and MLE agree.
 
-**R²** for regression is $1 - SS_\text{res} / SS_\text{tot}$: the fraction of the target's variance the model explains. It is 0 for predicting the mean and can be negative on held-out data for a model worse than the mean.
+**R²** for regression is ${1 - SS_\text{res} / SS_\text{tot}}$: the fraction of the target's variance the model explains. It is 0 for predicting the mean and can be negative on held-out data for a model worse than the mean.
 
 **p-values.** A p-value is the probability, *assuming the null hypothesis is true*, of seeing a result at least as extreme as the one observed. It is not the probability that the null is true, and a small p-value says nothing about how large or important the effect is. Running many tests inflates false positives; correct for it (Bonferroni, or control the false discovery rate).
 

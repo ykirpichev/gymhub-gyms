@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "f",
+    "p2": "b",
+    "p3": "e",
+    "p4": "c",
+    "p5": "d"
+  },
+  "explanation": "Exact identifiers are a sparse-retrieval strength. A relevant passage at rank 30 is a ranking problem. Context-free\nchunks lose meaning. Unsupported claims are a generation problem, addressed by grounding and checking. Stale answers\nmean a stale index. Raising the temperature makes generation less faithful, not more."
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.8"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "The batch is 8 times larger, so the gradient noise is 8 times smaller and you can take 8 times larger steps: `0.8`.\nThe rule holds up to the critical batch size and needs a warmup (Goyal et al. used five epochs) because early\ncurvature is high. For Adam a square-root rule is often closer, and above the critical batch size no learning rate\nrecovers the lost steps."
+}

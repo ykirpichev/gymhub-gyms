@@ -1,0 +1,12 @@
+{
+  "title": "Memory per GPU under ZeRO",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "ZeRO",
+    "FSDP",
+    "training memory"
+  ]
+}

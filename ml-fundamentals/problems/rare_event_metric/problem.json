@@ -1,0 +1,31 @@
+{
+  "title": "A rare-event metric",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "imbalanced data",
+    "PR-AUC",
+    "metrics"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Accuracy at threshold 0.5"
+    },
+    {
+      "id": "b",
+      "text": "ROC-AUC, since it is already high for both"
+    },
+    {
+      "id": "c",
+      "text": "Log loss on a resample of the test set balanced to equal numbers of fraud and non-fraud cases"
+    },
+    {
+      "id": "d",
+      "text": "Precision at the recall you need, or the area under the precision-recall curve"
+    }
+  ],
+  "multiple": false
+}

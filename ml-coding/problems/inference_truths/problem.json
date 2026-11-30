@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about inference are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "quantization",
+    "speculative decoding",
+    "KV cache",
+    "batching"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Speculative decoding changes the output distribution slightly, which is the price of its speedup."
+    },
+    {
+      "id": "b",
+      "text": "Per-group int4 scales add storage, but reduce rounding error compared with per-channel scales."
+    },
+    {
+      "id": "c",
+      "text": "A paged KV cache saves memory by compressing keys and values."
+    },
+    {
+      "id": "d",
+      "text": "Two requests can share KV blocks only for full blocks of an identical prefix."
+    },
+    {
+      "id": "e",
+      "text": "The target model checks all of the draft's tokens in a single forward pass."
+    },
+    {
+      "id": "f",
+      "text": "Beam search is the default decoding method for chat models because it maximizes likelihood."
+    }
+  ],
+  "multiple": true
+}

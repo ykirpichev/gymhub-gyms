@@ -1,0 +1,59 @@
+{
+  "title": "Self-supervised objectives",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "self-supervised learning",
+    "pretraining"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "GPT"
+    },
+    {
+      "id": "p2",
+      "text": "BERT"
+    },
+    {
+      "id": "p3",
+      "text": "MAE (masked autoencoder)"
+    },
+    {
+      "id": "p4",
+      "text": "CLIP"
+    },
+    {
+      "id": "p5",
+      "text": "DINO"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Reconstruct masked image patches from the visible ones"
+    },
+    {
+      "id": "b",
+      "text": "Match images with their captions against the other pairs in the batch"
+    },
+    {
+      "id": "c",
+      "text": "Match the output of a moving-average teacher on another view, with no negatives"
+    },
+    {
+      "id": "d",
+      "text": "Predict the next token from the previous ones"
+    },
+    {
+      "id": "e",
+      "text": "Reconstruct masked tokens from both sides"
+    },
+    {
+      "id": "f",
+      "text": "Minimize the error on human-labelled ImageNet classes"
+    }
+  ]
+}

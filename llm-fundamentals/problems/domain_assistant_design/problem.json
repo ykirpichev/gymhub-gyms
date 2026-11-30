@@ -1,0 +1,15 @@
+{
+  "title": "Design a domain assistant",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "essay",
+  "minutes": 20,
+  "concepts": [
+    "design review",
+    "adaptation strategy",
+    "evaluation",
+    "serving"
+  ],
+  "min_words": 150,
+  "max_words": 450
+}

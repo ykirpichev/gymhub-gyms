@@ -1,0 +1,12 @@
+{
+  "title": "A DPO loss by hand",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "DPO",
+    "implicit reward"
+  ],
+  "placeholder": "e.g. 0.6"
+}

@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "b",
+    "p2": "d",
+    "p3": "f",
+    "p4": "c",
+    "p5": "a"
+  },
+  "explanation": "NaN early means a step too large for the initial curvature (or a numerical bug such as `log(0)`). A widening gap\nbetween training and validation is overfitting. A perfectly flat loss means no gradient reaches the parameters. A hard\ntask solved too fast means the answer is in the inputs. Both losses high means the model cannot fit even the training\ndata."
+}

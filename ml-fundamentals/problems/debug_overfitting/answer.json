@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Diagnoses overfitting: the gap and the rising validation loss after an early peak.\n2. Checks the data and the split first: leakage, duplicates, label noise, or a distribution difference between train and validation.\n3. Proposes early stopping or checkpoint selection at the validation peak.\n4. Proposes more data or data augmentation.\n5. Proposes regularization or capacity changes: weight decay, dropout, a smaller or pretrained model with fine-tuning.",
+  "pass_score": 0.7
+}

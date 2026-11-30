@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "At the interpolation threshold there is about one way to fit every noisy label, and it is a wild one. Beyond it, there\nare many interpolating solutions and gradient descent picks smooth, low-norm ones, so test error falls again. The peak\ngrows with label noise and shrinks with regularization or more data. The classical U-shape is the left half of the\npicture."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Decode speed at batch size one",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "decode",
+    "memory bandwidth",
+    "roofline"
+  ],
+  "placeholder": "tokens per second, e.g. 50"
+}

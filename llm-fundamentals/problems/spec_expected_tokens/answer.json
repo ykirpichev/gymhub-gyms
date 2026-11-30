@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3.36"
+  ],
+  "match": "number",
+  "tolerance": 0.01,
+  "explanation": "`E = (1 − α^{k+1}) / (1 − α) = (1 − 0.8⁵) / 0.2 = 3.36`. The sum counts the token produced at the first rejection (or\nthe bonus token if all are accepted): `1 + α + α² + α³ + α⁴`. Even a perfect draft caps the gain at `k + 1 = 5`, and the\ndraft's own passes must be paid for, which the next exercise accounts for."
+}

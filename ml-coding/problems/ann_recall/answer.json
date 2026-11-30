@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.8"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "Recall@10 per query is the overlap divided by 10: 1.0, 0.9, 0.7 and 0.6, mean 0.8. Report it together with the\nlatency (or queries per second) at which it was measured: recall alone can always be raised by searching more. In RAG,\nalso measure the end task, since a missed neighbour that the reranker would have dropped costs nothing."
+}

@@ -1,0 +1,11 @@
+{
+  "title": "The best speculation length",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "speculative decoding",
+    "speedup"
+  ]
+}

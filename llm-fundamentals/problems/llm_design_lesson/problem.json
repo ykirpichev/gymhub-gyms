@@ -1,0 +1,13 @@
+{
+  "title": "Lesson: an LLM design review",
+  "difficulty": "easy",
+  "summary": "A lesson: the questions a design review asks, in order, from requirements to adaptation strategy, budgets, evaluation and serving, with the estimates from this course at each step.",
+  "kind": "lesson",
+  "minutes": 15,
+  "concepts": [
+    "design review",
+    "adaptation strategy",
+    "capacity planning",
+    "evaluation plan"
+  ]
+}

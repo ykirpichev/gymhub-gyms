@@ -1,0 +1,41 @@
+{
+  "title": "Which statements about post-training are true?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "DPO",
+    "PPO",
+    "GRPO",
+    "KL penalty",
+    "SFT"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "DPO samples new responses from the policy during training."
+    },
+    {
+      "id": "b",
+      "text": "Removing the KL penalty makes it easier for the policy to exploit the reward model."
+    },
+    {
+      "id": "c",
+      "text": "SFT on chat data usually excludes the prompt tokens from the loss."
+    },
+    {
+      "id": "d",
+      "text": "GRPO needs a value model the same size as the policy."
+    },
+    {
+      "id": "e",
+      "text": "The reward model's absolute values are arbitrary; only differences between responses are learned."
+    },
+    {
+      "id": "f",
+      "text": "RL with verifiable rewards cannot suffer from reward hacking."
+    }
+  ],
+  "multiple": true
+}

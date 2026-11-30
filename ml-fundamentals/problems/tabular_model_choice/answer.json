@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Chooses gradient-boosted trees (XGBoost, LightGBM or CatBoost) as the baseline and justifies it for tabular, mixed-type data with missing values.\n2. Mentions handling high-cardinality categoricals without leakage (native categorical support or ordered target encoding).\n3. Mentions tuning with a held-out or time-based validation split: learning rate and number of rounds with early stopping, depth or leaves, regularization.\n4. Mentions explanations: SHAP values per decision and global importance, with the caveat that they are not causal; or monotonic constraints for auditability.",
+  "pass_score": 0.7
+}

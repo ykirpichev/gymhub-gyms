@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "`R(mθ)q · R(nθ)k = q · R((n − m)θ)k`: only the offset matters, so shifting both positions changes nothing. Lengths are\npreserved, but angles between `q` and `k` change with the offset, so the score does depend on position. Nothing forces a\ndecay to zero; RoPE has a soft long-range decay of its upper bound, and models fail beyond the trained length because\nthe slow pairs meet angles they have never seen, which is what context-extension methods fix."
+}

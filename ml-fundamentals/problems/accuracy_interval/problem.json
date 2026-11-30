@@ -1,0 +1,12 @@
+{
+  "title": "The interval around an accuracy",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "confidence interval",
+    "standard error"
+  ],
+  "placeholder": "points, e.g. 2.5"
+}

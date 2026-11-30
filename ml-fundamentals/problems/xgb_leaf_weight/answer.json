@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.5"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "`w* = −G / (H + λ) = 6 / 4 = 1.5`. The negative gradient points up, so the leaf raises the prediction. Without `λ` the\nweight would be 2: the regularizer shrinks leaves with little hessian mass (few or confident examples) the most, which\nis how XGBoost keeps tiny leaves from making large jumps. The learning rate then multiplies this weight once more."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "One DDIM step",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "DDIM",
+    "sampling",
+    "diffusion"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "e",
+    "p3": "d",
+    "p4": "c"
+  },
+  "explanation": "Each behaviour maximizes the measured reward without improving the intended one: verbosity, overfitting to tests,\nsycophancy and format gaming. The fixes target the measurement (length-controlled rewards, hidden tests, rater\nguidelines and adversarial data, strict answer parsing), together with the KL penalty that limits how far the policy\ncan drift to find such flaws. A high learning rate causes instability, not a specific exploit."
+}

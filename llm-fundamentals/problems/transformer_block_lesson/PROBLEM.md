@@ -33,8 +33,8 @@ $$Q = XW_Q,\; K = XW_K,\; V = XW_V, \qquad \text{Attention}(Q, K, V) = \operator
 - The mask $M$ puts $-\infty$ above the diagonal in a decoder, so a token can't see the future.
 - **Multi-head** attention runs $h$ heads of width $d / h$ in parallel and concatenates them before an output projection $W_O$.
 
-**The MLP** expands each position to about $4d$ (or $\tfrac{8}{3}d$ with a gated unit), applies a nonlinearity and projects back. Current models use **SwiGLU**: $\text{MLP}(x) = W_2\big(\operatorname{SiLU}(W_1 x) \odot W_3 x\big)$. Attention mixes information *between* positions; the MLP transforms each position *on its own* and holds most of the parameters.
+**The MLP** expands each position to about ${4d}$ (or $\tfrac{8}{3}d$ with a gated unit), applies a nonlinearity and projects back. Current models use **SwiGLU**: $\text{MLP}(x) = W_2\big(\operatorname{SiLU}(W_1 x) \odot W_3 x\big)$. Attention mixes information *between* positions; the MLP transforms each position *on its own* and holds most of the parameters.
 
 **Normalization.** **RMSNorm** rescales each vector by its root mean square, with a learned gain: $x / \sqrt{\text{mean}(x^2) + \epsilon} \cdot g$. It drops LayerNorm's mean subtraction and bias, is cheaper, and works as well.
 
-**Costs.** A block has about $12d^2$ parameters ($4d^2$ in attention, $8d^2$ in a $4d$ MLP). Attention's score matrix costs $O(T^2 d)$ FLOPs and, if materialized, $O(T^2)$ memory per head, which is the problem **FlashAttention** solves by computing it in tiles that never leave on-chip memory.
+**Costs.** A block has about ${12d^2}$ parameters (${4d^2}$ in attention, ${8d^2}$ in a ${4d}$ MLP). Attention's score matrix costs $O(T^2 d)$ FLOPs and, if materialized, $O(T^2)$ memory per head, which is the problem **FlashAttention** solves by computing it in tiles that never leave on-chip memory.

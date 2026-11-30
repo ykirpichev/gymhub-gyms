@@ -1,0 +1,12 @@
+{
+  "title": "LayerNorm backward",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "LayerNorm",
+    "backward pass",
+    "autograd"
+  ]
+}

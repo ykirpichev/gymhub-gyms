@@ -1,0 +1,14 @@
+{
+  "title": "A pre-norm decoder block",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "transformer",
+    "RMSNorm",
+    "SwiGLU",
+    "multi-head attention",
+    "residual stream"
+  ]
+}

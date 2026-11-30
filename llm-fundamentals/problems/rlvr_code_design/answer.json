@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Data: problems with hidden unit tests, filtered to a useful difficulty (the model sometimes but not always solves them).\n2. Reward: run the tests in a sandbox; pass/fail or the share of tests passed; with timeouts and guards against special-casing tests.\n3. Algorithm: GRPO or PPO with several samples per prompt, group-normalized advantages, clipping and a KL term to the SFT model.\n4. Safeguards: watch for reward hacking (test-specific code, output tricks), response length growth, and entropy collapse.\n5. Evaluation: held-out benchmark (pass@1 and pass@k) not used in training, decontaminated, plus checks that general abilities did not regress.",
+  "pass_score": 0.7
+}

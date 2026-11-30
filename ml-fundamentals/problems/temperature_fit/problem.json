@@ -1,0 +1,12 @@
+{
+  "title": "Fit a temperature",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "temperature scaling",
+    "calibration",
+    "log loss"
+  ]
+}

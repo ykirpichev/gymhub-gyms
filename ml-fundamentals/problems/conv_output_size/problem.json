@@ -1,0 +1,13 @@
+{
+  "title": "Output size of a convolution",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "convolution",
+    "padding",
+    "stride"
+  ],
+  "placeholder": "pixels, e.g. 56"
+}

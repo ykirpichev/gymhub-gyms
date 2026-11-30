@@ -1,0 +1,40 @@
+{
+  "title": "Which statements about training dynamics are true?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "curvature",
+    "momentum",
+    "batch size",
+    "initialization"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The smallest eigenvalue of the Hessian limits the largest stable learning rate."
+    },
+    {
+      "id": "b",
+      "text": "With momentum 0.9, a steady gradient produces steps about ten times larger than without momentum."
+    },
+    {
+      "id": "c",
+      "text": "Doubling the batch size always allows doubling the learning rate."
+    },
+    {
+      "id": "d",
+      "text": "Without a good initialization, activation variance changes exponentially with depth."
+    },
+    {
+      "id": "e",
+      "text": "Mini-batch noise can help a model avoid sharp minima."
+    },
+    {
+      "id": "f",
+      "text": "Adam makes learning-rate warmup unnecessary."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,12 @@
+{
+  "title": "An XGBoost leaf weight",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "XGBoost",
+    "leaf weight"
+  ],
+  "placeholder": "e.g. -0.5"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Recall of an approximate index",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "recall@k",
+    "evaluation"
+  ],
+  "placeholder": "e.g. 0.75"
+}

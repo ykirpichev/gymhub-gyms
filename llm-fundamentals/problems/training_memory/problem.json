@@ -1,0 +1,13 @@
+{
+  "title": "Training state for a 7B model",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "training memory",
+    "mixed precision",
+    "Adam"
+  ],
+  "placeholder": "GB, e.g. 56"
+}

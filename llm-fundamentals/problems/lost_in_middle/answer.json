@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "Accuracy across many models follows a U-shape: highest when the relevant passage is first or last, lowest in the\nmiddle. Newer long-context models flatten the curve but rarely remove it. The practical rules: rerank so the best\nevidence comes first, keep the context short, and put the question after the documents (or repeat it)."
+}

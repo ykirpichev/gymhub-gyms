@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "a",
+    "d",
+    "e"
+  ],
+  "explanation": "TP splits every matrix, so each GPU's share of the per-step read shrinks. PP adds stages in sequence: throughput, not\nlatency. Weight-only INT4 cuts bytes, which helps memory-bound (small-batch) decode; at large batch the dequantization\nand FLOPs dominate. An FP8 cache halves bytes per token. Batching amortizes the weight read, until the step becomes\ncompute-bound and slows. Prefix caching skips recomputing the shared part of the prompt, which is prefill work."
+}

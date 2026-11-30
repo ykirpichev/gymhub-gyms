@@ -1,0 +1,30 @@
+{
+  "title": "What RoPE preserves",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "RoPE",
+    "relative position"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "It depends on `m + n`, so the model learns absolute positions."
+    },
+    {
+      "id": "b",
+      "text": "For fixed content, it is unchanged when both positions shift by the same amount."
+    },
+    {
+      "id": "c",
+      "text": "It is unaffected by position, because rotations preserve the length of both vectors."
+    },
+    {
+      "id": "d",
+      "text": "It decays to zero beyond the training length by construction."
+    }
+  ],
+  "multiple": false
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Tokens per target pass",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "speculative decoding",
+    "acceptance rate"
+  ],
+  "placeholder": "tokens, e.g. 2.5"
+}

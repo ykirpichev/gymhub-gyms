@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Mentions that the offline metric may not match the online objective (nDCG on clicks versus engagement or retention).\n2. Mentions selection or position bias in logged data: the logs only contain items the old model showed.\n3. Mentions distribution shift or leakage between the offline data and live traffic (time, features available at serving time).\n4. Mentions the A/B test itself: statistical power, novelty effects, or a bug in the serving path (training-serving skew).\n5. Proposes concrete checks: segment the results, verify features online against offline, run counterfactual or interleaving evaluation.",
+  "pass_score": 0.7
+}

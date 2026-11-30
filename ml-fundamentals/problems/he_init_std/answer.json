@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.0625"
+  ],
+  "match": "number",
+  "tolerance": 0.0005,
+  "explanation": "He initialization uses variance `2 / fan_in = 2 / 512`, so the standard deviation is `√(1/256) = 1/16 = 0.0625`. The\nfactor 2 compensates for ReLU zeroing half of its inputs, so that the second moment of the activations stays constant\nfrom layer to layer. Xavier would give `√(2 / 768) ≈ 0.051`, which slowly shrinks the signal in a deep ReLU network."
+}

@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "b",
+    "p2": "a",
+    "p3": "d",
+    "p4": "e"
+  },
+  "explanation": "Given `x_t`, the first three are linear transforms of each other, but they weight the loss differently across noise\nlevels, which changes training stability and sample quality. Flow matching defines a different (straight-line) path and\nregresses its constant velocity `ε − x₀`. Next-token prediction is the autoregressive objective, not a diffusion\ntarget."
+}

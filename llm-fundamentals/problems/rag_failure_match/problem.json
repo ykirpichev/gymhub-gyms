@@ -1,0 +1,60 @@
+{
+  "title": "Diagnose the RAG system",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "match",
+  "minutes": 5,
+  "concepts": [
+    "RAG",
+    "debugging",
+    "retrieval"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "The right passage is never in the top 50 for questions using product codes"
+    },
+    {
+      "id": "p2",
+      "text": "The right passage is retrieved at rank 30 but rarely reaches the prompt"
+    },
+    {
+      "id": "p3",
+      "text": "Chunks like \"it rose 4% this quarter\" are retrieved without saying what rose"
+    },
+    {
+      "id": "p4",
+      "text": "Answers include claims that appear in none of the passages"
+    },
+    {
+      "id": "p5",
+      "text": "Questions about last week's policy change get old answers"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Increase the temperature of generation"
+    },
+    {
+      "id": "b",
+      "text": "Rerank the top 50 with a cross-encoder"
+    },
+    {
+      "id": "c",
+      "text": "Require citations and check faithfulness of each claim"
+    },
+    {
+      "id": "d",
+      "text": "Re-index incrementally and filter or boost by date"
+    },
+    {
+      "id": "e",
+      "text": "Prepend the document title or section context to each chunk"
+    },
+    {
+      "id": "f",
+      "text": "Add BM25 to the retrieval and fuse the lists"
+    }
+  ]
+}

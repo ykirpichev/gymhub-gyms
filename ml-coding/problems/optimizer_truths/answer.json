@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "f"
+  ],
+  "explanation": "L2 in the gradient is rescaled by `1/√v`; AdamW's decay is not. `m` starts at zero, so `1 − b1^t` corrects it.\nMomentum needs one buffer (`v`), Adam two (`m`, `v`): that is the \"2 × weights\" of optimizer state in a training\nmemory budget. Scaling the loss scales `m` and `√v` alike, so the ratio is unchanged (up to `eps`). Clipping each\ntensor separately shortens some tensors more than others and so changes the direction; global-norm clipping does not."
+}

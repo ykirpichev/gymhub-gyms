@@ -1,0 +1,12 @@
+{
+  "title": "Product quantization distances",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "product quantization",
+    "ADC",
+    "compression"
+  ]
+}

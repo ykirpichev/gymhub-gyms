@@ -1,0 +1,30 @@
+{
+  "title": "Reading a gradient check",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "gradient check",
+    "numerical precision"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The backward pass is wrong: in float64, any relative error above `1e-4` on any coordinate means a bug."
+    },
+    {
+      "id": "b",
+      "text": "The check is useless in float64; repeat it in float32 with a larger `h`."
+    },
+    {
+      "id": "c",
+      "text": "The two small errors look correct; the large one comes from the kink at 0, so check a coordinate away from it."
+    },
+    {
+      "id": "d",
+      "text": "Use a much smaller step such as `h = 1e-12`, so that the third error drops to the level of the other two."
+    }
+  ],
+  "multiple": false
+}

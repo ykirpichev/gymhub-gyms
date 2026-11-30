@@ -45,18 +45,18 @@ flowchart LR
 <rect x="20" y="110" width="180" height="80" class="d-a"/>
 <rect x="210" y="110" width="180" height="80" class="d-box"/>
 <rect x="400" y="110" width="180" height="80" class="d-box"/>
-<circle cx="200" cy="100" r="7" class="d-c"/>
+<circle cx="225" cy="88" r="7" class="d-c"/>
 <text x="110" y="64" class="d-text" text-anchor="middle">cell 0</text>
 <text x="300" y="64" class="d-text" text-anchor="middle">cell 1: probed</text>
 <text x="490" y="64" class="d-text" text-anchor="middle">cell 2</text>
 <text x="110" y="154" class="d-text" text-anchor="middle">cell 3: probed</text>
 <text x="300" y="154" class="d-text" text-anchor="middle">cell 4</text>
 <text x="490" y="154" class="d-text" text-anchor="middle">cell 5</text>
-<text x="212" y="96" class="d-muted">query</text>
+<text x="237" y="92" class="d-muted">query</text>
 </svg>
 <figcaption>With nprobe = 2 the search scores only the vectors in the two cells whose centroids are nearest the query. A true neighbour sitting just across a border, in cell 0 or 4, is missed: that is IVF's recall loss, and raising nprobe buys it back.</figcaption></figure>
 
-Rules of thumb: `nlist` near $\sqrt{N}$ to $4\sqrt{N}$, `nprobe` a few percent of `nlist`; PQ with `m = d/4` sub-vectors
+Rules of thumb: `nlist` near $\sqrt{N}$ to ${4\sqrt{N}}$, `nprobe` a few percent of `nlist`; PQ with `m = d/4` sub-vectors
 keeps recall reasonable; HNSW gives the best recall per millisecond if the vectors fit in RAM. A billion vectors in
 float32 at 128 dimensions is 512 GB, so at that scale it is IVF-PQ or a sharded index, and the final few hundred
 candidates are re-scored exactly.

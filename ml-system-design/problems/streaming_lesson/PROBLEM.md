@@ -73,7 +73,7 @@ fixed memory:
 
 - **Count-min sketch**: `d` rows of `w` counters with independent hashes; add increments one counter per row; the
   estimate is the minimum over rows. It never under-counts, and with $w = \lceil e/\varepsilon \rceil$ the over-count
-  is at most $\varepsilon N$ with probability $1 - e^{-d}$.
+  is at most $\varepsilon N$ with probability ${1 - e^{-d}}$.
 - **HyperLogLog**: distinct counts (unique users per item) in a few kilobytes with about 1% error, mergeable across
   shards and time windows.
 

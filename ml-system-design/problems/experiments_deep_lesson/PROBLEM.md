@@ -14,7 +14,7 @@ in the weeks before):
 $$Y_{\text{cuped}} = Y - \theta\,(X - \bar{X}), \qquad \theta = \frac{\text{cov}(X, Y)}{\text{var}(X)}$$
 
 Because $X$ was measured before assignment, it is independent of treatment, so the estimated effect stays unbiased,
-and the variance shrinks by a factor $1 - \rho^2$ where $\rho$ is the correlation between $X$ and $Y$. With
+and the variance shrinks by a factor ${1 - \rho^2}$ where $\rho$ is the correlation between $X$ and $Y$. With
 $\rho = 0.7$ the variance halves, which halves the users (or the days) needed. New users have no $X$; give them the
 mean.
 

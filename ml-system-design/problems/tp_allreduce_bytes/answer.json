@@ -5,5 +5,5 @@
   "match": "number",
   "tolerance": 0,
   "rel_tolerance": 0.01,
-  "explanation": "$2 \\times 80 \\times 8192 \\times 2 = 2{,}621{,}440$ bytes, about 2.6 MB per token. For a decode step with 64 sequences\nthat is about 168 MB through 160 all-reduces, each small and latency-bound. On NVLink (hundreds of GB/s, microsecond\nlatency) that costs well under a millisecond; over a network between nodes, the per-message latency alone would add\nseveral milliseconds per token. That is why tensor parallelism stays inside a node and pipeline parallelism crosses\nnodes."
+  "explanation": "${2 \\times 80 \\times 8192 \\times 2 = 2{,}621{,}440}$ bytes, about 2.6 MB per token. For a decode step with 64 sequences\nthat is about 168 MB through 160 all-reduces, each small and latency-bound. On NVLink (hundreds of GB/s, microsecond\nlatency) that costs well under a millisecond; over a network between nodes, the per-message latency alone would add\nseveral milliseconds per token. That is why tensor parallelism stays inside a node and pipeline parallelism crosses\nnodes."
 }

@@ -39,8 +39,8 @@ to the same replica raise hit rates further.
 <text x="190" y="145" class="d-text" text-anchor="middle">system prompt 2</text>
 <text x="305" y="145" class="d-text" text-anchor="middle">document A</text>
 <text x="420" y="145" class="d-text" text-anchor="middle">question 2</text>
-<text x="490" y="55" class="d-muted">request 1: computes 4 blocks</text>
-<text x="490" y="145" class="d-muted">request 2: 3 hits, computes 1</text>
+<text x="490" y="55" class="d-muted">request 1: 4 new</text>
+<text x="490" y="145" class="d-muted">request 2: 3 hits, 1 new</text>
 <text x="20" y="190" class="d-muted">A block is reused only if every token before it matches: same system prompt and same document.</text>
 </svg>
 <figcaption>Coloured blocks are found in the cache by the hash of their whole prefix. Request 2 prefills only its question.</figcaption></figure>

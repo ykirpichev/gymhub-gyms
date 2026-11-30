@@ -3,7 +3,7 @@ import numpy as np
 
 def solve(X_train, y_train, X_test, k):
     A = np.asarray(X_train, dtype=np.float64)
-    y = np.asarray(y_train, dtype=np.int64)
+    y = np.asarray(y_train, dtype=np.intp)  # np.bincount takes intp (int32 in a browser's 32-bit Python)
     B = np.asarray(X_test, dtype=np.float64)
     if not 1 <= k <= len(A):
         raise ValueError("k must be between 1 and the number of training points")

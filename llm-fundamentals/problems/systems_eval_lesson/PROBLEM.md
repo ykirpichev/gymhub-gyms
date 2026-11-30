@@ -6,7 +6,7 @@ claimed improvements disappear under careful evaluation. This track covers both 
 ##### A RAG pipeline, stage by stage
 
 ```mermaid
-flowchart LR
+flowchart TB
   D["documents"] --> C["parse and chunk"] --> E["embed and index (plus BM25)"]
   Q["question"] --> RW["rewrite or expand the query"] --> R["hybrid retrieve: top 50"]
   E --> R

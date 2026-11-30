@@ -11,7 +11,7 @@ Every common metric is a ratio of these cells:
 
 - **Precision** $= TP / (TP + FP)$: of what we flagged, how much was right.
 - **Recall** (sensitivity, true positive rate) $= TP / (TP + FN)$: of what was there, how much we found.
-- **Specificity** $= TN / (TN + FP)$; the **false positive rate** is $1 - $ specificity.
+- **Specificity** $= TN / (TN + FP)$; the **false positive rate** is $\text{FPR} = 1 - \text{specificity}$.
 - **F1** $= 2PR / (P + R)$, the harmonic mean, which is low if either is low.
 - **Accuracy** $= (TP + TN) / N$, which is misleading when classes are imbalanced: predicting "negative" for a 1% positive class scores 99%.
 

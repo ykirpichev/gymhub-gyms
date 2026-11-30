@@ -10,7 +10,7 @@ toolkit.
 `nvcc` is a driver, not a compiler. It splits the file and sends each half down its own path:
 
 ```mermaid
-flowchart LR
+flowchart TB
     src[kernel.cu] --> split{nvcc}
     split -->|host code| host[gcc, clang or MSVC]
     split -->|device code| nvvm[NVVM IR, an LLVM dialect]

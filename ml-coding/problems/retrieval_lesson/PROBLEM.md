@@ -4,7 +4,7 @@ Retrieval-augmented generation, web search, ads and feed recommendation all shar
 that narrows millions of items to hundreds, then more expensive stages that reorder them.
 
 ```mermaid
-flowchart LR
+flowchart TB
   Q["query or user"] --> R1["sparse retrieval (BM25)"]
   Q --> R2["dense retrieval (ANN over embeddings)"]
   R1 --> F["fusion (RRF)"]

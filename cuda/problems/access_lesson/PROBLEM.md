@@ -12,7 +12,7 @@ one **request** for a set of **sectors**. A sector is 32 bytes; four sectors mak
 below the SM (L1, L2, HBM) moves whole sectors, never single floats.
 
 ```mermaid
-flowchart LR
+flowchart TB
   W["Warp: 32 addresses"] --> R["Request: distinct 32-byte sectors"]
   R --> L1["L1 (per SM, shares SRAM with shared memory)"]
   L1 -- miss --> L2["L2 (one for the whole GPU, tens of MB)"]

@@ -19,7 +19,7 @@ so more kernels become memory-bound on newer GPUs.
 ### Measure, don't guess: the Nsight tools
 
 ```mermaid
-flowchart LR
+flowchart TB
   A["Is the GPU busy? (Nsight Systems timeline)"] -->|gaps, copies, CPU stalls| B["fix the pipeline: async copies, streams, graphs, bigger batches"]
   A -->|one kernel dominates| C["Nsight Compute on that kernel"]
   C --> D["Speed of Light: % of peak memory vs % of peak compute"]

@@ -3,23 +3,24 @@
 Most kernels are limited by memory, not arithmetic. Knowing where each variable lives, and how a warp's loads turn
 into memory transactions, is the most useful performance skill in CUDA.
 
-<figure class="diagram"><svg viewBox="0 0 660 250" width="660" role="img" aria-label="Memory hierarchy from registers to HBM with sizes and latencies">
-<rect x="250" y="12" width="160" height="34" rx="6" class="d-b"/>
-<text x="330" y="34" class="d-text" text-anchor="middle">registers</text>
-<rect x="200" y="56" width="260" height="34" rx="6" class="d-b"/>
-<text x="330" y="78" class="d-text" text-anchor="middle">shared memory / L1 (per SM)</text>
-<rect x="140" y="100" width="380" height="34" rx="6" class="d-a"/>
-<text x="330" y="122" class="d-text" text-anchor="middle">L2 cache (whole chip)</text>
-<rect x="70" y="144" width="520" height="34" rx="6" class="d-c"/>
-<text x="330" y="166" class="d-text" text-anchor="middle">HBM / GDDR global memory (device DRAM)</text>
-<rect x="10" y="188" width="640" height="34" rx="6" class="d-fill"/>
-<text x="330" y="210" class="d-text" text-anchor="middle">host memory over PCIe or NVLink-C2C</text>
-<text x="420" y="34" class="d-muted" text-anchor="start">~1 cycle · 256 KB per SM</text>
+<figure class="diagram"><svg viewBox="0 0 740 250" width="740" role="img" aria-label="Memory hierarchy from registers to HBM with sizes and latencies">
+<rect x="170" y="12" width="120" height="34" rx="6" class="d-b"/>
+<text x="230" y="34" class="d-text" text-anchor="middle">registers</text>
+<rect x="130" y="56" width="200" height="34" rx="6" class="d-b"/>
+<text x="230" y="78" class="d-text" text-anchor="middle">shared memory / L1 (per SM)</text>
+<rect x="90" y="100" width="280" height="34" rx="6" class="d-a"/>
+<text x="230" y="122" class="d-text" text-anchor="middle">L2 cache (whole chip)</text>
+<rect x="50" y="144" width="360" height="34" rx="6" class="d-c"/>
+<text x="230" y="166" class="d-text" text-anchor="middle">HBM / GDDR global memory (device DRAM)</text>
+<rect x="10" y="188" width="440" height="34" rx="6" class="d-fill"/>
+<text x="230" y="210" class="d-text" text-anchor="middle">host memory over PCIe or NVLink-C2C</text>
+<text x="470" y="34" class="d-muted" text-anchor="start">~1 cycle · 256 KB per SM</text>
 <text x="470" y="78" class="d-muted" text-anchor="start">~30 cycles · up to 228 KB</text>
-<text x="530" y="122" class="d-muted" text-anchor="start">~200–300 cycles · 50–126 MB</text>
-<text x="20" y="166" class="d-muted" text-anchor="start">~500+ cycles</text>
-<text x="600" y="166" class="d-muted" text-anchor="end">3–8 TB/s · 80–192 GB</text>
-<text x="330" y="242" class="d-muted" text-anchor="middle">~1–5 µs per transfer · 25–64 GB/s over PCIe 4/5, ~450 GB/s per direction over C2C</text>
+<text x="470" y="122" class="d-muted" text-anchor="start">~200–300 cycles · 50–126 MB</text>
+<text x="470" y="166" class="d-muted" text-anchor="start">~500+ cycles · 3–8 TB/s · 80–192 GB</text>
+<text x="470" y="204" class="d-muted" text-anchor="start">~1–5 µs per transfer</text>
+<text x="470" y="220" class="d-muted" text-anchor="start">25–64 GB/s over PCIe 4/5</text>
+<text x="470" y="236" class="d-muted" text-anchor="start">~450 GB/s per direction over C2C</text>
 </svg>
 <figcaption>Rough numbers for a Hopper or Blackwell data-center GPU. Each level down is bigger, slower and shared by more threads.</figcaption></figure>
 

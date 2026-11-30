@@ -4,7 +4,7 @@ Hand-written CUDA is for the kernels nobody has written yet. For everything else
 GPU generation, and knowing the stack saves weeks.
 
 ```mermaid
-flowchart TB
+flowchart LR
   subgraph Frameworks
     PT["PyTorch, JAX"] --> IND["torch.compile / Inductor, XLA"]
   end

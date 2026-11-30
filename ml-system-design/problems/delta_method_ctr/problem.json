@@ -1,0 +1,13 @@
+{
+  "title": "Variance of a ratio metric",
+  "difficulty": "hard",
+  "summary": "Click-through rate per arm with a delta-method standard error, randomised by user.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "delta method",
+    "ratio metrics",
+    "unit of analysis",
+    "standard error"
+  ]
+}

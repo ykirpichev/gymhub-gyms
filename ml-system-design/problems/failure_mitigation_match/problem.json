@@ -1,0 +1,53 @@
+{
+  "title": "Match the failure to the mitigation",
+  "difficulty": "medium",
+  "summary": "Common production failures of ML systems and their standard mitigations.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "fallbacks",
+    "load shedding",
+    "hedged requests",
+    "caching"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "The feature store times out for 2% of requests"
+    },
+    {
+      "id": "p2",
+      "text": "A traffic spike triples the queue of an LLM endpoint"
+    },
+    {
+      "id": "p3",
+      "text": "One slow replica raises the p99 of a fan-out service"
+    },
+    {
+      "id": "p4",
+      "text": "A popular prompt is sent thousands of times an hour"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Shed or defer low-priority requests and keep interactive ones within their latency target"
+    },
+    {
+      "id": "b",
+      "text": "Cache the response, exactly or semantically"
+    },
+    {
+      "id": "c",
+      "text": "Serve with default or cached feature values and log the fallback"
+    },
+    {
+      "id": "d",
+      "text": "Hedged requests to a second replica after the p95 wait"
+    },
+    {
+      "id": "e",
+      "text": "Retrain the model on the last week of data"
+    }
+  ]
+}

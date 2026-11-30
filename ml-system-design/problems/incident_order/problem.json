@@ -1,0 +1,38 @@
+{
+  "title": "Respond to a model regression",
+  "difficulty": "medium",
+  "summary": "The order of steps when a launched model starts hurting a business metric.",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "incident response",
+    "rollback",
+    "monitoring"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Roll back to the previous model, or fall back to a safe ranker"
+    },
+    {
+      "id": "b",
+      "text": "Confirm the alert is real and scope it (which surfaces, regions, platforms)"
+    },
+    {
+      "id": "c",
+      "text": "Diagnose what differed: model, features, data, traffic or an upstream change"
+    },
+    {
+      "id": "d",
+      "text": "Fix the cause and re-launch through canary and A/B again"
+    },
+    {
+      "id": "e",
+      "text": "Write a blameless review and add the missing alert or test"
+    },
+    {
+      "id": "f",
+      "text": "Check that the metric recovers after the rollback"
+    }
+  ]
+}

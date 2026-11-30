@@ -1,0 +1,13 @@
+{
+  "title": "Shard an embedding table",
+  "difficulty": "medium",
+  "summary": "How many GPUs a row-sharded embedding table needs.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "embedding sharding",
+    "memory sizing",
+    "DLRM"
+  ],
+  "placeholder": "GPUs"
+}

@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "e",
+    "f"
+  ],
+  "explanation": "The online store holds the latest value per key for millisecond reads; history lives offline. Two implementations\ndisagree in practice (late events, time zones, different deduplication), which is the skew a single definition\navoids. Logging served features (\"log and wait\") is the most reliable way to train on exactly what serving saw.\nReplays after failures double-count without deduplication. Real-time features cost money and operational load, so\ntheir value is something to measure, not assume."
+}

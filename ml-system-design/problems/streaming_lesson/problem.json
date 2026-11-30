@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: features that are fresh and correct",
+  "difficulty": "easy",
+  "summary": "A lesson: batch and streaming pipelines, event time versus processing time, windows and watermarks, late data, exactly-once, sketches (count-min, HyperLogLog), feature hashing, and online/offline store consistency.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "streaming",
+    "event time",
+    "watermarks",
+    "windows",
+    "count-min sketch",
+    "feature hashing",
+    "feature store",
+    "backfill"
+  ]
+}

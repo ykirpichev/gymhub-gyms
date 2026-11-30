@@ -1,0 +1,9 @@
+{
+  "answers": [
+    "640000"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "rel_tolerance": 0.01,
+  "explanation": "${1 - 0.6^2 = 0.64}$, so ${0.64 \\times 10^6 = 640{,}000}$ users. The same saving can be taken as time: a four-week\ntest becomes one of about 18 days. A correlation of 0.9 (common for engagement metrics among existing users) would cut\nthe sample by 81%."
+}

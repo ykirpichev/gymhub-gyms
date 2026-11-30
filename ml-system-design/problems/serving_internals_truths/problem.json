@@ -1,0 +1,40 @@
+{
+  "title": "Speculative decoding and quantisation",
+  "difficulty": "medium",
+  "summary": "Which claims about inference-server techniques hold.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "speculative decoding",
+    "quantisation",
+    "prefix caching",
+    "paged attention"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Speculative decoding produces slightly different text from the target model, which is the price of its speed."
+    },
+    {
+      "id": "b",
+      "text": "Speculative decoding helps most when decode is memory-bound, at small batch sizes."
+    },
+    {
+      "id": "c",
+      "text": "Quantising the KV cache to FP8 roughly doubles how many tokens of context fit in the same memory."
+    },
+    {
+      "id": "d",
+      "text": "Prefix caching reduces the time per output token of long generations more than their time to first token."
+    },
+    {
+      "id": "e",
+      "text": "With paged KV memory, a sequence wastes at most part of one block, rather than a reservation up to the maximum length."
+    },
+    {
+      "id": "f",
+      "text": "INT4 weights reduce the bytes each decode step must read, which lowers single-stream latency."
+    }
+  ],
+  "multiple": true
+}

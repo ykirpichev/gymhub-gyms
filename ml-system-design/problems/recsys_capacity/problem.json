@@ -1,0 +1,13 @@
+{
+  "title": "Size the serving fleet for a feed",
+  "difficulty": "medium",
+  "summary": "Peak requests per second and ranking servers for a feed, from daily users to cores.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "capacity planning",
+    "back-of-the-envelope",
+    "ranking",
+    "QPS"
+  ]
+}

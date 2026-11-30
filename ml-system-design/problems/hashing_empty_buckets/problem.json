@@ -1,0 +1,12 @@
+{
+  "title": "Empty buckets after feature hashing",
+  "difficulty": "medium",
+  "summary": "How crowded a hashed feature space is when values equal buckets.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "feature hashing",
+    "collisions"
+  ],
+  "placeholder": "percent"
+}

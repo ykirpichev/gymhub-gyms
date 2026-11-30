@@ -1,0 +1,13 @@
+{
+  "title": "Pick a cascade threshold",
+  "difficulty": "medium",
+  "summary": "Choose the confidence threshold that meets an accuracy target at the lowest cost.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "model cascades",
+    "routing",
+    "cost",
+    "accuracy"
+  ]
+}

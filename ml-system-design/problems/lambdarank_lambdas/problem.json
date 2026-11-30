@@ -1,0 +1,13 @@
+{
+  "title": "LambdaRank gradients",
+  "difficulty": "hard",
+  "summary": "Compute the per-document lambdas that LambdaRank and LambdaMART train on.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "learning to rank",
+    "LambdaRank",
+    "NDCG",
+    "pairwise loss"
+  ]
+}

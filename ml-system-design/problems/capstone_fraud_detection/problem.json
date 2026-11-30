@@ -1,0 +1,17 @@
+{
+  "title": "Design payment fraud detection",
+  "difficulty": "hard",
+  "summary": "Capstone: real-time fraud scoring for card payments, with delayed labels, adversaries and a tight latency budget.",
+  "kind": "essay",
+  "minutes": 35,
+  "concepts": [
+    "fraud detection",
+    "imbalanced data",
+    "delayed labels",
+    "real-time features",
+    "graph features",
+    "decision thresholds"
+  ],
+  "min_words": 400,
+  "max_words": 900
+}

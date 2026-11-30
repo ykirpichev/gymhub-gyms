@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Computes it in a stream processor on event time, with a sliding window or minute buckets summed over the last 30 (or a similar approximation), and says how late events are handled.\n2. Writes the values to a low-latency key-value online store keyed by item id, and reads them at request time with a fallback for missing items.\n3. Gets training values that match serving: logs served feature values, or computes point-in-time values offline from the same definition.\n4. Addresses scale or cost: only items with recent activity need entries, writes are batched or throttled, or approximate counting is acceptable for the tail.",
+  "pass_score": 0.7
+}

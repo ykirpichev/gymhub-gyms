@@ -1,0 +1,17 @@
+{
+  "title": "Design a ride ETA model",
+  "difficulty": "hard",
+  "summary": "Capstone: predict pickup and trip times for a ride-hailing app, from road graphs to a learnt correction.",
+  "kind": "essay",
+  "minutes": 35,
+  "concepts": [
+    "regression",
+    "ETA",
+    "graph routing",
+    "real-time features",
+    "quantiles",
+    "marketplaces"
+  ],
+  "min_words": 400,
+  "max_words": 900
+}

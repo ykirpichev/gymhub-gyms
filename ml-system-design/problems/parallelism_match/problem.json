@@ -1,0 +1,53 @@
+{
+  "title": "Match the parallelism to its cost",
+  "difficulty": "medium",
+  "summary": "What each way of splitting a model over GPUs splits and what it costs.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "tensor parallelism",
+    "pipeline parallelism",
+    "expert parallelism",
+    "data parallelism"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Tensor parallelism"
+    },
+    {
+      "id": "p2",
+      "text": "Pipeline parallelism"
+    },
+    {
+      "id": "p3",
+      "text": "Expert parallelism"
+    },
+    {
+      "id": "p4",
+      "text": "Data parallelism (replicas)"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Two all-reduces of the hidden state per layer, so it needs a fast intra-node link"
+    },
+    {
+      "id": "b",
+      "text": "Each replica holds the whole model, so memory is not shared"
+    },
+    {
+      "id": "c",
+      "text": "Extra latency per stage and idle bubbles when there are few requests in flight"
+    },
+    {
+      "id": "d",
+      "text": "Each GPU computes a different random subset of the vocabulary's logits"
+    },
+    {
+      "id": "e",
+      "text": "All-to-all token routing and load imbalance between experts"
+    }
+  ]
+}

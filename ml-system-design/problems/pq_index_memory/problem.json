@@ -1,0 +1,13 @@
+{
+  "title": "Compress a billion vectors with PQ",
+  "difficulty": "easy",
+  "summary": "Product quantisation stores one byte per sub-vector.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "product quantisation",
+    "memory sizing",
+    "ANN"
+  ],
+  "placeholder": "GB"
+}

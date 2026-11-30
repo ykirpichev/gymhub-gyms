@@ -1,0 +1,13 @@
+{
+  "title": "Reduce variance with CUPED",
+  "difficulty": "medium",
+  "summary": "Adjust an A/B metric with its pre-experiment value and report the effect and the variance saved.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "CUPED",
+    "variance reduction",
+    "A/B testing",
+    "covariates"
+  ]
+}

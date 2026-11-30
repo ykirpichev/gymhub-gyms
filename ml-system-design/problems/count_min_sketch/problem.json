@@ -1,0 +1,12 @@
+{
+  "title": "Count heavy hitters with a count-min sketch",
+  "difficulty": "medium",
+  "summary": "Add a stream to a count-min sketch and answer point queries.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "count-min sketch",
+    "streaming",
+    "approximate counting"
+  ]
+}

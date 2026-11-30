@@ -1,0 +1,9 @@
+{
+  "answers": [
+    "13591"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "rel_tolerance": 0.01,
+  "explanation": "$\\varepsilon = 2.718 / 2000 = 0.00136$, and $\\varepsilon N = 0.00136 \\times 10^7 \\approx 13{,}600$. For an item with a\nmillion clicks that is 1.4% error; for an item with 500 clicks it is meaningless. The sketch is the right tool for\npopular items and trends, and the wrong one for long-tail counts, which need exact storage or are simply dropped."
+}

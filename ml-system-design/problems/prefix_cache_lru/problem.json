@@ -1,0 +1,13 @@
+{
+  "title": "Prefix-cache hits with LRU eviction",
+  "difficulty": "hard",
+  "summary": "Count prefill tokens served from a block-level prefix cache with LRU eviction.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "prefix caching",
+    "LRU",
+    "KV cache",
+    "prefill"
+  ]
+}

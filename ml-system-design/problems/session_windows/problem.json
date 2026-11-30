@@ -1,0 +1,12 @@
+{
+  "title": "Sessions from a click stream",
+  "difficulty": "medium",
+  "summary": "Split each user's events into sessions separated by gaps and report session counts and longest durations.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "session windows",
+    "streaming",
+    "sequence features"
+  ]
+}

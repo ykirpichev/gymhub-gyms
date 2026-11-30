@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Input side: detects prompt injection and jailbreaks (including instructions hidden in retrieved text or user-supplied content), and handles personal data.\n2. Tool side: enforces permissions and limits outside the model (the refund tool checks the order, the user and the amount itself), with confirmation or human review for risky or unusual actions.\n3. Output side: checks answers against policy and grounds them in the retrieved articles, with a safe fallback or hand-off to a human agent.\n4. Monitoring and trade-offs: logs and samples conversations for review, tracks refund volumes and refusal rates, and notes the latency and false-refusal cost of each check (running cheap checks first).",
+  "pass_score": 0.7
+}

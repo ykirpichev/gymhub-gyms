@@ -1,0 +1,39 @@
+{
+  "title": "Multi-task rankers and value models",
+  "difficulty": "medium",
+  "summary": "What a multi-task ranker learns and who decides how its heads are combined.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "multi-task ranking",
+    "MMoE",
+    "value model"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Because all heads share one network, the final score is learnt end to end, and the weights that combine the heads need no tuning."
+    },
+    {
+      "id": "b",
+      "text": "A sparse task such as share can benefit from the representation learnt for a dense task such as click."
+    },
+    {
+      "id": "c",
+      "text": "Multi-gate mixture of experts lets each task weight shared experts differently, which helps when tasks conflict."
+    },
+    {
+      "id": "d",
+      "text": "Watch-time prediction should be trained only on clicked videos with no correction, because unclicked videos have no watch time."
+    },
+    {
+      "id": "e",
+      "text": "The weights of the value model are a product decision usually tuned with online experiments."
+    },
+    {
+      "id": "f",
+      "text": "Adding a negative head such as \"not interested\" lets the score push down items users actively dislike."
+    }
+  ],
+  "multiple": true
+}

@@ -1,0 +1,13 @@
+{
+  "title": "All-reduce traffic under tensor parallelism",
+  "difficulty": "medium",
+  "summary": "Bytes of activations all-reduced per token in a tensor-parallel forward pass.",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "tensor parallelism",
+    "all-reduce",
+    "communication"
+  ],
+  "placeholder": "MB"
+}

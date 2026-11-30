@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: running ML systems in production",
+  "difficulty": "easy",
+  "summary": "A lesson: tail latency and fan-out, hedged requests, timeouts and fallbacks, load shedding and rate limits, model cascades and routing, exact and semantic caches, canary analysis, guardrails, and incident response.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "tail latency",
+    "fallbacks",
+    "rate limiting",
+    "cascades",
+    "semantic cache",
+    "canary",
+    "guardrails",
+    "incident response"
+  ]
+}

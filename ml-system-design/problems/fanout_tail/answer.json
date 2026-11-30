@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "63.4"
+  ],
+  "match": "number",
+  "tolerance": 0.3,
+  "explanation": "${1 - 0.99^{100} = 1 - 0.366 = 0.634}$. A shard's p99 becomes the request's median. The fixes change the shape of the\nproblem: hedged requests (a second copy after the p95 wait), fewer shards per request (co-locating features),\nanswering with the features that arrived plus defaults, and making the shards' own tails shorter."
+}

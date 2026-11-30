@@ -1,0 +1,4 @@
+{
+  "rubric": "1. Explains interference: treatment and control orders share the same couriers through dispatch, so a user-level split can shift couriers between groups and bias the result.\n2. Proposes a design that keeps a market in one condition at a time, such as a switchback over time slices per city or zone, or randomising whole regions, and mentions carry-over between slices (washout periods or dropping boundary orders).\n3. Names primary and guardrail metrics: delivery-time error or on-time rate, conversion or orders, plus courier utilisation, cancellations and customer complaints.\n4. Addresses power: few independent units in a switchback, so more slices or regions, longer duration, and variance reduction (such as CUPED with pre-period metrics per region and time slot).",
+  "pass_score": 0.7
+}

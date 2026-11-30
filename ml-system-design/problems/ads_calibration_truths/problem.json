@@ -1,0 +1,40 @@
+{
+  "title": "Ads models and calibration",
+  "difficulty": "medium",
+  "summary": "Why ad ranking needs calibrated probabilities and what breaks them.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "calibration",
+    "CTR prediction",
+    "auctions",
+    "delayed feedback"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "AUC is enough to compare two ads models, because the auction only needs the order of the ads."
+    },
+    {
+      "id": "b",
+      "text": "Over-predicting one advertiser's click rate makes that advertiser win more auctions and pay less per click."
+    },
+    {
+      "id": "c",
+      "text": "Negative downsampling changes the order of the predictions, so the model must be retrained without it."
+    },
+    {
+      "id": "d",
+      "text": "Conversions that arrive days after a click make the most recent training data look like false negatives."
+    },
+    {
+      "id": "e",
+      "text": "A calibration layer such as isotonic regression on a recent hold-out can correct a model's overall bias."
+    },
+    {
+      "id": "f",
+      "text": "Normalised entropy can compare models across days with different average click rates."
+    }
+  ],
+  "multiple": true
+}

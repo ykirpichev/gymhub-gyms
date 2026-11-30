@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "a",
+    "p3": "d",
+    "p4": "b"
+  },
+  "explanation": "Each failure is a serving problem, so each fix is a serving fix: degrade gracefully when a dependency fails, protect\nlatency under overload by prioritising, hedge against slow replicas, and cache repeated work. Retraining addresses\nmodel quality, which none of these failures is about."
+}

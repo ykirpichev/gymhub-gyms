@@ -1,0 +1,14 @@
+{
+  "title": "Event-time windows with a watermark",
+  "difficulty": "hard",
+  "summary": "Count events per key in tumbling event-time windows, dropping events that arrive after their window closed.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "streaming",
+    "event time",
+    "watermarks",
+    "tumbling windows",
+    "late data"
+  ]
+}

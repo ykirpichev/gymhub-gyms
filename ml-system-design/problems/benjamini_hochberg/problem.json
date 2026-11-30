@@ -1,0 +1,12 @@
+{
+  "title": "Control the false discovery rate",
+  "difficulty": "medium",
+  "summary": "Apply the Benjamini-Hochberg procedure to the p-values of many metrics.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "multiple testing",
+    "false discovery rate",
+    "Benjamini-Hochberg"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Count-min error bound",
+  "difficulty": "medium",
+  "summary": "The over-count a count-min sketch guarantees for a given width.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "count-min sketch",
+    "error bounds"
+  ],
+  "placeholder": "clicks"
+}

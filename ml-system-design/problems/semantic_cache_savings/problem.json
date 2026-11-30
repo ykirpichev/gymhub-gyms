@@ -1,0 +1,12 @@
+{
+  "title": "What a semantic cache saves",
+  "difficulty": "easy",
+  "summary": "Cost per request with an embedding lookup in front of an LLM.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "semantic cache",
+    "cost"
+  ],
+  "placeholder": "percent"
+}

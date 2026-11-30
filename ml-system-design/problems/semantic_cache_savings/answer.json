@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "28"
+  ],
+  "match": "number",
+  "tolerance": 0.5,
+  "explanation": "With the cache: ${0.0002 + 0.7 \\times 0.01 = 0.0072}$ per request, against 0.01 without, a 28% saving. The saving is\nworth having only if the hits are right: a semantic cache with a loose threshold returns the answer to \"cancel my\norder\" for \"cancel my subscription\". Evaluate the threshold on pairs labelled as \"same answer\" and \"different answer\",\nand exclude personalised or time-sensitive prompts."
+}

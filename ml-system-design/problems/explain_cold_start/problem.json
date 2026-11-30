@@ -1,0 +1,14 @@
+{
+  "title": "Cold-start new videos",
+  "difficulty": "medium",
+  "summary": "A short answer: how a feed recommends a video uploaded ten minutes ago.",
+  "kind": "essay",
+  "minutes": 10,
+  "concepts": [
+    "cold start",
+    "content features",
+    "exploration"
+  ],
+  "min_words": 80,
+  "max_words": 300
+}

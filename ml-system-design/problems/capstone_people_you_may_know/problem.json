@@ -1,0 +1,16 @@
+{
+  "title": "Design \"People you may know\"",
+  "difficulty": "hard",
+  "summary": "Capstone: friend recommendations on a social network, from graph candidates to a ranker and its feedback loops.",
+  "kind": "essay",
+  "minutes": 35,
+  "concepts": [
+    "graph recommendations",
+    "link prediction",
+    "candidate generation",
+    "two-sided objectives",
+    "privacy"
+  ],
+  "min_words": 400,
+  "max_words": 900
+}

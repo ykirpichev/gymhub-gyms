@@ -1,0 +1,52 @@
+{
+  "title": "Match the window to the feature",
+  "difficulty": "easy",
+  "summary": "Which window type computes which streaming feature.",
+  "kind": "match",
+  "minutes": 3,
+  "concepts": [
+    "windows",
+    "streaming",
+    "features"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Orders per restaurant for each hour of the day"
+    },
+    {
+      "id": "p2",
+      "text": "Clicks on an item in the last 30 minutes, refreshed every minute"
+    },
+    {
+      "id": "p3",
+      "text": "Products viewed since the user's last pause of more than 20 minutes"
+    },
+    {
+      "id": "p4",
+      "text": "Total purchases since the account was created"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Sliding window of 30 minutes every minute"
+    },
+    {
+      "id": "b",
+      "text": "Session window with a 20-minute gap"
+    },
+    {
+      "id": "c",
+      "text": "Tumbling window of one hour"
+    },
+    {
+      "id": "d",
+      "text": "A window over processing time only"
+    },
+    {
+      "id": "e",
+      "text": "Cumulative (global) aggregate"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Rank documents with BM25",
+  "difficulty": "medium",
+  "summary": "Score tokenised documents for a query with BM25 and return the ranking.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "BM25",
+    "inverted index",
+    "lexical retrieval"
+  ]
+}

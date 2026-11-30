@@ -1,0 +1,9 @@
+{
+  "correct": [
+    "b",
+    "c",
+    "e",
+    "f"
+  ],
+  "explanation": "The heads are trained jointly but combined by a value model whose weights express what the product wants (more\nsharing, less clickbait), tuned by A/B tests. Shared layers transfer signal from dense to sparse tasks; MMoE softens\nnegative transfer when tasks disagree. Training watch time on clicked items only creates **sample selection bias**:\nat serving the model scores items users never clicked. The usual fix models the whole chain (impression → click →\nwatch, as in entire-space multi-task models) or predicts expected watch time over impressions."
+}

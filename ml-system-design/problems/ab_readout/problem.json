@@ -1,0 +1,13 @@
+{
+  "title": "Read a launch experiment",
+  "difficulty": "hard",
+  "summary": "Check sample ratio, test the primary metric, check a guardrail, and return a launch verdict.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "A/B testing",
+    "sample ratio mismatch",
+    "guardrails",
+    "launch decision"
+  ]
+}

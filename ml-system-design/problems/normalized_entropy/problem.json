@@ -1,0 +1,14 @@
+{
+  "title": "Normalised entropy of a CTR model",
+  "difficulty": "medium",
+  "summary": "Log loss divided by the entropy of the base click rate.",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "normalised entropy",
+    "log loss",
+    "calibration",
+    "CTR prediction"
+  ],
+  "placeholder": "e.g. 0.95"
+}

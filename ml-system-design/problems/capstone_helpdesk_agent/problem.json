@@ -1,0 +1,17 @@
+{
+  "title": "Design an IT helpdesk agent",
+  "difficulty": "hard",
+  "summary": "Capstone: an LLM agent that answers employees' IT questions and takes actions in internal systems.",
+  "kind": "essay",
+  "minutes": 35,
+  "concepts": [
+    "LLM agents",
+    "tool use",
+    "RAG",
+    "permissions",
+    "evaluation",
+    "cost"
+  ],
+  "min_words": 400,
+  "max_words": 900
+}

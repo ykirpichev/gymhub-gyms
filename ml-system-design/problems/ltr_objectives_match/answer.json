@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "c",
+    "p2": "e",
+    "p3": "d",
+    "p4": "a"
+  },
+  "explanation": "Pointwise losses are simple and give calibrated scores but ignore that only order matters. RankNet is the canonical\npairwise loss. LambdaMART adds the metric-aware weighting. A softmax over the list is the common listwise loss for\nneural rankers. Clustering is a diversity tool, not a ranking objective."
+}

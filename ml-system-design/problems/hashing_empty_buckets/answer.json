@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "38.5"
+  ],
+  "match": "number",
+  "tolerance": 0.5,
+  "explanation": "$n/m = 10^6 / 1{,}048{,}576 = 0.954$ and $e^{-0.954} = 0.385$, so about 38.5% of buckets are empty, which means the\nmillion values crowd into the other 61% and many share a bucket. Collisions on rare values hurt little (the model\nlearns a blend), but a collision between two frequent, opposite-meaning values hurts a lot. Remedies: more buckets,\ntwo hash functions per value, or a vocabulary for the head of the distribution with hashing only for the tail."
+}

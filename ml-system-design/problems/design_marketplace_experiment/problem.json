@@ -1,0 +1,15 @@
+{
+  "title": "Design an experiment for a marketplace",
+  "difficulty": "hard",
+  "summary": "A short design: test a new delivery-time prediction model in a food-delivery marketplace.",
+  "kind": "essay",
+  "minutes": 15,
+  "concepts": [
+    "switchback",
+    "interference",
+    "experiment design",
+    "marketplaces"
+  ],
+  "min_words": 150,
+  "max_words": 450
+}

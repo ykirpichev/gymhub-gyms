@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: inside a large recommender",
+  "difficulty": "easy",
+  "summary": "A lesson: sampled-softmax retrieval and logQ, IVF/PQ/HNSW indexes, sharded embeddings, multi-task rankers and value models, position bias with inverse propensity weighting, and exploration.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "two-tower",
+    "logQ correction",
+    "IVF",
+    "product quantisation",
+    "embedding sharding",
+    "multi-task ranking",
+    "inverse propensity",
+    "exploration"
+  ]
+}

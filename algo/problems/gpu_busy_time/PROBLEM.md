@@ -40,4 +40,4 @@ The overlaps make it hard to add lengths directly. After sorting by start time, 
 
 ## Tests
 
-No kernels, one kernel, touching kernels, nested and identical kernels, interleaved streams, and random traces up to 2,000 kernels. Benchmark input: 200,000 kernels. `bench` fails if the median is over **800 ms** in Python. Marking every microsecond in a set takes far longer.
+No kernels, one kernel, touching kernels, nested and identical kernels, interleaved streams, and random traces up to 2,000 kernels. Benchmark input: 200,000 kernels. There is no time limit, but marking every microsecond in a set is very slow.

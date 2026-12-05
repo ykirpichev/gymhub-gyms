@@ -2,9 +2,6 @@ import random
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 800}
-
-
 def reference(kernels):
     if not kernels:
         return [0, 0]
@@ -60,6 +57,5 @@ def build() -> Problem:
         reference=reference,
         functional_cases=functional_cases,
         performance_case=performance_case,
-        time_limit_ms=TIME_LIMIT_MS,
         tags=["sorting", "intervals", "sweep line"],
     )

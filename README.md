@@ -21,7 +21,7 @@ The course content (statements, hints, lessons, editorials, questions and answer
 
 ## Courses
 
-The courses below are marked `"publish": "upload"` in their `gym.json`: they are published by **uploading them to a board**. A runner never publishes them from its local files, so they get versions, sharing and answer keys like any uploaded gym. The other gyms here (`algo`, `gpu`, `llm`) are published by a runner.
+The courses below are marked `"publish": "upload"` in their `gym.json`: they are published by **uploading them to a board**. A runner never publishes them from its local files, so they get versions, sharing and answer keys like any uploaded gym. The other gyms here (`algo`, `gpu`, `triton`, `llm`) are published by a runner. `gpu` is the CUDA kernels lab, which sits beside the `cuda` course with one track per course track; `triton` has the same kind of kernels in Triton, each benchmarked against `torch.compile`.
 
 | Course | What it is | Exercises |
 |---|---|---|

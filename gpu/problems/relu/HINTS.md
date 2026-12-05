@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint relu`.
 
 ## Hint 1
 
-Inside the starter's `if (i < N)` block, write `C[i] = fmaxf(A[i], 0.0f);`. Use the `f` suffix on literals so the compiler does not promote to double.
+One thread per element: `int i = blockIdx.x * blockDim.x + threadIdx.x;`, and only if `i < N`, write `C[i] = fmaxf(A[i], 0.0f);`. In `solve`, launch `(N + 255) / 256` blocks of 256 threads. Use the `f` suffix on literals so the compiler does not promote to double.
 
 ## Hint 2
 

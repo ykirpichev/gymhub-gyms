@@ -1,4 +1,3 @@
-// GPU_GYM_STARTER
 #include <cuda_runtime.h>
 #include <math.h>
 
@@ -6,14 +5,10 @@
 // loss[r] = log(sum_j exp(logits[r, j])) - logits[r, targets[r]]. Subtract the row max first.
 __global__ void cross_entropy_kernel(const float* logits, const float* targets, float* loss,
                                      int rows, int V) {
-    int row = blockIdx.x * blockDim.x + threadIdx.x;
-    if (row < rows) {
-    }
+    // Your code: which element(s) this thread owns, the bounds check, and the work.
 }
 
 extern "C" void solve(const float* logits, const float* targets, float* loss, int rows, int V) {
-    int threads = 128;
-    int blocks = (rows + threads - 1) / threads;
-    cross_entropy_kernel<<<blocks, threads>>>(logits, targets, loss, rows, V);
-    cudaDeviceSynchronize();
+    // Your code: choose the block size and a grid that covers the whole problem, launch the kernel(s)
+    // with <<<grid, block>>>, then wait for them with cudaDeviceSynchronize().
 }

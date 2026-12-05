@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint vector_add`.
 
 ## Hint 1
 
-The starter already computes `i` and returns early when `i >= N`. Add one line after that check that reads `A[i]` and `B[i]` and writes `C[i]`. The check matters: the `n=17` test launches 256 threads for 17 elements.
+Three pieces. In the kernel, the global index `int i = blockIdx.x * blockDim.x + threadIdx.x;`, a bounds check `if (i < N)`, and one line that writes `C[i]`. In `solve`, a launch that covers `N`: `vector_add<<<(N + 255) / 256, 256>>>(A, B, C, N);` then `cudaDeviceSynchronize();`. The check matters: the `n=17` test launches 256 threads for 17 elements.
 
 ## Hint 2
 

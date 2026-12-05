@@ -8,7 +8,7 @@ __global__ void relu_kernel(const float* A, float* C, int N) {
     if (i < N) C[i] = fmaxf(A[i], 0.0f);
 }
 ```
-The starter's `solve` already launches it with a rounded-up grid.
+`solve` launches it with a rounded-up grid.
 
 #### What it costs
 8 bytes per element (read 4, write 4) and almost no math, so the kernel runs at memory speed. Branching

@@ -1,4 +1,3 @@
-// GPU_GYM_STARTER
 #include <cuda_runtime.h>
 
 // Change this signature together with problem.py if your exercise is not vector add.

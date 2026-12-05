@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint matvec`.
 
 ## Hint 1
 
-Get a correct version first. In the starter, one thread owns one row. Inside `if (row < M)`, loop `k` from 0 to `K`, add `A[row * K + k] * x[k]` to a float, and write it to `y[row]`. It passes the tests but is slow, because a warp's 32 loads land in 32 different rows.
+Get a correct version first. Give one thread one row (a 1D grid over `M`, and only rows `< M` do work), then loop `k` from 0 to `K`, add `A[row * K + k] * x[k]` to a float, and write it to `y[row]`. It passes the tests but is slow, because a warp's 32 loads land in 32 different rows.
 
 ## Hint 2
 

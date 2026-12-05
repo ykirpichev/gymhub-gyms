@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint conv2d`.
 
 ## Hint 1
 
-Get a correct version first. In the starter each thread owns one output `(row, col)`. Inside the `if`, loop over `u` and `v` and add `A[(row + u) * W + (col + v)] * F[u * KW + v]`. Write the sum to `C[row * OW + col]`, where `OW = W - KW + 1`, not `W`.
+Get a correct version first. Give each thread one output `(row, col)`: `col` from the x index, `row` from the y index, a 2D launch of 16 × 16 blocks, and an early return for threads outside the `OH × OW` output. Then loop over `u` and `v` and add `A[(row + u) * W + (col + v)] * F[u * KW + v]`. Write the sum to `C[row * OW + col]`, where `OW = W - KW + 1`, not `W`.
 
 ## Hint 2
 

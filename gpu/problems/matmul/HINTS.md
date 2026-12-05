@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint matmul`.
 
 ## Hint 1
 
-In the starter, `row` and `col` index `C`, and threads outside it return early. Loop `k` from 0 to `K`, accumulate `A[row * K + k] * B[k * N + col]` into a local `float sum = 0.0f`, then write `C[row * N + col] = sum`. `threadIdx.x` moves along `col`, so a warp reads consecutive elements of `B`, and all its threads read the same `A` element, which is a broadcast.
+Launch a 2D grid of 16 × 16 blocks over `C`: `col = blockIdx.x * blockDim.x + threadIdx.x`, `row` likewise with `.y`, and return early outside `M × N`. Loop `k` from 0 to `K`, accumulate `A[row * K + k] * B[k * N + col]` into a local `float sum = 0.0f`, then write `C[row * N + col] = sum`. `threadIdx.x` moves along `col`, so a warp reads consecutive elements of `B`, and all its threads read the same `A` element, which is a broadcast.
 
 ## Hint 2
 

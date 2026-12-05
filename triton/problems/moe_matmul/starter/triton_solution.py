@@ -1,4 +1,3 @@
-# GPU_GYM_STARTER
 import torch
 import triton
 import triton.language as tl
@@ -19,9 +18,10 @@ def moe_matmul_kernel(
     BLOCK_N: tl.constexpr,
     BLOCK_K: tl.constexpr,
 ):
-    tile = tl.program_id(0)
-    pid_n = tl.program_id(1)
     # Use tl.dot(a, b, input_precision="ieee"). The default TF32 is not accurate enough.
+    # Your code: which elements this program owns (tl.program_id, tl.arange), the mask for the edges,
+    # and the work: loads, math, stores.
+    pass
 
 
 def solve(
@@ -34,6 +34,7 @@ def solve(
     K: int,
     N: int,
 ) -> None:
-    block_m, block_n, block_k = 64, 64, 32
     # Group the tokens by expert, then build one entry per row tile of each group.
+    # Your code: choose the block size(s), a grid that covers the whole problem, and launch the kernel(s)
+    # with kernel[grid](...).
     pass

@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint attention`.
 
 ## Hint 1
 
-Get a correct version first. In the starter, one thread owns one query row `i`. Loop over `j` once to find the max score, again to get `sum` of `expf(s - max)`, and a third time to add `expf(s - max) / sum * V[j * d + k]` into `O[i * d + k]` for each `k`. Recompute the score `s` each time from `Q` and `K`. Zero the `O` row first: it starts as NaN.
+Get a correct version first. Give one thread one query row `i` (a 1D grid over `N`, with a bounds check). Loop over `j` once to find the max score, again to get `sum` of `expf(s - max)`, and a third time to add `expf(s - max) / sum * V[j * d + k]` into `O[i * d + k]` for each `k`. Recompute the score `s` each time from `Q` and `K`. Zero the `O` row first: it starts as NaN.
 
 ## Hint 2
 

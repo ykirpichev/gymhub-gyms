@@ -1,4 +1,3 @@
-// GPU_GYM_STARTER
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
 #include <mma.h>
@@ -7,15 +6,10 @@
 // Y[m, n] = half(max(sum_k X[m, k] * W[n, k] + b[n], 0)), summed in FP32. M, N, K are multiples of 16.
 __global__ void linear_fp16_kernel(const __half* X, const __half* W, const float* b, __half* Y,
                                    int M, int N, int K) {
-    int n = blockIdx.x * blockDim.x + threadIdx.x;
-    int m = blockIdx.y * blockDim.y + threadIdx.y;
-    if (m < M && n < N) {
-    }
+    // Your code: which element(s) this thread owns, the bounds check, and the work.
 }
 
 extern "C" void solve(const __half* X, const __half* W, const float* b, __half* Y, int M, int N, int K) {
-    dim3 threads(16, 16);
-    dim3 blocks((N + threads.x - 1) / threads.x, (M + threads.y - 1) / threads.y);
-    linear_fp16_kernel<<<blocks, threads>>>(X, W, b, Y, M, N, K);
-    cudaDeviceSynchronize();
+    // Your code: choose the block size and a grid that covers the whole problem, launch the kernel(s)
+    // with <<<grid, block>>>, then wait for them with cudaDeviceSynchronize().
 }

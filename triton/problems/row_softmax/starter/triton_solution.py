@@ -1,4 +1,3 @@
-# GPU_GYM_STARTER
 import torch
 import triton
 import triton.language as tl
@@ -6,10 +5,12 @@ import triton.language as tl
 
 @triton.jit
 def softmax_kernel(x, y, cols, BLOCK_SIZE: tl.constexpr):
-    row = tl.program_id(0)
-    cols = cols
+    # Your code: which elements this program owns (tl.program_id, tl.arange), the mask for the edges,
+    # and the work: loads, math, stores.
+    pass
 
 
 def solve(X: torch.Tensor, Y: torch.Tensor, rows: int, cols: int) -> None:
-    block = triton.next_power_of_2(cols)
-    softmax_kernel[(rows,)](X, Y, cols, block)
+    # Your code: choose the block size(s), a grid that covers the whole problem, and launch the kernel(s)
+    # with kernel[grid](...).
+    pass

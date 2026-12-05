@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint conv1d`.
 
 ## Hint 1
 
-Inside the starter's `if (i < out_n)` block, loop `k` from 0 to `K`, accumulate `A[i + k] * W[k]` into a local `float sum = 0.0f`, then write `C[i] = sum` once. Do not accumulate with `C[i] +=`: the output starts out filled with NaN.
+One thread per output: compute `i` from the block and thread index, return if `i >= out_n` where `out_n = N - K + 1`, then loop `k` from 0 to `K`, accumulate `A[i + k] * W[k]` into a local `float sum = 0.0f`, then write `C[i] = sum` once. Do not accumulate with `C[i] +=`: the output starts out filled with NaN.
 
 ## Hint 2
 

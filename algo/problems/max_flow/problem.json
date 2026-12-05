@@ -1,0 +1,6 @@
+{
+  "title": "Checkpoint replication bandwidth (max flow)",
+  "difficulty": "hard",
+  "summary": "Dinic's algorithm: BFS levels and blocking flows over a residual graph give the most bandwidth between two clusters.",
+  "kind": "code"
+}

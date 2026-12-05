@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: monotonic stacks and deques",
+  "difficulty": "easy",
+  "summary": "A lesson: keep only the candidates that can still win, so a stack or deque answers nearest-smaller and window-maximum questions in amortized O(1).",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "monotonic stack",
+    "monotonic deque",
+    "sliding window",
+    "amortized analysis",
+    "nearest smaller"
+  ]
+}

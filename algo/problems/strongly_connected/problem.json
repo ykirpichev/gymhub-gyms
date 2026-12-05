@@ -1,0 +1,6 @@
+{
+  "title": "Strongly connected services",
+  "difficulty": "medium",
+  "summary": "Tarjan's algorithm with an explicit stack: group the services of a call graph into strongly connected components.",
+  "kind": "code"
+}

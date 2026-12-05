@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: graph basics",
+  "difficulty": "easy",
+  "summary": "A lesson: representing graphs, BFS for unweighted distances, Dijkstra with a heap, topological order and DAG longest paths, union-find and minimum spanning trees.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "adjacency list",
+    "BFS",
+    "Dijkstra",
+    "topological sort",
+    "DAG",
+    "union-find",
+    "minimum spanning tree"
+  ]
+}

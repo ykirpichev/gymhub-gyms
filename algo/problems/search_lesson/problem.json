@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: binary search on the answer",
+  "difficulty": "easy",
+  "summary": "A lesson: monotone predicates, binary search over the answer instead of the input, and the feasibility checks that make it work.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "binary search",
+    "monotone predicate",
+    "feasibility check",
+    "greedy",
+    "parametric search"
+  ]
+}

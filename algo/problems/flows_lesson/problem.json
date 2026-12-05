@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: flows, cuts and matchings",
+  "difficulty": "easy",
+  "summary": "A lesson: flow networks and residual graphs, augmenting paths, Dinic's algorithm, the max-flow min-cut theorem, bipartite matching and the problems that reduce to them.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "flow network",
+    "residual graph",
+    "augmenting path",
+    "Dinic",
+    "min cut",
+    "bipartite matching",
+    "Hopcroft-Karp",
+    "reductions"
+  ]
+}

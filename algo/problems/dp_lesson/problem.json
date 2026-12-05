@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: dynamic programming",
+  "difficulty": "easy",
+  "summary": "A lesson: states, transitions and order of evaluation; tables over prefixes and budgets; rolling rows; and patience sorting for LIS.",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "dynamic programming",
+    "state",
+    "recurrence",
+    "memoization",
+    "rolling array",
+    "edit distance",
+    "knapsack",
+    "LIS"
+  ]
+}

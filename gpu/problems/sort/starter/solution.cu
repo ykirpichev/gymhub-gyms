@@ -1,16 +1,12 @@
-// GPU_GYM_STARTER
 #include <cuda_runtime.h>
 #include <math.h>
 
 // B = A sorted in ascending order. N is any size; pad to a power of two with INFINITY if you need to.
-// You can allocate scratch memory with cudaMalloc and launch as many kernels as you like.
 __global__ void sort_step_kernel(float* buf, int n, int size, int stride) {
-    int t = blockIdx.x * blockDim.x + threadIdx.x;
-    if (t < n / 2) {
-    }
+    // Your code: which element(s) this thread owns, the bounds check, and the work.
 }
 
 extern "C" void solve(const float* A, float* B, int N) {
-    cudaMemcpy(B, A, N * sizeof(float), cudaMemcpyDeviceToDevice);
-    cudaDeviceSynchronize();
+    // Your code: choose the block size and a grid that covers the whole problem, launch the kernel(s)
+    // with <<<grid, block>>>, then wait for them with cudaDeviceSynchronize().
 }

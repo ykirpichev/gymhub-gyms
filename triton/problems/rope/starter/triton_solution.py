@@ -1,4 +1,3 @@
-# GPU_GYM_STARTER
 import torch
 import triton
 import triton.language as tl
@@ -6,10 +5,9 @@ import triton.language as tl
 
 @triton.jit
 def rope_kernel(x, cos, sin, y, H, D, BLOCK_H: tl.constexpr, BLOCK_HALF: tl.constexpr):
-    t = tl.program_id(0)
-    h = tl.arange(0, BLOCK_H)[:, None]
-    i = tl.arange(0, BLOCK_HALF)[None, :]
-    half = D // 2
+    # Your code: which elements this program owns (tl.program_id, tl.arange), the mask for the edges,
+    # and the work: loads, math, stores.
+    pass
 
 
 def solve(
@@ -21,6 +19,6 @@ def solve(
     H: int,
     D: int,
 ) -> None:
-    block_h = triton.next_power_of_2(H)
-    block_half = triton.next_power_of_2(D // 2)
-    rope_kernel[(T,)](X, cos, sin, Y, H, D, block_h, block_half)
+    # Your code: choose the block size(s), a grid that covers the whole problem, and launch the kernel(s)
+    # with kernel[grid](...).
+    pass

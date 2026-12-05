@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint row_softmax`.
 
 ## Hint 1
 
-Get a correct version first. In the starter, one thread owns one row. Inside the `if (row < rows)` block, write three plain loops over `c`: one for the max, one for the sum of `expf(x - max)`, and one that writes `expf(x - max) / sum`. Use `expf`, not `exp`, so the math stays in float32.
+Get a correct version first. Give one thread one row (a 1D grid over `rows`, with a bounds check), and write three plain loops over `c`: one for the max, one for the sum of `expf(x - max)`, and one that writes `expf(x - max) / sum`. Use `expf`, not `exp`, so the math stays in float32.
 
 ## Hint 2
 

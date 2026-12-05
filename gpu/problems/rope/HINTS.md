@@ -8,7 +8,7 @@ Use one thread per pair. With `half = D / 2` and `idx` running over `T * H * hal
 
 ## Hint 2
 
-The starter launches one thread per element of `X`, which is twice as many as there are pairs. Change it to `T * H * (D / 2)` threads, or keep the launch and let only the first half of each head do the work.
+Launch one thread per rotated pair, `T * H * (D / 2)` threads, rather than one per element of `X`: each pair writes two outputs.
 
 ## Hint 3
 

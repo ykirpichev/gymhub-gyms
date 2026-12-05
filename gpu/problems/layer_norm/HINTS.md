@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint layer_norm`.
 
 ## Hint 1
 
-Get a correct version first. In the starter, one thread owns one row. Inside `if (row < rows)`, write three loops over `c`: sum `x` to get the mean, sum `(x - mean) * (x - mean)` to get the variance, then write `(x - mean) * rstd * gamma[c] + beta[c]` with `float rstd = rsqrtf(var + eps);`.
+Get a correct version first. Give one thread one row (a 1D grid over `rows`, with a bounds check), then write three loops over `c`: sum `x` to get the mean, sum `(x - mean) * (x - mean)` to get the variance, then write `(x - mean) * rstd * gamma[c] + beta[c]` with `float rstd = rsqrtf(var + eps);`.
 
 ## Hint 2
 

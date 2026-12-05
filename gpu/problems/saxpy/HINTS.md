@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint saxpy`.
 
 ## Hint 1
 
-Inside the starter's `if (i < N)` block, write `C[i] = alpha * A[i] + B[i];`. The compiler turns this into a single fused multiply-add (`fmaf`). Keep the math in float: write `2.0f`, not `2.0`, if you add any constants.
+One thread per element with a bounds check, as in vector add, then `C[i] = alpha * A[i] + B[i];`. The compiler turns this into a single fused multiply-add (`fmaf`). Keep the math in float: write `2.0f`, not `2.0`, if you add any constants.
 
 ## Hint 2
 

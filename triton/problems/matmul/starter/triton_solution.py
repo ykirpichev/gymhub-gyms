@@ -1,4 +1,3 @@
-# GPU_GYM_STARTER
 import torch
 import triton
 import triton.language as tl
@@ -16,11 +15,12 @@ def matmul_kernel(
     BLOCK_N: tl.constexpr,
     BLOCK_K: tl.constexpr,
 ):
-    pid_m = tl.program_id(0)
-    pid_n = tl.program_id(1)
+    # Your code: which elements this program owns (tl.program_id, tl.arange), the mask for the edges,
+    # and the work: loads, math, stores.
+    pass
 
 
 def solve(A: torch.Tensor, B: torch.Tensor, C: torch.Tensor, M: int, N: int, K: int) -> None:
-    block_m, block_n, block_k = 64, 64, 32
-    grid = (triton.cdiv(M, block_m), triton.cdiv(N, block_n))
-    matmul_kernel[grid](A, B, C, M, N, K, block_m, block_n, block_k)
+    # Your code: choose the block size(s), a grid that covers the whole problem, and launch the kernel(s)
+    # with kernel[grid](...).
+    pass

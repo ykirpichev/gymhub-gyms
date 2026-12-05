@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint transpose`.
 
 ## Hint 1
 
-In the starter, `i` is the row of `A` and `j` is its column. Inside `if (i < M && j < N)`, write `C[j * M + i] = A[i * N + j];`. That passes the tests.
+Use a 2D launch: `j` (the column of `A`) from the x index and `i` (the row) from the y index, and only if `i < M && j < N`, write `C[j * M + i] = A[i * N + j];`. That passes the tests.
 
 ## Hint 2
 

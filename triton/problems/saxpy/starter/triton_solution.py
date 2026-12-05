@@ -1,4 +1,3 @@
-# GPU_GYM_STARTER
 import torch
 import triton
 import triton.language as tl
@@ -6,11 +5,12 @@ import triton.language as tl
 
 @triton.jit
 def saxpy_kernel(a, b, c, alpha, n_elements, BLOCK_SIZE: tl.constexpr):
-    offsets = tl.program_id(0) * BLOCK_SIZE + tl.arange(0, BLOCK_SIZE)
-    mask = offsets < n_elements
+    # Your code: which elements this program owns (tl.program_id, tl.arange), the mask for the edges,
+    # and the work: loads, math, stores.
+    pass
 
 
 def solve(A: torch.Tensor, B: torch.Tensor, C: torch.Tensor, alpha: float, N: int) -> None:
-    block = 1024
-    grid = (triton.cdiv(N, block),)
-    saxpy_kernel[grid](A, B, C, alpha, N, block)
+    # Your code: choose the block size(s), a grid that covers the whole problem, and launch the kernel(s)
+    # with kernel[grid](...).
+    pass

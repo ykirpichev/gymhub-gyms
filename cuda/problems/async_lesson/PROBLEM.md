@@ -108,6 +108,6 @@ time. It is convenient and can be fast if you tell the driver what you will do (
 of magnitude below its roofline.
 
 ### Where to go next
-- Profile one of your GPU gym solutions under Nsight Systems and look at the gaps between kernels on the timeline.
+- Profile one of your CUDA kernels lab solutions under Nsight Systems and look at the gaps between kernels on the timeline.
 - The Programming Guide's sections on *asynchronous concurrent execution*, *CUDA Graphs* and *multi-device systems*;
   the NCCL documentation.

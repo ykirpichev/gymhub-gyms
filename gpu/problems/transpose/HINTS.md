@@ -6,8 +6,6 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint transpose`.
 
 In the starter, `i` is the row of `A` and `j` is its column. Inside `if (i < M && j < N)`, write `C[j * M + i] = A[i * N + j];`. That passes the tests.
 
-Triton: build 2D offsets from `offs_m[:, None]` and `offs_n[None, :]`, load a `BLOCK_M × BLOCK_N` tile of `A` with a mask, and store it to `C` using `offs_n[None, :] * M + offs_m[:, None]` as the address. Triton reorders the tile through shared memory for you.
-
 ## Hint 2
 
 The naive kernel reads coalesced, because `threadIdx.x` moves along a row of `A`. Its writes are strided by `M`. Swapping `i` and `j` only moves the problem to the reads.

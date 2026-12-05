@@ -8,7 +8,7 @@ can check. The kernels are the three that sit in every transformer layer.
 ### The method
 
 1. **Write the bound first.** Memory-bound kernels: bytes that must move, divided by the copy bandwidth you measured
-   on this GPU. Compute-bound kernels: FLOPs divided by the peak rate for the data type. The GPU gym prints both for
+   on this GPU. Compute-bound kernels: FLOPs divided by the peak rate for the data type. The CUDA kernels lab prints both for
    every benchmark.
 2. **Pick honest baselines.** The PyTorch operator with the same data type and precision settings, and, where the
    kernel is mostly matrix products, the cuBLAS-based formulation.
@@ -126,6 +126,7 @@ Write one page per project. A reviewer should be able to rerun it.
 | Gap | what separates the final version from the bound, and what you would try next |
 
 ### Where to go next
-- The three project checklists at the end of this track link each rung to its GPU gym exercise.
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Capstone projects: softmax, LayerNorm, FlashAttention": [Attention](#/gym/gpu/attention), [Causal flash attention](#/gym/gpu/causal_attention), [FP16 causal attention on Tensor Cores](#/gym/gpu/attention_fp16).
+- The three project checklists at the end of this track link each rung to its CUDA kernels lab exercise.
 - The toolchain and library deep dives have the tools you will need on the last rungs: `mma.sync` with a known
   register layout, and the cuBLAS calls that make up the baselines.

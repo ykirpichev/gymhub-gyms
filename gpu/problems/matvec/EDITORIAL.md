@@ -27,7 +27,6 @@ extern "C" void solve(const float* A, const float* x, float* y, int M, int K) {
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `torch.mv(A, x, out=y)`.
 
 #### What it costs
 The matrix dominates: `4MK` bytes for `2MK` FLOPs, intensity 1/2. Memory-bound, so the target is `4MK / bandwidth`.

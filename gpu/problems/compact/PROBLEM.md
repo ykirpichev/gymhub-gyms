@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** scan as an index generator, ballot and popcount inside a warp, offsets across blocks
 
+**Course:** read [Parallel patterns](#/gym/cuda/patterns_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Copy the elements of `X` that are greater than zero to the front of `Y`, **keeping their order**, and write how many there are to `count[0]`. Fill the rest of `Y` with zeros. This is `X[X > 0]`: the operation behind dropping masked tokens, filtering candidates and building sparse formats.

@@ -57,7 +57,6 @@ extern "C" void solve(const float* A, float* B, int N) {
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `torch.cumsum(A, 0, out=B)`.
 
 #### What it costs
 This version reads `A` once, writes `B`, and re-reads and re-writes `B` in pass 3: about 16 bytes per element

@@ -16,4 +16,4 @@ Finish each warp's sum with `__shfl_xor_sync(0xffffffff, v, offset)` for `offset
 
 ## Hint 4
 
-To read `X` only once, have each thread load its values into a small register array during the reduction, for example `float v[16]` when `cols <= 16 * blockDim.x`, and reuse them for the output. With `float4` loads each thread holds four `float4`s for `cols = 4096` and 256 threads. In Triton, one program per row with `BLOCK_SIZE = next_power_of_2(cols)` already keeps the row in registers: `x = tl.load(...)`, `ms = tl.sum(x * x, axis=0) / cols`, then store `x * tl.rsqrt(ms + eps) * w`.
+To read `X` only once, have each thread load its values into a small register array during the reduction, for example `float v[16]` when `cols <= 16 * blockDim.x`, and reuse them for the output. With `float4` loads each thread holds four `float4`s for `cols = 4096` and 256 threads.

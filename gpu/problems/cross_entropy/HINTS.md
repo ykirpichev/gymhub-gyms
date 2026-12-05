@@ -16,4 +16,4 @@ Merge both passes: each thread keeps its own `(m, s)` while it walks the row, up
 
 ## Hint 4
 
-Load `float4`s when `V % 4 == 0`, and use `__expf` once the result is correct. In Triton, loop over the row in chunks of `BLOCK_SIZE` with a vector of running maxima and sums, `m_new = tl.maximum(m, x)`, `s = s * tl.exp(m - m_new) + tl.exp(x - m_new)`, then reduce the vectors at the end. Pad masked lanes with `-float("inf")`.
+Load `float4`s when `V % 4 == 0`, and use `__expf` once the result is correct.

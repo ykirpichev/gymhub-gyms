@@ -48,4 +48,4 @@ Running every expert on every token and masking is correct, but does `E / top_k`
 
 ## This version and the other one
 
-This is the PyTorch version of the whole layer, routing included. The GPU gym's `moe_matmul` is the CUDA kernel for the grouped matmul alone, with the routing given.
+This is the PyTorch version of the whole layer, routing included. The CUDA kernels lab's `moe_matmul` is the CUDA kernel for the grouped matmul alone, with the routing given.

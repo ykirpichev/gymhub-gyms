@@ -31,7 +31,7 @@ Three matmuls of `D × F`: `6·N·D·F` FLOPs for `N` tokens, about two thirds o
 FLOPs. Llama sets `F ≈ 8D/3` (rounded to a multiple of 256) so the three-matrix block has the same parameter count as
 a classic `4D` two-matrix MLP. In inference at small batch, the block is memory-bound: it reads `3·D·F` weights to
 process a few tokens. The elementwise gate is cheap but, unfused, writes and reads two `[N, F]` tensors; a fused kernel
-(the GPU gym's `swiglu`) or `torch.compile` removes that traffic.
+(the CUDA kernels lab's `swiglu`) or `torch.compile` removes that traffic.
 
 #### Pitfalls
 - `x @ w_gate` without the transpose: the weights are `[out, in]`, as in `nn.Linear`.

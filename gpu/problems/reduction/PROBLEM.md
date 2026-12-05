@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** tree reductions in shared memory, atomics, warp shuffles
 
+**Course:** read [Parallel patterns](#/gym/cuda/patterns_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Add up every element of `A` and write the total to `out[0]`.

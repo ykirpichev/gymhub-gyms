@@ -6,8 +6,6 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint conv1d`.
 
 Inside the starter's `if (i < out_n)` block, loop `k` from 0 to `K`, accumulate `A[i + k] * W[k]` into a local `float sum = 0.0f`, then write `C[i] = sum` once. Do not accumulate with `C[i] +=`: the output starts out filled with NaN.
 
-Triton: `k` is a runtime value, and `for j in range(0, k):` works. Inside it, load `a + index + j` with the mask and `w + j` as a scalar, and accumulate into `tl.zeros([BLOCK_SIZE], dtype=tl.float32)`. PyTorch: `torch.nn.functional.conv1d` expects `(batch, channels, length)` shapes, so reshape with `view(1, 1, -1)`.
-
 ## Hint 2
 
 All threads read the same `W[k]` at the same time. Put `W` in `__constant__` memory, which broadcasts one address to a whole warp. Declare `__constant__ float Wc[64];` and copy into it in `solve` with `cudaMemcpyToSymbol(Wc, W, K * sizeof(float), 0, cudaMemcpyDeviceToDevice)`. Keep the plain-pointer path for `K` larger than the array.

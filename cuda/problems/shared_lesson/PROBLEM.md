@@ -89,6 +89,7 @@ tile while computing on this one (`cp.async` on Ampere, TMA on Hopper). And fina
 architecture track covers.
 
 ### Where to go next
-- GPU gym: [transpose](#/gym/gpu/transpose), [matmul](#/gym/gpu/matmul), [conv1d](#/gym/gpu/conv1d) and
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Shared memory and tiling": [Matrix transpose](#/gym/gpu/transpose), [2D convolution](#/gym/gpu/conv2d), [Matrix multiply](#/gym/gpu/matmul).
+- CUDA kernels lab: [transpose](#/gym/gpu/transpose), [matmul](#/gym/gpu/matmul), [conv1d](#/gym/gpu/conv1d) and
   [conv2d](#/gym/gpu/conv2d) all reward shared-memory tiling.
 - [How to Optimize a CUDA Matmul Kernel](https://siboehm.com/articles/22/CUDA-MMM) walks the same path in ten kernels.

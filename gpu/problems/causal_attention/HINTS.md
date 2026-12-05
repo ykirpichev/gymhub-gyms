@@ -13,7 +13,3 @@ Turn the two loops into one with the online softmax: keep `m`, `l` and `acc[d]`.
 ## Hint 3
 
 Tile it. Use a 2D grid: `blockIdx.x` is the query tile, `blockIdx.y` is the head. Load the tile of `BLOCK_N` query rows into shared memory once, then for each key tile `kt = 0 .. qt` (inclusive, using the same tile size for both) load `K` and `V` tiles into shared memory and update every query row's state. Only the diagonal tile `kt == qt` needs the `j > i` mask.
-
-## Hint 4
-
-In Triton the loop is `for start in range(0, (qt + 1) * BLOCK_N, BLOCK_M)`, with `BLOCK_N` a multiple of `BLOCK_M`. Compute `s = tl.dot(q, tl.trans(k), input_precision="ieee") * scale`, then `s = tl.where(offs_n[:, None] >= start + offs_m[None, :], s, float("-inf"))`, and mask key columns at or past `L` the same way. Launch the longest query tiles first by reversing the program id: `qt = tl.num_programs(0) - 1 - tl.program_id(0)`.

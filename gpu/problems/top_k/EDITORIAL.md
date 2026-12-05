@@ -41,7 +41,6 @@ __global__ void topk_kernel(const float* X, float* Y, int cols, int k) {
 }
 // launch: rows blocks of THREADS threads
 ```
-PyTorch: `Y.copy_(torch.topk(X, k, dim=-1).values)` (sorted by default).
 
 #### What it costs
 The scan reads each row once, `4 · cols` bytes, and does about one compare per element: memory-bound for long rows.

@@ -119,6 +119,6 @@ Multi-GPU work (data, tensor and pipeline parallelism) runs on **NCCL** collecti
 reduce-scatter) over NVLink and InfiniBand. Learn its costs before you write your own.
 
 ### Where to go next
-- GPU gym: every exercise accepts **Triton** as well as CUDA; try [row softmax](#/gym/gpu/row_softmax) and
-  [matmul](#/gym/gpu/matmul) in Triton, then compare with your CUDA.
+- The **Triton gym** has the same kernels in Triton, such as [row softmax](#/gym/triton/row_softmax) and
+  [matmul](#/gym/triton/matmul), and benchmarks each against `torch.compile`; compare with your CUDA from the lab.
 - The LLM gym's PyTorch exercises (such as [RMSNorm](#/gym/llm/rms_norm)) are where a custom op would plug in.

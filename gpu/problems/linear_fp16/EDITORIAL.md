@@ -53,22 +53,6 @@ extern "C" void solve(const __half* X, const __half* W, const float* b, __half* 
 }
 ```
 
-PyTorch: `Y.copy_(torch.relu(X.float() @ W.float().T + b).half())` matches the reference; `torch.relu(X @ W.T + b)`
-on the FP16 tensors is the Tensor Core version (it rounds the product to FP16 before adding the bias, which stays
-inside the tolerance).
-
-Triton, for comparison, where the fused epilogue is three lines:
-
-```python
-acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)
-for k in range(0, K, BLOCK_K):
-    x = tl.load(x_ptr + (offs_m[:, None] * K + k + offs_k[None, :]))
-    w = tl.load(w_ptr + (offs_n[:, None] * K + k + offs_k[None, :]))
-    acc += tl.dot(x, tl.trans(w))                                # FP16 x FP16 -> FP32
-acc = tl.maximum(acc + tl.load(b_ptr + offs_n)[None, :], 0.0)
-tl.store(y_ptr + offs_m[:, None] * N + offs_n[None, :], acc.to(tl.float16))
-```
-
 #### What it costs
 `2MNK` FLOPs at Tensor Core rate. The baseline re-reads every tile of `X` once per warp column and every tile of `W`
 once per warp row, straight from L2, so it is limited by memory traffic rather than by the Tensor Cores. Staging one

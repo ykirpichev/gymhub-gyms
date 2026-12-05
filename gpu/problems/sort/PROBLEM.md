@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** bitonic sorting networks, shared-memory sorts, radix sort from histograms and scans
 
+**Course:** read [Deep dive: scan, sort and select at scale](#/gym/cuda/scale_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Write the values of `A` to `B` in ascending order. This is `torch.sort(A).values`.

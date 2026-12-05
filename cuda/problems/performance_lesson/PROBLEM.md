@@ -63,7 +63,8 @@ kernel, it reads `x` once and writes `y` once: three times less traffic for a me
 FlashAttention, fused RMSNorm and `torch.compile` exist.
 
 ### Where to go next
-- In the GPU gym, run `gpu-gym bench <exercise>`: every exercise reports your kernel against the GPU's bandwidth or
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Performance and profiling": [Row softmax](#/gym/gpu/row_softmax), [Layer norm](#/gym/gpu/layer_norm), [RMSNorm](#/gym/gpu/rms_norm), [Cross-entropy](#/gym/gpu/cross_entropy).
+- In the CUDA kernels lab, run `gpu-gym bench <exercise>`: every exercise reports your kernel against the GPU's bandwidth or
   FLOP/s and against PyTorch.
 - [Nsight Compute's kernel profiling guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/) explains every
   metric and stall reason.

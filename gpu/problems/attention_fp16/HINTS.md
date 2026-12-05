@@ -21,7 +21,3 @@ For `P V` without Tensor Cores: keep `acc[16][d]` floats in shared memory. Lane 
 ## Hint 5
 
 For `P V` on Tensor Cores: convert the 16 × 16 tile of probabilities to `__half` in shared memory and load it as `matrix_a`; load `V + ((size_t)g * T + j0) * d + c0` with leading dimension `d` as `matrix_b, row_major` for each 16-column slice `c0` of the output; keep one FP32 accumulator fragment per slice. Rescale the fragments only on the steps where some `alpha[r]` is not 1: store, multiply rows, load back.
-
-## Hint 6
-
-In Triton, start from your `causal_attention` kernel and drop `input_precision="ieee"`: `tl.dot` of two FP16 blocks accumulates in FP32 on Tensor Cores. Use `tl.dot(p.to(tl.float16), v)` for the second product and `tl.store(..., acc.to(tl.float16))` at the end. Keep `m_i`, `l_i` and `acc` as `tl.float32`.

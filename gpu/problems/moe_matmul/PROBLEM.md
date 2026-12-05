@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** grouped GEMM, routing tokens by expert, gather plus tiled matmul, load imbalance
 
+**Course:** read [Deep dive: GEMM, from tiles to Tensor Cores](#/gym/cuda/gemm_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 A mixture-of-experts layer has `E` expert weight matrices. A router has already picked one expert for each token. Multiply each token's row of `X` by its expert's matrix and write the result to the token's row of `Y`.
@@ -51,7 +53,7 @@ A fast kernel turns this into `E` ordinary matmuls. First group the tokens by ex
 
 Because the groups have different sizes, the number of row tiles per expert differs too. Launch one program per `(row tile, column tile)` over all groups, and let each program look up which expert and which rows it owns. That keeps the GPU busy even when one expert gets most of the tokens.
 
-You may launch several kernels from `solve` and allocate scratch memory with `cudaMalloc` (or `torch.empty` in Triton and PyTorch).
+You may launch several kernels from `solve` and allocate scratch memory with `cudaMalloc`.
 
 ## In an interview
 

@@ -22,7 +22,7 @@ would use outside an exercise.
 
 #### What it costs
 The logits dominate: `N × V` floats, 1 GB for 8,192 rows of a 32,000-word vocabulary. `log_softmax` writes another
-array of the same size. Fused kernels (as in the GPU gym's `cross_entropy`, or Liger and Apple's cut cross-entropy)
+array of the same size. Fused kernels (as in the CUDA kernels lab's `cross_entropy`, or Liger and Apple's cut cross-entropy)
 compute the loss row by row without materializing `logp`, and some never materialize the logits either.
 
 #### Pitfalls

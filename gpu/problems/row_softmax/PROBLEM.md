@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** one block per row, shared-memory reductions, numerically stable softmax
 
+**Course:** read [Performance and profiling](#/gym/cuda/performance_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Turn each row of `X` into probabilities: take `exp` of every value, then divide by the row's total. Write the result to `Y`. Every row of `Y` sums to 1.

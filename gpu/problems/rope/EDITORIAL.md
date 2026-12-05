@@ -19,8 +19,7 @@ __global__ void rope_kernel(const float* X, const float* cosT, const float* sinT
     Y[th * D + i + half] = b * c + a * s;
 }
 ```
-Launch `ceil(T * H * D / 2 / 256)` blocks of 256. PyTorch: split `X` into halves `x1, x2` along the last axis,
-broadcast `cos`/`sin` over heads with `[:, None, :]`, and write `cat([x1 * c - x2 * s, x2 * c + x1 * s], -1)`.
+Launch `ceil(T * H * D / 2 / 256)` blocks of 256.
 
 #### What it costs
 8 bytes per element of `X` plus the tables, which every head of a token shares (cache hits). Memory-bound, and in

@@ -8,8 +8,7 @@ __global__ void relu_kernel(const float* A, float* C, int N) {
     if (i < N) C[i] = fmaxf(A[i], 0.0f);
 }
 ```
-The starter's `solve` already launches it with a rounded-up grid. PyTorch: `torch.clamp_min(A, 0, out=C)` or
-`C.copy_(torch.relu(A))`. Triton: `tl.maximum(x, 0.0)`.
+The starter's `solve` already launches it with a rounded-up grid.
 
 #### What it costs
 8 bytes per element (read 4, write 4) and almost no math, so the kernel runs at memory speed. Branching
@@ -18,4 +17,3 @@ be hidden behind memory latency.
 
 #### Pitfalls
 - `max(A[i], 0)` with an integer `0` picks the integer overload on some compilers; write `0.0f`.
-- In PyTorch, `C = torch.relu(A)` rebinds the local name and leaves the output tensor untouched. Write into `C`.

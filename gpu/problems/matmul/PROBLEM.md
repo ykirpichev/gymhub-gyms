@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** data reuse, shared-memory tiling, register tiling
 
+**Course:** read [Shared memory and tiling](#/gym/cuda/shared_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Multiply `A` by `B` and write the product to `C`. Each output is the dot product of a row of `A` with a column of `B`.

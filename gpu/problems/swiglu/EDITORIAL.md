@@ -13,7 +13,6 @@ __global__ void swiglu_kernel(const float* X, float* Y, int rows, int cols) {
     Y[idx] = g / (1.0f + expf(-g)) * u;
 }
 ```
-PyTorch: `g, u = X.chunk(2, dim=-1); Y.copy_(F.silu(g) * u)`.
 
 #### What it costs
 12 bytes per output (two reads, one write) and a handful of FLOPs: memory-bound. Both reads coalesce, since

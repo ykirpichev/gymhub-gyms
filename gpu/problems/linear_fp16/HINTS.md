@@ -17,7 +17,3 @@ Each lane writes `Y[(m0 + row) * N + n0 + col] = __float2half(fmaxf(out[warp][e]
 ## Hint 4
 
 To stage tiles: a block of 4 × 4 warps computes a 64 × 64 output tile. Per K step of 16 it needs a 64 × 16 tile of `X` and a 64 × 16 tile of `W` (both read along rows, both coalesced). Load them into `__shared__ __half xs[64][16], ws[64][16];`, `__syncthreads()`, then each warp calls `load_matrix_sync` on the shared arrays (leading dimension 16) instead of global memory, and `__syncthreads()` again before the next load.
-
-## Hint 5
-
-In Triton the whole exercise is a few lines on top of the matmul tutorial: `acc += tl.dot(x, tl.trans(w))` with FP16 blocks gives an FP32 accumulator; then `acc + bias[None, :]`, `tl.maximum(acc, 0)`, `.to(tl.float16)` and one `tl.store`.

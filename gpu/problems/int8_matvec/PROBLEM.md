@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** mixed-type loads, dequantization in registers, memory-bound GEMV with 4× fewer weight bytes
 
+**Course:** read [Tensor Cores and modern GPUs](#/gym/cuda/architectures_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Multiply a weight matrix stored as **int8**, with one FP32 scale per row, by an FP16 vector, and write the FP32 result. This is the inner loop of a weight-quantized LLM decoding one token at a time: the weights are read once per token, so storing them in 8 bits instead of 16 cuts the time almost in half.
@@ -17,7 +19,7 @@ Multiply a weight matrix stored as **int8**, with one FP32 scale per row, by an 
 | `N`     | `int`           |         | size   |
 | `K`     | `int`           |         | size   |
 
-`W` is row-major: row `n` holds the weights of output `n`, as in `nn.Linear`. In PyTorch and Triton, `W` is `torch.int8`, `x` is `torch.float16`, and `scale` and `y` are `torch.float32`.
+`W` is row-major: row `n` holds the weights of output `n`, as in `nn.Linear`. `W` is `const int8_t*`, `x` is `const half*`, and `scale` and `y` are `float`.
 
 ## Formula
 
@@ -39,8 +41,6 @@ Start from `matvec`: one warp (or block) per row, lanes striding along `K` so lo
 1. **Mixed types.** Convert each weight with `(float)W[...]` and each input with `__half2float(x[...])`, multiply and add in FP32. Apply `scale[n]` once, after the reduction, not to every product.
 2. **Bytes.** The matrix now takes one byte per weight, so reading it at full bandwidth needs wide loads: a lane that loads one `int8_t` at a time issues 4 times the instructions of the float version. Load 4 weights as one `int` (or 16 as an `int4`/`uint4` vector) and unpack them in registers. `x` is small and reused by every row: read it from L1/L2 or stage it in shared memory.
 3. **The roofline.** The benchmark moves about `N × K` bytes, so the bound is a quarter of an FP32 matvec of the same shape. Compare your GB/s with `gpu-gym bench`'s copy peak.
-
-In Triton: one program per block of rows, load `W` blocks with `tl.load(...).to(tl.float32)`, `x` blocks with `.to(tl.float32)`, accumulate `tl.sum(w * x[None, :], axis=1)` over `K`, then multiply by the scales.
 
 ## In an interview
 

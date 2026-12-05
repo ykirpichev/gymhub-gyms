@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** flash attention as two Tensor Core GEMMs, mixed precision inside one kernel, rescaling an accumulator that lives in fragments
 
+**Course:** read [Capstone projects: softmax, LayerNorm, FlashAttention](#/gym/cuda/projects_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Compute causal self-attention for `G` independent groups (batch × heads, already flattened) with FP16 inputs and an FP16 output. This is the attention kernel an inference engine actually runs: `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on `torch.float16` tensors.
@@ -20,7 +22,7 @@ Do `causal_attention` and `gemm_fp16` first. This exercise joins them: the score
 | `T`  | `int`           |             | size   |
 | `d`  | `int`           |             | size   |
 
-Row `i` of group `g` starts at `Q[(g * T + i) * d]`, and the same for `K`, `V` and `O`. In every test `T` and `d` are multiples of 16 and `d` is at most 128. In PyTorch and Triton all four tensors are `torch.float16`.
+Row `i` of group `g` starts at `Q[(g * T + i) * d]`, and the same for `K`, `V` and `O`. In every test `T` and `d` are multiples of 16 and `d` is at most 128. All four are `const half*` (`O` is `half*`).
 
 Results must match within `2e-3` (absolute plus relative): room for one FP16 rounding of the output, not for FP16 scores or an FP16 running sum.
 

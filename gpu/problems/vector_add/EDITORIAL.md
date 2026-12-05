@@ -17,9 +17,6 @@ extern "C" void solve(const float* A, const float* B, float* C, int N) {
 }
 ```
 
-PyTorch: `torch.add(A, B, out=C)`. Triton: one program per `BLOCK_SIZE` elements, `tl.load(..., mask=offs < N)`,
-add, `tl.store(..., mask=...)`.
-
 #### What it costs
 12 bytes of traffic per element (two reads, one write) and one FLOP: arithmetic intensity 1/12, deep in memory-bound
 territory. The best possible time is `12 N / bandwidth`; for `N = 2^24` on a 2 TB/s card that is about 0.1 ms. The

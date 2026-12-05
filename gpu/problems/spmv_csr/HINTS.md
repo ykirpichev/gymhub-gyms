@@ -16,4 +16,4 @@ The warp-per-row kernel wastes lanes on short rows. Pick the group size from the
 
 ## Hint 4
 
-For the very long rows, no fixed group size is right. Split the nonzeros evenly instead: give each block the same number of nonzeros, find the first row of its range with a binary search over `row_ptr`, and add a row's partial sums across blocks with `atomicAdd(&y[r], v)` (zero `y` first). This is the "merge-based" or "nonzero-split" SpMV. In Triton, a program per row with a loop over `BLOCK_SIZE` chunks of the row is a good first version.
+For the very long rows, no fixed group size is right. Split the nonzeros evenly instead: give each block the same number of nonzeros, find the first row of its range with a binary search over `row_ptr`, and add a row's partial sums across blocks with `atomicAdd(&y[r], v)` (zero `y` first). This is the "merge-based" or "nonzero-split" SpMV.

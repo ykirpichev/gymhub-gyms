@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** FlashAttention with a causal mask, skipping work, one program per (head, query tile)
 
+**Course:** read [Capstone projects: softmax, LayerNorm, FlashAttention](#/gym/cuda/projects_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Compute self-attention for `H` heads where each token may only attend to itself and earlier tokens. This is what a decoder-only language model runs in every layer during training and prefill. It is `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on float32.
@@ -67,4 +69,4 @@ Follow-ups to answer out loud once your kernel passes:
 
 ## This version and the other one
 
-This is the kernel version: you write the tiled loop yourself in CUDA or Triton and are benchmarked in TFLOP/s. The LLM gym's `causal_attention` is the PyTorch version over batched tensors with padding, where the point is to get the mask right and to avoid materializing more than you need.
+This is the kernel version: you write the tiled loop yourself in CUDA and are benchmarked in TFLOP/s. The LLM gym's `causal_attention` is the PyTorch version over batched tensors with padding, where the point is to get the mask right and to avoid materializing more than you need.

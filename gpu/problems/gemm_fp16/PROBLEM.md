@@ -1,6 +1,8 @@
 # FP16 matmul on Tensor Cores
 
-**Level:** hard   **Teaches:** Tensor Cores (WMMA or `tl.dot`), mixed precision, FP32 accumulation, compute-bound tiling
+**Level:** hard   **Teaches:** Tensor Cores (WMMA), mixed precision, FP32 accumulation, compute-bound tiling
+
+**Course:** read [Tensor Cores and modern GPUs](#/gym/cuda/architectures_lesson) in the CUDA course first; this exercise is in the lab track beside it.
 
 ## Task
 
@@ -17,7 +19,7 @@ Multiply two FP16 matrices and write the product in FP32: `C = A @ B`. This is t
 | `N`  | `int`           |         | size   |
 | `K`  | `int`           |         | size   |
 
-All matrices are row-major. In every test, `M`, `N` and `K` are multiples of 16. In PyTorch and Triton, `A` and `B` arrive as `torch.float16` tensors and `C` as `torch.float32`.
+All matrices are row-major. In every test, `M`, `N` and `K` are multiples of 16. `A` and `B` are `const half*` and `C` is `float*`.
 
 ## Formula
 
@@ -39,8 +41,6 @@ C = [[0.5, 0.5], [1.5, 1.0]]     (FP32)
 The product of two FP16 numbers is exact in FP32, so the only rounding allowed is in the sum. **Accumulate in FP32.** A kernel that sums in FP16 fails the larger tests: with `K = 4096`, the running sum's FP16 rounding error is far above the tolerance. Tensor Core instructions take FP16 inputs and keep an FP32 accumulator, which is exactly this contract.
 
 In CUDA, start with the **WMMA API** (`#include <mma.h>`, namespace `nvcuda::wmma`): each warp owns one 16 × 16 tile of `C` as an accumulator *fragment*, loops over `K` in steps of 16, loads a 16 × 16 tile of `A` and of `B` into matrix fragments with `load_matrix_sync`, calls `mma_sync`, and finally stores with `store_matrix_sync`. That alone beats the FP32 `matmul` many times over. Then apply what `matmul` taught: stage tiles of `A` and `B` in shared memory so several warps reuse them, give each warp several output tiles, and double-buffer.
-
-In Triton, `tl.dot` on FP16 blocks uses Tensor Cores and accumulates in FP32 when you pass an FP32 accumulator: `acc += tl.dot(a, b)` with `acc = tl.zeros((BLOCK_M, BLOCK_N), dtype=tl.float32)`.
 
 The roofline: `4096³` takes `2 × 4096³ = 137` GFLOP. Compare your TFLOP/s with your GPU's FP16 Tensor Core peak, not its FP32 peak; `gpu-gym bench` also compares with `torch.matmul`, which calls cuBLAS.
 

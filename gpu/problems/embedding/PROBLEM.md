@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** gathers, one block per output row, coalescing along the row
 
+**Course:** read [How the GPU runs your threads](#/gym/cuda/execution_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 A language model starts by turning each token id into a vector. For each `i`, copy row `ids[i]` of `table` into row `i` of `out`. This is `torch.nn.functional.embedding`.

@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** Tensor Core GEMM with staged tiles, the epilogue, fusing bias, activation and conversion
 
+**Course:** read [Tensor Cores and modern GPUs](#/gym/cuda/architectures_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Compute a whole linear layer in one kernel: `Y = relu(X @ W.T + b)`, with FP16 inputs and an FP16 output. `W` is stored the way PyTorch stores a layer's weight, one row per **output** feature. The sums are accumulated in FP32; the bias, the ReLU and the conversion back to FP16 happen as the result leaves the kernel, without a separate pass over memory.
@@ -18,7 +20,7 @@ Compute a whole linear layer in one kernel: `Y = relu(X @ W.T + b)`, with FP16 i
 | `N`  | `int`           |         | size   |
 | `K`  | `int`           |         | size   |
 
-All matrices are row-major. In every test `M`, `N` and `K` are multiples of 16. In PyTorch and Triton, `X`, `W` and `Y` are `torch.float16` and `b` is `torch.float32`.
+All matrices are row-major. In every test `M`, `N` and `K` are multiples of 16. `X`, `W` and `Y` are `half` and `b` is `float`.
 
 Results must match within `2e-3` (absolute plus relative): room for one FP16 rounding of the output, not for an FP16 accumulator.
 

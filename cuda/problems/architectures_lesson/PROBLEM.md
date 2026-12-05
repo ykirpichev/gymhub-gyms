@@ -105,7 +105,8 @@ Push the outlier up and switch between the three schemes: with one scale for eve
 the rest to zero; small blocks contain the damage to their own 16 values.
 
 ### Where to go next
-- GPU gym: [FP16 GEMM with Tensor Cores](#/gym/gpu/gemm_fp16) and [int8 matvec](#/gym/gpu/int8_matvec) run on any
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Tensor Cores and modern GPUs": [FP16 matmul on Tensor Cores](#/gym/gpu/gemm_fp16), [Int8 weight matvec](#/gym/gpu/int8_matvec), [FP16 linear layer with a fused epilogue](#/gym/gpu/linear_fp16).
+- CUDA kernels lab: [FP16 GEMM with Tensor Cores](#/gym/gpu/gemm_fp16) and [int8 matvec](#/gym/gpu/int8_matvec) run on any
   Tensor Core GPU.
 - [Outperforming cuBLAS on H100](https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog) builds a
   Hopper GEMM with TMA, wgmma, clusters and warp specialization, step by step.

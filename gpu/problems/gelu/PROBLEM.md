@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** elementwise math, `expf` and `tanhf`, `float4` vectorization
 
+**Course:** read [How the GPU runs your threads](#/gym/cuda/execution_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Apply the GELU activation to every element of `X` and write the result to `Y`. Use the tanh approximation, the version used in GPT-2 and many other models.

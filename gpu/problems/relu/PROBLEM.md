@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** elementwise kernels, memory-bound performance
 
+**Course:** read [Your first kernels](#/gym/cuda/model_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Replace every negative value of `A` with 0 and write the result to `C`. Non-negative values pass through unchanged.

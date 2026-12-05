@@ -108,6 +108,6 @@ The *Source* view shows SASS, the GPU's machine code. You do not need to write i
 Ten minutes with the hot loop's SASS often settles what an hour of guessing would not.
 
 ### Where to go next
-- Every GPU gym benchmark reports time against the bandwidth and FLOP bounds. Pick the solution of yours that is
+- Every CUDA kernels lab benchmark reports time against the bandwidth and FLOP bounds. Pick the solution of yours that is
   furthest from its bound, profile it with `ncu --set full`, and name the stall reason before you change anything.
 - The Nsight Compute documentation's *Profiling Guide* defines every metric used above.

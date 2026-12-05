@@ -21,8 +21,7 @@ __global__ void spmv_warp(const float* row_ptr, const float* col_idx, const floa
     if (lane == 0) y[r] = s;                 // an empty row writes 0
 }
 ```
-Launch 8 warps per block and `ceil(rows / 8)` blocks. PyTorch: build
-`torch.sparse_csr_tensor(row_ptr.long(), col_idx.long(), values, (rows, cols))` and multiply by `x`.
+Launch 8 warps per block and `ceil(rows / 8)` blocks.
 
 #### What it costs
 About 12 bytes per nonzero (value, column index, a gathered `x`) for 2 FLOPs: firmly memory-bound. The gather of `x`

@@ -89,7 +89,8 @@ the global one with one atomic per bin.
 > different results run to run. If you need bit-for-bit reproducibility, use a fixed tree order.
 
 ### Where to go next
-- GPU gym: [reduction](#/gym/gpu/reduction), [prefix sum](#/gym/gpu/prefix_sum), [histogram](#/gym/gpu/histogram),
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Parallel patterns": [Sum reduction](#/gym/gpu/reduction), [Histogram](#/gym/gpu/histogram), [Matrix-vector multiply](#/gym/gpu/matvec), [Prefix sum](#/gym/gpu/prefix_sum), [Stream compaction](#/gym/gpu/compact).
+- CUDA kernels lab: [reduction](#/gym/gpu/reduction), [prefix sum](#/gym/gpu/prefix_sum), [histogram](#/gym/gpu/histogram),
   [row softmax](#/gym/gpu/row_softmax), [top-k](#/gym/gpu/top_k) and [sort](#/gym/gpu/sort).
 - The GPU interview course has a [butterfly reduction](#/gym/gpu-interview/warp_butterfly) and a
   [Blelloch scan](#/gym/gpu-interview/blelloch_scan) to code.

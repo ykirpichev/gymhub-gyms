@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** sliding windows, data reuse, shared and constant memory
 
+**Course:** read [The memory hierarchy](#/gym/cuda/memory_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Slide the short kernel `W` along the signal `A`. At each position, multiply the overlapping values and add them up. There is no padding, so `C` is shorter than `A` by `K - 1`.

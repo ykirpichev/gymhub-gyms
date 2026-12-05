@@ -6,8 +6,6 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint relu`.
 
 Inside the starter's `if (i < N)` block, write `C[i] = fmaxf(A[i], 0.0f);`. Use the `f` suffix on literals so the compiler does not promote to double.
 
-PyTorch: `torch.relu` and `torch.clamp` both take `out=`. Triton: load with `mask=mask`, apply `tl.maximum(x, 0.0)`, store with the same mask.
-
 ## Hint 2
 
 Compare the reported bandwidth with the copy peak. If you are close, the simple kernel is already near optimal. Consecutive threads read consecutive floats, so the accesses are coalesced. Changing the block size from 256 rarely helps much.

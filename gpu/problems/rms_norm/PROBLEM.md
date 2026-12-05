@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** one block per row, warp shuffles, keeping a row in registers
 
+**Course:** read [Performance and profiling](#/gym/cuda/performance_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 For each row of `X`, divide by the row's root mean square, then multiply column `c` by `weight[c]`. This is the normalization used in Llama, Mistral, Qwen and most recent language models. It is layer norm without the mean and without the bias.
@@ -57,4 +59,4 @@ Follow-ups to answer out loud once your kernel passes:
 
 ## This version and the other one
 
-This is the kernel version: one row per block in CUDA or Triton, benchmarked against memory bandwidth. The LLM gym's `rms_norm` is the PyTorch version over batched CUDA tensors, where the point is the formula and its broadcasting.
+This is the kernel version: one row per block in CUDA, benchmarked against memory bandwidth. The LLM gym's `rms_norm` is the PyTorch version over batched CUDA tensors, where the point is the formula and its broadcasting.

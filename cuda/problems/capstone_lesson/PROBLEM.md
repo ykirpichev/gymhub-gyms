@@ -48,4 +48,4 @@ warp specialization, clusters with multicast, and a persistent tile scheduler: w
 6. Use Tensor Cores for anything matrix-shaped, through a library if you can.
 7. Fuse with neighbours to cut traffic; measure after every step.
 
-Then go do it: the GPU gym benchmarks your kernel against your GPU's limits and PyTorch.
+Then go do it: the CUDA kernels lab benchmarks your kernel against your GPU's limits and PyTorch.

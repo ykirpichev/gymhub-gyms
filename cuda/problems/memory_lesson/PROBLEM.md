@@ -74,6 +74,7 @@ If a kernel reads only `x`, the AoS layout wastes 3/4 of every sector; the SoA l
 - Keep data on the device between kernels. A PCIe copy of a tensor usually costs more than the kernel that uses it.
 
 ### Where to go next
-- In the GPU gym, [transpose](#/gym/gpu/transpose) shows coalesced versus strided access on a real GPU, and
+- **In the lab:** the CUDA kernels lab has a track beside this one, "The memory hierarchy": [1D convolution](#/gym/gpu/conv1d), [Rotary embeddings (RoPE)](#/gym/gpu/rope), [Channels last](#/gym/gpu/nchw_to_nhwc).
+- In the CUDA kernels lab, [transpose](#/gym/gpu/transpose) shows coalesced versus strided access on a real GPU, and
   [matvec](#/gym/gpu/matvec) shows why the layout of the matrix decides which threads read what.
 - The roofline (in the performance track) turns bytes moved into a time you can predict.

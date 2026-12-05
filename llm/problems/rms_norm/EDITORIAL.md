@@ -14,8 +14,8 @@ def solve(x, weight, eps):
 #### What it costs
 Each element is read once and written once: memory-bound. Eager PyTorch launches about five kernels here (`pow`,
 `mean`, `add`, `rsqrt`, two `mul`s) and writes temporaries of the full size between some of them, so it moves
-several times the minimum bytes. `torch.compile` fuses them into one kernel, and so do the hand-written Triton
-and CUDA versions in the GPU gym.
+several times the minimum bytes. `torch.compile` fuses them into one kernel, and so do the hand-written versions in
+the CUDA kernels lab and the Triton gym.
 
 In mixed precision, compute the mean of squares in FP32 (`x.float()`) even when `x` is BF16, then cast back.
 

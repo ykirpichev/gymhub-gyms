@@ -53,7 +53,7 @@ Compute is `top_k / E` of a dense layer with the same parameters: Mixtral (8 exp
 out of 47B. Memory is the opposite: all experts must be resident. At small batch every expert's weights are read for a
 handful of tokens, so decode is memory-bound and MoE serving leans on **expert parallelism** (experts on different
 GPUs, tokens exchanged with all-to-all). Production kernels replace the Python loop with one **grouped GEMM** over all
-experts (the GPU gym's `moe_matmul`), and training adds a load-balancing loss and a capacity factor so no expert is
+experts (the CUDA kernels lab's `moe_matmul`), and training adds a load-balancing loss and a capacity factor so no expert is
 flooded.
 
 #### Pitfalls

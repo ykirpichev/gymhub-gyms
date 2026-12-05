@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** index mapping, coalesced reads and writes
 
+**Course:** read [Your first kernels](#/gym/cuda/model_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Copy `A` into `B` in reverse order. The first element of `B` is the last element of `A`. `A` is not changed.

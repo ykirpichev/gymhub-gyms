@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "algo",
   "title": "Algo gym",
-  "description": "Algorithms and data structures through problems from ML systems, in Python or C++: sweeping a kernel trace and a memory profile, monotonic deques and stacks for rolling latency and GPU placement, binary search on the answer for pipeline stages, heaps for trending queries and running p99, a token-budget prefix cache, autocomplete tries, union-find, BFS, Dijkstra, the critical path of a compute graph, minimum spanning trees, and dynamic programming. Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
+  "description": "Classic algorithms and data structures in Python or C++, each paired with a problem from ML systems that uses the same idea: sort-and-sweep (merging intervals, a GPU kernel trace, peak memory), monotonic stacks and deques (rolling latency, placing a tensor-parallel group), binary search on the answer (pipeline stages), heaps (running median and p99, trending queries), LRU caches (and a token-budget prefix cache), tries (autocomplete), union-find, BFS, Dijkstra, topological sort and the critical path of a compute graph, minimum spanning trees, and dynamic programming. Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
   "sources": [
     {
       "title": "CP-Algorithms",
@@ -47,23 +47,32 @@
   "tracks": [
     {
       "name": "Arrays and intervals",
-      "summary": "Sorting and sweeping, monotonic deques and stacks, divide and conquer, and binary search on the answer, on traces, latencies and GPU layouts.",
+      "summary": "Sorting and sweeping, monotonic deques and stacks, divide and conquer, and binary search on the answer, each paired with a task from ML systems.",
       "exercises": [
+        "merge_intervals",
         "gpu_busy_time",
+        "meeting_rooms",
         "peak_memory",
+        "sliding_window_max",
         "rolling_peak_latency",
+        "largest_rectangle",
         "tensor_parallel_group",
         "count_inversions",
+        "ship_capacity",
         "pipeline_stages"
       ]
     },
     {
       "name": "Data structures",
-      "summary": "Heaps, hash maps with linked lists, tries, union-find, and the pair counts that byte-pair encoding updates as it merges.",
+      "summary": "Heaps, hash maps with linked lists, tries and sorted lists, union-find, and the pair counts that byte-pair encoding updates as it merges.",
       "exercises": [
+        "top_k_frequent",
         "trending_queries",
+        "running_median",
         "running_percentile",
+        "lru_cache",
         "prefix_cache",
+        "prefix_suggestions",
         "autocomplete_ranked",
         "union_find",
         "bpe_train"
@@ -71,19 +80,21 @@
     },
     {
       "name": "Graphs",
-      "summary": "Breadth-first search, shortest paths with a heap, the critical path of a compute graph, and minimum spanning trees.",
+      "summary": "Breadth-first search, shortest paths with a heap, topological order and the critical path of a compute graph, and minimum spanning trees.",
       "exercises": [
         "grid_shortest_path",
         "dijkstra",
+        "course_schedule",
         "critical_path",
         "kruskal_mst"
       ]
     },
     {
       "name": "Dynamic programming",
-      "summary": "Tables over prefixes and budgets: edit distance, the longest chain of improving checkpoints and the 0/1 knapsack.",
+      "summary": "Tables over prefixes and budgets: edit distance, longest increasing subsequences (and the longest chain of improving checkpoints), and the 0/1 knapsack.",
       "exercises": [
         "edit_distance",
+        "longest_increasing_subsequence",
         "checkpoint_chain",
         "knapsack"
       ]

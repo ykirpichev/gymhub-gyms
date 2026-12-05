@@ -1,0 +1,6 @@
+{
+  "title": "Longest chain of improving checkpoints",
+  "difficulty": "hard",
+  "summary": "Patience sorting from the right gives the longest improving chain from each checkpoint; a greedy pass picks the earliest one.",
+  "kind": "code"
+}

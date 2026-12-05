@@ -20,11 +20,6 @@
       "note": "Courses on CUDA C++, CUDA Python and accelerated computing."
     },
     {
-      "title": "Learning CUDA",
-      "url": "https://lnkd.in/gpuffurr",
-      "note": "CUDA fundamentals, profiling and matrix multiplication."
-    },
-    {
       "title": "Triton Puzzles (GPU MODE)",
       "url": "https://github.com/gpu-mode/Triton-Puzzles",
       "note": "Puzzles from basic Triton operations up to flash attention and quantized kernels."

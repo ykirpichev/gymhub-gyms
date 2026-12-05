@@ -1,0 +1,6 @@
+{
+  "title": "Peak memory of a training step",
+  "difficulty": "medium",
+  "summary": "Sweep allocation and free events in time order to find the peak of live memory and when it first happens.",
+  "kind": "code"
+}

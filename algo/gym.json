@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "algo",
   "title": "Algo gym",
-  "description": "Classic algorithms and data structures in Python or C++: sort-and-sweep, monotonic stacks and deques, binary search on the answer, heaps, LRU caches, tries, union-find, BFS, Dijkstra, topological sort, minimum spanning trees, and dynamic programming. Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
+  "description": "Algorithms and data structures through problems from ML systems, in Python or C++: sweeping a kernel trace and a memory profile, monotonic deques and stacks for rolling latency and GPU placement, binary search on the answer for pipeline stages, heaps for trending queries and running p99, a token-budget prefix cache, autocomplete tries, union-find, BFS, Dijkstra, the critical path of a compute graph, minimum spanning trees, and dynamic programming. Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
   "sources": [
     {
       "title": "CP-Algorithms",
@@ -18,6 +18,11 @@
       "title": "Introduction to Algorithms (Cormen, Leiserson, Rivest, Stein)",
       "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
       "note": "Topological sort, Kruskal's algorithm and the cut property, BFS and dynamic programming."
+    },
+    {
+      "title": "Longest increasing subsequences: from patience sorting to the Baik-Deift-Johansson theorem (Aldous and Diaconis, 1999)",
+      "url": "https://doi.org/10.1090/S0273-0979-99-00796-X",
+      "note": "Patience sorting, behind checkpoint_chain."
     }
   ],
   "runtime": "gymkit",
@@ -42,44 +47,44 @@
   "tracks": [
     {
       "name": "Arrays and intervals",
-      "summary": "Sorting, sweeping, monotonic stacks and deques, divide and conquer, and binary search on the answer.",
+      "summary": "Sorting and sweeping, monotonic deques and stacks, divide and conquer, and binary search on the answer, on traces, latencies and GPU layouts.",
       "exercises": [
-        "merge_intervals",
-        "meeting_rooms",
-        "sliding_window_max",
-        "largest_rectangle",
+        "gpu_busy_time",
+        "peak_memory",
+        "rolling_peak_latency",
+        "tensor_parallel_group",
         "count_inversions",
-        "ship_capacity"
+        "pipeline_stages"
       ]
     },
     {
       "name": "Data structures",
-      "summary": "Heaps, hash maps with linked lists, tries and sorted lists, union-find, and the pair counts that byte-pair encoding updates as it merges.",
+      "summary": "Heaps, hash maps with linked lists, tries, union-find, and the pair counts that byte-pair encoding updates as it merges.",
       "exercises": [
-        "top_k_frequent",
-        "running_median",
-        "lru_cache",
-        "prefix_suggestions",
+        "trending_queries",
+        "running_percentile",
+        "prefix_cache",
+        "autocomplete_ranked",
         "union_find",
         "bpe_train"
       ]
     },
     {
       "name": "Graphs",
-      "summary": "Breadth-first search, shortest paths with a heap, topological order, and minimum spanning trees.",
+      "summary": "Breadth-first search, shortest paths with a heap, the critical path of a compute graph, and minimum spanning trees.",
       "exercises": [
         "grid_shortest_path",
         "dijkstra",
-        "course_schedule",
+        "critical_path",
         "kruskal_mst"
       ]
     },
     {
       "name": "Dynamic programming",
-      "summary": "Tables over prefixes and budgets: edit distance, longest increasing subsequence and the 0/1 knapsack.",
+      "summary": "Tables over prefixes and budgets: edit distance, the longest chain of improving checkpoints and the 0/1 knapsack.",
       "exercises": [
         "edit_distance",
-        "longest_increasing_subsequence",
+        "checkpoint_chain",
         "knapsack"
       ]
     }

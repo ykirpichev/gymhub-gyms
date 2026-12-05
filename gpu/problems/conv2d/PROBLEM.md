@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** 2D thread indexing, shared-memory tiles with halos, constant memory
 
+**Course:** read [Shared memory and tiling](#/gym/cuda/shared_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Slide a small `KH × KW` filter `F` over an `H × W` image `A`. At each position where the filter fits entirely inside the image, multiply the overlapping values and add them up. Write the sums to `C`. This is a "valid" convolution with no padding and stride 1, the same as PyTorch's `conv2d` (which does not flip the filter).

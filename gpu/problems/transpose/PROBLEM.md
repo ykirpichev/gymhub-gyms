@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** coalesced memory access, shared-memory tiles, bank conflicts
 
+**Course:** read [Shared memory and tiling](#/gym/cuda/shared_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Write the transpose of `A` into `C`. Row `i` of `A` becomes column `i` of `C`.

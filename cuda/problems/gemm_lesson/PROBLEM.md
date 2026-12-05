@@ -138,7 +138,8 @@ matrix again. CUTLASS calls this *epilogue fusion*.
   iterate over the problems.
 
 ### Where to go next
-- GPU gym: [matmul](#/gym/gpu/matmul) (register tiles), [FP16 GEMM](#/gym/gpu/gemm_fp16) (`wmma`, then `mma.sync`),
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Deep dive: GEMM, from tiles to Tensor Cores": [MoE grouped matmul](#/gym/gpu/moe_matmul).
+- CUDA kernels lab: [matmul](#/gym/gpu/matmul) (register tiles), [FP16 GEMM](#/gym/gpu/gemm_fp16) (`wmma`, then `mma.sync`),
   [MoE matmul](#/gym/gpu/moe_matmul) (many small problems).
 - The next track takes the same kernel to Hopper and Blackwell.
 - *Stream-K: Work-centric Parallel Decomposition for Dense Matrix-Matrix Multiplication on the GPU* (Osama, Merrill,

@@ -30,4 +30,4 @@ solve([[2, 1, 0]], [[[1, 0]], [[0, 1]], [[5, 5]]], 2)
 
 - Softmax over all `E` logits then take the top-k, or top-k then softmax? What changes? (Both are used: Mixtral renormalizes over the top-k.)
 - Add a capacity: each expert takes at most `C` tokens; the rest are dropped. In what order would you drop them?
-- How is this computed efficiently on a GPU? (Sort tokens by expert, grouped GEMM, then scatter back: see the GPU gym's `moe_matmul`.)
+- How is this computed efficiently on a GPU? (Sort tokens by expert, grouped GEMM, then scatter back: see the CUDA kernels lab's `moe_matmul`.)

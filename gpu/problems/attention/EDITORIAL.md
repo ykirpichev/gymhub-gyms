@@ -44,4 +44,4 @@ it, with the two products done as small matmuls on Tensor Cores.
 - Rescaling `l` but not the accumulator (or the reverse) when the max changes.
 - Starting `m` at 0 instead of `-INFINITY`: fine on random tests, but when every score is very negative,
   `exp(s - 0)` underflows to 0 and the row ends as `0 / 0`.
-- TF32 in `tl.dot` or `torch.matmul`: about 1e-3 off; the tolerance is 1e-4. Use `input_precision="ieee"` in Triton.
+- TF32 Tensor Core matmuls: about 1e-3 off; the tolerance is 1e-4. Keep the products in FP32 FMAs.

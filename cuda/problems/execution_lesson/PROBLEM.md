@@ -76,7 +76,8 @@ occupancy arch=h100 threads=256 regs=64 smem=48
   clusters**, groups of blocks guaranteed to run together; the architecture track covers them.
 
 ### Where to go next
-- In the GPU gym, [ReLU](#/gym/gpu/relu) and [reverse](#/gym/gpu/reverse) are short kernels to try divergence and
+- **In the lab:** the CUDA kernels lab has a track beside this one, "How the GPU runs your threads": [GELU activation](#/gym/gpu/gelu), [Embedding lookup](#/gym/gpu/embedding), [Fused SwiGLU](#/gym/gpu/swiglu).
+- In the CUDA kernels lab, [ReLU](#/gym/gpu/relu) and [reverse](#/gym/gpu/reverse) are short kernels to try divergence and
   indexing on real hardware.
 - The GPU interview course has more drills on [divergence](#/gym/gpu-interview/warp_divergence) and
   [occupancy](#/gym/gpu-interview/occupancy_calculator).

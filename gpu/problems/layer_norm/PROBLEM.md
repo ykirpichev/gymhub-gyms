@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** one block per row, mean and variance reductions, two-pass vs Welford
 
+**Course:** read [Performance and profiling](#/gym/cuda/performance_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 For each row of `X`, subtract the row's mean and divide by its standard deviation. Then multiply column `c` by `gamma[c]` and add `beta[c]`. Write the result to `Y`. This is `torch.nn.functional.layer_norm` over the last dimension.

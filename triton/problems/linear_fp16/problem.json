@@ -1,0 +1,6 @@
+{
+  "title": "FP16 linear layer with a fused epilogue",
+  "difficulty": "hard",
+  "summary": "Y = relu(X W^T + b) on Tensor Cores, with the bias, activation and FP16 conversion fused into the GEMM.",
+  "kind": "code"
+}

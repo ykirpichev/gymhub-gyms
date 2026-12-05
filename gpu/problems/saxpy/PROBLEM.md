@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** scalar arguments, fusing operations into one pass
 
+**Course:** read [Your first kernels](#/gym/cuda/model_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Scale `A` by the number `alpha`, add `B`, and write the result to `C`. The name comes from BLAS: Single-precision A times X Plus Y.

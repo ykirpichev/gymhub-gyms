@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** atomic operations, contention, per-block shared-memory histograms
 
+**Course:** read [Parallel patterns](#/gym/cuda/patterns_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 `A` holds `N` whole numbers stored as floats, each in `[0, bins)`. Count how many times each value appears. Write the count for value `b` to `counts[b]`.

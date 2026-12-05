@@ -8,7 +8,6 @@ __global__ void saxpy_kernel(const float* A, const float* B, float* C, float alp
     if (i < N) C[i] = fmaf(alpha, A[i], B[i]);    // one fused multiply-add
 }
 ```
-PyTorch: `torch.add(B, A, alpha=alpha, out=C)`.
 
 #### What it costs
 12 bytes and 2 FLOPs per element: memory-bound, the same time as `vector_add`. That is the point of the exercise:

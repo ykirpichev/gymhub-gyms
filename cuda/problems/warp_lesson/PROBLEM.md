@@ -130,6 +130,7 @@ friends with the mask filled in for you, and `<cooperative_groups/reduce.h>` and
 signature then says which threads must call it together, which the raw intrinsics leave to a comment.
 
 ### Where to go next
-- GPU gym: [reduction](#/gym/gpu/reduction), [row softmax](#/gym/gpu/row_softmax) and [top-k](#/gym/gpu/top_k):
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Deep dive: warp-level programming": [Sparse matvec (CSR)](#/gym/gpu/spmv_csr).
+- CUDA kernels lab: [reduction](#/gym/gpu/reduction), [row softmax](#/gym/gpu/row_softmax) and [top-k](#/gym/gpu/top_k):
   write each with shuffles, then with `cg::reduce`, and compare the generated code.
 - The Programming Guide's chapter on *Cooperative Groups*, and the NVIDIA blog post *Using CUDA Warp-Level Primitives*.

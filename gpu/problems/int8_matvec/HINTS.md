@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint int8_matvec`.
 
 ## Hint 1
 
-Get a correct version first: one thread per row. Inside `if (n < N)`, loop over `k`, add `(float)W[n * K + k] * __half2float(x[k])` to a `float`, and write `scale[n] * acc` to `y[n]`. In PyTorch: `y.copy_((W.float() @ x.float()) * scale)`.
+Get a correct version first: one thread per row. Inside `if (n < N)`, loop over `k`, add `(float)W[n * K + k] * __half2float(x[k])` to a `float`, and write `scale[n] * acc` to `y[n]`.
 
 ## Hint 2
 

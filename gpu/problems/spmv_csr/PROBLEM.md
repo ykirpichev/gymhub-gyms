@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** irregular work, warp-per-row, load balancing across rows of very different lengths
 
+**Course:** read [Deep dive: warp-level programming](#/gym/cuda/warp_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Multiply a sparse matrix `A` by a dense vector `x`. `A` is stored in compressed sparse row (CSR) format: only its nonzero entries are kept, row by row. Write `y = A x`.

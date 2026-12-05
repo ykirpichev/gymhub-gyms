@@ -6,8 +6,6 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint reduction`.
 
 `out` is filled with NaN before your call, so zero it first. In `solve`, call `cudaMemset(out, 0, sizeof(float))` before the launch. Then, inside the starter's `if (i < N)` block, write `atomicAdd(out, A[i]);`. That passes the tests and is slow.
 
-PyTorch: `A.sum()` returns a 0-d tensor. Copy it into `out`. Triton: call `out.zero_()` in `solve`, sum the masked block with `tl.sum(x, axis=0)` (use `other=0.0` in the load), and `tl.atomic_add(out, total)`. That is already one atomic per block.
-
 ## Hint 2
 
 Reduce inside each block first, then do one `atomicAdd` per block. Declare `__shared__ float buf[256];`, store `buf[tid] = (i < N) ? A[i] : 0.0f;`, and `__syncthreads()`. Then halve the active range:

@@ -25,7 +25,7 @@ def solve(router_logits, expert_outputs, k):
 
 #### In a real layer
 Only the routed experts run: tokens are sorted by expert, each expert processes its group as one matmul (see the
-GPU gym's `moe_matmul`), and results are scattered back weighted by the gates. The `load` vector feeds the
+CUDA kernels lab's `moe_matmul`), and results are scattered back weighted by the gates. The `load` vector feeds the
 load-balancing loss, and with expert parallelism it sets how many tokens each GPU receives in the all-to-all.
 
 Some models (Mixtral) softmax over the top `k` as here; others softmax over all experts first and then take the top

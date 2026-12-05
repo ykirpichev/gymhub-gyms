@@ -134,7 +134,7 @@ Hopper replaces `cp.async` by TMA and `__syncthreads()` by mbarriers, but the ri
 track comes back to it.
 
 ### Where to go next
-- GPU gym: [transpose](#/gym/gpu/transpose) (try padding and swizzling), [matmul](#/gym/gpu/matmul) (add a second
+- CUDA kernels lab: [transpose](#/gym/gpu/transpose) (try padding and swizzling), [matmul](#/gym/gpu/matmul) (add a second
   stage with `cp.async`).
 - The Programming Guide's section on *asynchronous data copies*, and the *Memory Workload Analysis* section of Nsight
   Compute.

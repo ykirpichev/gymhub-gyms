@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** 3D indexing, broadcasting a small table, reuse through the cache
 
+**Course:** read [The memory hierarchy](#/gym/cuda/memory_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Rotary position embeddings tell attention where each token sits by rotating its query and key vectors. Feature `i` of a head is paired with feature `i + D/2`, and each pair is rotated by an angle that depends on the token's position `t` and on `i`. The angles are precomputed: you get their cosines and sines as tables. Apply the rotation to every head of every token.
@@ -62,4 +64,4 @@ Follow-ups to answer out loud once your kernel passes:
 
 ## This version and the other one
 
-This is the kernel version: the angle tables are given, and you write the rotation in CUDA or Triton against a bandwidth benchmark. The LLM gym's `rope` is the PyTorch version: it builds the frequency table itself, handles a start offset for decoding, and returns a new tensor.
+This is the kernel version: the angle tables are given, and you write the rotation in CUDA against a bandwidth benchmark. The LLM gym's `rope` is the PyTorch version: it builds the frequency table itself, handles a start offset for decoding, and returns a new tensor.

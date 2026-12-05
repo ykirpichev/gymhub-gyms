@@ -16,7 +16,6 @@ extern "C" void solve(const float* ids, const float* table, float* out, int N, i
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `out.copy_(table[ids.long()])` or `F.embedding`.
 
 #### What it costs
 `8ND` bytes (read a row, write a row): a pure copy, memory-bound. Copy with `float4` when `D % 4 == 0` to cut the

@@ -22,7 +22,6 @@ __global__ void int8_matvec_kernel(const int8_t* W, const float* scale, const __
 }
 // launch: 8 warps per block, (N + 7) / 8 blocks
 ```
-PyTorch: `y.copy_(scale * (W.float() @ x.float()))`, which is correct but materializes an FP32 copy of `W`.
 
 #### What it costs
 `N · K` bytes of weights dominate. Byte-wide loads mean each warp instruction fetches only 32 bytes, so the next step

@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** one warp or block per row, reductions, memory-bound GEMV
 
+**Course:** read [Parallel patterns](#/gym/cuda/patterns_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Multiply the matrix `A` by the vector `x` and write the result to `y`. Each output is the dot product of one row of `A` with `x`.

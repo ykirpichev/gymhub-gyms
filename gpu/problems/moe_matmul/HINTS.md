@@ -13,7 +13,3 @@ Group the tokens. A first kernel counts tokens per expert with `atomicAdd(&count
 ## Hint 3
 
 Now run your tiled matmul on each group. Build a small table of row tiles on the host or in a kernel: for each expert, `ceil(count[e] / BLOCK_M)` entries of `(e, first row in perm)`. Launch `grid = (number of row tiles, ceil(N / BLOCK_N))`. A block loads the `BLOCK_M` rows `X[perm[r]]` of its tile into shared memory, multiplies by tiles of `W[e]`, and writes `Y[perm[r]]`. Rows past the end of the group are masked.
-
-## Hint 4
-
-In Triton the grouping is three lines of PyTorch in `solve`: `ids = expert.long()`, `order = torch.argsort(ids)`, `counts = torch.bincount(ids, minlength=E)`. Build the tile table with `torch.repeat_interleave` and pass it to the kernel, which loads `rows = tl.load(order + tile_start + offs_m)` and uses them as row pointers into `X` and `Y`. Use `tl.dot(a, b, input_precision="ieee")`.

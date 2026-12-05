@@ -96,34 +96,6 @@ extern "C" void solve(const __half* Q, const __half* K, const __half* V, __half*
 }
 ```
 
-PyTorch: `O.copy_(torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True))` on the FP16 tensors
-is the library version (it builds the full score matrix, in FP16 Tensor Core GEMMs). Converting to `float` first
-matches the reference exactly.
-
-Triton, the inner loop of one program that owns `BLOCK_N` query rows of group `g`:
-
-```python
-m_i = tl.full((BLOCK_N,), float("-inf"), dtype=tl.float32)
-l_i = tl.zeros((BLOCK_N,), dtype=tl.float32)
-acc = tl.zeros((BLOCK_N, BLOCK_D), dtype=tl.float32)
-q = tl.load(q_ptr + base + offs_n[:, None] * d + offs_d[None, :])           # FP16
-for start in range(0, (qt + 1) * BLOCK_N, BLOCK_M):
-    offs_m = start + tl.arange(0, BLOCK_M)
-    k = tl.load(k_ptr + base + offs_m[:, None] * d + offs_d[None, :])
-    v = tl.load(v_ptr + base + offs_m[:, None] * d + offs_d[None, :])
-    s = tl.dot(q, tl.trans(k)) * scale                                      # FP16 x FP16 -> FP32
-    s = tl.where(offs_n[:, None] >= offs_m[None, :], s, float("-inf"))
-    m_new = tl.maximum(m_i, tl.max(s, axis=1))
-    alpha = tl.exp(m_i - m_new)
-    p = tl.exp(s - m_new[:, None])
-    l_i = l_i * alpha + tl.sum(p, axis=1)
-    acc = acc * alpha[:, None] + tl.dot(p.to(tl.float16), v)                # second Tensor Core GEMM
-    m_i = m_new
-tl.store(o_ptr + base + offs_n[:, None] * d + offs_d[None, :], (acc / l_i[:, None]).to(tl.float16))
-```
-
-With `T` and `d` multiples of 16 and block sizes that divide them, no bounds masks are needed.
-
 #### What it costs
 `2GT²d` FLOPs over the unmasked half. In the baseline only half of them (the scores) run at Tensor Core rate; the
 `P V` step is scalar FP32 from shared memory and dominates the time. The steps toward the gold tier:
@@ -135,7 +107,7 @@ With `T` and `d` multiples of 16 and block sizes that divide them, no bounds mas
 3. A block of four warps owning 64 query rows, with each `K` and `V` tile staged in shared memory once and read by
    all four: a quarter of the global loads.
 4. With `mma.sync` written as inline PTX the position of every accumulator element in the warp is documented, and
-   the rescale can be done in registers. This is what FlashAttention's CUTLASS and Triton-generated kernels
+   the rescale can be done in registers. This is what FlashAttention's CUTLASS kernels
    effectively do.
 
 Per query tile the kernel reads `i0 + 16` key rows and as many value rows, `2 B` per element, against `4 T²` bytes

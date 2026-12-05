@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** selection without a full sort, per-thread heaps, warp-level merging, radix select
 
+**Course:** read [Deep dive: scan, sort and select at scale](#/gym/cuda/scale_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Top-k sampling keeps only the `k` most likely tokens before drawing one. For each row of `X`, write its `k` largest values to the same row of `Y`, largest first. Values only, no indices. This is `torch.topk(X, k, dim=-1).values`.

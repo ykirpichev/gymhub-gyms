@@ -15,6 +15,6 @@
     "Estimate the memory of a model's training state, its KV cache for a given batch and context, and its batch-1 tokens per second.",
     "Explain flash attention, ring all-reduce and continuous batching in two minutes each, out loud.",
     "Prepare one project of your own to deep-dive: the problem, the numbers before and after, and what you would do next.",
-    "Solve one GPU gym kernel on a real GPU and know its benchmark result as a share of the roofline."
+    "Solve one CUDA kernels lab kernel on a real GPU and know its benchmark result as a share of the roofline."
   ]
 }

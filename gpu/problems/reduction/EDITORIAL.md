@@ -46,7 +46,6 @@ extern "C" void solve(const float* A, float* out, int N) {
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `out.copy_(A.sum().reshape(1))`. Triton: per-program `tl.sum` and one `tl.atomic_add` per program.
 
 #### What it costs
 `4N` bytes read and nothing else worth counting: the bound is `4N / bandwidth`. A good kernel reaches 80 to 90

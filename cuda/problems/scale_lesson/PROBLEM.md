@@ -118,7 +118,8 @@ Write these by hand to learn them, and to fuse them into a larger kernel. Otherw
 architecture and hard to beat.
 
 ### Where to go next
-- GPU gym: [prefix sum](#/gym/gpu/prefix_sum), [histogram](#/gym/gpu/histogram), [sort](#/gym/gpu/sort),
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Deep dive: scan, sort and select at scale": [Top-k per row](#/gym/gpu/top_k), [Sort](#/gym/gpu/sort), [Merge two sorted arrays](#/gym/gpu/merge_sorted), [Sort key-value pairs](#/gym/gpu/sort_pairs).
+- CUDA kernels lab: [prefix sum](#/gym/gpu/prefix_sum), [histogram](#/gym/gpu/histogram), [sort](#/gym/gpu/sort),
   [top-k](#/gym/gpu/top_k) and [SpMV](#/gym/gpu/spmv_csr).
 - *Single-pass Parallel Prefix Scan with Decoupled Look-back* (Merrill, Garland) and *GPU Merge Path* (Green, McColl,
   Bader) are short and readable.

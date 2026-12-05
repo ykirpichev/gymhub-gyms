@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** LSD radix sort, stable scatter, histograms and scans as building blocks, counting sweeps
 
+**Course:** read [Deep dive: scan, sort and select at scale](#/gym/cuda/scale_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Sort the pairs `(keys[i], values[i])` by key in ascending order and write them to `keys_out` and `values_out`. The sort must be **stable**: pairs with equal keys keep their input order. This is `torch.sort(keys, stable=True)` followed by a gather of the values, the operation behind grouping tokens by expert, building sparse matrices and bucketing rays or particles by cell.

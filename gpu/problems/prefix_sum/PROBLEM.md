@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** scans inside a block, multi-block scans with block sums
 
+**Course:** read [Parallel patterns](#/gym/cuda/patterns_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Write the running total of `A` into `B`. `B[i]` is the sum of `A[0]` through `A[i]`, including `A[i]` itself. This is called an inclusive scan.

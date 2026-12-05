@@ -45,4 +45,4 @@ There is no bias and no dropout. The math is three matmuls and an elementwise ga
 
 ## This version and the other one
 
-This is the PyTorch version of the whole block. The GPU gym's `swiglu` is the CUDA kernel for the elementwise gate alone.
+This is the PyTorch version of the whole block. The CUDA kernels lab's `swiglu` is the CUDA kernel for the elementwise gate alone.

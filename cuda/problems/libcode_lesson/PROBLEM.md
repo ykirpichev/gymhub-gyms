@@ -2,7 +2,7 @@
 
 The library track told you *what each library is for*. This lesson is about using them the way their authors do: who
 owns the memory, when a call synchronizes, where the hidden passes over your data are, and what the code that
-replaces your hand-written kernel looks like. The GPU gym's Advanced track has you write six of these kernels
+replaces your hand-written kernel looks like. The CUDA kernels lab has you write six of these kernels
 yourself; here is what you are competing with.
 
 ### CUB: algorithms that never allocate
@@ -118,7 +118,7 @@ cublasLtMatmul(lt, op, &alpha, A, a_desc, B, b_desc, &beta, C, c_desc, C, c_desc
                &result.algo, workspace, workspace_bytes, stream);
 ```
 
-  With `epilogue = CUBLASLT_EPILOGUE_RELU_BIAS` this single call is the GPU gym's `linear_fp16`: a Tensor Core GEMM
+  With `epilogue = CUBLASLT_EPILOGUE_RELU_BIAS` this single call is the CUDA kernels lab's `linear_fp16`: a Tensor Core GEMM
   with the bias and the activation fused in. The heuristic search is the expensive part, so do it once per shape and
   keep the result. Layouts can be declared row-major (`CUBLASLT_MATRIX_LAYOUT_ORDER`), so no transposition tricks.
 
@@ -200,7 +200,7 @@ pieces, drop to CUTLASS or CUDA when the last 20% matters and you can afford to 
 the library either way: it is the baseline your kernel has to justify itself against.
 
 ### Where to go next
-- The GPU gym's Advanced track: write [compaction](#/gym/gpu/compact), [key-value radix sort](#/gym/gpu/sort_pairs),
+- In the CUDA kernels lab, write [compaction](#/gym/gpu/compact), [key-value radix sort](#/gym/gpu/sort_pairs),
   [merge path](#/gym/gpu/merge_sorted) and the [fused FP16 linear layer](#/gym/gpu/linear_fp16), then time the
   library call that does the same job.
 - The CuTe tutorials in the CUTLASS repository (`examples/cute/tutorial`) build a GEMM in three files of increasing

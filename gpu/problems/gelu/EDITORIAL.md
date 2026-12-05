@@ -12,7 +12,6 @@ __global__ void gelu_kernel(const float* X, float* Y, int N) {
     }
 }
 ```
-PyTorch: `Y.copy_(torch.nn.functional.gelu(X, approximate="tanh"))`.
 
 #### What it costs
 About 15 FLOPs including `tanhf` per 8 bytes: still memory-bound on any modern GPU, whose ridge point is above

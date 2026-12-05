@@ -2,9 +2,11 @@
 
 **Level:** easy   **Teaches:** checking the toolchain, the shape of a `solve` function
 
+**Course:** read [Your first kernels](#/gym/cuda/model_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
-This exercise is already solved. It computes `C = A + B` in CUDA, PyTorch, and Triton, and exists to check that all three run on this machine.
+This exercise is already solved. It computes `C = A + B` in CUDA, and exists to check that this machine can compile, run and time a kernel.
 
 ## Arguments
 
@@ -31,6 +33,6 @@ C = [5, 7, 9]
 
 ## How to think about it
 
-Run `gpu-gym test playground --lang all`. If all three languages pass, the setup works. Then read `solutions/playground/solution.cu`: it shows the `solve` signature, the launch, and the bounds check. `vector_add` is the same task with the kernel body left empty.
+Run `gpu-gym test playground`. If it passes, the setup works. Then read `solutions/playground/solution.cu`: it shows the `solve` signature, the launch, and the bounds check. `vector_add` is the same task with the kernel body left empty.
 
-`solve` receives GPU pointers (or tensors) and writes into `C`. It does not return anything.
+`solve` receives GPU pointers and writes into `C`. It does not return anything.

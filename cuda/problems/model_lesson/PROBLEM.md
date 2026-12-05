@@ -107,6 +107,7 @@ of one generation. Shipping PTX lets the driver compile for GPUs that did not ex
 need an architecture-specific target: Hopper's `wgmma` needs `sm_90a`, Blackwell's `tcgen05` needs `sm_100a`.
 
 ### Where to go next
+- **In the lab:** the CUDA kernels lab has a track beside this one, "Your first kernels": [Worked example: vector add](#/gym/gpu/playground), [Vector add](#/gym/gpu/vector_add), [ReLU](#/gym/gpu/relu), [SAXPY](#/gym/gpu/saxpy), [Reverse a vector](#/gym/gpu/reverse).
 - The questions below check the indexing arithmetic.
-- In the GPU gym, write [the playground](#/gym/gpu/playground), [vector add](#/gym/gpu/vector_add),
+- In the CUDA kernels lab, write [the playground](#/gym/gpu/playground), [vector add](#/gym/gpu/vector_add),
   [SAXPY](#/gym/gpu/saxpy) and [ReLU](#/gym/gpu/relu) in CUDA on a real GPU.

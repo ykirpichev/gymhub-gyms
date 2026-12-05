@@ -1,0 +1,6 @@
+{
+  "title": "Int8-weight matmul (W8A16)",
+  "difficulty": "hard",
+  "summary": "A linear layer with int8 weights and per-channel scales, dequantized inside the matmul loop.",
+  "kind": "code"
+}

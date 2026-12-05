@@ -1,18 +1,23 @@
 {
   "schema": 1,
   "id": "gpu",
-  "title": "GPU gym",
-  "description": "Write GPU kernels in CUDA, Triton or PyTorch: indexing warm-ups, coalescing and shared memory, reductions and scans, the kernels around a transformer layer, tiled matmul, flash attention, MoE, sparse rows, sorting, FP16 Tensor Core and int8 kernels, and a track of library-grade kernels with speed targets (channels-last layout, compaction, merge path, key-value radix sort, a fused FP16 linear layer and FP16 flash attention). Checked against PyTorch and benchmarked against your GPU's bandwidth or FLOP/s.",
+  "title": "CUDA kernels lab",
+  "description": "The lab beside the CUDA course: write real CUDA kernels and run them on a GPU. Each track sits next to the course track of the same name, so you read the lesson there and write the kernels here: indexing warm-ups, gathers and fused activations, coalescing and layout changes, shared-memory tiles, reductions, scans, histograms and compaction, the row-wise kernels behind softmax and normalization, FP16 Tensor Core and int8 kernels, sparse rows, selection and sorting, the grouped matmul of a mixture-of-experts layer, and flash attention. Each exercise is checked against a PyTorch reference and benchmarked against your GPU's memory bandwidth or FLOP/s; the hardest ones add bronze, silver and gold speed targets. For the same kernels in Triton, see the Triton gym.",
   "sources": [
-    {
-      "title": "LeetGPU",
-      "url": "https://leetgpu.com",
-      "note": "Same exercise shape: fill in solve and write the outputs in place. The exercises here are an original set."
-    },
     {
       "title": "NVIDIA CUDA Samples",
       "url": "https://github.com/NVIDIA/cuda-samples",
       "note": "Official CUDA examples: memory management, thread blocks, streams, reductions."
+    },
+    {
+      "title": "CUDA C++ Programming Guide (NVIDIA)",
+      "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+      "note": "The reference for the programming model, memory hierarchy and every intrinsic used in this lab."
+    },
+    {
+      "title": "LeetGPU",
+      "url": "https://leetgpu.com",
+      "note": "The fill-in-solve, write-outputs-in-place exercise shape. The exercises and their text here are original."
     },
     {
       "title": "NVIDIA Accelerated Computing Hub",
@@ -20,29 +25,14 @@
       "note": "Courses on CUDA C++, CUDA Python and accelerated computing."
     },
     {
-      "title": "Triton Puzzles (GPU MODE)",
-      "url": "https://github.com/gpu-mode/Triton-Puzzles",
-      "note": "Puzzles from basic Triton operations up to flash attention and quantized kernels."
-    },
-    {
       "title": "GPU Puzzles (Sasha Rush)",
       "url": "https://github.com/srush/GPU-Puzzles",
-      "note": "Progressively harder CUDA puzzles, a good warm-up before this gym's first track."
-    },
-    {
-      "title": "Triton tutorials (GPU MODE)",
-      "url": "https://github.com/gpu-mode/triton-tutorials",
-      "note": "Vector add, fused softmax, matmul, flash attention and MoE kernels, step by step."
-    },
-    {
-      "title": "Triton",
-      "url": "https://github.com/triton-lang/triton",
-      "note": "The Triton language and compiler, with its official tutorials."
+      "note": "Progressively harder CUDA puzzles, a good warm-up before this lab's first track."
     },
     {
       "title": "NVIDIA CUTLASS",
       "url": "https://github.com/NVIDIA/cutlass",
-      "note": "High-performance GEMM and Tensor Core kernels: where matmul goes after this gym."
+      "note": "High-performance GEMM and Tensor Core kernels: where matmul goes after this lab."
     },
     {
       "title": "GPU MODE lectures",
@@ -86,107 +76,107 @@
       "label": "CUDA",
       "editor": "cpp",
       "file": "solution.cu"
-    },
-    {
-      "id": "pytorch",
-      "label": "PyTorch",
-      "editor": "python",
-      "file": "solution.py"
-    },
-    {
-      "id": "triton",
-      "label": "Triton",
-      "editor": "python",
-      "file": "triton_solution.py"
     }
   ],
   "tracks": [
     {
-      "name": "Warm-up: indexing and launch config",
-      "summary": "One thread per element: global indices, bounds checks, grid sizes and wide loads.",
+      "name": "Your first kernels",
+      "summary": "One thread per element: the global index, the bounds check, the grid size and wide loads. Beside the CUDA course track \"Your first kernels\".",
       "exercises": [
         "playground",
         "vector_add",
         "relu",
         "saxpy",
-        "gelu",
         "reverse"
       ]
     },
     {
-      "name": "Memory patterns",
-      "summary": "Coalesced reads and writes, shared-memory tiles, and reusing what neighbouring threads load.",
+      "name": "How the GPU runs your threads",
+      "summary": "Elementwise and gather kernels where the math, the branches and how many loads are in flight decide the speed. Beside the CUDA course track \"How the GPU runs your threads\".",
       "exercises": [
-        "transpose",
-        "conv1d",
-        "conv2d"
+        "gelu",
+        "embedding",
+        "swiglu"
       ]
     },
     {
-      "name": "Cooperation in a block",
-      "summary": "Threads working together through shared memory, warp shuffles, atomics and scans.",
+      "name": "The memory hierarchy",
+      "summary": "The order of your loads: reuse through the caches, pairs of values, and a layout change that must be coalesced on both sides. Beside the CUDA course track \"The memory hierarchy\".",
+      "exercises": [
+        "conv1d",
+        "rope",
+        "nchw_to_nhwc"
+      ]
+    },
+    {
+      "name": "Shared memory and tiling",
+      "summary": "Stage tiles in shared memory to reuse data and to turn strided accesses into coalesced ones. Beside the CUDA course track \"Shared memory and tiling\".",
+      "exercises": [
+        "transpose",
+        "conv2d",
+        "matmul"
+      ]
+    },
+    {
+      "name": "Parallel patterns",
+      "summary": "Reductions, atomics, warp shuffles, scans and stream compaction. Beside the CUDA course track \"Parallel patterns\".",
       "exercises": [
         "reduction",
         "histogram",
         "matvec",
-        "prefix_sum"
+        "prefix_sum",
+        "compact"
       ]
     },
     {
-      "name": "Row-wise model kernels",
-      "summary": "One block per row: a reduction, then an elementwise pass, as in softmax and layer norm.",
+      "name": "Performance and profiling",
+      "summary": "Row-wise kernels behind softmax, layer norm, RMSNorm and the loss, measured against memory bandwidth. Beside the CUDA course track \"Performance and profiling\".",
       "exercises": [
         "row_softmax",
-        "layer_norm"
-      ]
-    },
-    {
-      "name": "LLM building blocks",
-      "summary": "The memory-bound kernels around a transformer layer: embeddings, fused activations, RMSNorm, rotary embeddings and the loss.",
-      "exercises": [
-        "embedding",
-        "swiglu",
+        "layer_norm",
         "rms_norm",
-        "rope",
         "cross_entropy"
       ]
     },
     {
-      "name": "Compute-bound",
-      "summary": "Tiling for data reuse, from a plain matmul to flash attention and the grouped matmul of a mixture-of-experts layer.",
+      "name": "Tensor Cores and modern GPUs",
+      "summary": "FP16 inputs on Tensor Cores with FP32 accumulation, int8 weights with per-row scales, and a fused linear layer. Beside the CUDA course track \"Tensor Cores and modern GPUs\".",
       "exercises": [
-        "matmul",
-        "attention",
-        "causal_attention",
+        "gemm_fp16",
+        "int8_matvec",
+        "linear_fp16"
+      ]
+    },
+    {
+      "name": "Deep dive: warp-level programming",
+      "summary": "A warp per row of a sparse matrix, and what to do when the rows are very different lengths. Beside the CUDA course track \"Deep dive: warp-level programming\".",
+      "exercises": [
+        "spmv_csr"
+      ]
+    },
+    {
+      "name": "Deep dive: scan, sort and select at scale",
+      "summary": "Selection, radix sort, merge path and key-value sort, the kernels inside CUB. Beside the CUDA course track \"Deep dive: scan, sort and select at scale\".",
+      "exercises": [
+        "top_k",
+        "sort",
+        "merge_sorted",
+        "sort_pairs"
+      ]
+    },
+    {
+      "name": "Deep dive: GEMM, from tiles to Tensor Cores",
+      "summary": "The grouped matmul of a mixture-of-experts layer: many small GEMMs of uneven size in one launch. Beside the CUDA course track \"Deep dive: GEMM, from tiles to Tensor Cores\".",
+      "exercises": [
         "moe_matmul"
       ]
     },
     {
-      "name": "Data-dependent work",
-      "summary": "Irregular and data-dependent kernels: sparse rows of very different lengths, selection and sorting.",
+      "name": "Capstone projects: softmax, LayerNorm, FlashAttention",
+      "summary": "Tiled attention with an online softmax, the causal version, and FP16 flash attention with speed targets. Beside the CUDA course track \"Capstone projects: softmax, LayerNorm, FlashAttention\".",
       "exercises": [
-        "spmv_csr",
-        "top_k",
-        "sort"
-      ]
-    },
-    {
-      "name": "Low precision",
-      "summary": "Tensor Core matmul with FP16 inputs and an FP32 accumulator, and a matvec over int8 weights with per-row scales.",
-      "exercises": [
-        "gemm_fp16",
-        "int8_matvec"
-      ]
-    },
-    {
-      "name": "Advanced: library-grade kernels",
-      "summary": "The kernels inside CUB, cuBLAS and an inference engine, each with bronze, silver and gold speed targets: layout conversion, stream compaction, merge path, key-value radix sort, a fused Tensor Core linear layer and FP16 flash attention.",
-      "exercises": [
-        "nchw_to_nhwc",
-        "compact",
-        "merge_sorted",
-        "sort_pairs",
-        "linear_fp16",
+        "attention",
+        "causal_attention",
         "attention_fp16"
       ]
     }

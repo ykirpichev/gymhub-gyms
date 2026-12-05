@@ -32,9 +32,6 @@ extern "C" void solve(const __half* A, const __half* B, float* C, int M, int N, 
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `C.copy_(A.float() @ B.float())` matches the reference. `A @ B` runs on Tensor Cores and accumulates in
-FP32, but rounds its output to FP16, which can miss the tolerance for large `K`. Triton: `tl.dot` on FP16 blocks
-returns FP32.
 
 #### What it costs
 `2MNK` FLOPs at Tensor Core rate, roughly 8 to 16 times the FP32 FMA rate. This kernel loads its fragments straight

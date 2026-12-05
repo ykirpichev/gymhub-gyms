@@ -24,7 +24,6 @@ extern "C" void solve(const float* A, float* counts, int N, int bins) {
     cudaDeviceSynchronize();
 }
 ```
-PyTorch: `counts.copy_(torch.bincount(A.long(), minlength=bins).float())`.
 
 #### What it costs
 `4N` bytes read; the rest is atomics. With a private histogram, global atomics drop from `N` to about

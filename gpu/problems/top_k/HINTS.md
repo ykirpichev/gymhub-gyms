@@ -16,4 +16,4 @@ Merge in a tree instead: in round `s`, thread `t` with `t % (2 * s) == 0` merges
 
 ## Hint 4
 
-The per-element insertion is the slow part when `k` is 50: most values are smaller than the current `k`-th best and are rejected by one comparison, but each accepted one costs up to `k` moves. Cut the candidates first: find a threshold below which no value can be in the answer, for example the `k`-th largest of a sample, or by radix select on the top 8 bits, and insert only values above it. In Triton, `tl.sort` on a block-sized chunk plus a running merge of the top `k` is a good start.
+The per-element insertion is the slow part when `k` is 50: most values are smaller than the current `k`-th best and are rejected by one comparison, but each accepted one costs up to `k` moves. Cut the candidates first: find a threshold below which no value can be in the answer, for example the `k`-th largest of a sample, or by radix select on the top 8 bits, and insert only values above it.

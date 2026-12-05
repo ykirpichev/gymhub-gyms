@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "gpu-interview",
   "title": "GPU and ML systems interview",
-  "description": "Practice for GPU kernel, ML performance and ML systems interviews, the loops for roles such as GPU kernel engineer, ML performance engineer and ML infrastructure engineer. Each track pairs short questions (the facts and back-of-the-envelope numbers interviewers expect you to produce on the spot) with Python coding exercises that run on any CPU and model what a GPU does: warp shuffles, memory sectors, shared-memory banks, scans, online softmax, flash attention tiles, quantized matmuls, ring all-reduce, a paged KV cache and a continuous-batching scheduler. Every coding exercise says what interviewers look for and which follow-up questions to expect. Pair it with the GPU gym, where you write the same kernels in CUDA and Triton on a real GPU.",
+  "description": "Practice for GPU kernel, ML performance and ML systems interviews, the loops for roles such as GPU kernel engineer, ML performance engineer and ML infrastructure engineer. Each track pairs short questions (the facts and back-of-the-envelope numbers interviewers expect you to produce on the spot) with Python coding exercises that run on any CPU and model what a GPU does: warp shuffles, memory sectors, shared-memory banks, scans, online softmax, flash attention tiles, quantized matmuls, ring all-reduce, a paged KV cache and a continuous-batching scheduler. Every coding exercise says what interviewers look for and which follow-up questions to expect. Pair it with the CUDA kernels lab, where you write the same kernels in CUDA on a real GPU, and the Triton gym for Triton.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -117,7 +117,7 @@
   "tracks": [
     {
       "name": "Start here",
-      "summary": "How GPU and ML systems interviews run, what interviewers listen for, and a plan for using this gym and the GPU gym together.",
+      "summary": "How GPU and ML systems interviews run, what interviewers listen for, and a plan for using this gym and the CUDA kernels lab together.",
       "exercises": [
         "how_interviews_work",
         "two_week_plan"

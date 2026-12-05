@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** strided access in two directions, shared-memory staging, choosing a tile for the shape
 
+**Course:** read [The memory hierarchy](#/gym/cuda/memory_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 `X` holds a batch of images in **NCHW** order: batch, channel, row, column. Write the same values to `Y` in **NHWC** order, where the channels of one pixel sit next to each other. This is `X.permute(0, 2, 3, 1).contiguous()`, the conversion every convolution library does when a model switches to the `channels_last` memory format.

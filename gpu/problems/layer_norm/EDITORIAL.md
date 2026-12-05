@@ -39,7 +39,7 @@ __global__ void layer_norm_kernel(const float* X, const float* gamma, const floa
         y[c] = (x[c] - mean) * rstd * gamma[c] + beta[c];
 }
 ```
-Launch `rows` blocks of 256 threads. PyTorch: `F.layer_norm(X, (cols,), gamma, beta, eps)` copied into `Y`.
+Launch `rows` blocks of 256 threads.
 
 #### What it costs
 Memory-bound: 8 bytes per element plus `gamma` and `beta`, which every row shares and which stay in cache.

@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** one thread per element, grid and block indexing, bounds checks
 
+**Course:** read [Your first kernels](#/gym/cuda/model_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Add two vectors element by element and write the result to `C`.

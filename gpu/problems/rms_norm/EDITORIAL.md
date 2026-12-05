@@ -33,7 +33,7 @@ __global__ void rms_norm_kernel(const float* X, const float* weight, float* Y, i
     for (int c = threadIdx.x; c < cols; c += blockDim.x) y[c] = x[c] * r * weight[c];
 }
 ```
-Launch `rows` blocks of 256 threads. PyTorch: `X * torch.rsqrt(X.pow(2).mean(-1, keepdim=True) + eps) * weight`.
+Launch `rows` blocks of 256 threads.
 
 #### What it costs
 8 bytes per element; memory-bound. In a real model RMSNorm is fused with the residual add before it (read `x` and

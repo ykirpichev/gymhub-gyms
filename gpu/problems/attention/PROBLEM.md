@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** combining matmul and softmax, online softmax, tiling without storing the score matrix
 
+**Course:** read [Capstone projects: softmax, LayerNorm, FlashAttention](#/gym/cuda/projects_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 Compute single-head attention: `O = softmax(Q K^T / sqrt(d)) V`. Each of the `N` query rows of `Q` is scored against all `M` key rows of `K`. The scores become weights through a row softmax, and the output row is the weighted average of the rows of `V`. There is no mask.
@@ -20,7 +22,7 @@ Compute single-head attention: `O = softmax(Q K^T / sqrt(d)) V`. Each of the `N`
 
 All are row-major. `Q[i, k]` is at `Q[i * d + k]`, and the same for `K`, `V`, and `O`. `d` is at most 128.
 
-Results must match float32 math within `1e-4`. TF32 tensor-core matmuls are about that far off, so they fail. In Triton, pass `input_precision="ieee"` to `tl.dot`.
+Results must match float32 math within `1e-4`. TF32 tensor-core matmuls are about that far off, so they fail.
 
 ## Formula
 

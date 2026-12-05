@@ -216,7 +216,7 @@ that `cuda-gdb` opens with `target cudacore`.
 5. Only then read PTX or SASS, when the code is right and the speed is not.
 
 ### Where to go next
-- In the GPU gym, build any of your solutions with `-ptx` and find the loads, the stores and the FMA of your inner
+- In the CUDA kernels lab, build any of your solutions with `-ptx` and find the loads, the stores and the FMA of your inner
   loop.
 - The *Inline PTX Assembly in CUDA* application note and the *PTX ISA* manual are short and precise; the `mma` and
   `ldmatrix` sections have the register layouts.

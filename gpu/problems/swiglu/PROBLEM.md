@@ -2,6 +2,8 @@
 
 **Level:** easy   **Teaches:** kernel fusion, 2D indexing into a packed matrix, a safe `exp`
 
+**Course:** read [How the GPU runs your threads](#/gym/cuda/execution_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 The feed-forward block of Llama-style models computes a gate and an "up" projection with one matrix multiply, so they arrive packed side by side in one matrix. Each row of `X` holds `cols` gate values followed by `cols` up values. Write `silu(gate) * up` to `Y`.

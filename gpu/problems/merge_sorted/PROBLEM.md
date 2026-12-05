@@ -2,6 +2,8 @@
 
 **Level:** hard   **Teaches:** merge path, binary search per thread, load balancing for data-dependent work
 
+**Course:** read [Deep dive: scan, sort and select at scale](#/gym/cuda/scale_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 `A` and `B` are each sorted in ascending order. Write all their values to `C` in ascending order. This is the step a merge sort repeats, and the core of set operations (union, intersection) and of balanced sparse matrix kernels.

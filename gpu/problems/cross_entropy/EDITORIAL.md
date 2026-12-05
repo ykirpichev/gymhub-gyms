@@ -56,8 +56,7 @@ __global__ void ce_kernel(const float* logits, const float* targets, float* loss
     if (threadIdx.x == 0) loss[blockIdx.x] = m + logf(s) - x[(int)targets[blockIdx.x]];
 }
 ```
-Launch `rows` blocks of 256 (or 512 for a 50,000-word vocabulary). PyTorch:
-`loss.copy_(F.cross_entropy(logits, targets.long(), reduction="none"))`.
+Launch `rows` blocks of 256 (or 512 for a 50,000-word vocabulary).
 
 #### What it costs
 One read of the logits, `4 · rows · V` bytes, which is large: for a 50,000-token vocabulary and 8,192 tokens that is

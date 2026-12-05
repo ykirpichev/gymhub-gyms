@@ -2,6 +2,8 @@
 
 **Level:** medium   **Teaches:** the log-sum-exp trick, online max and sum in one pass, very long rows
 
+**Course:** read [Performance and profiling](#/gym/cuda/performance_lesson) in the CUDA course first; this exercise is in the lab track beside it.
+
 ## Task
 
 A language model's training loss compares each row of logits with its target token. For each row `r`, compute the negative log-probability of token `targets[r]` under the softmax of `logits[r, :]` and write it to `loss[r]`. This is `torch.nn.functional.cross_entropy(logits, targets, reduction="none")`.
@@ -56,4 +58,4 @@ Follow-ups to answer out loud once your kernel passes:
 
 ## This version and the other one
 
-This is the kernel version: one loss per row from a raw `float*` in CUDA or Triton, with a benchmark against memory bandwidth. The LLM gym's `cross_entropy` is the PyTorch version: padding targets of `-100`, label smoothing and a mean over rows.
+This is the kernel version: one loss per row from a raw `float*` in CUDA, with a benchmark against memory bandwidth. The LLM gym's `cross_entropy` is the PyTorch version: padding targets of `-100`, label smoothing and a mean over rows.

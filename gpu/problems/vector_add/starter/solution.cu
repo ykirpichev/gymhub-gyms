@@ -1,17 +1,19 @@
 // GPU_GYM_STARTER
 #include <cuda_runtime.h>
 
-// A, B, and C are device pointers. N is the number of elements.
-__global__ void vector_add(const float* A, const float* B, float* C, int N) {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
-    if (i < N) {
-        C[i] = A[i] + B[i];
-    }
+constexpr int kThreadsPerBlock = 256;
+
+static int ceil_div(int a, int b) { return (a + b - 1) / b; }
+
+// One thread per element. A, B and C are in GPU memory and hold N floats each.
+__global__ void vector_add(const float* __restrict__ A, const float* __restrict__ B,
+                           float* __restrict__ C, int N) {
+    const int i = blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= N) return;  // the last block usually runs past the end
+    // Your code: write element i of C.
 }
 
 extern "C" void solve(const float* A, const float* B, float* C, int N) {
-    int threads = 256;
-    int blocks = (N + threads - 1) / threads;
-    vector_add<<<blocks, threads>>>(A, B, C, N);
+    vector_add<<<ceil_div(N, kThreadsPerBlock), kThreadsPerBlock>>>(A, B, C, N);
     cudaDeviceSynchronize();
 }

@@ -1,0 +1,6 @@
+{
+  "title": "Autocomplete ranked by popularity",
+  "difficulty": "hard",
+  "summary": "Top-k popular completions per prefix: a trie with a cached top-k at each node, or a range query over the sorted words.",
+  "kind": "code"
+}

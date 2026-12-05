@@ -1,0 +1,6 @@
+{
+  "title": "Running p99 latency",
+  "difficulty": "hard",
+  "summary": "Two heaps split at a moving rank: the nearest-rank percentile of a stream after every new value.",
+  "kind": "code"
+}

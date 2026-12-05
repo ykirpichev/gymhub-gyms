@@ -1,0 +1,6 @@
+{
+  "title": "Cross-entropy backward",
+  "difficulty": "medium",
+  "summary": "The gradient of the mean loss with respect to the logits: softmax minus one-hot, over a large vocabulary.",
+  "kind": "code"
+}

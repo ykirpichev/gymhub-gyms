@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "id": "triton",
+  "title": "Triton kernels: beat torch.compile",
+  "description": "Write GPU kernels in Triton and race each one against the same computation compiled by torch.compile. Start with programs, blocks and masks; move on to row kernels (softmax, RMSNorm, SwiGLU, rotary embeddings, a chunked cross-entropy), matmuls with tl.dot in FP32, FP16 and int8, a grouped mixture-of-experts matmul, and flash attention in FP32 and FP16. The last track is where Triton earns its keep: fusions that torch.compile does not make on its own, from a residual add with RMSNorm and the LayerNorm and cross-entropy backward passes to a top-2 router and an int8-weight matmul that dequantizes inside the loop. Every exercise is checked against a PyTorch reference and benchmarked against your GPU's bandwidth or FLOP/s and against torch.compile. The CUDA versions of the first four tracks are in the CUDA kernels lab.",
+  "runtime": "gpu_gym",
+  "requires": {
+    "gpu": true
+  },
+  "order": 0.5,
+  "langs": [
+    {
+      "id": "triton",
+      "label": "Triton",
+      "editor": "python",
+      "file": "triton_solution.py"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "First Triton programs",
+      "summary": "Programs, blocks and masks: elementwise kernels, a 2D tile, a runtime loop, a reduction with atomics and a gather.",
+      "exercises": [
+        "vector_add",
+        "relu",
+        "saxpy",
+        "transpose",
+        "conv1d",
+        "reduction",
+        "embedding"
+      ]
+    },
+    {
+      "name": "Row kernels",
+      "summary": "One program per row: softmax, RMSNorm, SwiGLU and rotary embeddings, then a vocabulary-sized row walked in chunks.",
+      "exercises": [
+        "row_softmax",
+        "rms_norm",
+        "swiglu",
+        "rope",
+        "cross_entropy"
+      ]
+    },
+    {
+      "name": "Matmul with tl.dot",
+      "summary": "Tiles, tl.dot and its precision flag in FP32, FP16 Tensor Cores, int8 weights, a fused epilogue and a grouped MoE matmul.",
+      "exercises": [
+        "matmul",
+        "gemm_fp16",
+        "int8_matvec",
+        "linear_fp16",
+        "moe_matmul"
+      ]
+    },
+    {
+      "name": "Attention",
+      "summary": "Flash attention with an online softmax and a causal mask, in FP32 and on Tensor Cores in FP16.",
+      "exercises": [
+        "causal_attention",
+        "attention_fp16"
+      ]
+    },
+    {
+      "name": "Beat torch.compile: fusions it does not make",
+      "summary": "Kernels where a hand-written fusion moves fewer bytes than the compiled graph: a residual add with RMSNorm, two backward passes, a top-2 router and an int8-weight matmul.",
+      "exercises": [
+        "add_rms_norm",
+        "cross_entropy_backward",
+        "layer_norm_backward",
+        "moe_router",
+        "w8a16_matmul"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Triton",
+      "url": "https://github.com/triton-lang/triton",
+      "note": "The language and compiler. Its tutorials (vector add, fused softmax, matmul with grouped ordering, layer norm forward and backward, fused attention) are the reference for this gym's techniques."
+    },
+    {
+      "title": "Triton documentation: tutorials",
+      "url": "https://triton-lang.org/main/getting-started/tutorials/index.html",
+      "note": "The same tutorials, rendered with their benchmarks."
+    },
+    {
+      "title": "torch.compile (PyTorch documentation)",
+      "url": "https://pytorch.org/docs/stable/generated/torch.compile.html",
+      "note": "The baseline every exercise is timed against; TorchInductor generates Triton kernels too."
+    },
+    {
+      "title": "Triton Puzzles (GPU MODE)",
+      "url": "https://github.com/gpu-mode/Triton-Puzzles",
+      "note": "Puzzles from basic Triton operations up to flash attention and quantized kernels: good practice next to this gym."
+    },
+    {
+      "title": "Triton tutorials (GPU MODE)",
+      "url": "https://github.com/gpu-mode/triton-tutorials",
+      "note": "Vector add, fused softmax, matmul, flash attention and MoE kernels, step by step."
+    },
+    {
+      "title": "GPU MODE lectures",
+      "url": "https://github.com/gpu-mode/lectures",
+      "note": "Lectures and notebooks on Triton, profiling and flash attention."
+    },
+    {
+      "title": "Liger Kernel",
+      "url": "https://github.com/linkedin/Liger-Kernel",
+      "note": "Production Triton kernels for LLM training: fused RMSNorm, RoPE, SwiGLU and cross-entropy, the kind of fusions in the last track."
+    },
+    {
+      "title": "FlashAttention (Dao et al., 2022)",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "note": "The tiled, online-softmax attention behind the Attention track."
+    },
+    {
+      "title": "Online normalizer calculation for softmax (Milakov and Gimelshein, 2018)",
+      "url": "https://arxiv.org/abs/1805.02867",
+      "note": "The single-pass max-and-sum used by the cross-entropy kernels."
+    },
+    {
+      "title": "Mixtral of Experts (Jiang et al., 2024)",
+      "url": "https://arxiv.org/abs/2401.04088",
+      "note": "Top-2 routing over eight experts, as in moe_router and moe_matmul."
+    },
+    {
+      "title": "LLM.int8() (Dettmers et al., 2022)",
+      "url": "https://arxiv.org/abs/2208.07339",
+      "note": "Int8 weights with per-channel scales, the format of int8_matvec and w8a16_matmul."
+    },
+    {
+      "title": "CUDA kernels lab (gymhub-gyms gpu)",
+      "url": "https://github.com/ykirpichev/gymhub-gyms/tree/main/gpu",
+      "note": "The CUDA versions of the first four tracks."
+    }
+  ]
+}

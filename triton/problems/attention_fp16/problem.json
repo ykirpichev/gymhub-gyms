@@ -1,0 +1,6 @@
+{
+  "title": "FP16 causal attention on Tensor Cores",
+  "difficulty": "hard",
+  "summary": "Causal flash attention with FP16 inputs and output: both matmuls on Tensor Cores, the softmax state in FP32.",
+  "kind": "code"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "LayerNorm backward",
+  "difficulty": "hard",
+  "summary": "Gradients of layer norm: dX row by row, and dgamma, dbeta summed over every row.",
+  "kind": "code"
+}

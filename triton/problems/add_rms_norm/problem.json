@@ -1,0 +1,6 @@
+{
+  "title": "Residual add + RMSNorm",
+  "difficulty": "medium",
+  "summary": "Add the residual and normalize in one pass, writing both the sum and the normalized rows.",
+  "kind": "code"
+}

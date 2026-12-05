@@ -1,0 +1,6 @@
+{
+  "title": "Counting routes through a pipeline DAG",
+  "difficulty": "medium",
+  "summary": "Dynamic programming in topological order: the number of distinct routes from source to sink, modulo a prime.",
+  "kind": "code"
+}

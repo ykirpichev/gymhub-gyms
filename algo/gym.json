@@ -2,12 +2,12 @@
   "schema": 1,
   "id": "algo",
   "title": "Algo gym",
-  "description": "Classic algorithms and data structures in Python or C++, each paired with a problem from ML systems that uses the same idea: sort-and-sweep (merging intervals, a GPU kernel trace, peak memory), monotonic stacks and deques (rolling latency, placing a tensor-parallel group), binary search on the answer (pipeline stages), heaps (running median and p99, trending queries), LRU caches (and a token-budget prefix cache), tries (autocomplete), union-find, BFS, Dijkstra, topological sort and the critical path of a compute graph, minimum spanning trees, and dynamic programming. Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
+  "description": "A tutorial course in algorithms and data structures, in Python or C++. Each track opens with a theory lesson that ends with further reading, then pairs every classic idea with a problem from ML systems: sorting and sweeping (kernel traces, peak memory), monotonic stacks and deques, binary search on the answer, heaps and streams (running p99), hash maps, LRU caches and tries, graph basics (BFS, Dijkstra, topological order, union-find, spanning trees) and dynamic programming. Five deep dives follow: what depth-first search reveals (SCC, 2-SAT, bridges), flows and matchings, trees (LCA, binary lifting, MST variants, rerooting), range data structures (Fenwick, sparse table, lazy and persistent segment trees, treaps) and string indexes (Aho-Corasick, suffix tries, suffix arrays, suffix automata). Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
   "sources": [
     {
       "title": "CP-Algorithms",
       "url": "https://cp-algorithms.com",
-      "note": "Clear write-ups of union-find, Dijkstra, inversion counting and more."
+      "note": "Clear write-ups of almost every algorithm here: union-find, Dijkstra, SCC, 2-SAT, flows, LCA, segment trees, suffix arrays and automata."
     },
     {
       "title": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2015)",
@@ -23,6 +23,46 @@
       "title": "Longest increasing subsequences: from patience sorting to the Baik-Deift-Johansson theorem (Aldous and Diaconis, 1999)",
       "url": "https://doi.org/10.1090/S0273-0979-99-00796-X",
       "note": "Patience sorting, behind checkpoint_chain."
+    },
+    {
+      "title": "Algorithms (Jeff Erickson)",
+      "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+      "note": "A free textbook: recursion, dynamic programming, depth-first search, spanning trees, shortest paths, flows."
+    },
+    {
+      "title": "Depth-First Search and Linear Graph Algorithms (Tarjan, 1972)",
+      "url": "https://doi.org/10.1137/0201010",
+      "note": "Low-link values, behind strongly connected components, bridges and articulation points."
+    },
+    {
+      "title": "An n^5/2 Algorithm for Maximum Matchings in Bipartite Graphs (Hopcroft and Karp, 1973)",
+      "url": "https://doi.org/10.1137/0202019",
+      "note": "Shortest augmenting paths in phases."
+    },
+    {
+      "title": "The LCA Problem Revisited (Bender and Farach-Colton, 2000)",
+      "url": "https://doi.org/10.1007/10719839_9",
+      "note": "Lowest common ancestors and range-minimum queries."
+    },
+    {
+      "title": "A New Data Structure for Cumulative Frequency Tables (Fenwick, 1994)",
+      "url": "https://doi.org/10.1002/spe.4380240306",
+      "note": "The binary indexed tree."
+    },
+    {
+      "title": "Efficient String Matching: An Aid to Bibliographic Search (Aho and Corasick, 1975)",
+      "url": "https://doi.org/10.1145/360825.360855",
+      "note": "Many patterns in one pass with failure links."
+    },
+    {
+      "title": "Suffix Arrays: A New Method for On-Line String Searches (Manber and Myers, 1993)",
+      "url": "https://doi.org/10.1137/0222058",
+      "note": "Suffix arrays and prefix doubling."
+    },
+    {
+      "title": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2021)",
+      "url": "https://arxiv.org/abs/2107.06499",
+      "note": "Suffix arrays over a training corpus to find repeated spans."
     }
   ],
   "runtime": "gymkit",
@@ -46,57 +86,139 @@
   ],
   "tracks": [
     {
-      "name": "Arrays and intervals",
-      "summary": "Sorting and sweeping, monotonic deques and stacks, divide and conquer, and binary search on the answer, each paired with a task from ML systems.",
+      "name": "Sorting and sweeping",
+      "summary": "Sort once, sweep once: intervals, events and a sweep line over kernel traces and memory, and merge sort's divide and conquer for counting inversions.",
       "exercises": [
+        "sweep_lesson",
         "merge_intervals",
         "gpu_busy_time",
         "meeting_rooms",
         "peak_memory",
+        "count_inversions"
+      ]
+    },
+    {
+      "name": "Monotonic stacks and deques",
+      "summary": "Keep only the candidates that can still win: nearest-smaller and window-maximum questions in amortized O(1), on latencies and GPU layouts.",
+      "exercises": [
+        "monotonic_lesson",
         "sliding_window_max",
         "rolling_peak_latency",
         "largest_rectangle",
-        "tensor_parallel_group",
-        "count_inversions",
+        "tensor_parallel_group"
+      ]
+    },
+    {
+      "name": "Binary search on the answer",
+      "summary": "Turn \"the smallest X that works\" into a monotone yes/no check plus binary search: shipping capacity and balanced pipeline stages.",
+      "exercises": [
+        "search_lesson",
         "ship_capacity",
         "pipeline_stages"
       ]
     },
     {
-      "name": "Data structures",
-      "summary": "Heaps, hash maps with linked lists, tries and sorted lists, union-find, and the pair counts that byte-pair encoding updates as it merges.",
+      "name": "Heaps and streams",
+      "summary": "Binary heaps, bounded top-k, two heaps around a moving rank, and counts in a time window: trending queries, running medians and p99.",
       "exercises": [
+        "heaps_lesson",
         "top_k_frequent",
         "trending_queries",
         "running_median",
-        "running_percentile",
+        "running_percentile"
+      ]
+    },
+    {
+      "name": "Hash maps, caches and tries",
+      "summary": "A hash map plus one more structure: linked lists for LRU caches, tries and sorted lists for autocomplete, incremental pair counts for BPE.",
+      "exercises": [
+        "hashing_lesson",
         "lru_cache",
         "prefix_cache",
         "prefix_suggestions",
         "autocomplete_ranked",
-        "union_find",
         "bpe_train"
       ]
     },
     {
-      "name": "Graphs",
-      "summary": "Breadth-first search, shortest paths with a heap, topological order and the critical path of a compute graph, and minimum spanning trees.",
+      "name": "Graph basics",
+      "summary": "BFS, Dijkstra with a heap, topological order and the critical path of a compute graph, union-find and minimum spanning trees.",
       "exercises": [
+        "graphs_lesson",
         "grid_shortest_path",
         "dijkstra",
         "course_schedule",
         "critical_path",
+        "union_find",
         "kruskal_mst"
       ]
     },
     {
       "name": "Dynamic programming",
-      "summary": "Tables over prefixes and budgets: edit distance, longest increasing subsequences (and the longest chain of improving checkpoints), and the 0/1 knapsack.",
+      "summary": "States, transitions and evaluation order: edit distance, longest increasing subsequences with patience sorting, and the 0/1 knapsack.",
       "exercises": [
+        "dp_lesson",
         "edit_distance",
         "longest_increasing_subsequence",
         "checkpoint_chain",
         "knapsack"
+      ]
+    },
+    {
+      "name": "Deep dive: depth-first search",
+      "summary": "DFS trees, discovery times and low-links: strongly connected components, 2-SAT, bridges and articulation points, and DP over a DAG.",
+      "exercises": [
+        "dfs_lesson",
+        "strongly_connected",
+        "flag_constraints",
+        "single_points_of_failure",
+        "dag_path_count"
+      ]
+    },
+    {
+      "name": "Deep dive: flows and matchings",
+      "summary": "Residual graphs and augmenting paths, Dinic's algorithm, max-flow min-cut, Hopcroft-Karp matching and the path cover it solves.",
+      "exercises": [
+        "flows_lesson",
+        "max_flow",
+        "min_cut",
+        "gpu_job_matching",
+        "min_worker_chains"
+      ]
+    },
+    {
+      "name": "Deep dive: trees",
+      "summary": "Binary lifting for LCA and path aggregates, the cut and cycle properties behind MST variants, and rerooting DP.",
+      "exercises": [
+        "trees_lesson",
+        "lca_queries",
+        "bottleneck_paths",
+        "second_best_mst",
+        "distance_sums"
+      ]
+    },
+    {
+      "name": "Deep dive: range data structures",
+      "summary": "Fenwick trees, sparse tables, segment trees with lazy propagation, persistent segment trees and implicit treaps.",
+      "exercises": [
+        "ranges_lesson",
+        "shard_load_fenwick",
+        "window_peak_sparse_table",
+        "gpu_calendar_lazy",
+        "window_percentile_persistent",
+        "token_editor_treap"
+      ]
+    },
+    {
+      "name": "Deep dive: string indexes",
+      "summary": "Aho-Corasick for many patterns, then indexing every substring: suffix tries, suffix arrays with LCP, and suffix automata.",
+      "exercises": [
+        "strings_lesson",
+        "blocklist_aho_corasick",
+        "prompt_suffix_trie",
+        "suffix_array_lcp",
+        "corpus_repeats",
+        "memorized_span_automaton"
       ]
     }
   ]

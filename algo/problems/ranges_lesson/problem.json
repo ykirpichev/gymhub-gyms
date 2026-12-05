@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: range data structures",
+  "difficulty": "easy",
+  "summary": "A lesson: choosing among prefix sums, Fenwick trees, sparse tables, segment trees with lazy propagation, persistent trees and treaps by the queries and updates you need.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "Fenwick tree",
+    "sparse table",
+    "segment tree",
+    "lazy propagation",
+    "persistence",
+    "treap",
+    "range queries"
+  ]
+}

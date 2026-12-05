@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: string indexes",
+  "difficulty": "easy",
+  "summary": "A lesson: tries and Aho-Corasick for many patterns, then indexing every substring of a text: suffix tries, suffix arrays with LCP, and suffix automata.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "trie",
+    "Aho-Corasick",
+    "failure links",
+    "suffix trie",
+    "suffix array",
+    "LCP array",
+    "suffix automaton",
+    "deduplication"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Feature flag constraints (2-SAT)",
+  "difficulty": "hard",
+  "summary": "Turn \"a or b\" rules into an implication graph, find its strongly connected components, and read a valid flag setting off their order.",
+  "kind": "code"
+}

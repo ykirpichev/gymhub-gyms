@@ -1,0 +1,6 @@
+{
+  "title": "Fewest warm workers for a task DAG (path cover)",
+  "difficulty": "hard",
+  "summary": "Minimum path cover of a DAG: split every task into an out-copy and an in-copy, and the answer is n minus a maximum matching.",
+  "kind": "code"
+}

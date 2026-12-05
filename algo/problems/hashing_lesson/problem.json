@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: hash maps, caches and tries",
+  "difficulty": "easy",
+  "summary": "A lesson: hash maps as the default index, an LRU cache from a map plus a linked list, tries for prefixes, and incremental counts.",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "hash map",
+    "LRU cache",
+    "linked list",
+    "trie",
+    "prefix search",
+    "incremental updates"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Quarantine a compromised segment (min cut)",
+  "difficulty": "hard",
+  "summary": "Max flow, then one search in the residual graph: the cheapest set of links to cut, and the cut closest to the source.",
+  "kind": "code"
+}

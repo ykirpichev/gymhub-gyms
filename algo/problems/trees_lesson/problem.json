@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: trees and spanning trees",
+  "difficulty": "easy",
+  "summary": "A lesson: rooted trees, binary lifting and LCA, path aggregates, the cut and cycle properties of spanning trees, and rerooting DP.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "rooted tree",
+    "binary lifting",
+    "LCA",
+    "path queries",
+    "cut property",
+    "cycle property",
+    "tree DP",
+    "rerooting"
+  ]
+}

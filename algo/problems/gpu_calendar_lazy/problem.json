@@ -1,0 +1,6 @@
+{
+  "title": "GPU reservation calendar (lazy segment tree)",
+  "difficulty": "hard",
+  "summary": "A segment tree with lazy propagation: add to a range of hours, then ask for the peak and the total over any range, each in O(log n).",
+  "kind": "code"
+}

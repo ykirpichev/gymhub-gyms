@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: sorting and sweeping",
+  "difficulty": "easy",
+  "summary": "A lesson: why sorting first turns interval problems into one linear pass, events and sweep lines, and divide and conquer as sorting's twin.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "sorting",
+    "sweep line",
+    "intervals",
+    "events",
+    "merge sort",
+    "invariants"
+  ]
+}

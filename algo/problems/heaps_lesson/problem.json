@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: heaps and streams",
+  "difficulty": "easy",
+  "summary": "A lesson: binary heaps, top-k with a bounded heap, two heaps around a moving rank, and lazy deletion for sliding windows.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "binary heap",
+    "priority queue",
+    "top-k",
+    "two heaps",
+    "running median",
+    "lazy deletion",
+    "streaming"
+  ]
+}

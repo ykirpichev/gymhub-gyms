@@ -1,0 +1,6 @@
+{
+  "title": "Shard load with a Fenwick tree",
+  "difficulty": "medium",
+  "summary": "A binary indexed tree: point updates, range sums and \"which shard holds the k-th token\" by descending the tree, each in O(log n).",
+  "kind": "code"
+}

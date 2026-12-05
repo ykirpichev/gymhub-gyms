@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: what depth-first search reveals",
+  "difficulty": "easy",
+  "summary": "A lesson: DFS trees and edge types, discovery times and low-links, strongly connected components and the condensation, 2-SAT, bridges and articulation points, DP over DAGs.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "depth-first search",
+    "DFS tree",
+    "low-link",
+    "strongly connected components",
+    "condensation",
+    "2-SAT",
+    "bridges",
+    "articulation points"
+  ]
+}

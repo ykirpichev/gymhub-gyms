@@ -1,0 +1,6 @@
+{
+  "title": "Common ancestors in a checkpoint lineage (LCA)",
+  "difficulty": "medium",
+  "summary": "Binary lifting: jump tables of 2^k-th ancestors answer each lowest-common-ancestor query in O(log n).",
+  "kind": "code"
+}

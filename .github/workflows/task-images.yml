@@ -1,0 +1,98 @@
+# Builds the image of every environment task (runtime "harbor" gyms) for amd64 and arm64, pushes it to
+# GHCR as ghcr.io/<owner>/gymhub-task-<gym>-<slug>:env-<digest of task/environment>, and pins
+# problem.json's env.image to repo:tag@sha256 (ADR D4: workers and Modal only run images by digest).
+# The tag is content-addressed, so an unchanged environment is never rebuilt.
+# On a pull-request branch the pin is committed back to that branch; on main a missing pin fails.
+name: Task images
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["*/problems/*/task/environment/**", ".github/workflows/task-images.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: task-images-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PLATFORM_REF: main
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gyms-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: ykirpichev/gymhub
+          ref: ${{ env.PLATFORM_REF }}
+          path: gymhub
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, push and pin
+        id: pin
+        working-directory: gyms-repo
+        env:
+          PYTHONPATH: ${{ github.workspace }}/gymhub
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          owner=$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')
+          changed=0
+          for gym in */gym.json; do
+            id=$(dirname "$gym")
+            grep -q '"runtime": *"harbor"' "$gym" || continue
+            for problem in "$id"/problems/*/; do
+              problem=${problem%/}
+              [ -f "$problem/task/task.toml" ] || continue
+              slug=$(basename "$problem")
+              tag="env-$(python -m gymhub.envtasks env-digest "$problem")"
+              repo="ghcr.io/$owner/gymhub-task-$id-$(echo "$slug" | tr '_' '-')"
+              if docker buildx imagetools inspect "$repo:$tag" > /dev/null 2>&1; then
+                echo "$repo:$tag exists"
+              else
+                docker buildx build --platform linux/amd64,linux/arm64 --push \
+                  --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+                  --label "org.opencontainers.image.description=GymHub task $id/$slug" \
+                  -t "$repo:$tag" "$problem/task/environment"
+              fi
+              digest=$(docker buildx imagetools inspect "$repo:$tag" --format '{{json .Manifest.Digest}}' | tr -d '"')
+              image="$repo:$tag@$digest"
+              current=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['env'].get('image', ''))" "$problem/problem.json")
+              if [ "$current" != "$image" ]; then
+                python -m gymhub.envtasks pin "$problem" "$image"
+                changed=1
+              fi
+              echo "- \`$id/$slug\`: \`$image\`" >> "$GITHUB_STEP_SUMMARY"
+            done
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+      - name: Commit the pins (branches other than main)
+        if: steps.pin.outputs.changed == '1' && github.ref != 'refs/heads/main'
+        working-directory: gyms-repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- */problems/*/problem.json
+          git commit -m "Pin task images by digest"
+          git push origin "HEAD:${GITHUB_REF#refs/heads/}"
+      - name: Main must already be pinned
+        if: steps.pin.outputs.changed == '1' && github.ref == 'refs/heads/main'
+        run: |
+          echo "::error::main has environment tasks whose image pin is missing or stale; run this workflow on a branch and merge the pin"
+          exit 1

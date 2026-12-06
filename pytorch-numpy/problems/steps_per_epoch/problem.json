@@ -1,0 +1,13 @@
+{
+  "title": "Steps per epoch on four GPUs",
+  "difficulty": "easy",
+  "summary": "Count the batches each rank runs with a DistributedSampler.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "DistributedSampler",
+    "batch size",
+    "drop_last"
+  ],
+  "placeholder": "a number"
+}

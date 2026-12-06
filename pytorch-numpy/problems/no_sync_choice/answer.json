@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "Every `backward()` outside `no_sync()` all-reduces the gradients, so the first option communicates four times. Wrapping all four in `no_sync()` never communicates: every rank steps with its own gradients and the copies drift apart. The right pattern syncs on the last micro-batch only; dividing each loss by 4 makes the accumulated gradient a mean. Summing the losses first gives the right gradient but keeps all four forward graphs in memory at once, which is what accumulation was meant to avoid."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "terminal",
+  "title": "Terminal and repo tasks",
+  "description": "Real tasks in a real Linux workspace: fix a bug in a small repository, write the shell one-liner on-call needs. You work in a container with a terminal; a fresh container checks your work against hidden tests.",
+  "runtime": "harbor",
+  "tracks": [
+    {"name": "Shell", "exercises": ["log_report"]},
+    {"name": "Debugging", "exercises": ["fix_rate_limiter"]}
+  ]
+}

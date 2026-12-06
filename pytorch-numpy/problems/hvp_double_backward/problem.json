@@ -1,0 +1,13 @@
+{
+  "title": "Hessian-vector product",
+  "difficulty": "medium",
+  "summary": "Use a gradient as a value: double backward with create_graph to get H·v without building H.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "double backward",
+    "create_graph",
+    "torch.autograd.grad",
+    "Hessian-vector product"
+  ]
+}

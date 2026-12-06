@@ -1,0 +1,13 @@
+{
+  "title": "256 + 1 in BF16",
+  "difficulty": "easy",
+  "summary": "What BF16 does to an integer that needs nine significant bits.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "BF16",
+    "rounding",
+    "round to nearest even"
+  ],
+  "placeholder": "a number"
+}

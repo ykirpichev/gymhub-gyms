@@ -1,0 +1,7 @@
+{
+  "correct": [
+    "b",
+    "d"
+  ],
+  "explanation": "`w` is a leaf created with `requires_grad=True`, so its gradient accumulates into `w.grad`. `h` is an intermediate, but `h.retain_grad()` asked autograd to keep its gradient. `z` and `loss` are intermediates without `retain_grad()`: their gradients exist for a moment inside the engine and are thrown away, and reading `z.grad` returns `None` with a warning. If you only need an intermediate gradient once, `torch.autograd.grad(loss, h)` returns it without changing any `.grad`."
+}

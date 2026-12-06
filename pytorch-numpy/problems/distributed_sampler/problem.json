@@ -1,0 +1,13 @@
+{
+  "title": "DistributedSampler by hand",
+  "difficulty": "medium",
+  "summary": "Reproduce the indices each rank gets from DistributedSampler without shuffling, with and without drop_last.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "DistributedSampler",
+    "data parallelism",
+    "padding",
+    "drop_last"
+  ]
+}

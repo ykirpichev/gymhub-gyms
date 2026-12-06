@@ -1,0 +1,53 @@
+{
+  "title": "What runs in which dtype?",
+  "difficulty": "medium",
+  "summary": "The output dtype of common operations inside an FP16 autocast block.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "autocast",
+    "FP16",
+    "FP32",
+    "op lists"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "`torch.nn.functional.linear(x, w)`"
+    },
+    {
+      "id": "p2",
+      "text": "`torch.softmax(scores, dim=-1)`"
+    },
+    {
+      "id": "p3",
+      "text": "`torch.nn.functional.layer_norm(x, (d,))`"
+    },
+    {
+      "id": "p4",
+      "text": "`a @ b`"
+    },
+    {
+      "id": "p5",
+      "text": "`h16 + r32`, where `h16` is a float16 tensor and `r32` a float32 one"
+    },
+    {
+      "id": "p6",
+      "text": "`torch.nn.functional.cross_entropy(logits, targets)`"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "`bfloat16`"
+    },
+    {
+      "id": "b",
+      "text": "`float16`"
+    },
+    {
+      "id": "c",
+      "text": "`float32`"
+    }
+  ]
+}

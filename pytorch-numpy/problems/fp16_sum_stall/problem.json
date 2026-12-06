@@ -1,0 +1,14 @@
+{
+  "title": "Where an FP16 sum stops",
+  "difficulty": "medium",
+  "summary": "Add 0.01 to an FP16 accumulator again and again; find where it stops growing.",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "FP16",
+    "accumulation",
+    "rounding",
+    "FP32 accumulation"
+  ],
+  "placeholder": "a number"
+}

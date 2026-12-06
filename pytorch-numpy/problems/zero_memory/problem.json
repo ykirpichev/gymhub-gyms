@@ -1,0 +1,14 @@
+{
+  "title": "ZeRO: what fits where",
+  "difficulty": "medium",
+  "summary": "Model-state memory per GPU for each ZeRO stage, and the first stage that fits.",
+  "kind": "code",
+  "minutes": 12,
+  "concepts": [
+    "ZeRO",
+    "FSDP",
+    "optimizer state",
+    "memory per parameter",
+    "mixed precision"
+  ]
+}

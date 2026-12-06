@@ -1,5 +1,7 @@
 # Who holds which element?
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [MoE grouped matmul](#/gym/gpu/moe_matmul).
+
 For `mma.sync.aligned.m16n8k16` with 16-bit inputs, each lane of the warp holds 8 elements of A (16 × 16), 4 elements
 of B (16 × 8) and 4 elements of the FP32 accumulator C (16 × 8). With `group = lane // 4` and `t = lane % 4`, element
 `i` of each fragment sits at:

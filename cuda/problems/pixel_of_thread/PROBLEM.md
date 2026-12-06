@@ -1,5 +1,7 @@
 # 2D thread to pixel
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [Vector add](#/gym/gpu/vector_add).
+
 An image of `height × width` pixels is stored row-major (`index = row * width + col`). A kernel is launched with
 `dim3 block(bx, by)` and a rounded-up grid, and computes `col = blockIdx.x * bx + threadIdx.x`,
 `row = blockIdx.y * by + threadIdx.y`.

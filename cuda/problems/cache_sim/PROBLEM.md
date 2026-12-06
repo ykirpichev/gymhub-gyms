@@ -1,5 +1,7 @@
 # Simulate a cache
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Simulate a set-associative cache with least-recently-used replacement. `addresses` are byte addresses in the order they
 are accessed. The cache has lines of `line` bytes, `sets` sets and `ways` lines per set.
 

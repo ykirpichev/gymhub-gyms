@@ -1,5 +1,7 @@
 # Plain, padded or swizzled
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 A tile of floats with 32 columns is stored in shared memory with one of three layouts. Element `(r, c)` lives in word:
 
 - `"plain"`: `32 * r + c`

@@ -1,5 +1,7 @@
 # Grouped tile order for L2 reuse
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Triton's matmul tutorial launches one program per output tile and maps the program id `pid` to a tile `(pid_m, pid_n)`
 in **grouped** order, so that programs that run at the same time share rows of A and columns of B in the L2 cache:
 

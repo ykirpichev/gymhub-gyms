@@ -1,5 +1,7 @@
 # Radix select
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Top-k per row](#/gym/gpu/top_k) in the CUDA kernels lab.
+
 Find the `k`-th largest key without sorting. `keys` are integers in `[0, 2**bits)`; `k = 1` asks for the largest;
 `bits` is a multiple of `digit_bits`; `1 ≤ k ≤ len(keys)`.
 

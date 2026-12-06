@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class PrefixCache:
     def __init__(self, capacity: int) -> None:
         pass

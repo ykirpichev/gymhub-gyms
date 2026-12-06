@@ -1,5 +1,7 @@
 # Ring all-reduce
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Simulate a ring all-reduce. There are `P` GPUs, and `data[g]` is GPU `g`'s vector, already cut into `P` chunks (one
 number per chunk). GPU `g` always sends to GPU `(g + 1) % P`. In every step all GPUs send at the same time, using the
 values from before the step.

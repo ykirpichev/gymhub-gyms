@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class LRUCache:
     def __init__(self, capacity: int) -> None:
         pass

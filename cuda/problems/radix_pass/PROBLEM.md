@@ -1,5 +1,7 @@
 # One pass of a radix sort
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Sort](#/gym/gpu/sort) in the CUDA kernels lab.
+
 Implement one pass of a least-significant-digit radix sort on non-negative integer `keys`. The digit of a key is
 `(key >> shift) & (2**bits - 1)`.
 

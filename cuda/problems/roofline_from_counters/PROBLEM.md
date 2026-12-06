@@ -1,5 +1,7 @@
 # A roofline point from raw counters
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 `ncu --page raw` gives counters by name. For one kernel you get a dict `metrics` with these keys (all numbers):
 
 - `"dram__bytes_read.sum"`, `"dram__bytes_write.sum"`: bytes moved to and from device memory,

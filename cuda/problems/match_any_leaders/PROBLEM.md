@@ -1,5 +1,7 @@
 # Group equal keys in a warp
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [Sparse matvec (CSR)](#/gym/gpu/spmv_csr).
+
 Thirty-two lanes each want to add 1 to the histogram bin `keys[i]`. To avoid contention inside the warp, lanes with
 equal keys elect a leader that performs one atomic add for the whole group. Simulate it (`keys` has up to 32 entries):
 

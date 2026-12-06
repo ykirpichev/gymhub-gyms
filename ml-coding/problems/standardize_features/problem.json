@@ -1,6 +1,7 @@
 {
   "title": "Feature standardization with training statistics",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Standardize features with the training mean and population standard deviation, including constant columns.",
   "kind": "code"
 }

@@ -1,6 +1,7 @@
 {
   "title": "Parallelism and the two phases",
   "difficulty": "hard",
+  "minutes": 5,
   "summary": "Tensor, pipeline, and sequence parallelism, and prefill versus decode.",
   "kind": "choice",
   "choices": [

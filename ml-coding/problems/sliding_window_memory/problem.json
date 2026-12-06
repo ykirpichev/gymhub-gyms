@@ -1,6 +1,7 @@
 {
   "title": "Sliding-window conversation memory",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Keep pinned messages and as much recent history as fits, replacing evicted messages with one summary.",
   "kind": "code"
 }

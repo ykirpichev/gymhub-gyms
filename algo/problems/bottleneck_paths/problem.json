@@ -1,6 +1,7 @@
 {
   "title": "Widest route between hosts (bottleneck paths)",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "A maximum spanning forest keeps every widest route; binary lifting with path minima answers each query in O(log n).",
   "kind": "code"
 }

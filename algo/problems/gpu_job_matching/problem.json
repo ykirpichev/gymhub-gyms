@@ -1,6 +1,7 @@
 {
   "title": "Placing jobs on compatible GPUs (bipartite matching)",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "Augmenting paths in a bipartite graph, then Hopcroft-Karp: as many jobs as possible, each on its own compatible GPU.",
   "kind": "code"
 }

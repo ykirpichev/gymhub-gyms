@@ -1,6 +1,7 @@
 {
   "title": "Prefix suggestions",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Autocomplete: the three smallest words that start with each prefix, with a trie or a sorted list.",
   "kind": "code"
 }

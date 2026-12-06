@@ -1,6 +1,7 @@
 {
   "title": "Angle, not document length",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Pick among cosine, Euclidean, Manhattan, and Mahalanobis.",
   "kind": "choice",
   "choices": [

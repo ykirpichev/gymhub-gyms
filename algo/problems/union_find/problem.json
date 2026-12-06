@@ -1,6 +1,7 @@
 {
   "title": "Union-find",
   "difficulty": "medium",
+  "minutes": 25,
   "summary": "Disjoint-set union with path compression and union by size, answering connectivity queries.",
   "kind": "code"
 }

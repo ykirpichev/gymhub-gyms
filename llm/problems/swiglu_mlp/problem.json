@@ -1,6 +1,7 @@
 {
   "title": "SwiGLU feed-forward block",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "The gated MLP of Llama-style transformers: two projections, SiLU gate, and a down projection.",
   "kind": "code"
 }

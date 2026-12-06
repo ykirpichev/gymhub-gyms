@@ -1,6 +1,7 @@
 {
   "title": "Missing cells, rare classes, shift, outliers",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Four data problems that a training loss will not notice for you.",
   "kind": "choice",
   "choices": [

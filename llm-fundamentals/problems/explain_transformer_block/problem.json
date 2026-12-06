@@ -1,6 +1,7 @@
 {
   "title": "Walk through a transformer block",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "One pre-norm block, including why the attention scores are scaled.",
   "kind": "essay",
   "min_words": 80,

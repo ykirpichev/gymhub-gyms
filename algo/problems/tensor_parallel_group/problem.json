@@ -1,6 +1,7 @@
 {
   "title": "Place a tensor-parallel group",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "A monotonic stack finds, for every GPU, the widest run it limits: the biggest model a contiguous GPU group can hold.",
   "kind": "code"
 }

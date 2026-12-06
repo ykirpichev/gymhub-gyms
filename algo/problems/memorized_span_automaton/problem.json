@@ -1,6 +1,7 @@
 {
   "title": "Longest memorized span (suffix automaton)",
   "difficulty": "hard",
+  "minutes": 30,
   "summary": "Build the suffix automaton of a document, then stream the model output through it: the longest common substring in linear time.",
   "kind": "code"
 }

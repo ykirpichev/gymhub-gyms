@@ -33,6 +33,18 @@ The courses below are marked `"publish": "upload"` in their `gym.json`: they are
 | [`pytorch-numpy`](pytorch-numpy) | Tensor fluency in NumPy and PyTorch: views and strides, broadcasting and einsum, gathers and scatters, autograd and custom backward passes, optimizers and training loops, numerics and GPU timing; then five deep dives: autograd internals (hooks, double backward, checkpointing, a reverse-mode engine), mixed precision (FP16, BF16, loss scaling, master weights), torch.compile (guards, graph breaks, recompiles, fusion), data loading (workers and seeds, samplers, bucketing) and distributed data parallel (ring all-reduce, bucketing and overlap, ZeRO). Each track opens with a lesson. The PyTorch exercises need `torch` on the grading machine, so they offer no in-browser examples | lessons, choice, typed answers, order, match, fill-in, code |
 | [`cuda`](cuda) | CUDA from the first kernel to Hopper and Blackwell: the programming model, warps and occupancy, the memory hierarchy and coalescing, shared memory and tiling, reductions and scans, profiling and streams, Tensor Cores, TMA, clusters, FP8 and FP4, and the library stack (cuBLAS, cuDNN, CUTLASS/CuTe, Thrust/CUB, Triton, PyTorch ops). Seven deep-dive tracks follow: memory access (caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale, the anatomy of a GEMM, Hopper and Blackwell kernels (mbarriers, TMA, wgmma, Tensor Memory, block-scaled FP4), streams, CUDA Graphs and multi-GPU, and profiling and tuning; then the toolchain (PTX and SASS, inline PTX, compute-sanitizer, cuda-gdb), the libraries in code (CUB, Thrust, cuBLAS and cuBLASLt, CUTLASS/CuTe against Triton), and three capstone projects (fused softmax, LayerNorm, FlashAttention) with targets against PyTorch and cuBLAS. Each track opens with an illustrated lesson with interactive widgets (a board too old to draw widgets shows their one-line source instead) | lessons, choice, typed answers, order, match, fill-in kernels, code, written answers, checklist |
 
+## Environment tasks (preview)
+
+[`terminal`](terminal) is a gym of **environment tasks** (`"runtime": "harbor"`): each exercise is a
+[Harbor](https://pypi.org/project/harbor/)-format task (`task.toml`, `environment/`, private `tests/` and
+`solution/`) worked in a Linux container and checked in a fresh one against hidden tests. It is off on every board
+until the platform enables environment tasks (`GYMHUB_ENV_TASKS=1`, staging first). Two pilot tasks: summarize an
+access log in bash, and fix a rate limiter in a small Python repo. Add one with
+`python -m gymhub.envtasks import <task dir> terminal <slug> --title ...`, put plausible wrong answers in
+`problems/<slug>/wrong/*.sh`, and check it with `GYMHUB_ENV_BUILD=1 python -m gymhub.envtasks check
+gyms/terminal/problems/<slug>` (Docker). CI runs the same check, and the **Task images** workflow builds each task's
+image for amd64 and arm64 and pins it by digest in `problem.json`.
+
 ## Publish a course
 
 On a local board (`GYMHUB_STORE=sqlite:...`) there is nothing to do: the runner publishes these courses at start ([`gymhub/courses.py`](https://github.com/ykirpichev/gymhub/blob/main/gymhub/courses.py)), or run `python -m gymhub.cli gym seed`. On a hosted board, push them:

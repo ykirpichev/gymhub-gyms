@@ -12,7 +12,7 @@ permissions:
 
 env:
   # The platform the gyms are checked against. Bump it to a release tag (v*) once gymhub has one.
-  PLATFORM_REF: main
+  PLATFORM_REF: claude/project-thread-ju4xsm  # TEMP until gymhub#38 merges; revert to main before merging
 
 jobs:
   validate:
@@ -56,3 +56,23 @@ jobs:
         if: steps.changed.outputs.ids != ''
         working-directory: gymhub
         run: python -m gymhub.packages validate $(for id in ${{ steps.changed.outputs.ids }}; do echo "gyms/$id"; done)
+      - name: Environment tasks in Docker (starter fails, reference passes, wrong answers fail)
+        if: steps.changed.outputs.ids != ''
+        working-directory: gymhub
+        env:
+          GYMHUB_ENV_BUILD: "1"
+        run: |
+          status=0
+          for id in ${{ steps.changed.outputs.ids }}; do
+            grep -q '"runtime": *"harbor"' "gyms/$id/gym.json" || continue
+            for problem in gyms/$id/problems/*/; do
+              [ -f "$problem/task/task.toml" ] || continue
+              echo "::group::$problem"
+              python -m gymhub.envtasks check "$problem" > check.json || status=1
+              python -c "import json; d = json.load(open('check.json')); [print(('ok  ' if c['ok'] else 'BAD ') + c['check'] + ': ' + c['status'] + (' ' + c['error'] if c.get('error') else '')) for c in d['checks']]"
+              image=$(python -c "import json; print(json.load(open('$problem/problem.json'))['env'].get('image', ''))")
+              [ -n "$image" ] || echo "::warning file=$id::$(basename "$problem") has no pinned image yet: the Task images workflow builds and pins it"
+              echo "::endgroup::"
+            done
+          done
+          exit $status

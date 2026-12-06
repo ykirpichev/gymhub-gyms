@@ -1,6 +1,7 @@
 {
   "title": "KV-cache decode step",
   "difficulty": "hard",
+  "minutes": 50,
   "summary": "One decoding step of attention against a padded KV cache with a different valid length per sequence.",
   "kind": "code"
 }

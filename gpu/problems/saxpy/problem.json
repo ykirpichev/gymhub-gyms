@@ -1,6 +1,7 @@
 {
   "title": "SAXPY",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "C = alpha * A + B.",
   "kind": "code"
 }

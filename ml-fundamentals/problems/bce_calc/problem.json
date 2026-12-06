@@ -1,6 +1,7 @@
 {
   "title": "One-example logistic loss",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Binary cross-entropy when the label is positive.",
   "kind": "answer",
   "placeholder": "loss, e.g. 0.500"

@@ -1,6 +1,7 @@
 {
   "title": "Embedding lookup",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Gather one row of a table for each token id.",
   "kind": "code"
 }

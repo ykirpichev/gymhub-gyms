@@ -1,6 +1,7 @@
 {
   "title": "MoE grouped matmul",
   "difficulty": "hard",
+  "minutes": 50,
   "summary": "Multiply each token by the weight matrix of the expert it was routed to.",
   "kind": "code"
 }

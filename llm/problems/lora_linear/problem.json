@@ -1,6 +1,7 @@
 {
   "title": "LoRA linear layer",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "A frozen linear layer plus a scaled low-rank update, computed without forming the full update matrix.",
   "kind": "code"
 }

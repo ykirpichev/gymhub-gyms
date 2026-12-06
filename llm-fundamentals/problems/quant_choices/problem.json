@@ -1,6 +1,7 @@
 {
   "title": "Quantizing weights and the cache",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "PTQ versus QAT, and what GPTQ, AWQ, FP8, and KV quantization each change.",
   "kind": "choice",
   "choices": [

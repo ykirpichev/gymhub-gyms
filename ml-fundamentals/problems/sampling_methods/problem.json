@@ -1,6 +1,7 @@
 {
   "title": "Uniform, reservoir, stratified",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Three ways to draw a sample, including from a stream.",
   "kind": "choice",
   "choices": [

@@ -1,6 +1,7 @@
 {
   "title": "Scanning output against a blocklist (Aho-Corasick)",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "A trie of all patterns with failure links scans the text once; counts flow up the failure tree, so every pattern's count costs nothing extra.",
   "kind": "code"
 }

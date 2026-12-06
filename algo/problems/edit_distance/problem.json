@@ -1,6 +1,7 @@
 {
   "title": "Edit distance",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Levenshtein distance between two strings with an O(n*m) DP and a rolling row.",
   "kind": "code"
 }

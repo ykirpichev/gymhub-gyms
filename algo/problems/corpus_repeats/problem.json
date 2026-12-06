@@ -1,6 +1,7 @@
 {
   "title": "Distinct and repeated substrings of a corpus shard",
   "difficulty": "hard",
+  "minutes": 30,
   "summary": "With a suffix array and LCP array: distinct substrings are n(n+1)/2 minus the LCP sum, and the longest repeat is the largest LCP.",
   "kind": "code"
 }

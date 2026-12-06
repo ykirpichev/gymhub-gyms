@@ -1,6 +1,7 @@
 {
   "title": "Likelihood and a prior",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "What MLE maximizes, and when MAP becomes ridge.",
   "kind": "choice",
   "choices": [

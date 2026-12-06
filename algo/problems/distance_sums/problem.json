@@ -1,6 +1,7 @@
 {
   "title": "Where to put the parameter server (rerooting)",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Tree DP twice: subtree sizes and sums bottom-up, then reroot top-down to get every node's total distance in O(n).",
   "kind": "code"
 }

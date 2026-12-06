@@ -1,6 +1,7 @@
 {
   "title": "Top-2 MoE router",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "For each token pick its two highest-scoring experts and their gate weights, in one pass over the logits.",
   "kind": "code"
 }

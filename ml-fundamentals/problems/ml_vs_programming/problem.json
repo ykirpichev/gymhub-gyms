@@ -1,6 +1,7 @@
 {
   "title": "Rules written by hand, rules fit from data",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "What machine learning changes about programming, and the stages that follow.",
   "kind": "essay",
   "min_words": 70,

@@ -1,6 +1,7 @@
 {
   "title": "LoRA linear layer",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Forward pass of a low-rank adapter on a linear layer, the merged weight, and the parameter savings.",
   "kind": "code"
 }

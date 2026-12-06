@@ -8,6 +8,7 @@
     "gpu": false
   },
   "order": 6,
+  "prerequisites": ["cuda", "llm-fundamentals"],
   "publish": "upload",
   "sources": [
     {

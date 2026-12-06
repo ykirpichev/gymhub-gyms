@@ -8,6 +8,7 @@
     "gpu": false
   },
   "order": 3,
+  "prerequisites": ["pytorch-numpy", "ml-fundamentals"],
   "publish": "upload",
   "sources": [
     {

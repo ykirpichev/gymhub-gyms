@@ -1,6 +1,7 @@
 {
   "title": "Cross-entropy loss",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Mean token cross-entropy from logits, with ignored targets and label smoothing.",
   "kind": "code"
 }

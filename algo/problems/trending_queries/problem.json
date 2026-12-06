@@ -1,6 +1,7 @@
 {
   "title": "Trending queries",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Count queries inside a time window with a hash map, then pick the top k with a heap and a three-part ranking key.",
   "kind": "code"
 }

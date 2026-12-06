@@ -1,6 +1,7 @@
 {
   "title": "Count inversions",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Count pairs i < j with a[i] > a[j] in O(n log n) with merge sort or a Fenwick tree.",
   "kind": "code"
 }

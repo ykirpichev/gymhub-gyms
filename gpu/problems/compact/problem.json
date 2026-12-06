@@ -1,6 +1,7 @@
 {
   "title": "Stream compaction",
   "difficulty": "hard",
+  "minutes": 55,
   "summary": "Keep the positive elements of an array, in order, and report how many there are.",
   "kind": "code"
 }

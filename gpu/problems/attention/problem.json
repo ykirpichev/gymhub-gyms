@@ -1,6 +1,7 @@
 {
   "title": "Attention",
   "difficulty": "hard",
+  "minutes": 70,
   "summary": "Single-head scaled dot-product attention, softmax(Q K^T / sqrt(d)) V.",
   "kind": "code"
 }

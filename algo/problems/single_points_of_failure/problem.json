@@ -1,6 +1,7 @@
 {
   "title": "Single points of failure",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "One DFS with low-link values finds the links (bridges) and the switches (articulation points) whose failure splits a cluster network.",
   "kind": "code"
 }

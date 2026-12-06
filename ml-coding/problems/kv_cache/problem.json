@@ -1,6 +1,7 @@
 {
   "title": "Append-only KV cache",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Fixed-capacity keys and values, with prefill, one-step append, scaled attention, and a memory estimate.",
   "kind": "code"
 }

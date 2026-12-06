@@ -1,6 +1,7 @@
 {
   "title": "Fused SwiGLU",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "SiLU of the gate half times the up half, in one pass.",
   "kind": "code"
 }

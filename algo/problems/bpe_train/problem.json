@@ -1,6 +1,7 @@
 {
   "title": "Train a BPE tokenizer",
   "difficulty": "medium",
+  "minutes": 30,
   "summary": "Learn byte-pair-encoding merges from a corpus, updating pair counts incrementally.",
   "kind": "code"
 }

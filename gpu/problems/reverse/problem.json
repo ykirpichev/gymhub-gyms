@@ -1,6 +1,7 @@
 {
   "title": "Reverse a vector",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "B[i] = A[N - 1 - i].",
   "kind": "code"
 }

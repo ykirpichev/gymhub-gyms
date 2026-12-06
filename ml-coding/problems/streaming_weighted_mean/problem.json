@@ -1,6 +1,7 @@
 {
   "title": "Streaming weighted mean",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "Aggregate a weighted mean by count, weight sum and weighted sum so shards merge exactly.",
   "kind": "code"
 }

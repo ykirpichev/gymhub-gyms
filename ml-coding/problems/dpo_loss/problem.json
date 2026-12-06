@@ -1,6 +1,7 @@
 {
   "title": "Direct Preference Optimization loss",
   "difficulty": "hard",
+  "minutes": 25,
   "summary": "DPO loss, implicit rewards and preference accuracy from policy and reference log-probabilities, stable for large margins.",
   "kind": "code"
 }

@@ -1,6 +1,7 @@
 {
   "title": "Position methods past the trained length",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Which position schemes carry relative position, and which ones extend.",
   "kind": "choice",
   "choices": [

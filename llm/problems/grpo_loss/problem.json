@@ -1,6 +1,7 @@
 {
   "title": "GRPO loss",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "Group-relative advantages, the clipped policy-ratio objective and a KL penalty, over masked completion tokens.",
   "kind": "code"
 }

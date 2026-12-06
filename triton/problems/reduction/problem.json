@@ -1,6 +1,7 @@
 {
   "title": "Sum reduction",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "out[0] is the sum of A.",
   "kind": "code"
 }

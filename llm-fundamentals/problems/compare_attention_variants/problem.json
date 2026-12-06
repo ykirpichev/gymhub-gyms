@@ -1,6 +1,7 @@
 {
   "title": "Compare the attention variants",
   "difficulty": "hard",
+  "minutes": 20,
   "summary": "MHA, MQA, GQA, and MLA, judged by quality and KV-cache cost.",
   "kind": "essay",
   "min_words": 90,

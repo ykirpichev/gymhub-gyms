@@ -1,6 +1,7 @@
 {
   "title": "Rotary position embedding",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Rotate query/key channel pairs by position-dependent angles (rotate_half convention).",
   "kind": "code"
 }

@@ -1,6 +1,7 @@
 {
   "title": "Dropout on an LSTM",
   "difficulty": "hard",
+  "minutes": 5,
   "summary": "Where a mask may change across time, and where it must not.",
   "kind": "choice",
   "choices": [

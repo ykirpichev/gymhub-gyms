@@ -1,6 +1,7 @@
 {
   "title": "Two RAG failures",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Which legs of the RAG triad fail when retrieval or the answer is ungrounded.",
   "kind": "choice",
   "choices": [

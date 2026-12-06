@@ -1,6 +1,7 @@
 {
   "title": "k nearest neighbors versus k-means",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "One stores labels and votes; the other moves centroids.",
   "kind": "essay",
   "min_words": 70,

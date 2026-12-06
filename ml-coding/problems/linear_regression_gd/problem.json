@@ -1,6 +1,7 @@
 {
   "title": "Linear regression with gradient descent",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Full-batch gradient descent on mean squared error with a bias term, returning the loss history.",
   "kind": "code"
 }

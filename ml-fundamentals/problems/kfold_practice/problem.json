@@ -1,6 +1,7 @@
 {
   "title": "Choosing depth without touching the test set",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Train, cross-validation, and a test set that is scored once.",
   "kind": "choice",
   "choices": [

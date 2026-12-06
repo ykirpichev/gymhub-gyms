@@ -1,6 +1,7 @@
 {
   "title": "How you would evaluate a RAG system",
   "difficulty": "hard",
+  "minutes": 20,
   "summary": "Hallucination, the RAG triad, retrieval metrics, judges, and regression sets.",
   "kind": "essay",
   "min_words": 110,

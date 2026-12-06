@@ -85,6 +85,7 @@
     "gpu": false
   },
   "order": 2,
+  "next": ["ml-coding"],
   "langs": [
     {
       "id": "python",

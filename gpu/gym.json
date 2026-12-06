@@ -70,6 +70,7 @@
     "gpu": true
   },
   "order": 0,
+  "prerequisites": ["cuda"],
   "langs": [
     {
       "id": "cuda",

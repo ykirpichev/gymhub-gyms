@@ -1,6 +1,7 @@
 {
   "title": "Scaled dot-product attention",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Batched softmax(QK^T / sqrt(d_k)) V with a boolean mask applied before a stable softmax.",
   "kind": "code"
 }

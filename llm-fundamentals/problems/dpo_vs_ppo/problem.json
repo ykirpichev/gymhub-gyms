@@ -1,6 +1,7 @@
 {
   "title": "Pairs without a reward model",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Which alignment method trains on pairs with only a reference policy.",
   "kind": "choice",
   "choices": [

@@ -1,6 +1,7 @@
 {
   "title": "Learn and apply byte-pair encoding",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Learn BPE merges from a word corpus with deterministic tie-breaking, then encode new words by replaying them.",
   "kind": "code"
 }

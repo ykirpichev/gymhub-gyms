@@ -1,6 +1,7 @@
 {
   "title": "Temperature, top-k, and top-p sampling",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Temperature-scaled softmax, then top-k, then top-p, renormalized, plus one inverse-CDF sample.",
   "kind": "code"
 }

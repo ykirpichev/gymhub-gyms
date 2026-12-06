@@ -1,6 +1,7 @@
 {
   "title": "Merge intervals",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Merge overlapping or touching closed intervals into a sorted, disjoint list.",
   "kind": "code"
 }

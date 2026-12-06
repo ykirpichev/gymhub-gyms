@@ -1,6 +1,7 @@
 {
   "title": "Centroids, links, density, and a mixture",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "k-means, hierarchical clustering, DBSCAN, and Gaussian mixtures.",
   "kind": "choice",
   "choices": [

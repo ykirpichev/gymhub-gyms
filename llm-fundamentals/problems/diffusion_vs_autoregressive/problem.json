@@ -1,6 +1,7 @@
 {
   "title": "Diffusion versus next token",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "When to denoise and when to predict the next token, plus faster samplers.",
   "kind": "essay",
   "min_words": 110,

@@ -1,6 +1,7 @@
 {
   "title": "SGD, momentum, RMSProp, Adam",
   "difficulty": "hard",
+  "minutes": 5,
   "summary": "What each optimizer accumulates, and what the normal equations cost instead.",
   "kind": "choice",
   "choices": [

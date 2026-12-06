@@ -8,6 +8,7 @@
     "gpu": true
   },
   "order": 0.5,
+  "prerequisites": ["cuda"],
   "langs": [
     {
       "id": "triton",

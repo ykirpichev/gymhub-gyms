@@ -1,6 +1,7 @@
 {
   "title": "Picking an attention variant",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Choose MHA, MQA, GQA, or MLA from a cache and quality constraint.",
   "kind": "choice",
   "choices": [

@@ -1,6 +1,7 @@
 {
   "title": "Compare SFT, DPO, GRPO, and RLVR",
   "difficulty": "hard",
+  "minutes": 20,
   "summary": "Data, extra models, and when each post-training stage is the right tool.",
   "kind": "essay",
   "min_words": 110,

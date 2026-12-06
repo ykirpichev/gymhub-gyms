@@ -1,6 +1,7 @@
 {
   "title": "Critical path of a compute graph",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Topological order with in-degree counts, longest finish times along it, and the chain of ops that sets the total time.",
   "kind": "code"
 }

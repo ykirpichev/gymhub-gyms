@@ -1,6 +1,7 @@
 {
   "title": "Largest rectangle in a histogram",
   "difficulty": "hard",
+  "minutes": 30,
   "summary": "The largest axis-aligned rectangle under a bar chart, in one pass with a monotonic stack.",
   "kind": "code"
 }

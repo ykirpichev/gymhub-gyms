@@ -1,6 +1,7 @@
 {
   "title": "Vector add",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "C = A + B for two float32 vectors.",
   "kind": "code"
 }

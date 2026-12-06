@@ -1,6 +1,7 @@
 {
   "title": "A naive Bayes posterior",
   "difficulty": "hard",
+  "minutes": 6,
   "summary": "Two conditionally independent features, equal class priors.",
   "kind": "answer",
   "placeholder": "P(spam | features), e.g. 0.500"

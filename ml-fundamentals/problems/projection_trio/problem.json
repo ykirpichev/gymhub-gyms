@@ -1,6 +1,7 @@
 {
   "title": "PCA, ICA, and t-SNE",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Variance, independence, and a plot that is not a feature map.",
   "kind": "choice",
   "choices": [

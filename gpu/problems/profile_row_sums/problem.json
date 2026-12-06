@@ -1,0 +1,6 @@
+{
+  "title": "Profile and fix: row sums",
+  "difficulty": "medium",
+  "summary": "A correct but slow row-sum kernel: profile it, read what Nsight Compute flags, and make it fast enough.",
+  "kind": "code"
+}

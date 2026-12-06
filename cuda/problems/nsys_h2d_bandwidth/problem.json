@@ -1,0 +1,14 @@
+{
+  "title": "Read a step summary: the copies",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 6,
+  "concepts": [
+    "Nsight Systems",
+    "PCIe",
+    "pinned memory",
+    "bandwidth"
+  ],
+  "placeholder": "e.g. 12.5"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Read a PyTorch profiler table",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 6,
+  "concepts": [
+    "torch.profiler",
+    "operator time",
+    "matmul"
+  ],
+  "placeholder": "e.g. 40"
+}

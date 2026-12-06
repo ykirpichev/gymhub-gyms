@@ -1,0 +1,13 @@
+{
+  "title": "Top kernels from a trace",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "torch.profiler",
+    "Chrome trace",
+    "Perfetto",
+    "aggregation"
+  ]
+}

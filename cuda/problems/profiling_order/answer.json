@@ -1,0 +1,11 @@
+{
+  "order": [
+    "c",
+    "d",
+    "a",
+    "b",
+    "e",
+    "f"
+  ],
+  "explanation": "Measure before anything, so every change has a number to beat. The timeline comes before any kernel work because a\nGPU that waits for the host gains nothing from faster kernels. Only then does one kernel deserve Nsight Compute's\nslow, detailed replay, and its numbers mean something only against a bound. Change one thing at a time, or you will\nnot know which change helped."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Busy time and gaps from a timeline",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "Nsight Systems",
+    "timeline",
+    "intervals",
+    "GPU utilization"
+  ]
+}

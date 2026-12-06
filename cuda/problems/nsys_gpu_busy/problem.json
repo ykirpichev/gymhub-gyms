@@ -1,0 +1,13 @@
+{
+  "title": "Read a step summary: GPU busy",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 6,
+  "concepts": [
+    "Nsight Systems",
+    "GPU utilization",
+    "NVTX"
+  ],
+  "placeholder": "e.g. 75"
+}

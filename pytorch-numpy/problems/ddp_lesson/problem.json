@@ -1,0 +1,16 @@
+{
+  "title": "Data parallel training",
+  "difficulty": "easy",
+  "summary": "A lesson: torchrun and ranks, collectives, ring all-reduce cost, DDP buckets and overlap, no_sync, pitfalls, ZeRO and FSDP.",
+  "kind": "lesson",
+  "minutes": 15,
+  "concepts": [
+    "DistributedDataParallel",
+    "all-reduce",
+    "ring all-reduce",
+    "gradient bucketing",
+    "no_sync",
+    "ZeRO",
+    "FSDP"
+  ]
+}

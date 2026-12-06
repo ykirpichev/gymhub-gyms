@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "To save memory, the engine frees each node's saved tensors (here `exp(x)` and `x`) as soon as that node has run. The graph's structure is still there, but it can no longer compute anything. Pass `retain_graph=True` to the first call if you really need two backward passes through one graph, or, more often, run the forward again. Adding into an existing `.grad` is normal: that is gradient accumulation."
+}

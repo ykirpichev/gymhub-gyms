@@ -1,0 +1,16 @@
+{
+  "title": "torch.compile from the inside",
+  "difficulty": "easy",
+  "summary": "A lesson: Dynamo's graph capture and guards, graph breaks, recompiles and dynamic shapes, Inductor's fusion, modes and diagnostics.",
+  "kind": "lesson",
+  "minutes": 15,
+  "concepts": [
+    "torch.compile",
+    "TorchDynamo",
+    "guards",
+    "graph breaks",
+    "Inductor",
+    "kernel fusion",
+    "CUDA graphs"
+  ]
+}

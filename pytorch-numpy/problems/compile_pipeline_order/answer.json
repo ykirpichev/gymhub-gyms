@@ -1,0 +1,10 @@
+{
+  "order": [
+    "e",
+    "c",
+    "d",
+    "a",
+    "b"
+  ],
+  "explanation": "Dynamo captures, AOTAutograd adds the backward ahead of time, Inductor generates kernels, then the result runs. All of this happens inside the first call, which is why it is slow; later calls only evaluate the guards (cheap Python checks) and run the cached kernels. If the guards fail, the pipeline runs again for the new inputs."
+}

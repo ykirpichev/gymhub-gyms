@@ -1,0 +1,13 @@
+{
+  "title": "Simulate a ring all-reduce",
+  "difficulty": "hard",
+  "summary": "Step through reduce-scatter and all-gather on a ring of ranks and return every rank's buffer.",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "ring all-reduce",
+    "reduce-scatter",
+    "all-gather",
+    "collectives"
+  ]
+}

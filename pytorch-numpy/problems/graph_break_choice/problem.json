@@ -1,0 +1,39 @@
+{
+  "title": "Which lines break the graph?",
+  "difficulty": "medium",
+  "summary": "Spot the code that ends a Dynamo graph in a compiled forward pass.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "graph breaks",
+    "TorchDynamo",
+    "torch.compile"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`if self.training: x = self.dropout(x)`"
+    },
+    {
+      "id": "b",
+      "text": "`if x.sum() > 0: x = x * 2`"
+    },
+    {
+      "id": "c",
+      "text": "`x = x.view(x.shape[0], -1)`"
+    },
+    {
+      "id": "d",
+      "text": "`scale = loss.item()`"
+    },
+    {
+      "id": "e",
+      "text": "`x = torch.where(x > 0, x, 0.1 * x)`"
+    },
+    {
+      "id": "f",
+      "text": "A call to a function from a compiled C extension that is not registered as a PyTorch custom op"
+    }
+  ],
+  "multiple": true
+}

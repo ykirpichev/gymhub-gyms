@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "30"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "The gradient of `y.sum()` with respect to `y` is `[1, 1]`. The hook replaces it with `[10, 10]`, and `MulBackward0` multiplies by 3 on the way to `x`, giving `x.grad == [30, 30]`. A tensor hook that returns `None` only observes; one that returns a tensor replaces the gradient for everything upstream. That makes hooks handy for per-tensor clipping and for finding the first tensor whose gradient turns NaN."
+}

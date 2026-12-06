@@ -1,0 +1,32 @@
+{
+  "title": "The model that stopped being fast",
+  "difficulty": "medium",
+  "summary": "Read a recompile log and pick the fix.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "recompiles",
+    "dynamic shapes",
+    "recompile limit",
+    "padding"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The GPU warmed up and throttled; lock the clocks and the speed-up comes back."
+    },
+    {
+      "id": "b",
+      "text": "The sequence length keeps changing; once the limit is hit the function runs eagerly. Mark it dynamic or pad to a few lengths."
+    },
+    {
+      "id": "c",
+      "text": "Inductor's kernel cache filled up, so it evicted kernels; raise the cache size limit."
+    },
+    {
+      "id": "d",
+      "text": "The first minute was faster because the data loader prefetched; the compiled model was never faster."
+    }
+  ],
+  "multiple": false
+}

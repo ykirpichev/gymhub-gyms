@@ -1,0 +1,13 @@
+{
+  "title": "Write a reverse-mode engine",
+  "difficulty": "hard",
+  "summary": "Evaluate a small program and back-propagate through it, with nodes listed in any order and variables used more than once.",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "reverse-mode AD",
+    "topological sort",
+    "chain rule",
+    "computation graph"
+  ]
+}

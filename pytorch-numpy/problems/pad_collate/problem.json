@@ -1,0 +1,12 @@
+{
+  "title": "Pad a batch of sequences",
+  "difficulty": "easy",
+  "summary": "A collate function for variable-length sequences: padded batch, lengths and mask.",
+  "kind": "code",
+  "minutes": 8,
+  "concepts": [
+    "collate_fn",
+    "padding",
+    "attention mask"
+  ]
+}

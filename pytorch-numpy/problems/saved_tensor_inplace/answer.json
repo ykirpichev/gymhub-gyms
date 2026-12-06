@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "The engine only complains when a tensor that some node **saved** has changed version. `ReluBackward0` saves its result (the mask can be read from the output) and `ExpBackward0` saves its result (the derivative of `exp` is `exp`), so neither saved `b`, and modifying `b` afterwards is harmless. Replace `relu` with `b.sin()` or `b * b`, which save `b`, and the backward would raise. Knowing what each operation saves is also how you estimate activation memory."
+}

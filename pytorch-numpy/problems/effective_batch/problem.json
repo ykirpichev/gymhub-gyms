@@ -1,0 +1,13 @@
+{
+  "title": "Effective batch and learning rate",
+  "difficulty": "easy",
+  "summary": "Compute the global batch size and a linearly scaled learning rate.",
+  "kind": "fill",
+  "minutes": 3,
+  "concepts": [
+    "effective batch size",
+    "learning-rate scaling",
+    "gradient accumulation"
+  ],
+  "text": "The effective batch is [[b1]] sequences, and the linear scaling rule suggests a learning rate of [[b2]]."
+}

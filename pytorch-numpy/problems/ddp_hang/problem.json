@@ -1,0 +1,32 @@
+{
+  "title": "A hang at the end of the epoch",
+  "difficulty": "medium",
+  "summary": "Diagnose a DDP job that hangs on its last step.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "DDP",
+    "collectives",
+    "uneven inputs",
+    "hangs"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "NCCL timed out because the last batch was smaller than the others."
+    },
+    {
+      "id": "b",
+      "text": "Validation on rank 3 uses too much memory, so the other ranks cannot allocate."
+    },
+    {
+      "id": "c",
+      "text": "The learning-rate scheduler on rank 3 ended the epoch early, which cancels the others' backward."
+    },
+    {
+      "id": "d",
+      "text": "Rank 3 had one batch fewer, so it never joins the all-reduce the other three are waiting in."
+    }
+  ],
+  "multiple": false
+}

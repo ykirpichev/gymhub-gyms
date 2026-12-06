@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1.75"
+  ],
+  "match": "number",
+  "tolerance": 0.01,
+  "explanation": "Each phase takes $p - 1 = 7$ steps, and in each step a GPU sends one chunk of $1/8$ GB: $7/8$ GB per phase, 1.75 GB in all. As `p` grows, the total approaches $2N$ and stops growing, which is why the ring all-reduce scales to many GPUs as long as the bandwidth between neighbours holds up. At 100 GB/s per direction, the transfer takes about 17.5 ms, which DDP hides behind the backward pass when it can."
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Fix the rate limiter",
+  "difficulty": "easy",
+  "summary": "A sliding-window rate limiter lets one request too many through. Find the off-by-ones in a small Python repo.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 2700,
+      "verify_sec": 60
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-fix-rate-limiter:env-56de23a7c0325b49@sha256:44244d99e129b6dd1541a58dfc78cb98bf68844dc79be1aa91198413789d7867",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/fix-rate-limiter",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 20
+}

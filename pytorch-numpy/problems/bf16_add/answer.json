@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "256"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Between $2^8 = 256$ and $2^9 = 512$, BF16 numbers are $2^{8-7} = 2$ apart: 256, 258, 260 and so on. 257 lies exactly halfway between 256 and 258, and round-to-nearest-even picks 256, whose mantissa ends in 0. So `256 + 1 == 256` in BF16. The same thing happens to a counter, a position index or a running sum kept in BF16, which is why such values are kept in FP32 or integers."
+}

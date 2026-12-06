@@ -1,0 +1,31 @@
+{
+  "title": "Backward twice",
+  "difficulty": "easy",
+  "summary": "Why a second backward through the same graph fails.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "retain_graph",
+    "saved tensors",
+    "autograd engine"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`x.grad` already has a value, and PyTorch refuses to add to a gradient that is set."
+    },
+    {
+      "id": "b",
+      "text": "`loss` is a scalar, and backward can only be called on a scalar once."
+    },
+    {
+      "id": "c",
+      "text": "The first backward freed the tensors the graph saved; `retain_graph=True` would keep them."
+    },
+    {
+      "id": "d",
+      "text": "The engine marks `x` as read-only after the first backward pass until `zero_grad()`."
+    }
+  ],
+  "multiple": false
+}

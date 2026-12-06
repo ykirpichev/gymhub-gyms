@@ -1,0 +1,36 @@
+{
+  "title": "Which runs need a GradScaler?",
+  "difficulty": "easy",
+  "summary": "When loss scaling is needed and when it is not.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "GradScaler",
+    "FP16",
+    "BF16",
+    "loss scaling"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Training with `autocast(dtype=torch.bfloat16)`."
+    },
+    {
+      "id": "b",
+      "text": "Training with `autocast(dtype=torch.float16)`."
+    },
+    {
+      "id": "c",
+      "text": "Inference with `autocast(dtype=torch.float16)`."
+    },
+    {
+      "id": "d",
+      "text": "Training in plain FP32 with TF32 matmuls allowed."
+    },
+    {
+      "id": "e",
+      "text": "Fine-tuning a model whose weights you cast to FP16 with `model.half()`."
+    }
+  ],
+  "multiple": true
+}

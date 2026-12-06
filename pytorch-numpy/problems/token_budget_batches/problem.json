@@ -1,0 +1,13 @@
+{
+  "title": "Batches by token budget",
+  "difficulty": "medium",
+  "summary": "Group sequences by length into batches that fit a token budget, and count the padding.",
+  "kind": "code",
+  "minutes": 18,
+  "concepts": [
+    "bucketing",
+    "token budget",
+    "padding",
+    "batch sampler"
+  ]
+}

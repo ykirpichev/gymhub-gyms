@@ -1,0 +1,13 @@
+{
+  "title": "FP32 master weights",
+  "difficulty": "medium",
+  "summary": "Apply many tiny SGD updates to a weight stored in FP16 and to an FP32 master copy, and compare.",
+  "kind": "code",
+  "minutes": 12,
+  "concepts": [
+    "master weights",
+    "FP16",
+    "weight update",
+    "rounding"
+  ]
+}

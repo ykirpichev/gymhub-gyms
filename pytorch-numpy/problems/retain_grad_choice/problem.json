@@ -1,0 +1,31 @@
+{
+  "title": "Which tensors have .grad?",
+  "difficulty": "easy",
+  "summary": "Leaves, intermediates and retain_grad after one backward pass.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "leaf tensors",
+    "retain_grad",
+    ".grad"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`loss`"
+    },
+    {
+      "id": "b",
+      "text": "`w`"
+    },
+    {
+      "id": "c",
+      "text": "`z`"
+    },
+    {
+      "id": "d",
+      "text": "`h`"
+    }
+  ],
+  "multiple": true
+}

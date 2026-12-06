@@ -1,0 +1,11 @@
+{
+  "order": [
+    "f",
+    "b",
+    "e",
+    "d",
+    "c",
+    "a"
+  ],
+  "explanation": "The forward runs under autocast. Backward runs on the scaled loss, so every gradient is `S` times too large. `unscale_` divides them by `S` (and records whether any is `inf` or `NaN`), so clipping sees true magnitudes. `scaler.step` calls `optimizer.step()` only if no overflow was found; it knows the gradients are already unscaled and won't divide again. `update` then lowers or raises `S`. Clipping before `unscale_` compares scaled gradients with an unscaled threshold, which clips almost every step."
+}

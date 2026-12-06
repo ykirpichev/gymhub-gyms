@@ -1,0 +1,12 @@
+{
+  "title": "Plan activation checkpointing",
+  "difficulty": "medium",
+  "summary": "Pick the checkpoint segment length that minimizes peak activation memory in a simple model.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "activation checkpointing",
+    "memory",
+    "recomputation"
+  ]
+}

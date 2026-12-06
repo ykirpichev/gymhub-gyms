@@ -1,0 +1,15 @@
+{
+  "title": "How the autograd engine works",
+  "difficulty": "easy",
+  "summary": "A lesson: grad_fn graphs, the engine's order, saved tensors and version counters, hooks, double backward and checkpointing.",
+  "kind": "lesson",
+  "minutes": 14,
+  "concepts": [
+    "grad_fn",
+    "autograd engine",
+    "saved tensors",
+    "hooks",
+    "double backward",
+    "checkpointing"
+  ]
+}

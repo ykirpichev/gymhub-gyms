@@ -1,0 +1,53 @@
+{
+  "title": "Match the compile option",
+  "difficulty": "medium",
+  "summary": "What each torch.compile option is for.",
+  "kind": "match",
+  "minutes": 4,
+  "concepts": [
+    "torch.compile modes",
+    "CUDA graphs",
+    "autotuning",
+    "dynamic shapes"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "`mode=\"reduce-overhead\"`"
+    },
+    {
+      "id": "p2",
+      "text": "`mode=\"max-autotune\"`"
+    },
+    {
+      "id": "p3",
+      "text": "`fullgraph=True`"
+    },
+    {
+      "id": "p4",
+      "text": "`dynamic=True`"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Benchmarks kernel configurations, including Triton matmul templates, and keeps the fastest"
+    },
+    {
+      "id": "b",
+      "text": "Raises an error instead of splitting the function at a graph break"
+    },
+    {
+      "id": "c",
+      "text": "Turns off guards so graphs are reused for any input"
+    },
+    {
+      "id": "d",
+      "text": "Traces with symbolic sizes from the first call"
+    },
+    {
+      "id": "e",
+      "text": "Replays kernel launches with CUDA graphs to cut Python and launch overhead"
+    }
+  ]
+}

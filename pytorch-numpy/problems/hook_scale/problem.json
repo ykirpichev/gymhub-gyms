@@ -1,0 +1,13 @@
+{
+  "title": "A gradient hook",
+  "difficulty": "easy",
+  "summary": "What a hook that returns a new gradient does to the leaves below it.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "register_hook",
+    "hooks",
+    "gradients"
+  ],
+  "placeholder": "a number"
+}

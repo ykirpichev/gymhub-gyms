@@ -1,0 +1,9 @@
+{
+  "pairs": {
+    "p1": "e",
+    "p2": "a",
+    "p3": "b",
+    "p4": "d"
+  },
+  "explanation": "`reduce-overhead` targets launch-bound workloads (small batches, decoding) by capturing CUDA graphs. `max-autotune` spends compile time searching kernel configurations. `fullgraph=True` makes graph breaks errors, the fastest way to find them. `dynamic=True` avoids the specialize-then-recompile cycle for inputs whose sizes vary. No option turns off guards: a graph reused for inputs it was not traced for would compute wrong results."
+}

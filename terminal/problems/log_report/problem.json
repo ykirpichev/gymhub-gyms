@@ -1,0 +1,28 @@
+{
+  "title": "Summarize an access log",
+  "difficulty": "easy",
+  "summary": "Write report.sh: request and error counts and the top 3 clients of a web server log, ignoring junk lines.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 4096,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 1800,
+      "verify_sec": 60
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-log-report:env-7ed248c7b324fee7@sha256:5145bc7028fb4d398c2ae7a47c3f7add86b94674bf4ae58da6927436478a742b",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/log-report",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 20
+}

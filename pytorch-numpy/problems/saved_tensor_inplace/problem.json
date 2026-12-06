@@ -1,0 +1,31 @@
+{
+  "title": "The saved tensor that went missing",
+  "difficulty": "medium",
+  "summary": "Which in-place edit breaks backward and which one is safe.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "version counter",
+    "in-place operations",
+    "saved tensors"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Both fail, because `b` was modified in place after being used."
+    },
+    {
+      "id": "b",
+      "text": "Both run, because `add_` has a simple backward and autograd records it."
+    },
+    {
+      "id": "c",
+      "text": "Both run: `relu` and `exp` save their outputs, not `b`, so changing `b` breaks nothing."
+    },
+    {
+      "id": "d",
+      "text": "A fails and B runs, because `relu` saves its input while `exp` saves its output."
+    }
+  ],
+  "multiple": false
+}

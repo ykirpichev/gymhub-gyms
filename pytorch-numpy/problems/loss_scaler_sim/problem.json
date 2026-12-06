@@ -1,0 +1,13 @@
+{
+  "title": "Simulate a dynamic loss scaler",
+  "difficulty": "medium",
+  "summary": "Replay GradScaler's rule over a run: which steps are skipped and how the scale moves.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "GradScaler",
+    "dynamic loss scaling",
+    "overflow",
+    "skipped steps"
+  ]
+}

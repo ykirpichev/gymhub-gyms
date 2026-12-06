@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "14.4"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "The GPU needs 2,400 × 2.5 µs = 6.0 ms, but the CPU can only issue a kernel every 6.0 µs: 2,400 × 6.0 µs = 14.4 ms. The\nGPU cannot run ahead of the launches, so the step takes at least 14.4 ms and the GPU is idle more than half of it. On\nthe timeline this looks like short kernels separated by gaps of a few microseconds. The fixes reduce launches, not\nkernel time: capture the step in a **CUDA Graph** (one launch replays all 2,400; in PyTorch,\n`torch.compile(mode=\"reduce-overhead\")` does it for you), or fuse kernels so there are fewer of them."
+}

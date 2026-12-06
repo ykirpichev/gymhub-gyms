@@ -1,0 +1,32 @@
+{
+  "title": "What would you fix first?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 6,
+  "concepts": [
+    "Nsight Systems",
+    "data loading",
+    "pinned memory",
+    "diagnosis"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Rewrite the GEMM in a custom kernel: it holds the largest share of the kernel time."
+    },
+    {
+      "id": "b",
+      "text": "Turn on `torch.compile` to fuse the ReLU and batch-norm kernels into the convolutions."
+    },
+    {
+      "id": "c",
+      "text": "Load batches in loader workers into pinned memory and copy them with `non_blocking=True`."
+    },
+    {
+      "id": "d",
+      "text": "Use a larger batch, so each step runs more kernel work for the same copy and loading cost."
+    }
+  ],
+  "multiple": false
+}

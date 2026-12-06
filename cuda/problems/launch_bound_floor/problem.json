@@ -1,0 +1,13 @@
+{
+  "title": "The launch-bound floor",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 6,
+  "concepts": [
+    "launch overhead",
+    "CUDA Graphs",
+    "Nsight Systems"
+  ],
+  "placeholder": "e.g. 3.5"
+}

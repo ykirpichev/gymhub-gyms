@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "4.99"
+  ],
+  "match": "number",
+  "tolerance": 0.05,
+  "explanation": "1,926,784,000 bytes / 0.386 s = 4.99 GB/s. A PCIe 4.0 x16 link moves about 25 GB/s in practice from **pinned** host\nmemory; copies from ordinary (pageable) memory first go through a staging buffer the driver copies into, often at a\nfifth of that or less, and they block the CPU while they run. Per step that is 7.7 ms of copying for a 38.5 MB batch,\nwith the GPU doing nothing else, since the copy and the kernels never overlap."
+}

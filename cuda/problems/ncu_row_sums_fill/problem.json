@@ -1,0 +1,14 @@
+{
+  "title": "Read an Nsight Compute report",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "fill",
+  "minutes": 10,
+  "concepts": [
+    "Nsight Compute",
+    "launch statistics",
+    "coalescing",
+    "sectors per request"
+  ],
+  "text": "Only [[b1]] of the 132 SMs get a block, which is [[b2]] % of them. Each global load request touches\n[[b3]] sectors, where a warp reading 32 consecutive floats would touch [[b4]]. A request therefore fetches 1,024 bytes\nand uses [[b5]] of them in that instruction. Reading 134,217,728 bytes in 3.10 ms is [[b6]] GB/s."
+}

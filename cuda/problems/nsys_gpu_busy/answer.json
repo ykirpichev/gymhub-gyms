@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "29.2"
+  ],
+  "match": "number",
+  "tolerance": 0.6,
+  "explanation": "The kernels add up to 171.0 + 112.8 + 46.2 + 38.4 + 21.6 + 22.0 = 412.0 ms over 50 steps, against 1,412.5 ms of\n`train_step`: 412.0 / 1,412.5 = 29.2%. Counting the copies as well (387.5 ms), the GPU was doing *something* 56% of\nthe time; for the other 44% it waited. So before you touch a single kernel, two-thirds of the step is somewhere else:\nthe next exercise finds where."
+}

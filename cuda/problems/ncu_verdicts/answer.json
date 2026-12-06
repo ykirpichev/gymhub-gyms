@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "f",
+    "p2": "e",
+    "p3": "a",
+    "p4": "b",
+    "p5": "d"
+  },
+  "explanation": "The first kernel is at the memory roof already: only less traffic helps, and occupancy is fine. The second has\nalmost nothing to run on (8 blocks for 108 SMs), so more parallelism is the fix. The third is compute-bound on the\nFP32 FMA pipe; the way up is a faster pipe (Tensor Cores, or a narrower type). The fourth moves many sectors for few\nuseful bytes: an uncoalesced pattern, which a bigger grid does not cure. The fifth waits on shared memory with heavy\nbank conflicts; padding the tile's rows spreads a column across banks. Changing the block size from 256 to 1024\nfixes none of these: it changes how warps are grouped, not how many bytes move or how many blocks exist."
+}

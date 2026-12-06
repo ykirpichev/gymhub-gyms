@@ -1,0 +1,38 @@
+{
+  "title": "Order the profiling loop",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 4,
+  "concepts": [
+    "methodology",
+    "Nsight Systems",
+    "Nsight Compute"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Fix host-side gaps first: data loading, copies, synchronizations, launch overhead"
+    },
+    {
+      "id": "b",
+      "text": "Pick the kernel with the most GPU time and profile one launch of it with Nsight Compute"
+    },
+    {
+      "id": "c",
+      "text": "Time the step with warm-up and a median over several steps, so you have a baseline"
+    },
+    {
+      "id": "d",
+      "text": "Record a timeline with NVTX ranges and check whether the GPU is busy during the step"
+    },
+    {
+      "id": "e",
+      "text": "Compare its throughput with the roofline and decide what limits it"
+    },
+    {
+      "id": "f",
+      "text": "Change one thing, then measure the step again against the baseline"
+    }
+  ]
+}

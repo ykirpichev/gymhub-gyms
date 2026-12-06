@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "cuda",
   "title": "CUDA, from first kernel to Blackwell",
-  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Seven deep-dive tracks then go further, for readers who want to know how things really work: memory access (sectors, caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale (decoupled look-back, radix sort, merge path), the anatomy of a GEMM (register tiles, Tensor Core fragments, split-K and stream-K), Hopper and Blackwell kernels (mbarriers, TMA, wgmma, warp specialization, Tensor Memory, block-scaled FP4), the host side (streams, events, CUDA Graphs, MPS and MIG, multi-GPU all-reduce), and profiling and tuning (Nsight Compute sections, stall reasons, register pressure, SASS). Two more deep dives cover the tools and the libraries in code: the toolchain (nvcc, PTX and SASS, inline PTX, compute-sanitizer, cuda-gdb) and calling CUB, Thrust, cuBLAS and cuBLASLt well, with the anatomy of a CUTLASS kernel and the same GEMM in CuTe and Triton. The course closes with three capstone projects (fused softmax, LayerNorm, FlashAttention), each with a bound, a ladder of versions and targets against PyTorch and cuBLAS. The CUDA kernels lab sits beside this course with a track of the same name for each track that has kernels to write: read the lesson here, then write the kernels there in CUDA and benchmark them on a real GPU. The Triton gym has the same kernels in Triton.",
+  "description": "A course that takes you from your first CUDA kernel to the features of Hopper and Blackwell GPUs and the libraries that real GPU code is built on. Each track opens with an illustrated lesson that has interactive widgets you can play with (thread indexing, coalescing, bank conflicts, occupancy, the roofline, streams, FP8 and FP4 number formats), then short questions that check the idea and Python exercises that model what the hardware does, so they run in your browser with no GPU. Tracks: the programming model; how the GPU executes warps; the memory hierarchy; shared memory and tiling; parallel patterns (reductions, scans, atomics, warp shuffles); performance and profiling (roofline, Nsight, streams, CUDA Graphs); Tensor Cores and the modern architectures (TMA, thread block clusters, wgmma, Tensor Memory, FP8, NVFP4); the libraries (cuBLAS, cuDNN, CUTLASS and CuTe, Thrust and CUB, Triton, PyTorch extensions); and a capstone that optimizes a kernel step by step. Seven deep-dive tracks then go further, for readers who want to know how things really work: memory access (sectors, caches, bank conflicts for any element size, swizzling, asynchronous copies), warp-level programming and cooperative groups, scan, sort and select at scale (decoupled look-back, radix sort, merge path), the anatomy of a GEMM (register tiles, Tensor Core fragments, split-K and stream-K), Hopper and Blackwell kernels (mbarriers, TMA, wgmma, warp specialization, Tensor Memory, block-scaled FP4), the host side (streams, events, CUDA Graphs, MPS and MIG, multi-GPU all-reduce), and profiling and tuning (Nsight Compute sections, stall reasons, register pressure, SASS). Two more deep dives cover the tools and the libraries in code: the toolchain (nvcc, PTX and SASS, inline PTX, compute-sanitizer, cuda-gdb) and calling CUB, Thrust, cuBLAS and cuBLASLt well, with the anatomy of a CUTLASS kernel and the same GEMM in CuTe and Triton. The course closes with three capstone projects (fused softmax, LayerNorm, FlashAttention), each with a bound, a ladder of versions and targets against PyTorch and cuBLAS. A hands-on track then runs the profilers on your own GPU, in the same Docker image as your worker: Nsight Systems timelines and summary tables, one kernel under Nsight Compute, the PyTorch profiler and its traces, with questions on real-shaped reports and a kernel in the lab to fix until the profiler and the grader agree. The CUDA kernels lab sits beside this course with a track of the same name for each track that has kernels to write: read the lesson here, then write the kernels there in CUDA and benchmark them on a real GPU. The Triton gym has the same kernels in Triton.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -64,6 +64,21 @@
       "title": "Nsight Compute documentation",
       "url": "https://docs.nvidia.com/nsight-compute/",
       "note": "metrics, Speed of Light and stall reasons"
+    },
+    {
+      "title": "Nsight Systems user guide",
+      "url": "https://docs.nvidia.com/nsight-systems/UserGuide/",
+      "note": "`nsys profile`, `nsys stats` reports and NVTX"
+    },
+    {
+      "title": "PyTorch profiler recipe",
+      "url": "https://pytorch.org/tutorials/recipes/recipes/profiler_recipe.html",
+      "note": "`torch.profiler`, `key_averages` tables and trace export"
+    },
+    {
+      "title": "Perfetto UI",
+      "url": "https://ui.perfetto.dev",
+      "note": "opens the Chrome-format traces the PyTorch profiler writes"
     },
     {
       "title": "CUTLASS and CuTe",
@@ -448,6 +463,28 @@
         "project_softmax",
         "project_layernorm",
         "project_attention"
+      ]
+    },
+    {
+      "name": "Hands-on: profiling on your own GPU",
+      "summary": "Run Nsight Systems, Nsight Compute and the PyTorch profiler inside your worker's container, read real-shaped reports, find the bottleneck, then fix a kernel until the profiler and the grader agree.",
+      "exercises": [
+        "nsys_lesson",
+        "nsys_gpu_busy",
+        "nsys_h2d_bandwidth",
+        "nsys_next_step",
+        "gpu_timeline_gaps",
+        "launch_bound_floor",
+        "ncu_lesson",
+        "ncu_row_sums_fill",
+        "ncu_verdicts",
+        "roofline_from_counters",
+        "torch_profiler_lesson",
+        "torch_table_matmul_share",
+        "torch_sync_culprit",
+        "trace_top_kernels",
+        "profiling_order",
+        "profile_on_your_worker"
       ]
     }
   ]

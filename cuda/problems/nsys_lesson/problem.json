@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: profilers in your worker's container",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "Nsight Systems",
+    "NVTX",
+    "Docker",
+    "timeline",
+    "profiling setup"
+  ]
+}

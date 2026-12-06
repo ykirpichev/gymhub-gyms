@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "`aten::_local_scalar_dense` is what `.item()` runs: it copies one value to the CPU, and that copy is ordered after every\nkernel already queued on the stream, so the CPU blocks until the GPU has finished the whole iteration. The 148.9 ms is\nwaiting, not copying: 8 bytes take microseconds. The cost is not the wait itself but what it prevents: the CPU cannot\nqueue the next iteration's kernels while it waits, so the GPU then idles while the CPU launches. Keep the values on\nthe GPU (append the tensors to a list, or accumulate on the device) and read them once at the end or every N\niterations. Pinning cannot help a copy that is waiting for kernels, and profiler overhead does not concentrate in one\ncall per iteration."
+}

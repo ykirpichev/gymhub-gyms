@@ -135,7 +135,8 @@
         "row_softmax",
         "layer_norm",
         "rms_norm",
-        "cross_entropy"
+        "cross_entropy",
+        "profile_row_sums"
       ]
     },
     {

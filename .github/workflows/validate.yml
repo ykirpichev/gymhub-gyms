@@ -12,7 +12,7 @@ permissions:
 
 env:
   # The platform the gyms are checked against. Bump it to a release tag (v*) once gymhub has one.
-  PLATFORM_REF: claude/project-thread-ju4xsm  # TEMP until gymhub#38 merges; revert to main before merging
+  PLATFORM_REF: main
 
 jobs:
   validate:

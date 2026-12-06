@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PLATFORM_REF: claude/project-thread-ju4xsm  # TEMP until gymhub#38 merges; revert to main before merging
+  PLATFORM_REF: main
 
 jobs:
   images:

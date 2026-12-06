@@ -1,0 +1,13 @@
+{
+  "title": "How often is the page slow?",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "fan-out",
+    "tail latency",
+    "probability"
+  ],
+  "placeholder": "e.g. 25"
+}

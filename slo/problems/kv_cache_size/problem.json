@@ -1,0 +1,13 @@
+{
+  "title": "KV cache per token",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "KV cache",
+    "memory",
+    "LLM serving"
+  ],
+  "placeholder": "e.g. 100000"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Ninety-five percent busy",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 5,
+  "concepts": [
+    "queueing",
+    "utilization",
+    "M/M/1"
+  ],
+  "placeholder": "e.g. 50"
+}

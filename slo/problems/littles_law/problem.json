@@ -1,0 +1,12 @@
+{
+  "title": "Requests in flight",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "Little's law",
+    "concurrency"
+  ],
+  "placeholder": "e.g. 40"
+}

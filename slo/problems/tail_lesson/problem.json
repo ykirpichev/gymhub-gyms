@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: the tail is what users feel",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "percentiles",
+    "tail latency",
+    "fan-out",
+    "Little's law",
+    "queueing"
+  ]
+}

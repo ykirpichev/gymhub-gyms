@@ -1,0 +1,13 @@
+{
+  "title": "Retries all the way down",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "retries",
+    "amplification",
+    "layering"
+  ],
+  "placeholder": "e.g. 9"
+}

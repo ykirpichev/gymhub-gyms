@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "63.4"
+  ],
+  "match": "number",
+  "tolerance": 0.3,
+  "explanation": "The page is fast only when all 100 shards are: `0.99^100 = 0.366`, so `1 − 0.366 = 63.4%` of pages are slow. A rare\nevent at the leaf becomes the common case at the root. To get the page's p99 under 1 s you would need each shard's\nslow fraction below about `1 − 0.99^(1/100) ≈ 0.01%`, its p99.99."
+}

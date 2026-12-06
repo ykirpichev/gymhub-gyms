@@ -1,0 +1,32 @@
+{
+  "title": "Every sample four times",
+  "difficulty": "medium",
+  "summary": "An IterableDataset with several workers yields duplicates; pick the fix.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "IterableDataset",
+    "get_worker_info",
+    "sharding",
+    "num_workers"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Set `shuffle=True` on the DataLoader so the workers pick different samples."
+    },
+    {
+      "id": "b",
+      "text": "Use `num_workers=1`, because iterable datasets cannot be read in parallel."
+    },
+    {
+      "id": "c",
+      "text": "In `__iter__`, use `get_worker_info()` to read only shards `id, id + num_workers, ...`."
+    },
+    {
+      "id": "d",
+      "text": "Pass `drop_last=True`, which removes the duplicated batches at the end of each epoch."
+    }
+  ],
+  "multiple": false
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Buckets and overlap",
+  "difficulty": "hard",
+  "summary": "Assign gradients to DDP-style buckets and compute when the last all-reduce finishes.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "gradient bucketing",
+    "communication overlap",
+    "DDP",
+    "backward pass"
+  ]
+}

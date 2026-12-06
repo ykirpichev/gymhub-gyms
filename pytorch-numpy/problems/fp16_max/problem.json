@@ -1,0 +1,13 @@
+{
+  "title": "The largest FP16 number",
+  "difficulty": "easy",
+  "summary": "The overflow threshold of half precision.",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "FP16",
+    "overflow",
+    "range"
+  ],
+  "placeholder": "a number"
+}

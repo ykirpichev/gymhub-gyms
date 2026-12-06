@@ -1,0 +1,17 @@
+{
+  "title": "The input pipeline",
+  "difficulty": "easy",
+  "summary": "A lesson: Dataset and DataLoader, samplers, collate, workers and seeds, pinned memory, padding and bucketing, sharding.",
+  "kind": "lesson",
+  "minutes": 13,
+  "concepts": [
+    "DataLoader",
+    "Dataset",
+    "sampler",
+    "collate_fn",
+    "num_workers",
+    "pin_memory",
+    "DistributedSampler",
+    "bucketing"
+  ]
+}

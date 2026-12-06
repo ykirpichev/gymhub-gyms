@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "All-reduce is a collective: it completes only when every rank calls it. Rank 3 ran out of data a step early, so ranks 0 to 2 wait in their backward-pass all-reduce for a partner that never comes. Make every rank produce the same number of batches: shard evenly and drop the remainder (as `DistributedSampler(drop_last=True)` does), or wrap the loop in `torch.distributed.algorithms.Join` to let finished ranks shadow the collectives. A smaller last batch on its own causes no problem, because only the number of collective calls has to match."
+}

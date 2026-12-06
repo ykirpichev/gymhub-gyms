@@ -1,0 +1,16 @@
+{
+  "title": "Mixed precision, bit by bit",
+  "difficulty": "easy",
+  "summary": "A lesson: float formats, autocast's op lists, loss scaling, master weights, TF32 and where precision is lost.",
+  "kind": "lesson",
+  "minutes": 14,
+  "concepts": [
+    "FP16",
+    "BF16",
+    "TF32",
+    "autocast",
+    "GradScaler",
+    "loss scaling",
+    "master weights"
+  ]
+}

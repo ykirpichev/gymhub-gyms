@@ -1,0 +1,38 @@
+{
+  "title": "The GradScaler step, in order",
+  "difficulty": "easy",
+  "summary": "Put an FP16 training step with gradient clipping in the right order.",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "GradScaler",
+    "gradient clipping",
+    "mixed precision training"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "`scaler.update()`"
+    },
+    {
+      "id": "b",
+      "text": "`scaler.scale(loss).backward()`"
+    },
+    {
+      "id": "c",
+      "text": "`scaler.step(optimizer)`"
+    },
+    {
+      "id": "d",
+      "text": "`clip_grad_norm_(model.parameters(), 1.0)`"
+    },
+    {
+      "id": "e",
+      "text": "`scaler.unscale_(optimizer)`"
+    },
+    {
+      "id": "f",
+      "text": "`loss = loss_fn(model(x), y)` inside `autocast`"
+    }
+  ]
+}

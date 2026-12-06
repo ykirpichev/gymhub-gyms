@@ -1,0 +1,14 @@
+def solve(lengths, max_tokens):
+    order = sorted(range(len(lengths)), key=lambda i: lengths[i])
+    batches, current, current_max = [], [], 0
+    for i in order:
+        new_max = max(current_max, lengths[i])
+        if current and (len(current) + 1) * new_max > max_tokens:
+            batches.append(current)
+            current, new_max = [], lengths[i]
+        current.append(i)
+        current_max = new_max
+    if current:
+        batches.append(current)
+    padding = sum(len(b) * max(lengths[i] for i in b) - sum(lengths[i] for i in b) for b in batches)
+    return [batches, padding]

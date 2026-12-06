@@ -1,0 +1,13 @@
+{
+  "title": "Round to BF16 by hand",
+  "difficulty": "hard",
+  "summary": "Convert float32 values to BF16 with round-to-nearest-even, using only bit operations in NumPy.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "BF16",
+    "bit manipulation",
+    "round to nearest even",
+    "float32 layout"
+  ]
+}

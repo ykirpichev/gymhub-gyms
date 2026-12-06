@@ -1,9 +1,0 @@
-{
-  "correct": [
-    "b",
-    "c",
-    "e",
-    "f"
-  ],
-  "explanation": "The acceptance rule of speculative decoding keeps the target's output distribution exactly. It pays off when the\nverifier's extra tokens are nearly free, which is the memory-bound regime. FP8 KV halves bytes per token. Prefix\ncaching skips prefill, so it improves time to first token; decode is unchanged. Paging bounds waste to the last\npartial block. Fewer weight bytes per step mean a faster memory-bound decode."
-}

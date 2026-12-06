@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: writing model layers for a GPU",
+  "difficulty": "easy",
+  "summary": "A lesson: kernels, launches and bytes; the patterns that make PyTorch fast on a GPU; and what each building-block exercise is really testing.",
+  "kind": "lesson",
+  "minutes": 10,
+  "concepts": [
+    "kernel launch",
+    "memory-bound",
+    "compute-bound",
+    "broadcasting",
+    "fused matmul",
+    "RMSNorm",
+    "LoRA"
+  ]
+}

@@ -83,6 +83,7 @@ or prompt tokens that should not be learned are marked in the targets with an ig
 out of the **mean**. Forgetting the shift trains the model to copy its input, and the loss falls beautifully to zero.
 
 ##### Where to go next
-- The LLM gym has GPU versions of RMSNorm, SwiGLU, RoPE and causal attention with benchmarks.
+- The [LLM gym](#/gym/llm/llm_blocks_lesson) has GPU versions of RMSNorm, SwiGLU, RoPE and causal attention with benchmarks.
+- What a server does with this block between two tokens (paged KV cache, prefix caching, continuous batching, speculative decoding) is the [inference engine track](#/gym/llm-fundamentals/inference_code_lesson) in the LLM and GenAI fundamentals course.
 - *RoFormer* (Su et al.) for RoPE, *GQA* (Ainslie et al.) for grouped queries, *GLU Variants Improve Transformer*
   (Shazeer) for SwiGLU.

@@ -1,9 +1,9 @@
 {
-  "title": "LLM inference in one page",
+  "title": "Serving LLMs: where to practise",
   "difficulty": "easy",
-  "summary": "A lesson: prefill versus decode, why batching works, the KV cache, and the metrics servers are judged by.",
+  "summary": "A map: where GymHub teaches LLM serving (the numbers, the engine in code, the design round, scheduling under an SLO) and what interviewers listen for.",
   "kind": "lesson",
-  "minutes": 9,
+  "minutes": 3,
   "concepts": [
     "prefill",
     "decode",

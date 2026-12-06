@@ -1,0 +1,13 @@
+{
+  "title": "Split layers into equal shards",
+  "difficulty": "medium",
+  "summary": "Can n layers be split into k groups of equal total size? Backtracking over which layers are used, memoized by bitmask.",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "backtracking",
+    "bitmask",
+    "memoization",
+    "partition"
+  ]
+}

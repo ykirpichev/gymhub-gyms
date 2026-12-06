@@ -1,0 +1,12 @@
+{
+  "title": "Daily GPU usage from reservations",
+  "difficulty": "medium",
+  "summary": "A difference array: apply many range reservations in O(1) each, then one prefix-sum pass gives the usage of every day.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "difference array",
+    "prefix sums",
+    "range updates"
+  ]
+}

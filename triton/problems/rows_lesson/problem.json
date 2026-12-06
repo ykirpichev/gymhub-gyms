@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: one program per row",
+  "difficulty": "easy",
+  "summary": "A lesson: give each row to one program, reduce it in registers, keep softmax and norms numerically safe, and walk rows too long for one block in chunks.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "row reduction",
+    "numerical stability",
+    "next_power_of_2",
+    "num_warps",
+    "chunked rows",
+    "online softmax",
+    "fusion"
+  ]
+}

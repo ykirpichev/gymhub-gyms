@@ -1,0 +1,13 @@
+{
+  "title": "Lesson: two pointers and sliding windows",
+  "difficulty": "easy",
+  "summary": "A lesson: two indices that only move forward, windows that grow and shrink, and the monotone conditions that make them correct.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "two pointers",
+    "sliding window",
+    "monotone condition",
+    "amortized analysis"
+  ]
+}

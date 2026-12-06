@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "triton",
   "title": "Triton kernels: beat torch.compile",
-  "description": "Write GPU kernels in Triton and race each one against the same computation compiled by torch.compile. Start with programs, blocks and masks; move on to row kernels (softmax, RMSNorm, SwiGLU, rotary embeddings, a chunked cross-entropy), matmuls with tl.dot in FP32, FP16 and int8, a grouped mixture-of-experts matmul, and flash attention in FP32 and FP16. The last track is where Triton earns its keep: fusions that torch.compile does not make on its own, from a residual add with RMSNorm and the LayerNorm and cross-entropy backward passes to a top-2 router and an int8-weight matmul that dequantizes inside the loop. Every exercise is checked against a PyTorch reference and benchmarked against your GPU's bandwidth or FLOP/s and against torch.compile. The CUDA versions of the first four tracks are in the CUDA kernels lab.",
+  "description": "Write GPU kernels in Triton and race each one against the same computation compiled by torch.compile. Each track opens with a lesson on the Triton idea it needs (programs and masks, row reductions, tiles and tl.dot, flash attention, and where hand fusion beats the compiler). Start with programs, blocks and masks; move on to row kernels (softmax, RMSNorm, SwiGLU, rotary embeddings, a chunked cross-entropy), matmuls with tl.dot in FP32, FP16 and int8, a grouped mixture-of-experts matmul, and flash attention in FP32 and FP16. The last track is where Triton earns its keep: fusions that torch.compile does not make on its own, from a residual add with RMSNorm and the LayerNorm and cross-entropy backward passes to a top-2 router and an int8-weight matmul that dequantizes inside the loop. Every exercise is checked against a PyTorch reference and benchmarked against your GPU's bandwidth or FLOP/s and against torch.compile. The CUDA versions of the first four tracks are in the CUDA kernels lab.",
   "runtime": "gpu_gym",
   "requires": {
     "gpu": true
@@ -21,6 +21,7 @@
       "name": "First Triton programs",
       "summary": "Programs, blocks and masks: elementwise kernels, a 2D tile, a runtime loop, a reduction with atomics and a gather.",
       "exercises": [
+        "programs_lesson",
         "vector_add",
         "relu",
         "saxpy",
@@ -34,6 +35,7 @@
       "name": "Row kernels",
       "summary": "One program per row: softmax, RMSNorm, SwiGLU and rotary embeddings, then a vocabulary-sized row walked in chunks.",
       "exercises": [
+        "rows_lesson",
         "row_softmax",
         "rms_norm",
         "swiglu",
@@ -45,6 +47,7 @@
       "name": "Matmul with tl.dot",
       "summary": "Tiles, tl.dot and its precision flag in FP32, FP16 Tensor Cores, int8 weights, a fused epilogue and a grouped MoE matmul.",
       "exercises": [
+        "dot_lesson",
         "matmul",
         "gemm_fp16",
         "int8_matvec",
@@ -56,6 +59,7 @@
       "name": "Attention",
       "summary": "Flash attention with an online softmax and a causal mask, in FP32 and on Tensor Cores in FP16.",
       "exercises": [
+        "attention_lesson",
         "causal_attention",
         "attention_fp16"
       ]
@@ -64,6 +68,7 @@
       "name": "Beat torch.compile: fusions it does not make",
       "summary": "Kernels where a hand-written fusion moves fewer bytes than the compiled graph: a residual add with RMSNorm, two backward passes, a top-2 router and an int8-weight matmul.",
       "exercises": [
+        "fusion_lesson",
         "add_rms_norm",
         "cross_entropy_backward",
         "layer_norm_backward",
@@ -132,6 +137,26 @@
       "title": "CUDA kernels lab (gymhub-gyms gpu)",
       "url": "https://github.com/ykirpichev/gymhub-gyms/tree/main/gpu",
       "note": "The CUDA versions of the first four tracks."
+    },
+    {
+      "title": "Triton: an intermediate language and compiler for tiled neural network computations (Tillet et al., 2019)",
+      "url": "https://doi.org/10.1145/3315508.3329973",
+      "note": "The paper behind Triton's block-level programming model."
+    },
+    {
+      "title": "PyTorch 2: bytecode transformation and graph compilation (Ansel et al., 2024)",
+      "url": "https://doi.org/10.1145/3620665.3640366",
+      "note": "How torch.compile and Inductor generate and fuse Triton kernels, the baseline in every exercise."
+    },
+    {
+      "title": "How to optimize a CUDA matmul kernel for cuBLAS-like performance (Simon Boehm)",
+      "url": "https://siboehm.com/articles/22/CUDA-MMM",
+      "note": "The tiling ideas behind tl.dot kernels, written by hand in CUDA."
+    },
+    {
+      "title": "FlashAttention-2 (Dao, 2023)",
+      "url": "https://arxiv.org/abs/2307.08691",
+      "note": "The loop order of the attention lesson."
     }
   ]
 }

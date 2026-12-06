@@ -1,0 +1,13 @@
+{
+  "title": "Longest stretch with few distinct experts",
+  "difficulty": "medium",
+  "summary": "A sliding window with a counter: the longest run of routed tokens that touches at most k distinct experts.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "sliding window",
+    "hash map",
+    "at most k distinct",
+    "two pointers"
+  ]
+}

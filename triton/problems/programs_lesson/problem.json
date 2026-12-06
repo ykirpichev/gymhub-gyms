@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: programs, blocks and masks",
+  "difficulty": "easy",
+  "summary": "A lesson: how a Triton kernel is a program over a block of elements, how the grid launches many of them, and why every edge needs a mask.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "program_id",
+    "tl.arange",
+    "masks",
+    "grid",
+    "constexpr",
+    "pointers and strides",
+    "atomics",
+    "TRITON_INTERPRET"
+  ]
+}

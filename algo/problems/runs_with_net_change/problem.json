@@ -1,0 +1,13 @@
+{
+  "title": "Runs of steps with a given net loss change",
+  "difficulty": "medium",
+  "summary": "Prefix sums plus a hash map of earlier prefixes: count the contiguous runs whose changes add up to exactly k, negatives included.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "prefix sums",
+    "hash map",
+    "subarray sum equals k",
+    "negative values"
+  ]
+}

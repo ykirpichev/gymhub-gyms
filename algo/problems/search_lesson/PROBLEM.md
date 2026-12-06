@@ -24,6 +24,17 @@ def first_true(lo, hi, ok):          # smallest x in [lo, hi] with ok(x); ok(hi)
 Write this once, the same way every time. Off-by-one bugs in binary search come from mixing conventions
 (`hi` inclusive or exclusive, `mid` rounding down or up) mid-function.
 
+## Searching a sorted array
+
+The plain case first. On a sorted array, two searches answer every "where does `x` go?" question:
+
+- **lower bound**, the first index with `a[i] >= x` (`bisect.bisect_left`);
+- **upper bound**, the first index with `a[i] > x` (`bisect.bisect_right`).
+
+Both are `first_true` with `ok(i) = a[i] >= x` or `a[i] > x`. The elements equal to `x` sit between them, so
+`upper_bound(hi) − lower_bound(lo)` counts the elements in `[lo, hi]`, and `lower_bound(x)` is where `x` would be
+inserted to keep the array sorted.
+
 ## Search on the answer
 
 "Split these layers into `k` contiguous pipeline stages so that the slowest stage is as fast as possible" is hard to
@@ -53,6 +64,7 @@ rate at which training first diverges (a coarse search over a monotone-ish signa
 
 ## Exercises in this track
 
+[Count log lines in a time range](#/gym/algo/count_in_range),
 [Count inversions](#/gym/algo/count_inversions) (in the sweeping track, the divide-and-conquer twin),
 [Minimum shipping capacity](#/gym/algo/ship_capacity) and [Balance pipeline stages](#/gym/algo/pipeline_stages).
 

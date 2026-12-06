@@ -1,11 +1,12 @@
 {
-  "title": "Lesson: binary search on the answer",
+  "title": "Lesson: binary search, on arrays and on the answer",
   "difficulty": "easy",
-  "summary": "A lesson: monotone predicates, binary search over the answer instead of the input, and the feasibility checks that make it work.",
+  "summary": "A lesson: lower and upper bounds on sorted arrays, monotone predicates, binary search over the answer instead of the input, and the feasibility checks that make it work.",
   "kind": "lesson",
   "minutes": 20,
   "concepts": [
     "binary search",
+    "lower bound",
     "monotone predicate",
     "feasibility check",
     "greedy",

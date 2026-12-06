@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "algo",
   "title": "Algo gym",
-  "description": "A tutorial course in algorithms and data structures, in Python or C++. Each track opens with a theory lesson that ends with further reading, then pairs every classic idea with a problem from ML systems: sorting and sweeping (kernel traces, peak memory), monotonic stacks and deques, binary search on the answer, heaps and streams (running p99), hash maps, LRU caches and tries, graph basics (BFS, Dijkstra, topological order, union-find, spanning trees) and dynamic programming. Five deep dives follow: what depth-first search reveals (SCC, 2-SAT, bridges), flows and matchings, trees (LCA, binary lifting, MST variants, rerooting), range data structures (Fenwick, sparse table, lazy and persistent segment trees, treaps) and string indexes (Aho-Corasick, suffix tries, suffix arrays, suffix automata). Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
+  "description": "A tutorial course in algorithms and data structures, in Python or C++. Each track opens with a theory lesson that ends with further reading, then pairs every classic idea with a problem from ML systems: sorting and sweeping (kernel traces, peak memory), two pointers and sliding windows, prefix sums and difference arrays, monotonic stacks and deques, binary search on arrays and on the answer, heaps and streams (running p99), greedy choices with exchange-argument proofs, hash maps, LRU caches and tries, recursion and backtracking, graph basics (BFS, Dijkstra, topological order, union-find, spanning trees) and dynamic programming. Five deep dives follow: what depth-first search reveals (SCC, 2-SAT, bridges), flows and matchings, trees (LCA, binary lifting, MST variants, rerooting), range data structures (Fenwick, sparse table, lazy and persistent segment trees, treaps) and string indexes (Aho-Corasick, suffix tries, suffix arrays, suffix automata). Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
   "sources": [
     {
       "title": "CP-Algorithms",
@@ -63,6 +63,21 @@
       "title": "Deduplicating Training Data Makes Language Models Better (Lee et al., 2021)",
       "url": "https://arxiv.org/abs/2107.06499",
       "note": "Suffix arrays over a training corpus to find repeated spans."
+    },
+    {
+      "title": "Algorithm Design (Kleinberg and Tardos)",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/algorithm-design/P200000003259",
+      "note": "Greedy algorithms and exchange arguments: interval scheduling and scheduling with deadlines."
+    },
+    {
+      "title": "A Method for the Construction of Minimum-Redundancy Codes (Huffman, 1952)",
+      "url": "https://doi.org/10.1109/JRPROC.1952.273898",
+      "note": "Huffman's greedy merge, behind merge_cost."
+    },
+    {
+      "title": "Rapid Object Detection using a Boosted Cascade of Simple Features (Viola and Jones, 2001)",
+      "url": "https://doi.org/10.1109/CVPR.2001.990517",
+      "note": "The integral image: two-dimensional prefix sums, behind heatmap_sums."
     }
   ],
   "runtime": "gymkit",
@@ -98,6 +113,28 @@
       ]
     },
     {
+      "name": "Two pointers and sliding windows",
+      "summary": "Two indices that only move forward: pairs on a sorted array, the shortest and longest valid windows, and the minimum window that covers a requirement.",
+      "exercises": [
+        "windows_lesson",
+        "pair_budget",
+        "shortest_token_run",
+        "few_distinct_window",
+        "cover_all_tags"
+      ]
+    },
+    {
+      "name": "Prefix sums and difference arrays",
+      "summary": "Running totals for O(1) range sums, a hash map of prefixes to count ranges with negatives, difference arrays for range updates, and 2D prefix sums.",
+      "exercises": [
+        "prefix_lesson",
+        "range_token_sums",
+        "runs_with_net_change",
+        "gpu_reservations",
+        "heatmap_sums"
+      ]
+    },
+    {
       "name": "Monotonic stacks and deques",
       "summary": "Keep only the candidates that can still win: nearest-smaller and window-maximum questions in amortized O(1), on latencies and GPU layouts.",
       "exercises": [
@@ -109,10 +146,11 @@
       ]
     },
     {
-      "name": "Binary search on the answer",
-      "summary": "Turn \"the smallest X that works\" into a monotone yes/no check plus binary search: shipping capacity and balanced pipeline stages.",
+      "name": "Binary search",
+      "summary": "Lower and upper bounds on sorted arrays, then \"the smallest X that works\" as a monotone yes/no check plus binary search: log ranges, shipping capacity, pipeline stages.",
       "exercises": [
         "search_lesson",
+        "count_in_range",
         "ship_capacity",
         "pipeline_stages"
       ]
@@ -129,6 +167,17 @@
       ]
     },
     {
+      "name": "Greedy choices",
+      "summary": "Take the locally best choice and prove it with an exchange argument: interval scheduling, reach, deadlines with a heap, and Huffman merging.",
+      "exercises": [
+        "greedy_lesson",
+        "most_jobs",
+        "fewest_hops",
+        "deadline_jobs",
+        "merge_cost"
+      ]
+    },
+    {
       "name": "Hash maps, caches and tries",
       "summary": "A hash map plus one more structure: linked lists for LRU caches, tries and sorted lists for autocomplete, incremental pair counts for BPE.",
       "exercises": [
@@ -138,6 +187,16 @@
         "prefix_suggestions",
         "autocomplete_ranked",
         "bpe_train"
+      ]
+    },
+    {
+      "name": "Recursion and backtracking",
+      "summary": "Search a space of choices depth first: choose, explore, undo; prune early, and memoize repeated states until backtracking becomes a DP.",
+      "exercises": [
+        "backtracking_lesson",
+        "sweep_configs",
+        "equal_shards",
+        "token_splits"
       ]
     },
     {

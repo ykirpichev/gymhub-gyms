@@ -1,0 +1,13 @@
+{
+  "title": "Count log lines in a time range",
+  "difficulty": "easy",
+  "summary": "Lower and upper bounds on a sorted array: how many timestamps fall in each query range, in O(log n) per query.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "binary search",
+    "bisect",
+    "lower bound",
+    "upper bound"
+  ]
+}

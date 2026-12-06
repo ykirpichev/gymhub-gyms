@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: tiles and tl.dot",
+  "difficulty": "easy",
+  "summary": "A lesson: block a matmul into output tiles, loop over K with tl.dot into an FP32 accumulator, pick the precision, order the tiles for L2, and fuse the epilogue.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "tiling",
+    "tl.dot",
+    "accumulator",
+    "input_precision",
+    "L2 grouping",
+    "autotune",
+    "epilogue fusion",
+    "num_stages"
+  ]
+}

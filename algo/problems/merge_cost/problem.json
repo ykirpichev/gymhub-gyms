@@ -1,0 +1,13 @@
+{
+  "title": "Cheapest way to merge checkpoint shards",
+  "difficulty": "medium",
+  "summary": "Huffman's greedy: always merge the two smallest shards; a min-heap gives the cheapest total cost of merging everything into one file.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "greedy",
+    "min-heap",
+    "Huffman",
+    "optimal merge"
+  ]
+}

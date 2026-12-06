@@ -1,0 +1,12 @@
+{
+  "title": "Pairs of models that fit one GPU",
+  "difficulty": "easy",
+  "summary": "Sort, then walk two pointers inward: count the pairs of models whose combined memory fits a budget in O(n log n).",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "two pointers",
+    "sorting",
+    "counting pairs"
+  ]
+}

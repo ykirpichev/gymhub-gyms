@@ -1,0 +1,12 @@
+{
+  "title": "Tokens processed between two steps",
+  "difficulty": "easy",
+  "summary": "Prefix sums: answer many range-sum questions over training steps in O(1) each after one O(n) pass.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "prefix sums",
+    "range sum query",
+    "precomputation"
+  ]
+}

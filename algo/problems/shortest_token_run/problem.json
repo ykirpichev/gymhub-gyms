@@ -1,0 +1,13 @@
+{
+  "title": "Shortest run of batches that reaches a token target",
+  "difficulty": "medium",
+  "summary": "A window that grows on the right and shrinks on the left: the fewest consecutive batches whose tokens reach a target, in O(n).",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "sliding window",
+    "two pointers",
+    "variable window",
+    "positive values"
+  ]
+}

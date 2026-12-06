@@ -1,0 +1,12 @@
+{
+  "title": "Rectangle sums over an attention heatmap",
+  "difficulty": "medium",
+  "summary": "Two-dimensional prefix sums and inclusion-exclusion: the total of any rectangle of a grid in O(1) after O(rows x cols) work.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "2D prefix sums",
+    "inclusion-exclusion",
+    "range sum query"
+  ]
+}

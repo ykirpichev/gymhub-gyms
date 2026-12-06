@@ -1,0 +1,13 @@
+{
+  "title": "Shortest log window that covers every tag",
+  "difficulty": "hard",
+  "summary": "The minimum-window pattern: the shortest run of log events that contains every required tag, with repeats, in O(n).",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "sliding window",
+    "hash map",
+    "minimum window",
+    "multiset cover"
+  ]
+}

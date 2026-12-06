@@ -1,0 +1,13 @@
+{
+  "title": "Lesson: prefix sums and difference arrays",
+  "difficulty": "easy",
+  "summary": "A lesson: precompute running totals to answer range sums in O(1), apply range updates in O(1), and count subarrays with a hash map.",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "prefix sums",
+    "difference array",
+    "inclusion-exclusion",
+    "hash map of prefixes"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Valid configurations for a hyperparameter sweep",
+  "difficulty": "easy",
+  "summary": "Backtracking with pruning: list every sweep configuration that avoids forbidden pairs, cutting a branch as soon as it breaks a rule.",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "backtracking",
+    "recursion",
+    "pruning",
+    "cartesian product"
+  ]
+}

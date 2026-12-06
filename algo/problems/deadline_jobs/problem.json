@@ -1,0 +1,14 @@
+{
+  "title": "Most valuable eval jobs before their deadlines",
+  "difficulty": "medium",
+  "summary": "Unit jobs with deadlines and values: sort by deadline and keep the best set in a min-heap, dropping the cheapest when time runs out.",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "greedy",
+    "min-heap",
+    "deadlines",
+    "scheduling",
+    "exchange argument"
+  ]
+}

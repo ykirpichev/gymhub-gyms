@@ -1,0 +1,13 @@
+{
+  "title": "Most jobs on one GPU",
+  "difficulty": "easy",
+  "summary": "Interval scheduling: sort by end time and take every job that starts after the last one ends; an exchange argument proves it optimal.",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "greedy",
+    "interval scheduling",
+    "earliest finish",
+    "exchange argument"
+  ]
+}

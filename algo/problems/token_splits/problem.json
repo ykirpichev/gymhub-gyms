@@ -1,0 +1,13 @@
+{
+  "title": "Every way to split a word into tokens",
+  "difficulty": "medium",
+  "summary": "List every segmentation of a string into vocabulary tokens, with memoized backtracking so dead-end suffixes are explored once.",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "backtracking",
+    "memoization",
+    "dead ends",
+    "word break"
+  ]
+}

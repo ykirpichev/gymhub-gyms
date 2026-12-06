@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: greedy choices and why they work",
+  "difficulty": "easy",
+  "summary": "A lesson: make the locally best choice and never revisit it, and prove it is safe with an exchange argument; when greedy fails, use DP.",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "greedy",
+    "exchange argument",
+    "interval scheduling",
+    "Huffman",
+    "heap"
+  ]
+}

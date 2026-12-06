@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: recursion and backtracking",
+  "difficulty": "easy",
+  "summary": "A lesson: build solutions one choice at a time, undo and try the next, prune branches that cannot succeed, and memoize repeated states.",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "recursion",
+    "backtracking",
+    "pruning",
+    "memoization",
+    "state space"
+  ]
+}

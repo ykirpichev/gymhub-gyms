@@ -1,0 +1,13 @@
+{
+  "title": "Fewest relay hops across a data-center row",
+  "difficulty": "medium",
+  "summary": "Greedy by reach: the fewest forwarding hops from the first node to the last, treating each hop's reachable range as one BFS layer, in O(n).",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "greedy",
+    "reach",
+    "BFS by layers",
+    "jump game"
+  ]
+}

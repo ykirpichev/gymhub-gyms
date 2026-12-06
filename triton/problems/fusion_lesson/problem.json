@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: fusions torch.compile does not make",
+  "difficulty": "easy",
+  "summary": "A lesson: what torch.compile fuses for you, where its graph still moves extra bytes, and how a hand-written kernel wins by computing more per byte loaded.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "torch.compile",
+    "Inductor",
+    "fusion",
+    "bytes moved",
+    "backward kernels",
+    "recomputation",
+    "dequantization"
+  ]
+}

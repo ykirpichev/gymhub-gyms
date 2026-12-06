@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: flash attention in Triton",
+  "difficulty": "easy",
+  "summary": "A lesson: attention as two matmuls with a softmax between, computed tile by tile with an online softmax, a causal mask per tile, and FP16 Tensor Cores.",
+  "kind": "lesson",
+  "minutes": 35,
+  "concepts": [
+    "flash attention",
+    "online softmax",
+    "causal mask",
+    "exp2",
+    "tiling over keys",
+    "FP16 tl.dot"
+  ]
+}

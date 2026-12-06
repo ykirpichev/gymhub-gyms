@@ -15,7 +15,7 @@
       "verify_sec": 60
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-log-report:env-7ed248c7b324fee7@sha256:5145bc7028fb4d398c2ae7a47c3f7add86b94674bf4ae58da6927436478a742b",
     "source": {
       "license": "MIT"
     },

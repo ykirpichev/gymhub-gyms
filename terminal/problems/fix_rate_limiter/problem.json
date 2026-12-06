@@ -15,7 +15,7 @@
       "verify_sec": 60
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-fix-rate-limiter:env-56de23a7c0325b49@sha256:44244d99e129b6dd1541a58dfc78cb98bf68844dc79be1aa91198413789d7867",
     "source": {
       "license": "MIT"
     },

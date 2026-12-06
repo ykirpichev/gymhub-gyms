@@ -1,0 +1,62 @@
+{
+  "title": "Match the profile to the fix",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 8,
+  "concepts": [
+    "Nsight Compute",
+    "diagnosis",
+    "memory-bound",
+    "compute-bound",
+    "latency-bound"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Memory throughput 91%, compute 17%, achieved occupancy 86%, main stall long scoreboard"
+    },
+    {
+      "id": "p2",
+      "text": "Memory 6%, compute 3%, grid of 8 blocks on a GPU with 108 SMs, achieved occupancy 3%"
+    },
+    {
+      "id": "p3",
+      "text": "Compute 89% on the FMA pipe, memory 22%, main stall math pipe throttle"
+    },
+    {
+      "id": "p4",
+      "text": "Memory 31%, 16 sectors per request on loads, L1 hit rate 4%, 50,000 blocks"
+    },
+    {
+      "id": "p5",
+      "text": "Short scoreboard dominant, 14 million shared-memory bank conflicts"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Use Tensor Cores, or a lower-precision type with a faster pipe"
+    },
+    {
+      "id": "b",
+      "text": "Change the access pattern so neighbouring threads read neighbouring addresses"
+    },
+    {
+      "id": "c",
+      "text": "Increase the block size from 256 to 1024 threads"
+    },
+    {
+      "id": "d",
+      "text": "Pad the shared-memory tile by one element per row"
+    },
+    {
+      "id": "e",
+      "text": "Split the work so the grid has thousands of blocks"
+    },
+    {
+      "id": "f",
+      "text": "Move fewer bytes: fuse with the next kernel, or store in a narrower type"
+    }
+  ]
+}

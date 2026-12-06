@@ -1,0 +1,13 @@
+{
+  "title": "A roofline point from raw counters",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 20,
+  "concepts": [
+    "roofline",
+    "arithmetic intensity",
+    "Nsight Compute",
+    "metrics"
+  ]
+}

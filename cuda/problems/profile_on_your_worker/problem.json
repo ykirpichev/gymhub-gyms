@@ -1,0 +1,21 @@
+{
+  "title": "Profile on your own worker",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "checklist",
+  "minutes": 90,
+  "concepts": [
+    "Nsight Systems",
+    "Nsight Compute",
+    "torch.profiler",
+    "practice"
+  ],
+  "items": [
+    "Start a profiling container from your worker's image and check `nvidia-smi`, `ncu --version` and, if you installed it, `nsys --version`",
+    "Profile a few steps of a small PyTorch training loop with NVTX ranges under `nsys`, and compute GPU busy as a share of the step time from `nsys stats`",
+    "Add `pin_memory=True` and `non_blocking=True` (or remove a per-step `.item()`), profile again, and compare the step time",
+    "Record the same loop with `torch.profiler`, open the trace in Perfetto, and find the operator with the most Self CUDA time",
+    "In the CUDA kernels lab, bench [Profile and fix: row sums](#/gym/gpu/profile_row_sums) with the profile box ticked and write down grid, occupancy, SM busy and memory busy",
+    "Fix that kernel until its test says \"target met\", then profile it again and explain every number that changed"
+  ]
+}

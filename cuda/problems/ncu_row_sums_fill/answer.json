@@ -1,0 +1,47 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "4"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b2": {
+      "answers": [
+        "3.0"
+      ],
+      "match": "number",
+      "tolerance": 0.1
+    },
+    "b3": {
+      "answers": [
+        "32"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b4": {
+      "answers": [
+        "4"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b5": {
+      "answers": [
+        "128"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b6": {
+      "answers": [
+        "43.3"
+      ],
+      "match": "number",
+      "tolerance": 0.5
+    }
+  },
+  "explanation": "4 blocks on 132 SMs: 4 / 132 = 3.0%, and the 8 warps on each busy SM are 12.5% of its 64 warp slots, which is the\nachieved occupancy. 33,554,432 / 1,048,576 = 32 sectors per request: the 32 lanes read addresses 131,072 bytes apart,\none sector each, 4 useful bytes in each 32-byte sector. The L1 hit rate of 87.5% is the only thing that helps: each\nthread's next 7 floats come from the sector it already fetched, as long as the sector survives in L1. And 134 MB in\n3.10 ms is 43 GB/s, about 1.3% of this GPU's memory bandwidth, matching the *DRAM Throughput* line. Both throughputs\nare tiny: a latency-bound kernel with almost no parallelism."
+}

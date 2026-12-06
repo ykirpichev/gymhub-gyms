@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: one kernel under Nsight Compute",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "Nsight Compute",
+    "Speed of Light",
+    "occupancy",
+    "coalescing",
+    "roofline"
+  ]
+}

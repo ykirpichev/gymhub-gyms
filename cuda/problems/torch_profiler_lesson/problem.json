@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: the PyTorch profiler",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "torch.profiler",
+    "PyTorch",
+    "Perfetto",
+    "CPU-GPU synchronization",
+    "launch overhead"
+  ]
+}

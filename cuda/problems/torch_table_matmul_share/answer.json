@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "57.6"
+  ],
+  "match": "number",
+  "tolerance": 0.5,
+  "explanation": "41.2 ms of 71.5 ms of Self CUDA time: 57.6%. That makes the matmuls the place to look *for GPU time*, but the table\nsays the GPU is not the bottleneck of this loop at all: the CPU spent 236.4 ms against 71.5 ms of GPU work. The next\nexercise finds out why."
+}

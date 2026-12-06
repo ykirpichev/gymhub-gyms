@@ -1,0 +1,31 @@
+{
+  "title": "Where does the CPU time go?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 6,
+  "concepts": [
+    "torch.profiler",
+    "CPU-GPU synchronization",
+    "item"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "The device-to-host link is saturated by these copies, so the loop should copy less data per iteration."
+    },
+    {
+      "id": "b",
+      "text": "The profiler's own overhead lands on the first CUDA call of each iteration, so the row can be ignored."
+    },
+    {
+      "id": "c",
+      "text": "Each iteration calls `.item()`: the CPU waits for all queued kernels, then copies 8 bytes."
+    },
+    {
+      "id": "d",
+      "text": "`cudaMemcpyAsync` is slow from pageable memory, so pinning the 8-byte destination fixes it."
+    }
+  ],
+  "multiple": false
+}

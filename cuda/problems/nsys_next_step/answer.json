@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Only 8.24 of the 28.25 ms are kernels. Making them infinitely fast would still leave about 20 ms of loading and\ncopying, so kernel work is not first. Most of the gap is the host: preparing a batch in the main process (about 4 ms\nof the 11.9) and a pageable, synchronous copy (7.7 ms). Loader workers with `pin_memory=True` prepare batches in\nparallel, and a pinned, non-blocking copy can overlap the previous step's kernels, so a step can approach the kernel\ntime. A larger batch does not remove the idle time; it scales both parts. Fusing with `torch.compile` is a good\n*second* step, once the GPU is the bottleneck."
+}

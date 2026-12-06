@@ -1,6 +1,7 @@
 {
   "title": "A backup spanning tree (second-best MST)",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "Swap one non-tree edge into the MST and drop the heaviest tree edge on its cycle: path maxima with binary lifting, strictly larger.",
   "kind": "code"
 }

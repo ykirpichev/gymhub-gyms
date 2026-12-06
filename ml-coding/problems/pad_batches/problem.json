@@ -1,6 +1,7 @@
 {
   "title": "Pad variable-length token batches",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Right-pad token-id sequences into a batch, with a boolean mask, lengths, and optional truncation.",
   "kind": "code"
 }

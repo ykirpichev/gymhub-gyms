@@ -1,6 +1,7 @@
 {
   "title": "Bagging, boosting, and a feature score",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Random forests, AdaBoost, gradient boosting, XGBoost, and what an importance number is.",
   "kind": "choice",
   "choices": [

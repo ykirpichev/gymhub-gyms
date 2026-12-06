@@ -1,6 +1,7 @@
 {
   "title": "Suffix array and LCP of a token log",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "Sort all suffixes by prefix doubling in O(n log² n), then Kasai's algorithm gives every adjacent longest common prefix in O(n).",
   "kind": "code"
 }

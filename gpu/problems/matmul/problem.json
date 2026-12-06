@@ -1,6 +1,7 @@
 {
   "title": "Matrix multiply",
   "difficulty": "medium",
+  "minutes": 40,
   "summary": "C = A @ B for row-major float32 matrices.",
   "kind": "code"
 }

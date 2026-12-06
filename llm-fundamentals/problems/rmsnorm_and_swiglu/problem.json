@@ -1,6 +1,7 @@
 {
   "title": "RMSNorm and SwiGLU",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "What a modern decoder block changes in the norm and the feed-forward.",
   "kind": "choice",
   "choices": [

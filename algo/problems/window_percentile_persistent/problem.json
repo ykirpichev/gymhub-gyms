@@ -1,6 +1,7 @@
 {
   "title": "Percentiles of any window (persistent segment tree)",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "One persistent segment tree version per prefix of the trace: subtract two versions and walk down to the k-th smallest value of any window.",
   "kind": "code"
 }

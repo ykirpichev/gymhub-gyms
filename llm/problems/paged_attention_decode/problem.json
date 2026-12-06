@@ -1,6 +1,7 @@
 {
   "title": "Paged attention decode",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "One decode step against a paged KV cache: block tables, a shared block pool, and per-sequence lengths.",
   "kind": "code"
 }

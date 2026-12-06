@@ -1,6 +1,7 @@
 {
   "title": "Prompt prefix cache with a token budget",
   "difficulty": "medium",
+  "minutes": 30,
   "summary": "A least-recently-used cache whose entries have sizes: O(1) get and put that evict until the new entry fits.",
   "kind": "code"
 }

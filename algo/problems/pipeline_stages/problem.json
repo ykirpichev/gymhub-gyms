@@ -1,6 +1,7 @@
 {
   "title": "Balance pipeline stages",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Binary search on the answer: split layers into contiguous pipeline stages with the smallest bottleneck, then front-load them.",
   "kind": "code"
 }

@@ -1,6 +1,7 @@
 {
   "title": "ROC, AUC, and a multiclass average",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "What a threshold sweeps, what AUC ranks, and macro versus micro F1.",
   "kind": "choice",
   "choices": [

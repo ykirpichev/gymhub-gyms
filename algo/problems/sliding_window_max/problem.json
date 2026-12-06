@@ -1,6 +1,7 @@
 {
   "title": "Sliding window maximum",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Maximum of every length-k window in one pass with a monotonic deque.",
   "kind": "code"
 }

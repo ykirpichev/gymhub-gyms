@@ -1,6 +1,7 @@
 {
   "title": "Top-k / top-p filtering",
   "difficulty": "medium",
+  "minutes": 25,
   "summary": "Mask logits outside the top-k set and the nucleus (top-p) set before sampling.",
   "kind": "code"
 }

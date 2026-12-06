@@ -1,6 +1,7 @@
 {
   "title": "Longest increasing subsequence",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "The length of the longest strictly increasing subsequence in O(n log n), with patience sorting.",
   "kind": "code"
 }

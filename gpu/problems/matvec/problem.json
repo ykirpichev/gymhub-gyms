@@ -1,6 +1,7 @@
 {
   "title": "Matrix-vector multiply",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "y = A @ x for a row-major M x K matrix.",
   "kind": "code"
 }

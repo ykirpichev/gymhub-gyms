@@ -1,6 +1,7 @@
 {
   "title": "A reward you can check",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Pick the post-training signal when unit tests can score a program.",
   "kind": "choice",
   "choices": [

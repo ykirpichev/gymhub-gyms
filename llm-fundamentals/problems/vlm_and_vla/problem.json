@@ -1,6 +1,7 @@
 {
   "title": "Vision, language, and action",
   "difficulty": "medium",
+  "minutes": 10,
   "summary": "How a VLM attaches a vision encoder, and two ways a VLA emits actions.",
   "kind": "essay",
   "min_words": 80,

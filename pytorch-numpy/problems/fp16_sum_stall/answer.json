@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "32"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "In $[32, 64)$ FP16 numbers are $2^{5-10} = 0.03125$ apart, and half of that, 0.0156, is more than 0.01. So once the total reaches 32, adding 0.01 rounds back to 32 and the sum is stuck, at less than a third of the true value. Below 32 the gap is 0.0156 and each addition still rounds up to the next number, so the sum keeps growing until then. This is why Tensor Cores and reductions accumulate in FP32 even when the inputs are FP16 or BF16, and why a loss summed over a long epoch must not live in a 16-bit variable."
+}

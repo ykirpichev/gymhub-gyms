@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Each worker gets a copy of the dataset and runs `__iter__` from the start, so all four read all 100 shards. The dataset must shard itself: `info = get_worker_info()`, then take `shards[info.id::info.num_workers]` (and, with several GPUs, shard by rank first). `shuffle=True` is not allowed for iterable datasets at all, and `num_workers=1` throws away the parallelism the workers were there for."
+}

@@ -1,0 +1,13 @@
+{
+  "title": "A variable used twice",
+  "difficulty": "easy",
+  "summary": "How the engine combines the gradients of a tensor that feeds two operations.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "chain rule",
+    "autograd engine",
+    "gradient accumulation"
+  ],
+  "placeholder": "a number"
+}

@@ -1,0 +1,13 @@
+{
+  "title": "How many bytes does fusion save?",
+  "difficulty": "medium",
+  "summary": "Count kernels and memory traffic for a chain of operations, eager and fused.",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "kernel fusion",
+    "memory bandwidth",
+    "TorchInductor",
+    "graph breaks"
+  ]
+}

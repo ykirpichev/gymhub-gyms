@@ -1,0 +1,19 @@
+{
+  "blanks": {
+    "b1": {
+      "answers": [
+        "512"
+      ],
+      "match": "number",
+      "tolerance": 0
+    },
+    "b2": {
+      "answers": [
+        "0.0024"
+      ],
+      "match": "number",
+      "tolerance": 1e-05
+    }
+  },
+  "explanation": "16 × 8 × 4 = 512 sequences per optimizer step, 8 times the original 64, so linear scaling gives $8 \\times 3 \\times 10^{-4} = 2.4 \\times 10^{-3}$. Treat that as a starting point: add warmup, and for Adam on large batches the best rate often grows more slowly than linearly. Changing the number of GPUs without changing the per-GPU batch changes the effective batch, which is the usual reason a run that worked on one machine behaves differently on two."
+}

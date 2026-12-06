@@ -1,0 +1,12 @@
+{
+  "title": "Bytes on the wire",
+  "difficulty": "easy",
+  "summary": "How much each GPU sends in a ring all-reduce.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "ring all-reduce",
+    "communication cost"
+  ],
+  "placeholder": "GB"
+}

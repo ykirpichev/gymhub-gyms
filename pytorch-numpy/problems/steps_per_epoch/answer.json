@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "98"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The sampler gives each rank $\\lceil 50000 / 4 \\rceil = 12500$ samples. The loader makes $\\lceil 12500 / 128 \\rceil = 98$ batches: 97 full ones and a last one of 84. With `drop_last=True` on the loader it would be 97. If the dataset size were not divisible by 4, the sampler would repeat a few samples so that every rank still runs the same number of steps."
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "16"
+  ],
+  "match": "number",
+  "tolerance": 0.001,
+  "explanation": "$z = x^2 + x^3$, so $dz/dx = 2x + 3x^2 = 4 + 12 = 16$. The engine reaches the same number without knowing the formula: `x` feeds `y = x * x` (twice) and the second multiplication, and `y` feeds both the addition and the multiplication. The engine waits until every path into a node has delivered its gradient, **sums** them, and only then runs the node. That sum is the multivariable chain rule."
+}

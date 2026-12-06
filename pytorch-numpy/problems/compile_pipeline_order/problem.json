@@ -1,0 +1,35 @@
+{
+  "title": "The compile pipeline, in order",
+  "difficulty": "easy",
+  "summary": "Order the stages from a Python call to running fused kernels.",
+  "kind": "order",
+  "minutes": 3,
+  "concepts": [
+    "TorchDynamo",
+    "AOTAutograd",
+    "TorchInductor",
+    "guards"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "The compiled code runs and the result is returned"
+    },
+    {
+      "id": "b",
+      "text": "On the next call, the guards are checked and the cached code is reused"
+    },
+    {
+      "id": "c",
+      "text": "AOTAutograd traces the forward graph through autograd to get a backward graph"
+    },
+    {
+      "id": "d",
+      "text": "Inductor fuses the operations and generates kernels"
+    },
+    {
+      "id": "e",
+      "text": "Dynamo reads the function's bytecode and records an FX graph, with guards"
+    }
+  ]
+}

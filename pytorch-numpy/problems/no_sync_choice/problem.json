@@ -1,0 +1,31 @@
+{
+  "title": "Gradient accumulation under DDP",
+  "difficulty": "medium",
+  "summary": "Accumulate four micro-batches per step under DDP without wasting communication.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "no_sync",
+    "gradient accumulation",
+    "DDP"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Call `backward()` on all 4 losses as usual; DDP notices the accumulation and syncs once."
+    },
+    {
+      "id": "b",
+      "text": "Run the first 3 backward passes in `model.no_sync()` and the 4th outside, each loss divided by 4."
+    },
+    {
+      "id": "c",
+      "text": "Run all 4 backward passes inside `model.no_sync()`, then call `optimizer.step()`."
+    },
+    {
+      "id": "d",
+      "text": "Sum the 4 losses into one tensor and call `backward()` once, which is the same as `no_sync`."
+    }
+  ],
+  "multiple": false
+}

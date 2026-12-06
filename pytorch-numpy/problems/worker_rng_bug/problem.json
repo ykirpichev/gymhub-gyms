@@ -1,0 +1,32 @@
+{
+  "title": "The augmentation that repeated",
+  "difficulty": "medium",
+  "summary": "Why four workers produce the same random crops, and the fix.",
+  "kind": "choice",
+  "minutes": 4,
+  "concepts": [
+    "num_workers",
+    "random seeds",
+    "worker_init_fn",
+    "data augmentation"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`default_rng(0)` is reseeded by PyTorch at every batch, so every batch restarts the same sequence."
+    },
+    {
+      "id": "b",
+      "text": "NumPy's generators are not process-safe, so the workers share one generator and read it in lockstep."
+    },
+    {
+      "id": "c",
+      "text": "The sampler hands the same indices to all four workers, so they crop the same images the same way."
+    },
+    {
+      "id": "d",
+      "text": "Each worker gets a copy of the generator in the same state. Create it per worker, seeded from `get_worker_info().seed`."
+    }
+  ],
+  "multiple": false
+}

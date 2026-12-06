@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pytorch-numpy",
   "title": "PyTorch and NumPy",
-  "description": "Tensor fluency for ML engineers, the skill every ML coding round assumes and few courses teach directly. Each track starts with a lesson, then has short questions and coding exercises: arrays, views and strides; broadcasting and einsum; indexing, gathers and scatters; autograd; modules and training loops; and the numerics and performance traps that cost hours in real code. Exercises run on a CPU. The PyTorch ones need `torch` on the grading machine, so they run on the board's runners, not in the browser.",
+  "description": "Tensor fluency for ML engineers, the skill every ML coding round assumes and few courses teach directly. Six core tracks cover arrays, views and strides; broadcasting and einsum; indexing, gathers and scatters; autograd; modules and training loops; and the numerics and performance traps that cost hours in real code. Five deep dives then go where production training lives: autograd internals, mixed precision, torch.compile, data loading, and distributed data parallel with ZeRO. Each track starts with a lesson, then has questions and coding exercises with hints and editorials. Everything runs on a CPU. The PyTorch exercises need `torch` on the grading machine, so they run on the board's runners, not in the browser.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -69,6 +69,51 @@
       "title": "100 NumPy exercises (Nicolas Rougier)",
       "url": "https://github.com/rougier/numpy-100",
       "note": "Short drills; good warm-ups between sessions."
+    },
+    {
+      "title": "PyTorch: Introduction to torch.compile",
+      "url": "https://pytorch.org/tutorials/intermediate/torch_compile_tutorial.html",
+      "note": "Graph capture, modes and the first-call cost."
+    },
+    {
+      "title": "PyTorch: torch.compile troubleshooting",
+      "url": "https://pytorch.org/docs/stable/torch.compiler_troubleshooting.html",
+      "note": "Graph breaks, recompiles, TORCH_LOGS and how to read them."
+    },
+    {
+      "title": "PyTorch: torch.utils.data",
+      "url": "https://pytorch.org/docs/stable/data.html",
+      "note": "Datasets, samplers, collate functions, workers and their seeds."
+    },
+    {
+      "title": "PyTorch: Distributed data parallel notes",
+      "url": "https://pytorch.org/docs/stable/notes/ddp.html",
+      "note": "How DDP buckets gradients and overlaps all-reduce with backward."
+    },
+    {
+      "title": "PyTorch: torch.utils.checkpoint",
+      "url": "https://pytorch.org/docs/stable/checkpoint.html",
+      "note": "Activation checkpointing and its options."
+    },
+    {
+      "title": "Mixed Precision Training (Micikevicius et al., 2017)",
+      "url": "https://arxiv.org/abs/1710.03740",
+      "note": "FP16 training with master weights and loss scaling."
+    },
+    {
+      "title": "Training Deep Nets with Sublinear Memory Cost (Chen et al., 2016)",
+      "url": "https://arxiv.org/abs/1604.06174",
+      "note": "The √n checkpointing result."
+    },
+    {
+      "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (Rajbhandari et al., 2019)",
+      "url": "https://arxiv.org/abs/1910.02054",
+      "note": "The 16 bytes per parameter and the three sharding stages."
+    },
+    {
+      "title": "PyTorch Distributed: Experiences on Accelerating Data Parallel Training (Li et al., 2020)",
+      "url": "https://arxiv.org/abs/2006.15704",
+      "note": "The design of DDP's bucketing and overlap."
     }
   ],
   "langs": [
@@ -151,6 +196,78 @@
         "masked_logsumexp",
         "kahan_sum",
         "sliding_windows"
+      ]
+    },
+    {
+      "name": "Deep dive: autograd internals",
+      "summary": "Inside the engine: grad_fn nodes and saved tensors, version counters, hooks, gradients of gradients, activation checkpointing, and a reverse-mode engine you write yourself.",
+      "exercises": [
+        "autograd_internals_lesson",
+        "retain_grad_choice",
+        "used_twice_grad",
+        "backward_twice",
+        "hook_scale",
+        "saved_tensor_inplace",
+        "hvp_double_backward",
+        "tiny_autodiff",
+        "checkpoint_plan"
+      ]
+    },
+    {
+      "name": "Deep dive: mixed precision",
+      "summary": "FP16, BF16 and TF32 bit by bit: what autocast runs in which dtype, why FP16 needs loss scaling and BF16 does not, and where low precision silently drops information.",
+      "exercises": [
+        "mixed_precision_lesson",
+        "fp16_max",
+        "bf16_add",
+        "fp16_sum_stall",
+        "needs_scaler",
+        "autocast_dtypes",
+        "scaler_order",
+        "loss_scaler_sim",
+        "master_weights",
+        "round_to_bf16"
+      ]
+    },
+    {
+      "name": "Deep dive: torch.compile",
+      "summary": "What torch.compile does to your Python: graph capture and guards, graph breaks and recompiles, fusion and what it saves, CUDA graphs, and how to find out why a compiled model is slow.",
+      "exercises": [
+        "compile_lesson",
+        "graph_break_choice",
+        "recompile_choice",
+        "compile_pipeline_order",
+        "compile_mode_match",
+        "recompile_limit_choice",
+        "guard_cache_sim",
+        "fusion_traffic"
+      ]
+    },
+    {
+      "name": "Deep dive: data loading",
+      "summary": "Feeding the GPU: Dataset and DataLoader, samplers and collate functions, worker processes and their random seeds, pinned memory, padding and bucketing variable-length data, and sharding data across ranks.",
+      "exercises": [
+        "data_loading_lesson",
+        "steps_per_epoch",
+        "worker_rng_bug",
+        "iterable_duplicates",
+        "pad_collate",
+        "distributed_sampler",
+        "token_budget_batches"
+      ]
+    },
+    {
+      "name": "Deep dive: distributed data parallel",
+      "summary": "Training on many GPUs: processes and ranks, all-reduce and what it costs, how DDP buckets gradients and overlaps them with backward, accumulation with no_sync, and how ZeRO and FSDP shard memory.",
+      "exercises": [
+        "ddp_lesson",
+        "ring_bytes",
+        "no_sync_choice",
+        "ddp_hang",
+        "effective_batch",
+        "ring_allreduce_sim",
+        "zero_memory",
+        "ddp_bucket_overlap"
       ]
     }
   ]

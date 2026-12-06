@@ -1,0 +1,8 @@
+{
+  "correct": [
+    "b",
+    "d",
+    "f"
+  ],
+  "explanation": "`self.training` is a Python bool: Dynamo reads it while tracing and adds a guard on it. Shapes are known at trace time (or symbolic), so `view` with `x.shape[0]` is fine. `torch.where` is a tensor operation and goes into the graph. A branch on `x.sum() > 0` needs the tensor's value to decide which code to trace, so Dynamo breaks the graph there; rewrite it with `torch.where` or `torch.cond`. `.item()` brings a value to the host and breaks the graph by default. Dynamo cannot look inside opaque compiled code; registering it with `torch.library` as a custom op lets it stay in the graph."
+}

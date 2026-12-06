@@ -1,6 +1,7 @@
 {
   "title": "Mixture-of-experts layer",
   "difficulty": "hard",
+  "minutes": 35,
   "summary": "Top-k routing, per-expert SwiGLU MLPs on the tokens they receive, and a weighted combine.",
   "kind": "code"
 }

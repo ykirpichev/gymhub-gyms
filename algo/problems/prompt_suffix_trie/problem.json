@@ -1,6 +1,7 @@
 {
   "title": "Substring lookups in a prompt (suffix trie)",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "Insert every suffix into a trie: each node is a distinct substring, and a counter per node answers \"how often does this occur\" in O(|query|).",
   "kind": "code"
 }

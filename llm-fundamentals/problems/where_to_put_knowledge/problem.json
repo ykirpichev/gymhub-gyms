@@ -1,6 +1,7 @@
 {
   "title": "A wiki that changes every week",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Choose RAG, a long prompt, or fine-tuning for fresh cited facts.",
   "kind": "choice",
   "choices": [

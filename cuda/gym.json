@@ -8,6 +8,7 @@
     "gpu": false
   },
   "order": 8,
+  "prerequisites": ["pytorch-numpy"],
   "publish": "upload",
   "sources": [
     {

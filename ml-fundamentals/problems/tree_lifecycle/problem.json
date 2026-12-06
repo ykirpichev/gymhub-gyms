@@ -1,6 +1,7 @@
 {
   "title": "How a tree is grown and read",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Leaves, greedy splits, stopping, inference, and pruning.",
   "kind": "choice",
   "choices": [

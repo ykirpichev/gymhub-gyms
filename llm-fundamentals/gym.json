@@ -8,6 +8,7 @@
     "gpu": false
   },
   "order": 5,
+  "prerequisites": ["ml-fundamentals"],
   "publish": "upload",
   "sources": [
     {

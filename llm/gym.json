@@ -75,6 +75,7 @@
     "gpu": true
   },
   "order": 1,
+  "prerequisites": ["llm-fundamentals", "ml-coding"],
   "langs": [
     {
       "id": "pytorch",

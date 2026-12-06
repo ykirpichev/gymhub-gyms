@@ -1,6 +1,7 @@
 {
   "title": "Exact cosine top-k retrieval",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Rank documents by cosine similarity for a batch of queries and return the top k, with ties and zero vectors defined.",
   "kind": "code"
 }

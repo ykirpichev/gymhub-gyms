@@ -1,6 +1,7 @@
 {
   "title": "Binary metrics and ROC-AUC",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Precision, recall, F1, accuracy at a threshold, plus ROC-AUC with tied scores counted as half.",
   "kind": "code"
 }

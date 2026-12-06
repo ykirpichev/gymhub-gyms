@@ -1,6 +1,7 @@
 {
   "title": "k-means clustering",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Lloyd's algorithm from given centroids, keeping empty clusters and breaking distance ties by index.",
   "kind": "code"
 }

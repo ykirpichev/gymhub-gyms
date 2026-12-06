@@ -1,6 +1,7 @@
 {
   "title": "Beam search step",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "Extend W beams by one token for a whole batch: top-W over W·V candidates, with parents and tokens.",
   "kind": "code"
 }

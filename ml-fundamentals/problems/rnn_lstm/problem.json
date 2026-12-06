@@ -1,6 +1,7 @@
 {
   "title": "Backprop through time, and a cell",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Why a plain recurrent net loses long gradients, and what an LSTM changes.",
   "kind": "choice",
   "choices": [

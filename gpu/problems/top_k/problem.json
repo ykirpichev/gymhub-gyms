@@ -1,6 +1,7 @@
 {
   "title": "Top-k per row",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "The k largest values of each row, largest first, as used when sampling from a language model.",
   "kind": "code"
 }

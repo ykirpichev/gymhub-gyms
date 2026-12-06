@@ -1,6 +1,7 @@
 {
   "title": "AI labels and long reasoning RL",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "Match RLAIF and DAPO to two alignment setups.",
   "kind": "choice",
   "choices": [

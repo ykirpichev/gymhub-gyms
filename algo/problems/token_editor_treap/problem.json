@@ -1,6 +1,7 @@
 {
   "title": "A token sequence editor (implicit treap)",
   "difficulty": "hard",
+  "minutes": 40,
   "summary": "A treap keyed by position: split and merge give insert, erase, range reverse and range sum in O(log n) expected time.",
   "kind": "code"
 }

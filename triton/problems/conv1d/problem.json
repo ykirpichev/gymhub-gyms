@@ -1,6 +1,7 @@
 {
   "title": "1D convolution",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Valid 1D convolution of a signal with a short kernel.",
   "kind": "code"
 }

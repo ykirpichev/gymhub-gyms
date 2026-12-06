@@ -1,6 +1,7 @@
 {
   "title": "QLoRA, adapters, and prefixes",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "How the common parameter-efficient methods differ at train time and at serve time.",
   "kind": "choice",
   "choices": [

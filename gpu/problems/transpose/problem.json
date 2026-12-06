@@ -1,6 +1,7 @@
 {
   "title": "Matrix transpose",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "C is the transpose of row-major A.",
   "kind": "code"
 }

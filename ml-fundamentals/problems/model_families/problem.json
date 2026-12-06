@@ -1,6 +1,7 @@
 {
   "title": "Parametric, nonparametric, linear",
   "difficulty": "medium",
+  "minutes": 4,
   "summary": "What is fixed about a model: its parameter count, and whether it is linear in those parameters.",
   "kind": "choice",
   "choices": [

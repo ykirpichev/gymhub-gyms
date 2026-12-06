@@ -1,6 +1,7 @@
 {
   "title": "Peak memory in any window (sparse table)",
   "difficulty": "medium",
+  "minutes": 15,
   "summary": "A sparse table of power-of-two windows answers each static range-maximum query with two overlapping lookups, O(1) per query.",
   "kind": "code"
 }

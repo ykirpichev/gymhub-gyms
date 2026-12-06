@@ -1,6 +1,7 @@
 {
   "title": "GPU busy time from a kernel trace",
   "difficulty": "easy",
+  "minutes": 10,
   "summary": "Sort kernel intervals and sweep them once: total busy time and the longest idle gap.",
   "kind": "code"
 }

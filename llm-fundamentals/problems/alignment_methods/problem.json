@@ -1,6 +1,7 @@
 {
   "title": "No reward model and no critic",
   "difficulty": "hard",
+  "minutes": 5,
   "summary": "Which alignment methods train without fitting a reward model or a value network.",
   "kind": "choice",
   "choices": [

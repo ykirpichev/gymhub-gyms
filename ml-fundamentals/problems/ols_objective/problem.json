@@ -1,6 +1,7 @@
 {
   "title": "What least squares minimizes",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Residuals, squared error, and a second feature that is still linear.",
   "kind": "choice",
   "choices": [

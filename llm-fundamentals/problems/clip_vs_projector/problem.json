@@ -1,6 +1,7 @@
 {
   "title": "A match score versus a sentence",
   "difficulty": "easy",
+  "minutes": 3,
   "summary": "Which fusion design scores a pair, and which one answers in text.",
   "kind": "choice",
   "choices": [

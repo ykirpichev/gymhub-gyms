@@ -1,6 +1,7 @@
 {
   "title": "Rolling peak latency",
   "difficulty": "medium",
+  "minutes": 20,
   "summary": "A monotonic deque over a time-based window: the worst latency of the last W seconds after every request.",
   "kind": "code"
 }

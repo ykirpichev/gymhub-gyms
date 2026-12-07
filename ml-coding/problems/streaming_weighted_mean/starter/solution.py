@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class StreamingWeightedMean:
     def __init__(self):
         """Empty aggregator. result() is None until the total weight is positive."""

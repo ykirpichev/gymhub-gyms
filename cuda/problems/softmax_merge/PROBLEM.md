@@ -1,5 +1,7 @@
 # Merge softmax states
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Attention](#/gym/gpu/attention) in the CUDA kernels lab.
+
 The online softmax keeps a state `[m, l, a]` for the scores seen so far: their maximum `m`, the sum
 `l = Σ exp(s − m)` and the weighted sum `a = Σ exp(s − m) · v` of the values. The softmax-weighted average is `a / l`.
 

@@ -1,5 +1,7 @@
 # Sweep the launch configuration
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 You are tuning a kernel and have several candidate configurations. Each entry of `configs` is
 `[threads, regs, smem]`: threads per block, registers per thread and bytes of shared memory per block. The SM has
 limits `max_warps`, `max_blocks`, `regs_per_sm` and `smem_per_sm` (bytes).

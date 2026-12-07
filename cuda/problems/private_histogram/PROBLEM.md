@@ -1,5 +1,7 @@
 # Privatized histogram
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Histogram](#/gym/gpu/histogram) in the CUDA kernels lab.
+
 Model a histogram kernel that uses per-block private histograms. `values` are integers in `[0, bins)`, processed by
 blocks of `block` consecutive values (the last block may be shorter). Each block counts its values in a shared-memory
 histogram (one shared atomic per value), then adds every **non-zero** bin of its private histogram to the global

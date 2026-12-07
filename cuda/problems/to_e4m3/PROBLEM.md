@@ -1,5 +1,7 @@
 # Round to FP8 E4M3
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [FP16 matmul on Tensor Cores](#/gym/gpu/gemm_fp16).
+
 Convert a number to the nearest FP8 E4M3 value, as a conversion with saturation does (`__nv_cvt_float_to_fp8` with
 `__NV_SATFINITE`).
 

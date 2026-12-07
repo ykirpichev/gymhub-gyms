@@ -1,5 +1,7 @@
 # Count the sectors
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [1D convolution](#/gym/gpu/conv1d).
+
 Model the memory system's view of one warp's load. `addresses` is the list of byte addresses the active lanes read
 (one per lane, up to 32), and each lane reads `size` bytes starting there.
 

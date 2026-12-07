@@ -1,5 +1,7 @@
 # A CuTe layout
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Implement CuTe's layout function. A layout is a `shape` and a `stride` with the same nesting: a number or a list of
 layouts. Its size is the product of all the numbers in the shape. A 1D coordinate `i` (from 0 to size − 1) maps to an
 offset like this:

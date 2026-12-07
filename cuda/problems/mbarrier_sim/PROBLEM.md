@@ -1,5 +1,7 @@
 # Simulate an mbarrier
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Simulate one mbarrier. It starts in phase 0 with `count` pending arrivals and 0 pending bytes. `events` is a list of:
 
 - `["arrive"]`: pending arrivals go down by 1.

@@ -1,4 +1,3 @@
-// GYM_STARTER
 #include <string>
 using namespace std;
 

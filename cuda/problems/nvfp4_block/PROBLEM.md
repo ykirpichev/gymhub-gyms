@@ -1,5 +1,7 @@
 # Quantize a block to FP4
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Quantize one block of numbers to block-scaled FP4 and return what the hardware would read back. FP4 E2M1 has the
 magnitudes `GRID = [0, 0.5, 1, 1.5, 2, 3, 4, 6]` and a sign.
 

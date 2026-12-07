@@ -1,5 +1,7 @@
 # Occupancy calculator
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [GELU activation](#/gym/gpu/gelu).
+
 Write a simplified occupancy calculator. Inputs: `threads` per block, `regs` per thread, `smem` bytes of shared memory
 per block, and the SM's limits `max_warps`, `max_blocks`, `regs_per_sm`, `smem_per_sm` (bytes).
 

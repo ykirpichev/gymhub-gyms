@@ -1,5 +1,7 @@
 # Simulate a stream pipeline
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [Row softmax](#/gym/gpu/row_softmax).
+
 A job copies data to the GPU, runs a kernel and copies the result back. It is split into `chunks` equal chunks, one
 stream each. Copy in takes `h2d` time units for the whole array, the kernel `kernel` units, copy out `d2h` units; a
 chunk takes `1/chunks` of each.

@@ -1,5 +1,7 @@
 # Decoupled look-back
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Prefix sum](#/gym/gpu/prefix_sum) in the CUDA kernels lab.
+
 Simulate the look-back of a single-pass scan. The array is cut into tiles; `aggregates[i]` is the sum of tile `i`.
 `status` is a string with one letter per tile, the state that tile has published when later tiles look at it:
 

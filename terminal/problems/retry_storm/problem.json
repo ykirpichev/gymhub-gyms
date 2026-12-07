@@ -1,0 +1,28 @@
+{
+  "title": "Stop the retry storm",
+  "difficulty": "medium",
+  "summary": "Clients retried a restarting gateway every 100 ms, past their deadline, and double-billed POSTs. Make the client follow its retry contract: idempotency, jitter, Retry-After, deadline, budget.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 3600,
+      "verify_sec": 180
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/retry-storm",
+      "schema": "1.4"
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-retry-storm:env-9a8689ab281412ae@sha256:aa8e15bb9ba8da6577b586d32b1349a4d19a2d0b82a3e543c7e69888177b20dc"
+  },
+  "minutes": 30
+}

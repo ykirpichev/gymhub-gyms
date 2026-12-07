@@ -16,7 +16,8 @@
       "exercises": [
         "fix_rate_limiter",
         "bisect_regression",
-        "single_flight_cache"
+        "single_flight_cache",
+        "retry_storm"
       ]
     },
     {
@@ -37,7 +38,8 @@
       "exercises": [
         "kv_cache_planner",
         "sse_stream_parser",
-        "resume_training"
+        "resume_training",
+        "batch_scheduler"
       ]
     }
   ]

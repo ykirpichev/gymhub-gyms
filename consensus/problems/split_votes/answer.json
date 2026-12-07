@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "With identical timeouts the followers time out together. Each has already voted for itself in the new term, so it\nrefuses the others: a **split vote**. Each candidate times out again after the same 200 ms and starts the next term\ntogether with the rest. Safety holds (no term has two leaders) but liveness is lost. Drawing a fresh random timeout\nfrom a range several times wider than a message round trip lets one candidate usually finish before the others start."
+}

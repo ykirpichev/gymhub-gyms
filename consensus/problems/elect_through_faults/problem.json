@@ -1,0 +1,16 @@
+{
+  "title": "Elect a leader through faults",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 60,
+  "concepts": [
+    "Raft",
+    "leader election",
+    "terms",
+    "randomized timeouts",
+    "partitions",
+    "process pause",
+    "safety"
+  ]
+}

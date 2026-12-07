@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "a"
+  ],
+  "explanation": "The follower checks index 3: term 2, as the leader says, so the logs agree up to 3. At index 4 the follower has term 2\nand the leader has term 4: a conflict. Everything from that index on is deleted, including entry 6 from term 3, which\nnever committed, and the leader's entries are appended. Keeping entry 6 would break log matching, because a later\nentry at index 6 from the leader would sit behind a different history. A longer log is no reason to reject: those\nextra entries were written by leaders that lost."
+}

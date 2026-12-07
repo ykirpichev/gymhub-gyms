@@ -1,0 +1,13 @@
+{
+  "title": "Is this history linearizable?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "linearizability",
+    "history checking",
+    "backtracking",
+    "Jepsen"
+  ]
+}

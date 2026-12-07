@@ -1,0 +1,31 @@
+{
+  "title": "A conflicting entry",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "log matching",
+    "conflicts",
+    "Raft"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "`[1, 1, 2, 4, 5]`: index 4 conflicts, so indexes 4 to 6 are deleted, then the two entries are appended"
+    },
+    {
+      "id": "b",
+      "text": "`[1, 1, 2, 4, 5, 3]`: entries 4 and 5 are overwritten, and entry 6 is kept because the leader said nothing about it"
+    },
+    {
+      "id": "c",
+      "text": "`[1, 1, 2, 2, 2, 3, 4, 5]`: entries are always appended at the end"
+    },
+    {
+      "id": "d",
+      "text": "The follower rejects the message, because its log is longer than the leader's"
+    }
+  ],
+  "multiple": false
+}

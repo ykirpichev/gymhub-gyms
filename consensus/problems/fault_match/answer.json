@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "f",
+    "p2": "b",
+    "p3": "a",
+    "p4": "d",
+    "p5": "e"
+  },
+  "explanation": "A pause is invisible to the paused node, so only terms (or leases with bounded clock drift) stop a resumed leader.\nStale messages are why every message carries a term and anything from a lower term is rejected. A partition is\nharmless only if a minority cannot act; majorities guarantee that one side at most does. A vote is a promise that must\nsurvive a crash, so Raft writes `currentTerm` and `votedFor` to disk before replying. A retried write is a different\ncommand unless the client tags it with an id and the state machine remembers which ids it has applied. Equal timeouts\ncause a split vote, which costs time, not safety."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "How many can fail?",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "quorums",
+    "fault tolerance"
+  ],
+  "placeholder": "e.g. 2"
+}

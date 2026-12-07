@@ -1,0 +1,11 @@
+{
+  "order": [
+    "a",
+    "e",
+    "c",
+    "b",
+    "f",
+    "d"
+  ],
+  "explanation": "The new term comes first: the vote and every request must carry it. Voting for itself counts toward the majority and\nuses up its own vote for the term. A fresh timeout covers the case of a split vote: if this election fails, a new one\nstarts later. Replies from older terms are ignored. Heartbeats right after winning stop the other candidates before\ntheir own timeouts start yet another term."
+}

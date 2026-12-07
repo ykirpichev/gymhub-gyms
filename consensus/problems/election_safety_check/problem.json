@@ -1,0 +1,12 @@
+{
+  "title": "Find the second leader",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "election safety",
+    "terms",
+    "invariant checking"
+  ]
+}

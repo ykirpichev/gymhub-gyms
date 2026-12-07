@@ -1,0 +1,37 @@
+{
+  "title": "Order the candidate's steps",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "order",
+  "minutes": 4,
+  "concepts": [
+    "leader election",
+    "Raft"
+  ],
+  "items": [
+    {
+      "id": "a",
+      "text": "Increment its term"
+    },
+    {
+      "id": "b",
+      "text": "Send a vote request with its term to every other node"
+    },
+    {
+      "id": "c",
+      "text": "Draw a new random election timeout"
+    },
+    {
+      "id": "d",
+      "text": "Become leader on a majority and send heartbeats at once"
+    },
+    {
+      "id": "e",
+      "text": "Become a candidate and vote for itself"
+    },
+    {
+      "id": "f",
+      "text": "Count granted votes from replies in its current term"
+    }
+  ]
+}

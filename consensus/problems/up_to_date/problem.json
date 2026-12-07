@@ -1,0 +1,12 @@
+{
+  "title": "Who can win?",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "election restriction",
+    "up-to-date logs"
+  ],
+  "placeholder": "e.g. 3"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: the replicated log",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "Raft",
+    "log replication",
+    "log matching",
+    "commit index",
+    "election restriction",
+    "linearizability"
+  ]
+}

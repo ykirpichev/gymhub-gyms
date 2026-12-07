@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: agreeing while things break",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "fault models",
+    "partitions",
+    "quorums",
+    "terms",
+    "safety",
+    "liveness"
+  ]
+}

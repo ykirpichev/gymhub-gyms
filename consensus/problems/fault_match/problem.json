@@ -1,0 +1,61 @@
+{
+  "title": "Match the fault to the danger",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 6,
+  "concepts": [
+    "fault models",
+    "partitions",
+    "pauses",
+    "stale messages"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "The leader's VM is frozen for 10 s, then resumes"
+    },
+    {
+      "id": "p2",
+      "text": "A vote request from term 5 arrives after the node has moved to term 6"
+    },
+    {
+      "id": "p3",
+      "text": "The network splits 2 + 3 for a minute"
+    },
+    {
+      "id": "p4",
+      "text": "A node crashes after voting in term 9 and restarts with an empty memory"
+    },
+    {
+      "id": "p5",
+      "text": "The reply to a write is lost, and the client retries it"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Two groups each electing a leader and accepting conflicting writes"
+    },
+    {
+      "id": "b",
+      "text": "A node acting on a request from a candidate that already lost"
+    },
+    {
+      "id": "c",
+      "text": "Two nodes picking the same random election timeout"
+    },
+    {
+      "id": "d",
+      "text": "The same node voting twice in term 9"
+    },
+    {
+      "id": "e",
+      "text": "The same command applied twice"
+    },
+    {
+      "id": "f",
+      "text": "The old leader keeps accepting writes because it does not know it was replaced"
+    }
+  ]
+}

@@ -2,23 +2,27 @@
   "title": "Row softmax",
   "difficulty": "medium",
   "minutes": 40,
-  "summary": "A working three-kernel softmax, 3x slower than torch.compile: climb the ladder to tie it.",
+  "summary": "A working three-kernel softmax, slower than torch.compile: climb the ladder until it is nearly 2x faster.",
   "kind": "code",
   "ladder": [
     {
       "title": "One program per row",
-      "target": 0.7,
+      "target": 1.0,
       "text": "Your starter launches three kernels, and each one walks the whole row in DRAM: the max kernel reads `X`, the exp kernel reads `X` and writes `Y`, the normalize kernel reads `Y` and writes it again. That is **5 passes** over 64 MiB. A softmax needs **2**: read `X` once, write `Y` once.\n\nWhen a row fits in registers (4,096 floats does), load it once and do everything there:\n\n```python\nrow = tl.program_id(0).to(tl.int64)\noffs = tl.arange(0, BLOCK)          # BLOCK = triton.next_power_of_2(cols)\nmask = offs < cols\nx = tl.load(x_ptr + row * cols + offs, mask=mask, other=float(\"-inf\"))\nx = x - tl.max(x, axis=0)\ne = tl.exp(x)\ntl.store(y_ptr + row * cols + offs, e / tl.sum(e, axis=0), mask=mask)\n```\n\n**Before you bench:** bytes say the speedup over your three kernels should be about 5 / 2 = 2.5x. Put your own guess in the bet box, then see."
     },
     {
       "title": "Padding that cannot win",
-      "target": 0.85,
+      "target": 1.4,
       "text": "Masked lanes still take part in `tl.max` and `tl.sum`. Load them with a value that cannot change the answer: `-inf` under a max (and `exp(-inf) = 0` adds nothing to the sum), `0.0` under a plain sum, `+inf` under a min. Loading `0` here makes the padding the maximum of a row of negative logits: the hidden test with every value negative and 1,000 columns catches exactly that.\n\nAlso keep one load and one store per element. A second `tl.load` of the same row, or writing `e` and then dividing in another pass, puts you back above 2 passes."
     },
     {
       "title": "How many warps?",
-      "target": 1.0,
-      "text": "`num_warps` sets how many warps share one program's block. A 4,096-wide FP32 row over 4 warps is 32 values per thread; over 8 warps, 16; over 16 warps, 8. More warps means fewer registers per thread and more loads in flight, until the reduction across warps costs more than it saves.\n\nLaunch with `softmax_kernel[(rows,)](..., num_warps=8)` and try 4, 8 and 16. The run chart above shows each bench, so the best setting for your GPU is easy to see. Matching `torch.compile` here means you are at the memory-bandwidth limit: the bench prints your share of this GPU's copy peak."
+      "target": 1.8,
+      "text": "`num_warps` sets how many warps share one program's block. A 4,096-wide FP32 row over 4 warps is 32 values per thread; over 8 warps, 16; over 16 warps, 8. More warps means fewer registers per thread and more loads in flight, until the reduction across warps costs more than it saves.\n\nLaunch with `softmax_kernel[(rows,)](..., num_warps=8)` and try 4, 8 and 16. The run chart above shows each bench, so the best setting for your GPU is easy to see. The editorial's kernel is about 1.9x faster than `torch.compile` on a GB10; at this rung you are close to the memory-bandwidth limit: the bench prints your share of this GPU's copy peak."
     }
-  ]
+  ],
+  "medals": {
+    "silver": 1.4,
+    "gold": 1.8
+  }
 }

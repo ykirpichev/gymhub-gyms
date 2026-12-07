@@ -1,0 +1,5 @@
+{
+  "title": "WAL recovery reads up to the last whole header",
+  "part": "wal",
+  "message": "WAL recovery: stop crashing on a torn tail at the end of the log."
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Dashboard reports the worst worker's p99",
+  "part": "metrics",
+  "message": "Dashboard p99: report the worst worker's p99 instead of the average, so it never under-reports."
+}

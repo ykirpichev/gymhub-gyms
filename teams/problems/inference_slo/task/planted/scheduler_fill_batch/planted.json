@@ -1,0 +1,5 @@
+{
+  "title": "Scheduler fills the batch around a request that doesn't fit",
+  "part": "scheduler",
+  "message": "Scheduler: keep arrival order, but let a request that fits go ahead of one that doesn't, so a batch is never half empty."
+}

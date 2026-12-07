@@ -1,0 +1,5 @@
+{
+  "title": "Retry a timed-out charge under a fresh key",
+  "part": "payments",
+  "message": "payments: on timeout, retry with a new idempotency key; the gateway rejects the same key twice, so the old retries never went through"
+}

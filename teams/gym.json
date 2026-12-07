@@ -9,7 +9,8 @@
       "name": "Team tasks",
       "exercises": [
         "inference_slo",
-        "replicated_log"
+        "replicated_log",
+        "checkout_ledger"
       ]
     }
   ]

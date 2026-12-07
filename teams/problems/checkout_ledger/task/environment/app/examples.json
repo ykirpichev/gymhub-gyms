@@ -1,0 +1,175 @@
+[
+ {
+  "what": "3 for 2 on food, a coupon, and a gift card the coupon skips",
+  "lines": [
+   {
+    "sku": "apple",
+    "qty": 4,
+    "unit": 1999,
+    "category": "food",
+    "multibuy": true
+   },
+   {
+    "sku": "gift25",
+    "qty": 1,
+    "unit": 2500,
+    "category": "gift_card",
+    "multibuy": false
+   }
+  ],
+  "coupon_percent": 15,
+  "expected": {
+   "lines": [
+    {
+     "sku": "apple",
+     "gross": 7996,
+     "multibuy": 1999,
+     "coupon": 900,
+     "net": 5097,
+     "tax": 255
+    },
+    {
+     "sku": "gift25",
+     "gross": 2500,
+     "multibuy": 0,
+     "coupon": 0,
+     "net": 2500,
+     "tax": 0
+    }
+   ],
+   "goods": 7597,
+   "tax": 255,
+   "shipping": 0,
+   "total": 7852
+  }
+ },
+ {
+  "what": "tax per line, half up; an unknown category is taxed at 20 %",
+  "lines": [
+   {
+    "sku": "poster",
+    "qty": 1,
+    "unit": 1003,
+    "category": "art",
+    "multibuy": false
+   },
+   {
+    "sku": "bread",
+    "qty": 1,
+    "unit": 110,
+    "category": "food",
+    "multibuy": false
+   }
+  ],
+  "coupon_percent": 0,
+  "expected": {
+   "lines": [
+    {
+     "sku": "poster",
+     "gross": 1003,
+     "multibuy": 0,
+     "coupon": 0,
+     "net": 1003,
+     "tax": 201
+    },
+    {
+     "sku": "bread",
+     "gross": 110,
+     "multibuy": 0,
+     "coupon": 0,
+     "net": 110,
+     "tax": 6
+    }
+   ],
+   "goods": 1113,
+   "tax": 207,
+   "shipping": 499,
+   "total": 1819
+  }
+ },
+ {
+  "what": "coupon rounding: half to even",
+  "lines": [
+   {
+    "sku": "cable",
+    "qty": 1,
+    "unit": 5,
+    "category": "standard",
+    "multibuy": false
+   },
+   {
+    "sku": "mug",
+    "qty": 1,
+    "unit": 15,
+    "category": "standard",
+    "multibuy": false
+   }
+  ],
+  "coupon_percent": 50,
+  "expected": {
+   "lines": [
+    {
+     "sku": "cable",
+     "gross": 5,
+     "multibuy": 0,
+     "coupon": 2,
+     "net": 3,
+     "tax": 1
+    },
+    {
+     "sku": "mug",
+     "gross": 15,
+     "multibuy": 0,
+     "coupon": 8,
+     "net": 7,
+     "tax": 1
+    }
+   ],
+   "goods": 10,
+   "tax": 2,
+   "shipping": 499,
+   "total": 511
+  }
+ },
+ {
+  "what": "shipping looks at goods after discounts",
+  "lines": [
+   {
+    "sku": "lamp",
+    "qty": 1,
+    "unit": 5200,
+    "category": "standard",
+    "multibuy": false
+   }
+  ],
+  "coupon_percent": 10,
+  "expected": {
+   "lines": [
+    {
+     "sku": "lamp",
+     "gross": 5200,
+     "multibuy": 0,
+     "coupon": 520,
+     "net": 4680,
+     "tax": 936
+    }
+   ],
+   "goods": 4680,
+   "tax": 936,
+   "shipping": 499,
+   "total": 6115
+  }
+ },
+ {
+  "what": "no lines, nothing to pay",
+  "lines": [],
+  "coupon_percent": 25,
+  "expected": {
+   "lines": [],
+   "goods": 0,
+   "tax": 0,
+   "shipping": 0,
+   "total": 0
+  }
+ }
+]

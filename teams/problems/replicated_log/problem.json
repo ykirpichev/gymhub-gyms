@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/replicated-log",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-replicated-log:env-f8abfd6b91d92abc@sha256:e73882811a76087fd8b7a5dd628ef44fb27900c59ac4c216989ed966badcbf18"
   },
   "team": {
     "parts": [

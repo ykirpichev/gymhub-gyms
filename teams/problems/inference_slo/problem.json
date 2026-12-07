@@ -21,18 +21,56 @@
     "harbor": {
       "task": "gymhub/inference-slo",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-inference-slo:env-cd185949e583f709@sha256:1b886970d75badf539fa6ada358eca3876acdb2763c068e57dbbca1db24b25ec"
   },
   "team": {
     "parts": [
-      {"id": "scheduler", "title": "Prefill scheduler starves long requests", "paths": ["serve/scheduler.py"], "weight": 0.2},
-      {"id": "kv_cache", "title": "KV-cache allocator leaks and miscounts blocks", "paths": ["serve/kv_cache.py"], "weight": 0.2},
-      {"id": "metrics", "title": "Dashboard fleet p99 averages percentiles", "paths": ["serve/metrics.py"], "weight": 0.2},
-      {"id": "admission", "title": "No admission control: impossible requests block the queue", "paths": ["serve/admission.py"], "weight": 0.2}
+      {
+        "id": "scheduler",
+        "title": "Prefill scheduler starves long requests",
+        "paths": [
+          "serve/scheduler.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "kv_cache",
+        "title": "KV-cache allocator leaks and miscounts blocks",
+        "paths": [
+          "serve/kv_cache.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "metrics",
+        "title": "Dashboard fleet p99 averages percentiles",
+        "paths": [
+          "serve/metrics.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "admission",
+        "title": "No admission control: impossible requests block the queue",
+        "paths": [
+          "serve/admission.py"
+        ],
+        "weight": 0.2
+      }
     ],
-    "system": {"title": "The server meets its SLO on hidden days and floods", "weight": 0.2},
-    "shared": ["serve/engine.py", "loadtest.py"],
-    "suggested_team": [2, 4]
+    "system": {
+      "title": "The server meets its SLO on hidden days and floods",
+      "weight": 0.2
+    },
+    "shared": [
+      "serve/engine.py",
+      "loadtest.py"
+    ],
+    "suggested_team": [
+      2,
+      4
+    ]
   },
   "minutes": 45
 }

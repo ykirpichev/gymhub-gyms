@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: continuous batching and the KV cache",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "LLM serving",
+    "prefill",
+    "decode",
+    "continuous batching",
+    "chunked prefill",
+    "KV cache",
+    "TTFT"
+  ]
+}

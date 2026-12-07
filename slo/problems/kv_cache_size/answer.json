@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "327680"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Per token: `2 (K and V) × 32 layers × 8 heads × 128 × 2 bytes = 131,072 bytes = 128 KiB`. Then\n`40 GiB / 128 KiB = 40 × 2^30 / 2^17 = 327,680` tokens: about 80 requests of 4,000 tokens each. With 32 KV heads\ninstead of 8 (no grouped-query attention) it would be a quarter of that, which is why GQA matters so much for serving."
+}

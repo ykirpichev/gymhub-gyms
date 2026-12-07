@@ -1,0 +1,15 @@
+{
+  "title": "Stop the retry storm",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "retries",
+    "timeouts",
+    "retry budget",
+    "backoff",
+    "metastable failure",
+    "SLO"
+  ]
+}

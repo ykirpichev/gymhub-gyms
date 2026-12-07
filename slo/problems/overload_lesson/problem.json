@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: retry storms and metastable failures",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 25,
+  "concepts": [
+    "retries",
+    "metastable failure",
+    "retry budget",
+    "backoff",
+    "load shedding",
+    "deadlines"
+  ]
+}

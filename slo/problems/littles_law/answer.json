@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "100"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Little's law: `L = λW = 2000 /s × 0.05 s = 100`. If the service runs one request per worker thread, it needs at least\n100 threads just to keep up on average, and more to absorb bursts. Read the other way: a queue of 100 in front of a\nservice that completes 2,000 per second adds 50 ms of waiting."
+}

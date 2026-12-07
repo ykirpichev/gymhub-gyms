@@ -1,0 +1,61 @@
+{
+  "title": "Match the symptom to the mechanism",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 6,
+  "concepts": [
+    "overload",
+    "retries",
+    "load shedding",
+    "diagnosis"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "The dependency recovered 20 minutes ago, but error rates are still at 90% and request volume is 3x normal"
+    },
+    {
+      "id": "p2",
+      "text": "p99 latency is exactly the client timeout, and the server's queue is never empty"
+    },
+    {
+      "id": "p3",
+      "text": "After a deploy, all clients reconnect at the same second every minute and the service browns out each time"
+    },
+    {
+      "id": "p4",
+      "text": "A storage node sees 60 times its usual traffic during a short outage"
+    },
+    {
+      "id": "p5",
+      "text": "Rejecting when recent queueing delay is high made the service reject 100% of requests, forever"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "A metastable retry storm: retries keep the queue past every timeout"
+    },
+    {
+      "id": "b",
+      "text": "The server serves requests whose clients have already given up"
+    },
+    {
+      "id": "c",
+      "text": "Each layer of the call chain retries independently"
+    },
+    {
+      "id": "d",
+      "text": "Synchronized retries without jitter"
+    },
+    {
+      "id": "e",
+      "text": "The server's thread pool is too small for its normal load"
+    },
+    {
+      "id": "f",
+      "text": "A shedding rule that can no longer observe recovery"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Percentiles and goodput",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 15,
+  "concepts": [
+    "percentiles",
+    "goodput",
+    "SLO"
+  ]
+}

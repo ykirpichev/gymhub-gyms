@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "200"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "`10 / (1 − 0.95) = 200 ms`, twenty times the service time. At 90% busy it is 100 ms, at 50% it is 20 ms. Going from 90%\nto 95% utilization buys 5.5% more throughput and doubles the latency, which is why services are provisioned with\nheadroom and why a small slowdown of a busy server is a large latency event."
+}

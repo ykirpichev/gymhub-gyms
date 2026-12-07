@@ -1,0 +1,10 @@
+{
+  "pairs": {
+    "p1": "a",
+    "p2": "b",
+    "p3": "d",
+    "p4": "c",
+    "p5": "f"
+  },
+  "explanation": "Volume staying high after the trigger is gone is the signature of a metastable failure: the retries are now the load.\nA p99 pinned at the timeout with a full queue means work is being done for clients that left; bound the queue and drop\nlate work. Simultaneous reconnects are the thundering herd that jitter prevents. A 60x spike at the bottom is retry\namplification across layers (`4^3 = 64`). And a shedding rule driven only by the waits of admitted requests stops\nreceiving new measurements once it admits nothing; it needs to admit some traffic (when the queue is short) to see that\nwaits went down. A too-small thread pool would show up under normal load, not only during these events."
+}

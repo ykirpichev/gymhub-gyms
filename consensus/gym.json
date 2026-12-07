@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "consensus",
+  "title": "Consensus under faults: elections, logs and linearizability",
+  "description": "A distributed-systems gym where you make a replicated system keep its promises while the network fails around it. It is for backend and infrastructure engineers who use etcd, ZooKeeper, Kafka's KRaft or a cloud database every day and want to know what those systems really guarantee, and why. Three tracks: faults and quorums (what can go wrong, majorities, terms); leader election (randomized timeouts, one vote per term, stepping down); and log replication and linearizability (the log matching rule, the commit rule, the election restriction, and checking a client history). The two big exercises are graded by running your node in a deterministic simulation of a five-node cluster: messages are delayed, lost and reordered, and a nemesis cuts the network or freezes the leader. The simulator checks the safety rules after every step and stops at the first violation with the simulated time and the nodes involved, so every failure is reproducible from its seed. Everything runs on a CPU.",
+  "runtime": "gymkit",
+  "requires": {
+    "gpu": false
+  },
+  "order": 11,
+  "publish": "upload",
+  "sources": [
+    {
+      "title": "In Search of an Understandable Consensus Algorithm (Ongaro and Ousterhout, USENIX ATC 2014)",
+      "url": "https://raft.github.io/raft.pdf",
+      "note": "the Raft paper; Figure 2 is the whole protocol on one page"
+    },
+    {
+      "title": "Raft website and visualization",
+      "url": "https://raft.github.io/",
+      "note": "an interactive cluster to watch elections and replication"
+    },
+    {
+      "title": "Consensus: Bridging Theory and Practice (Ongaro, PhD thesis, 2014)",
+      "url": "https://github.com/ongardie/dissertation",
+      "note": "PreVote, membership changes, log compaction and client interaction"
+    },
+    {
+      "title": "Linearizability: A Correctness Condition for Concurrent Objects (Herlihy and Wing, 1990)",
+      "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf",
+      "note": "the definition the last exercise checks"
+    },
+    {
+      "title": "Testing Distributed Systems for Linearizability (Anish Athalye)",
+      "url": "https://anishathalye.com/testing-distributed-systems-for-linearizability/",
+      "note": "how Porcupine-style checkers search a history"
+    },
+    {
+      "title": "Jepsen analyses",
+      "url": "https://jepsen.io/analyses",
+      "note": "real databases tested with partitions and pauses, and what broke"
+    },
+    {
+      "title": "Paxos Made Live (Chandra, Griesemer and Redstone, PODC 2007)",
+      "url": "https://research.google/pubs/paxos-made-live-an-engineering-perspective/",
+      "note": "what it takes to run consensus in production"
+    }
+  ],
+  "langs": [
+    {
+      "id": "python",
+      "label": "Python",
+      "editor": "python",
+      "file": "solution.py"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Faults, quorums and terms",
+      "summary": "What a network can do to your messages, why majorities are the unit of agreement, and how terms let nodes tell old news from new.",
+      "exercises": [
+        "faults_lesson",
+        "quorum_size",
+        "even_cluster",
+        "fault_match",
+        "election_safety_check"
+      ]
+    },
+    {
+      "name": "Leader election",
+      "summary": "How a cluster picks one leader, keeps it, and replaces it quickly when it disappears, without ever picking two in the same term.",
+      "exercises": [
+        "election_lesson",
+        "split_votes",
+        "stale_leader",
+        "candidate_steps",
+        "elect_through_faults"
+      ]
+    },
+    {
+      "name": "Log replication and linearizability",
+      "summary": "How the leader copies its log so that committed commands never change, and how to check from the outside that a replicated store behaved like a single copy.",
+      "exercises": [
+        "log_lesson",
+        "log_conflict",
+        "commit_old_term",
+        "up_to_date",
+        "replicate_log",
+        "check_linearizable"
+      ]
+    }
+  ]
+}

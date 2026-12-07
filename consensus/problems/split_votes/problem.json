@@ -1,0 +1,31 @@
+{
+  "title": "Why random timeouts?",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "split votes",
+    "randomized timeouts",
+    "liveness"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Two followers become leaders of the same term, and the cluster has a split brain"
+    },
+    {
+      "id": "b",
+      "text": "The follower with the lowest id wins, because vote requests are processed in id order"
+    },
+    {
+      "id": "c",
+      "text": "All four become candidates together, each keeps its own vote, nobody gets 3 of 5, and this can repeat every term"
+    },
+    {
+      "id": "d",
+      "text": "Nobody becomes a candidate until the old leader is restarted"
+    }
+  ],
+  "multiple": false
+}

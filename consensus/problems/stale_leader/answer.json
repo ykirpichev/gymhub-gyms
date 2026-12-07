@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Nothing in the old leader's memory tells it time has passed. The term in every message does: followers reject requests\nfrom term 4 and answer with their term 5, and any node seeing a higher term becomes a follower. During the window\nbefore that happens, the old leader may believe it is leader, but it cannot commit anything, because no majority will\naccept its term. This is also why a leader must not answer reads from its local state without checking it is still\nleader (a lease with a bounded clock drift, or a round of heartbeats): a resumed leader would serve stale reads."
+}

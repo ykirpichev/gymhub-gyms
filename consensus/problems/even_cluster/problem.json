@@ -1,0 +1,30 @@
+{
+  "title": "Four nodes or three?",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "quorums",
+    "cluster size"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "It now survives 2 failures, because a 2–2 split still leaves 2 working nodes on each side"
+    },
+    {
+      "id": "b",
+      "text": "It still survives only 1 failure, and every write now waits for 3 acknowledgements instead of 2"
+    },
+    {
+      "id": "c",
+      "text": "It survives 2 failures, as long as the two failed nodes are in the same rack"
+    },
+    {
+      "id": "d",
+      "text": "Nothing changes: the fourth node is a hot standby that only joins after a failure"
+    }
+  ],
+  "multiple": false
+}

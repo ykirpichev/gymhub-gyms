@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "A majority of 7 is 4, so up to `7 − 4 = 3` nodes can be down. In general `2f + 1` nodes tolerate `f` failures. Going\nfrom 5 to 7 nodes buys one more failure, at the cost of every commit waiting for 4 acknowledgements instead of 3."
+}

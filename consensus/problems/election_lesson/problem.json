@@ -1,0 +1,14 @@
+{
+  "title": "Lesson: elections in Raft",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 20,
+  "concepts": [
+    "Raft",
+    "leader election",
+    "randomized timeouts",
+    "heartbeats",
+    "votes"
+  ]
+}

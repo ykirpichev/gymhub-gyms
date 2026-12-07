@@ -1,0 +1,31 @@
+{
+  "title": "The old leader wakes up",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 5,
+  "concepts": [
+    "process pause",
+    "terms",
+    "stepping down"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Both leaders accept writes until an operator removes one of them"
+    },
+    {
+      "id": "b",
+      "text": "The old leader keeps leading, because it has the longer log"
+    },
+    {
+      "id": "c",
+      "text": "Its next heartbeat carries term 4; the followers reject it and reply with term 5, and the old leader steps down"
+    },
+    {
+      "id": "d",
+      "text": "The new leader steps down, because the old leader was elected first"
+    }
+  ],
+  "multiple": false
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Replicate the log",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 90,
+  "concepts": [
+    "Raft",
+    "log replication",
+    "commit index",
+    "election restriction",
+    "log matching",
+    "safety"
+  ]
+}

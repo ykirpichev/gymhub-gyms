@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "A majority of 4 is 3, so the cluster stops when 2 nodes are down, exactly like a 3-node cluster stops at 2 down. And a\n2–2 partition leaves **no** side with a majority, so neither side can make progress. More nodes in a quorum means more\nacknowledgements per write and a slightly higher commit latency. Odd sizes (3, 5, 7) are the useful ones."
+}

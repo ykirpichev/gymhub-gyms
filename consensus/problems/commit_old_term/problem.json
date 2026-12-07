@@ -1,0 +1,31 @@
+{
+  "title": "Can the old entry be committed?",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "choice",
+  "minutes": 8,
+  "concepts": [
+    "commit rule",
+    "Figure 8",
+    "Raft safety"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "text": "Yes: a majority stores it, which is the definition of committed"
+    },
+    {
+      "id": "b",
+      "text": "No: it may only commit by counting replicas of an entry from term 4; index 3 commits when a later term-4 entry does"
+    },
+    {
+      "id": "c",
+      "text": "No: entries from older terms can never be committed and must be discarded"
+    },
+    {
+      "id": "d",
+      "text": "Yes, but only after waiting one more heartbeat interval to be sure"
+    }
+  ],
+  "multiple": false
+}

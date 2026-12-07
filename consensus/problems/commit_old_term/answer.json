@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "Being on a majority is not enough for an entry from an older term. A node whose last entry is from term 3 (written by a\nleader that lost before replicating it) can still win an election with votes from the two nodes lacking the term-2\nentry plus itself, and then overwrite index 3 everywhere. Once the leader of term 4 has a term-4 entry on a majority,\nno node lacking it can win (the election restriction), and everything before it is safe too. So the leader appends a\nno-op at the start of its term and commits index 3 indirectly. Older entries are not discarded: they commit together\nwith the newer one."
+}

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Compare the last term first, then the index. A (term 2) is behind, however long its log. B (term 3, index 8) is equal,\nwhich counts as up to date. C (term 3, index 7) is shorter. D (term 4) is ahead because its last term is higher, even\nwith only 2 entries. E (term 3, index 12) is longer. So B, D and E: 3 candidates. A long log from an old term is\nexactly what a deposed leader that kept accepting writes looks like."
+}

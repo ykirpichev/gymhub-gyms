@@ -1,0 +1,13 @@
+{
+  "title": "The cost of one long prefill",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 4,
+  "concepts": [
+    "prefill",
+    "inter-token latency",
+    "chunked prefill"
+  ],
+  "placeholder": "e.g. 50"
+}

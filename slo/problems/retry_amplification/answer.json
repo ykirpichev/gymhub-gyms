@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "64"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The frontend makes 4 attempts to the API; each of those makes 4 to the next service, each of which makes 4 to storage:\n`4 × 4 × 4 = 64`. The overloaded service at the bottom receives 64 times the normal load precisely when it can handle\nthe least. Retry at one layer, usually the one closest to the user, and fail fast everywhere else."
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Shed load at the server",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "load shedding",
+    "admission control",
+    "queueing delay",
+    "CoDel",
+    "deadlines",
+    "SLO"
+  ]
+}

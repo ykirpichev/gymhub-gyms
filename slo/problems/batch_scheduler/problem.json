@@ -1,0 +1,15 @@
+{
+  "title": "Schedule a continuous batch",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 60,
+  "concepts": [
+    "LLM serving",
+    "continuous batching",
+    "chunked prefill",
+    "KV cache",
+    "admission control",
+    "SLO"
+  ]
+}

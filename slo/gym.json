@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "slo",
+  "title": "Meet the SLO: tail latency, overload and LLM serving",
+  "description": "A systems gym about the number users feel: the slow end of the latency distribution, and what happens to it when a service is overloaded. It is for backend, infrastructure and ML-serving engineers who already know how to write a fast service and now need it to stay fast when things go wrong. Three tracks: tail latency (percentiles, fan-out, Little's law, why queues explode near full utilization); overload (retry storms, metastable failures, retry budgets, deadlines and load shedding); and serving LLMs under an SLO (prefill and decode, time to first token and inter-token gaps, continuous batching, chunked prefill and the KV cache). The exercises are graded by running your policy inside a deterministic simulation: a seeded discrete-event model of clients, queues and servers, or of an LLM server's GPU steps. Every run with the same seed is the same run, so a failure is reproducible, and the grader reports the measured goodput and p99 against the targets. Everything runs on a CPU.",
+  "runtime": "gymkit",
+  "requires": {
+    "gpu": false
+  },
+  "order": 10,
+  "publish": "upload",
+  "sources": [
+    {
+      "title": "The Tail at Scale (Dean and Barroso, 2013)",
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "note": "why the slow end of the distribution dominates fan-out systems, and hedged requests"
+    },
+    {
+      "title": "Site Reliability Engineering: Handling Overload and Addressing Cascading Failures (Google)",
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "note": "client-side throttling, retry budgets, deadlines and load shedding"
+    },
+    {
+      "title": "Metastable Failures in Distributed Systems (Bronson et al., HotOS 2021)",
+      "url": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
+      "note": "how retries keep a system down after the trigger is gone"
+    },
+    {
+      "title": "Timeouts, retries and backoff with jitter (Amazon Builders' Library)",
+      "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+      "note": "retry budgets and jitter in practice"
+    },
+    {
+      "title": "Controlling Queue Delay (Nichols and Jacobson, CoDel)",
+      "url": "https://queue.acm.org/detail.cfm?id=2209336",
+      "note": "shedding on queueing time instead of queue length"
+    },
+    {
+      "title": "Orca: a distributed serving system for transformer-based generative models (Yu et al., OSDI 2022)",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "note": "iteration-level scheduling, the idea behind continuous batching"
+    },
+    {
+      "title": "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al., SOSP 2023)",
+      "url": "https://arxiv.org/abs/2309.06180",
+      "note": "the KV cache as paged memory, and preemption by recomputation"
+    },
+    {
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve (Agrawal et al., OSDI 2024)",
+      "url": "https://arxiv.org/abs/2403.02310",
+      "note": "chunked prefill and stall-free batching"
+    }
+  ],
+  "langs": [
+    {
+      "id": "python",
+      "label": "Python",
+      "editor": "python",
+      "file": "solution.py"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Tail latency",
+      "summary": "Why averages hide what users feel, how fan-out turns rare slowness into common slowness, and why a queue's wait explodes as it nears full utilization.",
+      "exercises": [
+        "tail_lesson",
+        "fanout_tail",
+        "littles_law",
+        "utilization_wait",
+        "latency_report"
+      ]
+    },
+    {
+      "name": "Overload, retries and load shedding",
+      "summary": "How a short slowdown turns into an outage that outlives it, and the client and server policies that prevent it: retry budgets, backoff with jitter, deadlines and shedding load.",
+      "exercises": [
+        "overload_lesson",
+        "retry_amplification",
+        "overload_match",
+        "stop_retry_storm",
+        "shed_load"
+      ]
+    },
+    {
+      "name": "Serving LLMs under an SLO",
+      "summary": "How an LLM server turns GPU steps into tokens: prefill and decode, time to first token and gaps between tokens, continuous batching, chunked prefill and the KV cache that limits how many requests fit.",
+      "exercises": [
+        "serving_lesson",
+        "kv_cache_size",
+        "prefill_stall",
+        "batch_scheduler"
+      ]
+    }
+  ]
+}

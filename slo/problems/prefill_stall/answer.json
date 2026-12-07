@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "288.4"
+  ],
+  "match": "number",
+  "tolerance": 0.1,
+  "explanation": "`6 + 0.035 × 8000 + 0.06 × 40 = 6 + 280 + 2.4 = 288.4 ms`. Forty users see their stream stall for almost 0.3 s. With a\nbudget of 1,024 prefill tokens per step, the same prompt takes eight steps of about `6 + 35.8 + 2.4 = 44 ms`: no\nvisible stall, and the long prompt's first token arrives a little later."
+}

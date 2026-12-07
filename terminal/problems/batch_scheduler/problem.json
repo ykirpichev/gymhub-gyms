@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/batch-scheduler",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-batch-scheduler:env-844b9ac13a9573d1@sha256:5d11f1bf7794f748951425479245dec2f1fdf35a9a975b133e164b9c583012c9"
   },
   "minutes": 45
 }

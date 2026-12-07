@@ -43,6 +43,7 @@
       "exercises": [
         "rows_lesson",
         "row_softmax",
+        "softmax_break_it",
         "rms_norm",
         "swiglu",
         "rope",

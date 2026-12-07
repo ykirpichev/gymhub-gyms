@@ -1,0 +1,8 @@
+{
+  "title": "Break it: a teammate's softmax",
+  "difficulty": "medium",
+  "minutes": 10,
+  "summary": "A softmax that passes every test in its PR. Find the input that breaks it.",
+  "kind": "code",
+  "concepts": ["masks", "other=", "numerics"]
+}

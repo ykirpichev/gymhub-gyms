@@ -1,0 +1,5 @@
+{
+  "title": "Commit index counts a strict majority",
+  "part": "commit",
+  "message": "Commit index: count a strict majority; we were committing with half the cluster."
+}

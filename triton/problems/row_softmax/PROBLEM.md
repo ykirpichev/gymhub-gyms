@@ -2,7 +2,12 @@
 
 **Level:** medium   **Teaches:** one program per row, `tl.max` and `tl.sum` along a block, numerically safe softmax
 
-The Triton version of the CUDA kernels lab's [Row softmax](#/gym/gpu/row_softmax): the same task and tests, written in Triton and measured against `torch.compile`.
+**This one starts from working code.** The starter is a correct softmax written as three kernels. Submit it as
+it is: it passes the tests but not the speed bar. Then Bench it, and climb the **Ladder** above this statement:
+each rung opens one idea and a speed target, measured against `torch.compile` on your own GPU. The exercise counts
+as solved at the first rung, 0.7x of `torch.compile`'s speed (at most 1.43x its time).
+
+The Triton version of the CUDA kernels lab's [Row softmax](#/gym/gpu/row_softmax), measured against `torch.compile`, with extra tests for masks and huge values and a 4,096 × 4,096 benchmark.
 
 ## Task
 

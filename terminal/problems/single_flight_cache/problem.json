@@ -1,0 +1,28 @@
+{
+  "title": "Stop the cache stampede",
+  "difficulty": "medium",
+  "summary": "32 threads load the same model adapter at once and the host runs out of memory; a global lock made startup 9x slower. Make loads single-flight per key.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 4500,
+      "verify_sec": 180
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-single-flight-cache:env-56008b16683702eb@sha256:a1c01a0a6167d68c682cb59aeea8ca561a49909d9210b74475cfc32420831061",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/single-flight-cache",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 30
+}

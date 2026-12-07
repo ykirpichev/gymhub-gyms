@@ -42,8 +42,9 @@ def main():
     all_cases = list(cases())
     stdin = "".join(json.dumps({k: c[k] for k in ("limit", "window", "calls")}) + "\n" for c in all_cases)
     proc = subprocess.run(["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups", "--no-new-privs",
+                                   "timeout", "-s", "KILL", "20",
                            "python3", "-I", "/tmp/driver.py"], input=stdin, capture_output=True, text=True,
-                          timeout=20, cwd="/tmp", env={"PATH": "/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+                          timeout=20 + 5, cwd="/tmp", env={"PATH": "/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE": "1"})
     answers = proc.stdout.splitlines()
     passed = 0
     for i, case in enumerate(all_cases):

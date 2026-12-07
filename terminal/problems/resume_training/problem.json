@@ -1,0 +1,28 @@
+{
+  "title": "Make checkpoint resume exact",
+  "difficulty": "hard",
+  "summary": "Preempted training runs resume from checkpoints that miss half the trainer state. Make an interrupted run end bit-for-bit identical to an uninterrupted one.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 6000,
+      "verify_sec": 240
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-resume-training:env-744273dac9278cf5@sha256:bca889bf289dd20c3262f2a51f61adf432aaa638a67107d088f0f4af378d2603",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/resume-training",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 40
+}

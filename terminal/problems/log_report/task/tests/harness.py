@@ -71,8 +71,9 @@ def main():
         os.chmod(path, 0o644)
         try:
             proc = subprocess.run(["setpriv", "--reuid=65534", "--regid=65534", "--clear-groups", "--no-new-privs",
+                                   "timeout", "-s", "KILL", str(PER_RUN_S),
                                    "bash", "/app/report.sh", path], capture_output=True, text=True,
-                                  timeout=PER_RUN_S, cwd=work, env={"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp"})
+                                  timeout=PER_RUN_S + 5, cwd=work, env={"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp"})
             got = proc.stdout.rstrip("\n").split("\n") if proc.stdout.strip() else []
             ok = proc.returncode == 0 and got == reference(text)
             why = "" if ok else f" (exit {proc.returncode}) {proc.stderr[-300:].strip()}"

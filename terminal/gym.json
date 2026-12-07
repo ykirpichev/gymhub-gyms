@@ -2,10 +2,43 @@
   "schema": 1,
   "id": "terminal",
   "title": "Terminal and repo tasks",
-  "description": "Real tasks in a real Linux workspace: fix a bug in a small repository, write the shell one-liner on-call needs. You work in a container with a terminal; a fresh container checks your work against hidden tests.",
+  "description": "Real tasks in a real Linux workspace: review a teammate's PR, bisect a regression, fix a race, make an eval or a dashboard honest, size a GPU fleet. You work in a container with a terminal; a fresh container checks your work against hidden tests.",
   "runtime": "harbor",
   "tracks": [
-    {"name": "Shell", "exercises": ["log_report"]},
-    {"name": "Debugging", "exercises": ["fix_rate_limiter"]}
+    {
+      "name": "Shell",
+      "exercises": [
+        "log_report"
+      ]
+    },
+    {
+      "name": "Debugging",
+      "exercises": [
+        "fix_rate_limiter",
+        "bisect_regression",
+        "single_flight_cache"
+      ]
+    },
+    {
+      "name": "Code review",
+      "exercises": [
+        "review_batching_pr"
+      ]
+    },
+    {
+      "name": "Evals and metrics",
+      "exercises": [
+        "fleet_latency_p99",
+        "honest_eval"
+      ]
+    },
+    {
+      "name": "AI infrastructure",
+      "exercises": [
+        "kv_cache_planner",
+        "sse_stream_parser",
+        "resume_training"
+      ]
+    }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "title": "Fix the token stream parser",
+  "difficulty": "medium",
+  "summary": "Streamed completions arrive garbled in production: split emoji, lost words, eaten indentation. Make the SSE parser correct for any chunking.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 4500,
+      "verify_sec": 120
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-sse-stream-parser:env-ee306c831d65a0a8@sha256:b116310f3fb5ddcbf31b0a03a6ab4e0e10465e15dbd37aab6d2355771b9cc65a",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/sse-stream-parser",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 30
+}

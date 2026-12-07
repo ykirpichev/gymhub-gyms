@@ -1,0 +1,38 @@
+{
+  "title": "Bring the inference server back under its SLO",
+  "difficulty": "hard",
+  "summary": "Team task. An LLM inference server misses its p99 SLO for four independent reasons: a starving scheduler, a leaking KV-cache allocator, a dashboard that averages percentiles, and no admission control. Split the parts, fix them in parallel, and meet the SLO together.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 5400,
+      "verify_sec": 240
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/inference-slo",
+      "schema": "1.4"
+    }
+  },
+  "team": {
+    "parts": [
+      {"id": "scheduler", "title": "Prefill scheduler starves long requests", "paths": ["serve/scheduler.py"], "weight": 0.2},
+      {"id": "kv_cache", "title": "KV-cache allocator leaks and miscounts blocks", "paths": ["serve/kv_cache.py"], "weight": 0.2},
+      {"id": "metrics", "title": "Dashboard fleet p99 averages percentiles", "paths": ["serve/metrics.py"], "weight": 0.2},
+      {"id": "admission", "title": "No admission control: impossible requests block the queue", "paths": ["serve/admission.py"], "weight": 0.2}
+    ],
+    "system": {"title": "The server meets its SLO on hidden days and floods", "weight": 0.2},
+    "shared": ["serve/engine.py", "loadtest.py"],
+    "suggested_team": [2, 4]
+  },
+  "minutes": 45
+}

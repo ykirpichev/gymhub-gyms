@@ -15,7 +15,7 @@
       "verify_sec": 120
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-kv-cache-planner:env-29312da57bea5244@sha256:951d42af43a01ba06cfda38c4d137041285cfa2ab5e47dbef760b1174db9bcfc",
     "source": {
       "license": "MIT"
     },

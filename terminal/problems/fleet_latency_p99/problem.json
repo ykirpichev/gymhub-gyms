@@ -15,7 +15,7 @@
       "verify_sec": 120
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-fleet-latency-p99:env-74af2a6d8a4f3fe3@sha256:6a69c4e82a8040ddd4c9ec4c53e49227595086f89fab2e95945a049d000a7b5c",
     "source": {
       "license": "MIT"
     },

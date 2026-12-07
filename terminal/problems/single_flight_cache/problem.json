@@ -15,7 +15,7 @@
       "verify_sec": 180
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-single-flight-cache:env-56008b16683702eb@sha256:a1c01a0a6167d68c682cb59aeea8ca561a49909d9210b74475cfc32420831061",
     "source": {
       "license": "MIT"
     },

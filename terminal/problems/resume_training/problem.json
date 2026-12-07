@@ -15,7 +15,7 @@
       "verify_sec": 240
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-resume-training:env-744273dac9278cf5@sha256:bca889bf289dd20c3262f2a51f61adf432aaa638a67107d088f0f4af378d2603",
     "source": {
       "license": "MIT"
     },

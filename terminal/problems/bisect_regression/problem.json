@@ -15,7 +15,7 @@
       "verify_sec": 120
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bisect-regression:env-c157b4cb4eb65ed8@sha256:326f3d630d731a6db216f23b4909a8e84dd26f77096aa1ff3c2dbfb2a8f2ec9a",
     "source": {
       "license": "MIT"
     },

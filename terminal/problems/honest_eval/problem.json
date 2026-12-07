@@ -15,7 +15,7 @@
       "verify_sec": 120
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-honest-eval:env-a1b0f48acf23f4b9@sha256:c9a531799e3cf1c66fdb9eb60200c43b1744ded9bdb597bd765f2e6c6f85a507",
     "source": {
       "license": "MIT"
     },

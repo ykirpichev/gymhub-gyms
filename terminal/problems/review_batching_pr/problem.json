@@ -15,7 +15,7 @@
       "verify_sec": 120
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-review-batching-pr:env-110be34a1d350a2c@sha256:ef5a5c8f0ac6fbc8489906b0ffce6860bf55ea73c2929f3e8f978cceabd7e6f5",
     "source": {
       "license": "MIT"
     },

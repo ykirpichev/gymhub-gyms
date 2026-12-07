@@ -8,10 +8,10 @@ def reference(X, Y, rows, cols):
     torch.softmax(X, dim=-1, out=Y)
 
 
-def _case(rows, cols, seed, name):
+def _case(rows, cols, seed, name, low=-4.0, high=4.0):
     return {
         "_name": name,
-        "X": cuda_rand(rows, cols, seed=seed, low=-4.0, high=4.0),
+        "X": cuda_rand(rows, cols, seed=seed, low=low, high=high),
         "Y": cuda_empty(rows, cols),
         "rows": rows,
         "cols": cols,
@@ -30,11 +30,17 @@ def functional_cases():
     random_cases = [
         _case(rows, cols, index + 1, f"{rows}x{cols}") for index, (rows, cols) in enumerate(shapes)
     ]
-    return [known] + random_cases
+    # Rows that only a correct mask survives: every value negative and a width that is not a power of two
+    # (a masked lane loaded as 0 would become the max), and values near +-1000 (exp overflows without the max).
+    negative = _case(3, 1000, 11, "3x1000, all negative", low=-9.0, high=-1.0)
+    huge = _case(2, 300, 12, "2x300, values near 1000", low=990.0, high=1010.0)
+    tiny = _case(2, 300, 13, "2x300, values near -1000", low=-1010.0, high=-990.0)
+    return [known] + random_cases + [negative, huge, tiny]
 
 
 def performance_case(seed: int = 123):
-    return _case(128, 4096, seed, "perf")
+    # 64 MiB in and out: large enough that the passes over memory, not kernel launches, set the time.
+    return _case(4096, 4096, seed, "perf")
 
 
 def traffic(case):
@@ -56,7 +62,7 @@ def build() -> Problem:
         slug="row_softmax",
         title="Row softmax",
         difficulty="medium",
-        summary="Softmax over the last dimension of a matrix.",
+        summary="A working three-kernel softmax, 3x slower than torch.compile: climb the ladder to tie it.",
         atol=1e-4,
         rtol=1e-4,
         params=[
@@ -71,4 +77,7 @@ def build() -> Problem:
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,
+        # The starter is a working three-kernel softmax; "solved" means the first rung of the ladder: at
+        # most 1.43x torch.compile's time (0.7x its speed, problem.json "ladder").
+        speed_gate=1.43,
     )

@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/checkout-ledger",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-checkout-ledger:env-1314fa8fdcf7e154@sha256:c9c9e48199ad92c52e129b6df4a1ba3cb18970f7ec407e9936a7a1ef3f5c30df"
   },
   "team": {
     "parts": [

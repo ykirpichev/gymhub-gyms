@@ -62,7 +62,7 @@ def build() -> Problem:
         slug="row_softmax",
         title="Row softmax",
         difficulty="medium",
-        summary="Softmax over the last dimension of a matrix.",
+        summary="A working three-kernel softmax, 3x slower than torch.compile: climb the ladder to tie it.",
         atol=1e-4,
         rtol=1e-4,
         params=[

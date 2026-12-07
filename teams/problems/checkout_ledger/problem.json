@@ -40,7 +40,8 @@
         "paths": [
           "shop/pricing.py"
         ],
-        "weight": 0.2
+        "weight": 0.2,
+        "kind": "judgment"
       },
       {
         "id": "payments",
@@ -48,7 +49,8 @@
         "paths": [
           "shop/payments.py"
         ],
-        "weight": 0.2
+        "weight": 0.2,
+        "kind": "judgment"
       },
       {
         "id": "ledger",

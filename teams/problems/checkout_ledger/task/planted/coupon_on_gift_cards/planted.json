@@ -1,0 +1,5 @@
+{
+  "title": "Coupons apply to gift cards too",
+  "part": "pricing",
+  "message": "pricing: drop the gift-card special case so the coupon applies to every line (simpler, and marketing wants coupons to work on everything)"
+}

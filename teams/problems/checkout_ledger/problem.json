@@ -1,0 +1,81 @@
+{
+  "title": "Make the books balance",
+  "difficulty": "medium",
+  "summary": "Team task for people and agents. A shop's checkout double-charges when the payment gateway times out, misprices against finance's policy, and its ledger drifts by cents. Four independent parts: money, pricing (read the policy), payments (reason about failures) and the ledger. Split them between people and agents, review every merge, and make the books balance.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 3600,
+      "verify_sec": 180
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/checkout-ledger",
+      "schema": "1.4"
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-checkout-ledger:env-1314fa8fdcf7e154@sha256:c9c9e48199ad92c52e129b6df4a1ba3cb18970f7ec407e9936a7a1ef3f5c30df"
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "money",
+        "title": "Money handling loses cents",
+        "paths": [
+          "shop/money.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "pricing",
+        "title": "Prices disagree with finance's policy",
+        "paths": [
+          "shop/pricing.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "payments",
+        "title": "Gateway timeouts double-charge customers",
+        "paths": [
+          "shop/payments.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "ledger",
+        "title": "Refunds make the ledger drift",
+        "paths": [
+          "shop/ledger.py"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "system": {
+      "title": "Whole days balance to the cent with a flaky gateway",
+      "weight": 0.2
+    },
+    "shared": [
+      "shop/checkout.py",
+      "shop/gateway.py",
+      "loadtest.py",
+      "days.py",
+      "examples.json",
+      "POLICY.md",
+      "TEAM.md"
+    ],
+    "suggested_team": [
+      2,
+      4
+    ]
+  },
+  "minutes": 40
+}

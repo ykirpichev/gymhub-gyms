@@ -1,8 +1,10 @@
 # Lesson: from a model to an endpoint
 
 Training is a throughput problem; serving is a throughput problem under latency constraints, with traffic you do not
-control. The ML coding gym implemented the mechanisms (paging, prefix caching, continuous batching, speculative
-sampling). This track does the capacity planning around them.
+control. This is GymHub's one home for LLM serving: this track does the numbers, and the next one,
+[an inference engine in code](#/gym/llm-fundamentals/inference_code_lesson), builds the mechanisms (paging, prefix
+caching, continuous batching, speculative sampling). The ML system design course turns both into
+[the design round](#/gym/ml-system-design/mlsd_llm_serving_lesson).
 
 ##### What users feel, and what you pay for
 
@@ -67,10 +69,15 @@ A KV cache in FP8 halves cache bytes and doubles concurrency, often with negligi
 ##### Parallelism for serving
 
 Tensor parallelism splits the weights, so each GPU reads fewer bytes per step: it **lowers TPOT** and is the standard
-for models that do not fit on one GPU. Pipeline parallelism raises throughput but not single-request latency. For MoE
-models, expert parallelism with large batches keeps every expert busy. Replicas behind a load balancer (with routing
+for models that do not fit on one GPU. Pipeline parallelism raises throughput but not single-request latency. The price is two
+all-reduces of the hidden state per layer, each moving about `2 · (t − 1)/t` times the activation bytes per GPU over
+`t` GPUs, which is only cheap inside an NVLink domain; so the usual layout is tensor parallelism within a node and
+pipeline or expert parallelism across nodes. For MoE models, expert parallelism with large batches keeps every expert
+busy, at the price of an all-to-all that routes tokens to their experts. Replicas behind a load balancer (with routing
 that keeps a user's prefix on the same replica for prefix-cache hits) scale throughput.
 
 ##### Where to go next
+- [Serving LLMs under an SLO](#/gym/slo/serving_lesson) in Meet the SLO: write the scheduler (batch size, chunked
+  prefill, admission) and watch a simulator grade it on TTFT and TPOT under real load.
 - *DistServe* (Zhong et al.) and *Splitwise* (Patel et al.) for disaggregation; *SARATHI* (Agrawal et al.) for chunked
   prefill; the vLLM and SGLang documentation for the engines.

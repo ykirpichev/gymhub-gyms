@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "llm-fundamentals",
   "title": "LLM and GenAI fundamentals",
-  "description": "Foundation models as breadth: transformer internals, attention variants, KV cache, MoE, tokenization, the training pipeline, post-training methods (SFT, DPO, GRPO, RLVR), PEFT, inference optimization, decoding, evaluation, and multimodal and diffusion models. Then deep dives with calculations and small Python exercises: the arithmetic of LLMs, distributed training, serving at scale, post-training and RL, RAG, agents and evaluation, and diffusion and multimodal models, ending with a capstone that plans, adapts and ships a model.",
+  "description": "Foundation models as breadth: transformer internals, attention variants, KV cache, MoE, tokenization, the training pipeline, post-training methods (SFT, DPO, GRPO, RLVR), PEFT, inference optimization, decoding, evaluation, and multimodal and diffusion models. Then deep dives with calculations and small Python exercises: the arithmetic of LLMs, distributed training, serving at scale and an inference engine in code (paged KV allocator, prefix caching, continuous batching, speculative decoding), post-training and RL, RAG, agents and evaluation, and diffusion and multimodal models, ending with a capstone that plans, adapts and ships a model. This is GymHub's home for LLM serving: the ML system design course's serving round and the GPU interview course link here.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -155,6 +155,21 @@
       "title": "Visual Instruction Tuning (Liu et al.)",
       "url": "https://arxiv.org/abs/2304.08485",
       "note": "LLaVA-style vision-language models."
+    },
+    {
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (Yu et al., OSDI 2022)",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "note": "Iteration-level (continuous) batching."
+    },
+    {
+      "title": "SARATHI: chunked prefills (Agrawal et al., 2023)",
+      "url": "https://arxiv.org/abs/2308.16369",
+      "note": "Splitting long prefills so they do not stall decodes."
+    },
+    {
+      "title": "SGLang and RadixAttention (Zheng et al., 2023)",
+      "url": "https://arxiv.org/abs/2312.07104",
+      "note": "Prefix caching as a radix tree, behind prefix_cache_lru."
     }
   ],
   "langs": [
@@ -299,13 +314,33 @@
       "summary": "The numbers and mechanisms behind a production LLM endpoint: latency metrics and their targets, how many sequences fit, prefill and decode costs, speculative decoding's real speedup, quantization formats, and splitting prefill from decode.",
       "exercises": [
         "serving_lesson",
-        "kv_capacity",
         "serving_metrics",
+        "kv_capacity",
+        "prefill_vs_decode",
         "prefill_time",
         "spec_expected_tokens",
         "speculative_best_k",
+        "int4_weight_memory",
+        "tp_allreduce_bytes",
+        "serving_parallelism_costs",
         "disaggregation_why",
         "serving_truths"
+      ]
+    },
+    {
+      "name": "Deep dive: an inference engine in code",
+      "summary": "The serving engine itself, small enough to test: beam search, int8 and int4 scales, the speculative accept rule, a paged KV allocator, prefix caching with LRU eviction, and continuous batching.",
+      "exercises": [
+        "inference_code_lesson",
+        "beam_search",
+        "int8_per_channel",
+        "outlier_int4",
+        "speculative_accept",
+        "paged_kv_allocator",
+        "prefix_cache_lru",
+        "continuous_batching",
+        "batching_latency",
+        "inference_truths"
       ]
     },
     {

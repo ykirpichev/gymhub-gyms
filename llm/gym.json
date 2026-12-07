@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "llm",
   "title": "LLM gym",
-  "description": "GPU implementations of language-model pieces in PyTorch: RMSNorm, SwiGLU and mixture-of-experts MLPs, LoRA, rotary embeddings, causal and grouped-query attention, KV-cache and paged-attention decode steps, cross-entropy, sampling filters, beam search, speculative decoding and the GRPO loss. Batched CUDA tensors, graded and benchmarked on your GPU, each with an editorial. The ML coding gym has CPU interview versions of several of them.",
+  "description": "GPU implementations of language-model pieces in PyTorch: RMSNorm, SwiGLU and mixture-of-experts MLPs, LoRA, rotary embeddings, causal and grouped-query attention, KV-cache and paged-attention decode steps, cross-entropy, sampling filters, beam search, speculative decoding and the GRPO loss. Batched CUDA tensors, graded and benchmarked on your GPU, each with an editorial. Each track opens with a lesson on what makes that code fast on a GPU and links to where the concepts are taught: the LLM and GenAI fundamentals course (including its LLM serving deep dives) and the ML coding course, which has CPU interview versions of several of these.",
   "sources": [
     {
       "title": "Attention Is All You Need (Vaswani et al., 2017)",
@@ -89,6 +89,7 @@
       "name": "Model building blocks",
       "summary": "Norms, gated and mixture-of-experts MLPs, the training loss and low-rank adapters on batched CUDA tensors.",
       "exercises": [
+        "llm_blocks_lesson",
         "rms_norm",
         "swiglu_mlp",
         "moe_layer",
@@ -100,6 +101,7 @@
       "name": "Attention",
       "summary": "Rotary embeddings, causal and grouped-query attention, and decode steps against padded and paged KV caches.",
       "exercises": [
+        "llm_attention_lesson",
         "rope",
         "causal_attention",
         "gqa_attention",
@@ -111,6 +113,7 @@
       "name": "Tokens and decoding",
       "summary": "Sampling filters, beam search, speculative decoding, and the GRPO loss that trains on sampled answers.",
       "exercises": [
+        "llm_decoding_lesson",
         "sampling_filter",
         "beam_search_step",
         "speculative_accept",

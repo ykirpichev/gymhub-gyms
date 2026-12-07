@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: from logits to tokens on a GPU",
+  "difficulty": "easy",
+  "summary": "A lesson: data-dependent decoding steps as tensor operations, and what the sampling, beam search, speculative and GRPO exercises test.",
+  "kind": "lesson",
+  "minutes": 8,
+  "concepts": [
+    "top-k",
+    "top-p",
+    "beam search",
+    "speculative decoding",
+    "GRPO",
+    "vectorization"
+  ]
+}

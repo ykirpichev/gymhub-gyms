@@ -87,21 +87,6 @@
       "note": "Defines model FLOPs utilization (MFU), appendix B."
     },
     {
-      "title": "Orca: continuous batching (Yu et al., OSDI 2022)",
-      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
-      "note": "Iteration-level scheduling for LLM serving."
-    },
-    {
-      "title": "PagedAttention / vLLM (Kwon et al., 2023)",
-      "url": "https://arxiv.org/abs/2309.06180",
-      "note": "A paged KV cache with block tables."
-    },
-    {
-      "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al., 2022)",
-      "url": "https://arxiv.org/abs/2211.17192",
-      "note": "Draft, verify, and the acceptance rule that keeps the target distribution."
-    },
-    {
       "title": "GPU MODE lectures",
       "url": "https://github.com/gpu-mode/lectures",
       "note": "Lectures on CUDA, Triton, profiling and flash attention: good listening between sessions."
@@ -212,14 +197,9 @@
     },
     {
       "name": "Serving LLMs",
-      "summary": "Prefill and decode, the KV cache, batching and speculative decoding: the inference side of an ML systems round, with schedulers and allocators you write yourself.",
+      "summary": "Prefill and decode, the KV cache, batching and speculative decoding are taught once, in the LLM and GenAI fundamentals and ML system design courses. This track maps the way there.",
       "exercises": [
-        "serving_lesson",
-        "prefill_vs_decode",
-        "paged_kv_allocator",
-        "continuous_batching",
-        "speculative_verify",
-        "serving_design"
+        "serving_lesson"
       ]
     },
     {

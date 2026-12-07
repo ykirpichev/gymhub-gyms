@@ -2,7 +2,8 @@
 
 A serving engine such as vLLM, SGLang or TensorRT-LLM is a scheduler and a memory manager wrapped around a model. The
 model runs one forward pass per step; everything that makes the server fast happens around it. Each section below is
-one exercise in this track.
+one exercise in this track. The [previous track](#/gym/llm-fundamentals/serving_lesson) did the arithmetic (how many
+sequences fit, what a step costs); this one writes the code that gets there.
 
 ##### Search: greedy, sampling, beam
 
@@ -52,6 +53,11 @@ tokens) and gives each sequence a **block table**, like virtual memory: logical 
 physical block. Memory is allocated a block at a time as the sequence grows, and freed when it finishes. Waste drops
 to less than one block per sequence, so many more sequences fit in a batch.
 
+When a sequence needs a block and none is free, the scheduler **preempts** someone: it frees that sequence's blocks
+and later either recomputes its prefix or swaps the blocks back from CPU memory. Appends are all-or-nothing, so a
+sequence is never left half-grown. Admission control decides how many new requests to start so that preemption stays
+rare.
+
 ```mermaid
 flowchart LR
   subgraph seqA["sequence A: 40 tokens"]
@@ -74,6 +80,10 @@ prefix caching and SGLang's radix tree both work this way. Only **full** blocks 
 whole prefix, not just the block's own tokens (the same 16 tokens after a different prefix have different keys and
 values).
 
+The cache cannot grow forever: cached blocks that no running sequence uses sit in an **LRU** list and are evicted,
+least recently used first, when memory is needed. A lookup walks a request's blocks from the start and stops at the
+first miss, because every later block's key includes the missed one.
+
 ##### Continuous batching
 
 A static batch runs until its longest request finishes; short requests hold their slots idle. **Continuous** (or
@@ -85,4 +95,8 @@ long prompt does not stall everybody else's next token.
 ##### Where to go next
 - *Efficient Memory Management for Large Language Model Serving with PagedAttention* (Kwon et al.), *Fast Inference from
   Transformers via Speculative Decoding* (Leviathan et al.), *Orca* (Yu et al.) for iteration-level scheduling.
-- The LLM and GenAI course's serving track does the capacity arithmetic for these systems.
+- [Serving LLMs at scale](#/gym/ml-system-design/mlsd_llm_serving_lesson) in the ML system design course puts these
+  pieces into a design-round answer, and [Serving LLMs under an SLO](#/gym/slo/serving_lesson) in Meet the SLO grades
+  a scheduler against latency targets in a simulator.
+- On a GPU, the [LLM gym](#/gym/llm/llm_attention_lesson) runs the decode step itself against padded and paged KV
+  caches, benchmarked.

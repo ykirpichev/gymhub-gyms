@@ -1,6 +1,6 @@
 # LLM serving as a system
 
-"Design the serving system for a chat model" is now a standard system design question. The GPU and ML systems interview course covers the kernels; this lesson is the system around them.
+"Design the serving system for a chat model" is now a standard system design question. This lesson is the design round: the system, the numbers you state, and the levers you pull. The mechanisms themselves are taught once, in the LLM and GenAI fundamentals course: [the serving numbers](#/gym/llm-fundamentals/serving_lesson) and [an inference engine in code](#/gym/llm-fundamentals/inference_code_lesson) (paged KV allocator, prefix caching, continuous batching, speculative decoding). Do those first if any term below is new.
 
 ### The request path
 
@@ -49,7 +49,7 @@ For a 70B model with 80 layers, 8 KV heads (grouped-query attention), head dimen
 | **Dynamic** | gather requests for up to `max_wait` ms or `max_batch` requests, then run | fixed-size models such as classifiers and embedders |
 | **Continuous** | admit and retire sequences **every decode step** | LLM generation, where outputs differ in length |
 
-Continuous batching (Orca, vLLM, TensorRT-LLM, SGLang) stops short replies from waiting for long ones. With a **paged KV cache**, memory is allocated in small blocks as sequences grow, so the scheduler can pack sequences densely and admit new ones as soon as blocks free up. The dynamic-batching exercise in this track simulates the trade-off a classic model server makes between waiting for a fuller batch and answering sooner.
+Continuous batching (Orca, vLLM, TensorRT-LLM, SGLang) stops short replies from waiting for long ones. With a **paged KV cache**, memory is allocated in small blocks as sequences grow, so the scheduler can pack sequences densely and admit new ones as soon as blocks free up. The dynamic-batching exercise in this track simulates the trade-off a classic model server makes between waiting for a fuller batch and answering sooner; [continuous batching](#/gym/llm-fundamentals/continuous_batching) and [the paged allocator](#/gym/llm-fundamentals/paged_kv_allocator) are exercises in the LLM course.
 
 ### Throughput against latency
 
@@ -87,6 +87,8 @@ Four GPUs at $2.50 an hour serving 4,000 tokens per second cost about $0.69 per 
 | Tensor parallelism | fits big models, cuts per-step latency | communication; fewer replicas per GPU count |
 | Multi-LoRA serving | many fine-tuned variants on one base model | adapter batching kernels |
 | Autoscaling on queue depth | cost at low traffic | cold starts take minutes (weights to load) |
+
+For the scheduler under real load (chunked prefill, admission control, goodput against TTFT and TPOT targets), [Serving LLMs under an SLO](#/gym/slo/serving_lesson) in Meet the SLO grades your scheduler in a simulator.
 
 > [!TIP]
 > A strong answer moves in this order: memory (weights, then KV per sequence, then how many sequences fit), then latency (step time from bandwidth, against the TPOT target), then throughput and cost, then the levers that relax whichever constraint binds.

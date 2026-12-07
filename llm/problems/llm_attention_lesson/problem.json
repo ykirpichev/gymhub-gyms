@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: attention and the decode step on a GPU",
+  "difficulty": "easy",
+  "summary": "A lesson: the memory of the score matrix, grouped-query attention without copies, and a memory-bound decode step against padded and paged KV caches.",
+  "kind": "lesson",
+  "minutes": 10,
+  "concepts": [
+    "attention",
+    "grouped-query attention",
+    "KV cache",
+    "paged attention",
+    "decode",
+    "memory bandwidth"
+  ]
+}

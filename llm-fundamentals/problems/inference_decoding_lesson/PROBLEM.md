@@ -7,6 +7,8 @@
 - **Speculative decoding**: a small draft model proposes several tokens and the large model checks them in one pass, accepting a prefix with a rule that keeps the output distribution exact.
 - **Paged KV cache** and **prefix caching** cut memory waste and reuse a shared system prompt.
 
+This is the one-paragraph version. The two serving deep dives later in this course go all the way: [the numbers](#/gym/llm-fundamentals/serving_lesson) and [the engine in code](#/gym/llm-fundamentals/inference_code_lesson).
+
 **Decoding knobs** turn logits $z$ into a choice:
 
 - **Greedy** takes the argmax: deterministic, prone to repetition.

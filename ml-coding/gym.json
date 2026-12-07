@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "ml-coding",
   "title": "ML coding",
-  "description": "ML coding interview practice in Python and NumPy, no GPU needed: classic models, data preparation and metrics, language-model mechanics, GenAI building blocks and the control loop around agents, then deep dives that build autograd and optimizers, a transformer, an inference engine and a search engine from scratch, and capstones: a full GPT forward pass, a training loop and three take-home projects. The LLM gym has batched GPU versions of several of them, with a benchmark.",
+  "description": "ML coding interview practice in Python and NumPy, no GPU needed: classic models, data preparation and metrics, language-model mechanics, GenAI building blocks and the control loop around agents, then deep dives that build autograd and optimizers, a transformer and a search engine from scratch, and capstones: a full GPT forward pass, a training loop and three take-home projects. The LLM gym has batched GPU versions of several of them, with a benchmark. The inference-engine exercises (paged KV cache, prefix caching, continuous batching, speculative decoding) live in the LLM and GenAI fundamentals course.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -60,21 +60,6 @@
       "title": "nanoGPT (Andrej Karpathy)",
       "url": "https://github.com/karpathy/nanoGPT",
       "note": "A reference GPT for the capstone forward pass and project."
-    },
-    {
-      "title": "Fast Inference from Transformers via Speculative Decoding (Leviathan et al.)",
-      "url": "https://arxiv.org/abs/2211.17192",
-      "note": "The acceptance rule."
-    },
-    {
-      "title": "Efficient Memory Management for LLM Serving with PagedAttention (Kwon et al.)",
-      "url": "https://arxiv.org/abs/2309.06180",
-      "note": "Paged KV cache and block tables."
-    },
-    {
-      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models (Yu et al.)",
-      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
-      "note": "Iteration-level (continuous) batching."
     },
     {
       "title": "The Probabilistic Relevance Framework: BM25 and Beyond (Robertson and Zaragoza)",
@@ -217,22 +202,6 @@
         "decoder_block_np",
         "causal_lm_loss",
         "attention_bugs"
-      ]
-    },
-    {
-      "name": "Deep dive: efficient inference in code",
-      "summary": "The code behind a fast LLM server, written small enough to test: beam search, weight quantization, speculative decoding, a paged KV-cache allocator, prefix caching and continuous batching.",
-      "exercises": [
-        "inference_code_lesson",
-        "beam_search",
-        "int8_per_channel",
-        "outlier_int4",
-        "speculative_accept",
-        "paged_kv_allocator",
-        "prefix_cache",
-        "continuous_batching",
-        "batching_latency",
-        "inference_truths"
       ]
     },
     {

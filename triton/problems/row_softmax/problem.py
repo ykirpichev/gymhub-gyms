@@ -62,7 +62,7 @@ def build() -> Problem:
         slug="row_softmax",
         title="Row softmax",
         difficulty="medium",
-        summary="A working three-kernel softmax, 3x slower than torch.compile: climb the ladder to tie it.",
+        summary="A working three-kernel softmax, slower than torch.compile: climb the ladder until it is nearly 2x faster.",
         atol=1e-4,
         rtol=1e-4,
         params=[
@@ -77,7 +77,7 @@ def build() -> Problem:
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,
-        # The starter is a working three-kernel softmax; "solved" means the first rung of the ladder: at
-        # most 1.43x torch.compile's time (0.7x its speed, problem.json "ladder").
-        speed_gate=1.43,
+        # The starter is a working three-kernel softmax, 1.25x torch.compile's time on a GB10 (the editorial's
+        # one-pass kernel: 0.51x). "Solved" means the first rung of the ladder: torch.compile's time or better.
+        speed_gate=1.0,
     )

@@ -1,0 +1,27 @@
+{
+  "title": "Schedule continuous batching without starving anyone",
+  "difficulty": "hard",
+  "summary": "Long RAG prompts starved behind chat traffic and the KV cache overflowed under load. Make the LLM server's scheduler follow its continuous batching contract: paged blocks, FIFO prefill, preempt the newest, requeue at the front.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 3600,
+      "verify_sec": 180
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/batch-scheduler",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 45
+}

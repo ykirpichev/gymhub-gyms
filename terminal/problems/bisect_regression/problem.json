@@ -1,0 +1,28 @@
+{
+  "title": "Find and fix the slowdown",
+  "difficulty": "medium",
+  "summary": "A corpus dedupe job got 25x slower somewhere in 20 commits. Bisect to the culprit (past a broken commit and a red herring) and make it linear again.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 4500,
+      "verify_sec": 120
+    },
+    "workdir": "/app",
+    "image": "",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/bisect-regression",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 30
+}

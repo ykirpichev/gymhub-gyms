@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class SlidingWindowMemory:
     """Fit a conversation into a token budget, pinning system messages and summarizing the rest."""
 

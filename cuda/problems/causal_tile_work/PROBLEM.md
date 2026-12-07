@@ -1,5 +1,7 @@
 # Count the work of a causal tiling
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Causal flash attention](#/gym/gpu/causal_attention) in the CUDA kernels lab.
+
 A causal attention kernel covers `T` query rows with query tiles of `bq` rows and the keys with key tiles of `bk`
 columns (the last tile of each kind may be shorter). Query row `i` may attend to key `j` only when `j <= i`.
 

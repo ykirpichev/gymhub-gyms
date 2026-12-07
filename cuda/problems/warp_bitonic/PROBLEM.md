@@ -1,5 +1,7 @@
 # A bitonic sort in one warp
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [Sparse matvec (CSR)](#/gym/gpu/spmv_csr).
+
 Simulate the bitonic sorting network that a warp runs with `__shfl_xor_sync`. `lanes` holds one number per lane; its
 length `n` is a power of two from 2 to 32.
 

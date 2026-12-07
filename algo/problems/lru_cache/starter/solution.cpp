@@ -1,4 +1,3 @@
-// GYM_STARTER
 #include <list>
 #include <unordered_map>
 using namespace std;

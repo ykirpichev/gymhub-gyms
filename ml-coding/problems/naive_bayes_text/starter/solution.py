@@ -1,4 +1,3 @@
-# GYM_STARTER
 import math
 from collections import Counter
 

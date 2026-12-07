@@ -1,5 +1,7 @@
 # Busy time and gaps from a timeline
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 A timeline export gives every piece of GPU work (kernels and copies, on any stream) as `[start, end]` in nanoseconds,
 with `end > start`. Work on different streams can overlap, and the list is in no particular order.
 

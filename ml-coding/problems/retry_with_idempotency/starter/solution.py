@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class IdempotentExecutor:
     """Retry transient failures with capped exponential backoff and cache by idempotency key."""
 

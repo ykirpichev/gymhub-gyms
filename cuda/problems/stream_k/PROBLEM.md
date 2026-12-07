@@ -1,5 +1,7 @@
 # Stream-K: an equal share for every block
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [MoE grouped matmul](#/gym/gpu/moe_matmul).
+
 A GEMM has `tiles` output tiles, and each tile needs `iters` MMA iterations along K. Stream-K lines the work up as one
 sequence of `tiles × iters` iterations (all of tile 0, then all of tile 1, …) and gives `blocks` blocks equal contiguous
 shares: block `g` gets iterations `floor(g × total / blocks)` up to, but not including,

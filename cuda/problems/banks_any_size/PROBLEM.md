@@ -1,5 +1,7 @@
 # Banks for any element size
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Generalize the bank-conflict rule to any element size. Each lane of a warp reads `size` bytes of shared memory starting
 at its byte address in `addresses` (up to 32 entries). A read touches every 4-byte word it overlaps: words
 `a // 4` to `(a + size - 1) // 4`. Word `k` is in bank `k % 32`.

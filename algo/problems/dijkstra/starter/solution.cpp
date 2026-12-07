@@ -1,4 +1,3 @@
-// GYM_STARTER
 #include <vector>
 using namespace std;
 

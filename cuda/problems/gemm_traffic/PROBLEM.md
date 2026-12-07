@@ -1,5 +1,7 @@
 # A GEMM traffic model
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Matrix multiply](#/gym/gpu/matmul) in the CUDA kernels lab.
+
 Count the loads of a two-level tiled GEMM `C[M×N] = A[M×K] × B[K×N]`. Each block computes a `BM × BN` tile of C and
 walks K in steps of `BK`; each thread owns a `TM × TN` piece of the block's tile. All dimensions divide evenly.
 

@@ -1,5 +1,7 @@
 # Shuffle-down reduction
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. To write the real kernel in CUDA and run it on a GPU, try [Sum reduction](#/gym/gpu/reduction) in the CUDA kernels lab.
+
 Simulate `__shfl_down_sync` reductions. `lanes` is a list of 32 numbers, one per lane. Run the loop
 `for offset in 16, 8, 4, 2, 1: v[i] += shfl_down(v, offset)[i]` where `shfl_down(v, offset)[i]` is `v[i + offset]` if
 `i + offset < 32`, and `v[i]` itself otherwise (a lane with no source reads its own value back, like the hardware).

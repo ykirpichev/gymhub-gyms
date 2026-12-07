@@ -1,6 +1,3 @@
-# GYM_STARTER
-
-
 class ToolRegistry:
     """Registry of callable tools with argument validation and an approval gate for side effects."""
 

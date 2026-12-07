@@ -1,5 +1,7 @@
 # The cost of divergence
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. The CUDA kernels for this track are in the CUDA kernels lab, starting with [GELU activation](#/gym/gpu/gelu).
+
 Model how a warp executes an `if`/`else`. You get `taken`, a list of booleans (one per thread of the block, in
 `threadIdx.x` order, length a multiple of 32), and the number of instructions in each side, `then_cost` and
 `else_cost`.

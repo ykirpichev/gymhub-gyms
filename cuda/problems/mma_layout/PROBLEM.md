@@ -1,5 +1,7 @@
 # Where an accumulator element lives
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 `mma.sync.aligned.m16n8k16` leaves a 16 × 8 accumulator tile spread over the 32 lanes of a warp, four floats
 `c[0] … c[3]` per lane. The PTX manual defines the layout:
 

@@ -1,5 +1,7 @@
 # The legacy default stream
 
+> **Write this one in Python. No GPU needed.** It is plain Python that works out what the GPU does, and it runs in your browser: fill in `solve` and return the values described below. There is no CUDA to write here. Real CUDA kernels are written in the [CUDA kernels lab](#/gym/gpu).
+
 Simulate how the legacy default stream orders work. `ops` is a list of `[stream, duration]` in the order the host
 enqueues them; enqueuing takes no time and everything is enqueued at time 0. The GPU can run any number of operations
 at once, subject to these rules:

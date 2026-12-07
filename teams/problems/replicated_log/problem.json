@@ -1,0 +1,76 @@
+{
+  "title": "Stop the replicated store from losing writes",
+  "difficulty": "hard",
+  "summary": "Team task. A five-node, Raft-style key-value store loses and duplicates acknowledged writes for four independent reasons: log recovery after a torn write, vote handling, the commit rule, and exactly-once sessions. Split the parts, fix them in parallel, and keep every promise through a storm of crashes and partitions.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 5400,
+      "verify_sec": 240
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/replicated-log",
+      "schema": "1.4"
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-replicated-log:env-f8abfd6b91d92abc@sha256:e73882811a76087fd8b7a5dd628ef44fb27900c59ac4c216989ed966badcbf18"
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "wal",
+        "title": "Log recovery after a torn or corrupt write",
+        "paths": [
+          "kv/wal.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "election",
+        "title": "Answering vote requests",
+        "paths": [
+          "kv/election.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "commit",
+        "title": "The leader's commit index",
+        "paths": [
+          "kv/commit.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "sessions",
+        "title": "Exactly-once client sessions",
+        "paths": [
+          "kv/sessions.py"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "system": {
+      "title": "The cluster keeps every promise through hidden storms",
+      "weight": 0.2
+    },
+    "shared": [
+      "kv/cluster.py",
+      "chaos.py"
+    ],
+    "suggested_team": [
+      2,
+      4
+    ]
+  },
+  "minutes": 50
+}

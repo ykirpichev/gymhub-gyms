@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "teams",
+  "title": "Team tasks (draft)",
+  "description": "Draft team tasks for RFC 002 (teams and swarms): a small codebase with several independent failing parts and one system check that needs them all. Split the work, fix the parts in parallel, merge, and meet the target together. Each part is scored on its own, and the whole system on top. Playable solo too.",
+  "runtime": "harbor",
+  "tracks": [
+    {
+      "name": "Team tasks",
+      "exercises": [
+        "inference_slo",
+        "replicated_log"
+      ]
+    }
+  ]
+}

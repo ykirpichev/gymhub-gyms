@@ -1,7 +1,7 @@
 {
-  "title": "Cross-entropy",
-  "difficulty": "medium",
-  "minutes": 20,
-  "summary": "Per-row loss of a softmax over a large vocabulary, in one pass with an online log-sum-exp.",
+  "title": "Cross-entropy at Llama scale",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "The Row kernels boss: per-row loss over a Llama-sized vocabulary, in one pass with an online log-sum-exp.",
   "kind": "code"
 }

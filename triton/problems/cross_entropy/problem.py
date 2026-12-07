@@ -42,11 +42,19 @@ def functional_cases():
     huge = _case(4, 5000, 21, "4x5000, logits near 1000", low=990.0, high=1010.0)
     negative = _case(4, 777, 23, "4x777, logits near -1000", low=-1010.0, high=-990.0)
     large = _case(512, 50257, 99, "512x50257")
-    return [known] + random_cases + [huge, negative, large]
+    # The boss: a Llama 3 vocabulary (128,256, not a multiple of any power-of-two chunk), with targets at
+    # both ends of the row, where an off-by-one in the last chunk's mask shows.
+    llama = _case(16, LLAMA_VOCAB, 31, f"16x{LLAMA_VOCAB}, targets at 0 and V-1")
+    llama["targets"][0::2] = 0.0
+    llama["targets"][1::2] = float(LLAMA_VOCAB - 1)
+    return [known] + random_cases + [huge, negative, large, llama]
+
+
+LLAMA_VOCAB = 128_256
 
 
 def performance_case(seed: int = 123):
-    return _case(1024, 32768, seed, "perf")
+    return _case(256, LLAMA_VOCAB, seed, "perf")
 
 
 def traffic(case):
@@ -67,9 +75,9 @@ def baseline(logits, targets, loss, rows, V):
 def build() -> Problem:
     return Problem(
         slug="cross_entropy",
-        title="Cross-entropy",
-        difficulty="medium",
-        summary="Per-row loss of a softmax over a large vocabulary, in one pass with an online log-sum-exp.",
+        title="Cross-entropy at Llama scale",
+        difficulty="hard",
+        summary="The Row kernels boss: per-row loss over a Llama-sized vocabulary, in one pass with an online log-sum-exp.",
         atol=1e-4,
         rtol=1e-4,
         params=[

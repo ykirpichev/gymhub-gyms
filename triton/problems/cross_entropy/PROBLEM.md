@@ -1,8 +1,14 @@
-# Cross-entropy
+# Cross-entropy at Llama scale
 
-**Level:** medium   **Teaches:** looping over a long row in chunks, the online log-sum-exp
+**Level:** hard   **Teaches:** looping over a long row in chunks, the online log-sum-exp
 
-The Triton version of the CUDA kernels lab's [Cross-entropy](#/gym/gpu/cross_entropy): the same task and tests, written in Triton and measured against `torch.compile`.
+**The boss of Row kernels.** Every idea in the track meets here: one program per row, a safe `other=`, a stable
+max-subtracted sum, and a row far too long for one block. Solve it and the whole track counts as done, so if you
+already know this material, start here. Medals compare your time with `torch.compile` on the same machine:
+🥉 bronze for passing, 🥈 silver at 0.67x its speed, 🥇 gold when you match or beat it.
+
+The Triton version of the CUDA kernels lab's [Cross-entropy](#/gym/gpu/cross_entropy), scaled up to a Llama 3
+vocabulary and measured against `torch.compile`.
 
 ## Task
 
@@ -20,7 +26,7 @@ A language model's training loss compares each row of logits with its target tok
 | `rows` | int |  | size |
 | `V` | int |  | size |
 
-`targets` holds whole numbers in `[0, V)` stored as floats. `logits` is row-major: `(r, j)` is at `logits[r * V + j]`. `V` is the vocabulary size, up to about 50,000 in the tests.
+`targets` holds whole numbers in `[0, V)` stored as floats. `logits` is row-major: `(r, j)` is at `logits[r * V + j]`. `V` is the vocabulary size: up to 128,256 (Llama 3's vocabulary) in the tests and the benchmark, which runs 256 rows of it.
 
 ## Formula
 
@@ -44,7 +50,7 @@ loss = [0.4076, 1.0986]
 
 ## How to think about it in Triton
 
-A vocabulary of 50,000 does not fit in one block, so loop over the row in chunks. Keep one running maximum and one running sum of exponentials per lane; when a lane sees a larger value, rescale its sum. At the end, combine the lanes and compute `max + log(sum) - logits[target]`.
+A vocabulary of 128,256 does not fit in one block, so loop over the row in chunks. Keep one running maximum and one running sum of exponentials per lane; when a lane sees a larger value, rescale its sum. At the end, combine the lanes and compute `max + log(sum) - logits[target]`.
 
 ## Beat torch.compile
 

@@ -17,6 +17,10 @@
       "file": "triton_solution.py"
     }
   ],
+  "medals": {
+    "silver": 0.67,
+    "gold": 1.0
+  },
   "tracks": [
     {
       "name": "First Triton programs",
@@ -28,9 +32,10 @@
         "saxpy",
         "transpose",
         "conv1d",
-        "reduction",
-        "embedding"
-      ]
+        "embedding",
+        "reduction"
+      ],
+      "boss": "reduction"
     },
     {
       "name": "Row kernels",
@@ -42,7 +47,8 @@
         "swiglu",
         "rope",
         "cross_entropy"
-      ]
+      ],
+      "boss": "cross_entropy"
     },
     {
       "name": "Matmul with tl.dot",
@@ -50,11 +56,12 @@
       "exercises": [
         "dot_lesson",
         "matmul",
-        "gemm_fp16",
         "int8_matvec",
         "linear_fp16",
-        "moe_matmul"
-      ]
+        "moe_matmul",
+        "gemm_fp16"
+      ],
+      "boss": "gemm_fp16"
     },
     {
       "name": "Attention",
@@ -63,7 +70,8 @@
         "attention_lesson",
         "causal_attention",
         "attention_fp16"
-      ]
+      ],
+      "boss": "attention_fp16"
     },
     {
       "name": "Beat torch.compile: fusions it does not make",
@@ -72,10 +80,11 @@
         "fusion_lesson",
         "add_rms_norm",
         "cross_entropy_backward",
-        "layer_norm_backward",
         "moe_router",
-        "w8a16_matmul"
-      ]
+        "w8a16_matmul",
+        "layer_norm_backward"
+      ],
+      "boss": "layer_norm_backward"
     }
   ],
   "sources": [

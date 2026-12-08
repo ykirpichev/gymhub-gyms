@@ -15,6 +15,20 @@ be negative or positive. Count the **contiguous, non-empty runs** of evaluations
 | `k`      | `int`       | the net change to look for (any sign)    |
 | returns  | `int`       | the number of runs `(l, r)` with that sum |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& deltas, long long k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(deltas: Vec<i64>, k: i64) -> i64
+```
+
 ## Example
 
 ```

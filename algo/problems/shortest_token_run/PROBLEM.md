@@ -15,6 +15,20 @@ batches whose tokens add up to at least `target`, or `0` if no run does.
 | `target` | `int`       | `>= 1`                                 |
 | returns  | `int`       | the shortest length, or `0`            |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<int>& tokens, long long target);
+```
+
+In Rust:
+
+```rust
+pub fn solve(tokens: Vec<i64>, target: i64) -> usize
+```
+
 ## Example
 
 ```

@@ -16,6 +16,20 @@ consecutive tokens** that uses at most `k` distinct experts.
 | `k`       | `int`       | `>= 1`, the number of experts that fit    |
 | returns   | `int`       | the longest run length (`0` for no tokens) |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<int>& experts, int k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(experts: Vec<i64>, k: usize) -> usize
+```
+
 ## Example
 
 ```

@@ -16,6 +16,20 @@ needs the **shortest run of consecutive events** that contains every tag in `req
 | `required` | `list[str]` | the tags needed, with multiplicity; at least one |
 | returns    | `int`       | the shortest window length, or `-1`              |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<string>& events, vector<string>& required);
+```
+
+In Rust:
+
+```rust
+pub fn solve(events: Vec<String>, required: Vec<String>) -> i64
+```
+
 ## Example
 
 ```

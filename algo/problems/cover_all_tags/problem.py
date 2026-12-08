@@ -3,7 +3,7 @@ from collections import Counter
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 2000}
+TIME_LIMIT_MS = {"python": 2000, "cpp": 45, "rust": 45}
 
 
 def reference(events, required):

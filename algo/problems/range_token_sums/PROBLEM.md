@@ -15,6 +15,20 @@
 | `queries` | `list[list[int]]` | pairs `[l, r]` with `0 <= l <= r < len(tokens)` |
 | returns   | `list[int]`       | one sum per query, in order                   |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<int>& tokens, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(tokens: Vec<i64>, queries: Vec<(usize, usize)>) -> Vec<i64>
+```
+
 ## Example
 
 ```

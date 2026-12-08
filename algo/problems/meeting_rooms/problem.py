@@ -51,6 +51,7 @@ def build() -> Problem:
         title="Meeting rooms",
         difficulty="medium",
         summary="The fewest rooms that hold every meeting, by sweeping start and end events.",
+        time_limit_ms={"cpp": 80, "rust": 80},
         params=["meetings"],
         reference=reference,
         functional_cases=functional_cases,

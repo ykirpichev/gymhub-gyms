@@ -13,6 +13,20 @@ Each meeting is a half-open interval `[start, end)`: it occupies a room from `st
 | `meetings` | `list[list[int]]` | pairs `[start, end]` with `start < end`, unsorted    |
 | returns    | `int`             | the minimum number of rooms (0 for no meetings)      |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<vector<int>>& meetings);
+```
+
+In Rust:
+
+```rust
+pub fn solve(meetings: Vec<(i64, i64)>) -> i64
+```
+
 ## Rules
 
 - A meeting that ends at time `t` frees its room for a meeting that starts at `t`. `[1, 4)` and `[4, 6)` can share a room.

@@ -53,6 +53,7 @@ def build() -> Problem:
         title="GPU busy time from a kernel trace",
         difficulty="easy",
         summary="Sort kernel intervals and sweep them once: total busy time and the longest idle gap.",
+        time_limit_ms={"cpp": 160, "rust": 160},
         params=["kernels"],
         reference=reference,
         functional_cases=functional_cases,

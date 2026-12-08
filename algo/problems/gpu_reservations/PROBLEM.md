@@ -15,6 +15,20 @@ every day `start <= d < end`. Return a list with the total number of GPUs reserv
 | `reservations` | `list[list[int]]` | `[start, end, gpus]` with `0 <= start < end <= days`, `gpus >= 1` |
 | returns        | `list[int]`       | `days` numbers, the usage of each day                       |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(int days, vector<vector<int>>& reservations);
+```
+
+In Rust:
+
+```rust
+pub fn solve(days: usize, reservations: Vec<(usize, usize, i64)>) -> Vec<i64>
+```
+
 ## Example
 
 ```

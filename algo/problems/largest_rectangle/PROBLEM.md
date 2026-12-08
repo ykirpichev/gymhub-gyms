@@ -13,6 +13,20 @@
 | `heights` | `list[int]` | bar heights, each `>= 0`; may be empty          |
 | returns   | `int`       | the largest area (0 for no bars)                |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& heights);
+```
+
+In Rust:
+
+```rust
+pub fn solve(heights: Vec<i64>) -> i64
+```
+
 ## Formula
 
 ```

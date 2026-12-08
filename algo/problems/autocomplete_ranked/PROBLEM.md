@@ -15,6 +15,22 @@ A code editor suggests identifiers as you type. `vocab` lists `[word, count]` pa
 | `k`        | `int`             | the most suggestions per prefix, `>= 1`                                |
 | returns    | `list[list[str]]` | one list per prefix                                                    |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<vector<string>> solve(vector<pair<string, int>>& vocab, vector<string>& prefixes, int k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(vocab: Vec<(String, i64)>, prefixes: Vec<String>, k: usize) -> Vec<Vec<String>>
+```
+
+In C++ each vocabulary entry is a `pair<string, int>`; in Rust a tuple `(word, count)`.
+
 ## Rules
 
 - A word matches a prefix when `word.startswith(prefix)`: every word matches `""`, and a word matches itself.

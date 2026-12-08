@@ -14,6 +14,20 @@ You have a dictionary of `words` and a list of `prefixes` a user typed. For each
 | `prefixes` | `list[str]`       | queries, lowercase letters; a prefix may be empty           |
 | returns    | `list[list[str]]` | one list of at most 3 words per prefix                      |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<vector<string>> solve(vector<string>& words, vector<string>& prefixes);
+```
+
+In Rust:
+
+```rust
+pub fn solve(words: Vec<String>, prefixes: Vec<String>) -> Vec<Vec<String>>
+```
+
 ## Rules
 
 - A word starts with a prefix when `word.startswith(prefix)`. Every word starts with the empty prefix, and a word starts with itself.

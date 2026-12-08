@@ -3,7 +3,7 @@ from functools import lru_cache
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 1000}
+TIME_LIMIT_MS = {"python": 1000, "cpp": 5, "rust": 5}
 
 
 def reference(text, vocab):

@@ -14,6 +14,20 @@ A memorization audit compares a model's `output` with a training document `doc`.
 | `output` | `str` | lowercase letters, `len >= 1`           |
 | returns  | `str` | the longest common substring (see tie rule) |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+string solve(string& doc, string& output);
+```
+
+In Rust:
+
+```rust
+pub fn solve(doc: String, output: String) -> String
+```
+
 ## Example
 
 ```

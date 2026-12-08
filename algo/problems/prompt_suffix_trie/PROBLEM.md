@@ -16,6 +16,32 @@ Return `{"distinct": d, "counts": [...]}` with one count per query, in order.
 | `queries` | `list[str]` | non-empty lowercase strings                              |
 | returns   | `dict`      | `{"distinct": int, "counts": list[int]}`                 |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Answer {
+    long long distinct;       // distinct non-empty substrings
+    vector<long long> counts; // occurrences of each query
+};
+
+Answer solve(string& text, vector<string>& queries);
+```
+
+In Rust:
+
+```rust
+pub struct Answer {
+    pub distinct: i64,    // distinct non-empty substrings
+    pub counts: Vec<i64>, // occurrences of each query
+}
+
+pub fn solve(text: String, queries: Vec<String>) -> Answer
+```
+
+The starter defines the result struct; keep it as it is, because the tests read it.
+
 ## Example
 
 ```

@@ -1,0 +1,5 @@
+{
+  "title": "Resample rejected tokens from the target model",
+  "part": "spec",
+  "message": "spec: on rejection just sample from the target distribution. The residual is zero more often than you'd think and this removes the special case."
+}

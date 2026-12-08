@@ -1,0 +1,5 @@
+{
+  "title": "First fit instead of best fit",
+  "part": "placement",
+  "message": "placement: take the first machine with a free aligned block instead of the fullest one. Spreads load across machines (cooler GPUs, fewer thermal throttles) and it's simpler."
+}

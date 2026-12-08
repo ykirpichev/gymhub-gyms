@@ -1,0 +1,4465 @@
+[
+ {
+  "part": "blocks",
+  "check": "blocks_ops",
+  "args": [
+   1,
+   6,
+   80
+  ],
+  "expected": [
+   [
+    "bad",
+    [
+     0,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "writable",
+    6
+   ],
+   [
+    "writable",
+    6
+   ],
+   [
+    "writable",
+    6
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "alloc",
+    1
+   ],
+   [
+    "free_count",
+    4
+   ],
+   [
+    "refcount",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "refcount",
+    [
+     6,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      0,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    3
+   ],
+   [
+    "alloc",
+    4
+   ],
+   [
+    "ref",
+    [
+     0,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     false
+    ]
+   ],
+   [
+    "alloc",
+    5
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "release",
+    [
+     3,
+     true
+    ]
+   ],
+   [
+    "bad",
+    [
+     -1,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "alloc",
+    3
+   ],
+   [
+    "bad",
+    [
+     -1,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      0,
+      false
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     3,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "ref",
+    [
+     2,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "bad",
+    [
+     -1,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "refcount",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      0,
+      true
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     4,
+     [
+      4,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     5,
+     false
+    ]
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "bad",
+    [
+     -1,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "ref",
+    [
+     1,
+     null
+    ]
+   ],
+   [
+    "refcount",
+    [
+     5,
+     4
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     2,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "ref",
+    [
+     3,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "free_count",
+    0
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "release",
+    [
+     5,
+     false
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "release",
+    [
+     2,
+     true
+    ]
+   ],
+   [
+    "free_count",
+    1
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     5,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     4,
+     [
+      4,
+      false
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     5,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "bad",
+    [
+     6,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     5,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "end",
+    0,
+    [
+     1,
+     2,
+     1,
+     3,
+     1,
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "blocks",
+  "check": "blocks_ops",
+  "args": [
+   2,
+   10,
+   120
+  ],
+  "expected": [
+   [
+    "release",
+    10
+   ],
+   [
+    "ref",
+    10
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "alloc",
+    1
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "release",
+    [
+     2,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "refcount",
+    [
+     10,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "ref",
+    [
+     0,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     false
+    ]
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "bad",
+    [
+     9,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    3
+   ],
+   [
+    "writable",
+    [
+     3,
+     [
+      3,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     [
+      3,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      1,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "release",
+    [
+     3,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    3
+   ],
+   [
+    "release",
+    [
+     3,
+     true
+    ]
+   ],
+   [
+    "ref",
+    [
+     0,
+     null
+    ]
+   ],
+   [
+    "free_count",
+    7
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      3,
+      true
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     1,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     1,
+     [
+      4,
+      true
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     2,
+     true
+    ]
+   ],
+   [
+    "ref",
+    [
+     1,
+     null
+    ]
+   ],
+   [
+    "release",
+    [
+     3,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "release",
+    [
+     1,
+     false
+    ]
+   ],
+   [
+    "release",
+    [
+     1,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     4,
+     [
+      4,
+      false
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     4,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    1
+   ],
+   [
+    "ref",
+    [
+     1,
+     null
+    ]
+   ],
+   [
+    "bad",
+    [
+     8,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "release",
+    [
+     4,
+     false
+    ]
+   ],
+   [
+    "release",
+    [
+     1,
+     false
+    ]
+   ],
+   [
+    "alloc",
+    3
+   ],
+   [
+    "refcount",
+    [
+     7,
+     0
+    ]
+   ],
+   [
+    "alloc",
+    5
+   ],
+   [
+    "ref",
+    [
+     0,
+     null
+    ]
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      6,
+      true
+     ]
+    ]
+   ],
+   [
+    "refcount",
+    [
+     5,
+     1
+    ]
+   ],
+   [
+    "alloc",
+    7
+   ],
+   [
+    "release",
+    [
+     1,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    1
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     6,
+     [
+      6,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "release",
+    [
+     5,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    5
+   ],
+   [
+    "writable",
+    [
+     6,
+     [
+      6,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     7,
+     [
+      7,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     4,
+     [
+      4,
+      false
+     ]
+    ]
+   ],
+   [
+    "refcount",
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    "release",
+    [
+     5,
+     true
+    ]
+   ],
+   [
+    "free_count",
+    3
+   ],
+   [
+    "refcount",
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    "alloc",
+    5
+   ],
+   [
+    "bad",
+    [
+     10,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      0,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     6,
+     true
+    ]
+   ],
+   [
+    "ref",
+    [
+     0,
+     null
+    ]
+   ],
+   [
+    "bad",
+    [
+     10,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "free_count",
+    3
+   ],
+   [
+    "alloc",
+    6
+   ],
+   [
+    "alloc",
+    8
+   ],
+   [
+    "bad",
+    [
+     10,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     5,
+     [
+      5,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    9
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     0,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "writable",
+    [
+     5,
+     [
+      5,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "refcount",
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    "free_count",
+    0
+   ],
+   [
+    "release",
+    [
+     2,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     4,
+     [
+      4,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    2
+   ],
+   [
+    "writable",
+    [
+     6,
+     [
+      6,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     5,
+     true
+    ]
+   ],
+   [
+    "refcount",
+    [
+     0,
+     2
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     false
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     [
+      3,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "ref",
+    [
+     4,
+     null
+    ]
+   ],
+   [
+    "ref",
+    [
+     1,
+     null
+    ]
+   ],
+   [
+    "alloc",
+    5
+   ],
+   [
+    "writable",
+    [
+     1,
+     {
+      "raised": "OutOfBlocks"
+     }
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     6,
+     [
+      6,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     7,
+     [
+      7,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     4,
+     false
+    ]
+   ],
+   [
+    "writable",
+    [
+     3,
+     [
+      3,
+      false
+     ]
+    ]
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     5,
+     [
+      5,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      0,
+      false
+     ]
+    ]
+   ],
+   [
+    "writable",
+    [
+     6,
+     [
+      6,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     0,
+     true
+    ]
+   ],
+   [
+    "alloc",
+    0
+   ],
+   [
+    "alloc",
+    {
+     "raised": "OutOfBlocks"
+    }
+   ],
+   [
+    "writable",
+    [
+     2,
+     [
+      2,
+      false
+     ]
+    ]
+   ],
+   [
+    "release",
+    [
+     3,
+     true
+    ]
+   ],
+   [
+    "writable",
+    [
+     0,
+     [
+      0,
+      false
+     ]
+    ]
+   ],
+   [
+    "bad",
+    [
+     -1,
+     {
+      "raised": "ValueError"
+     }
+    ]
+   ],
+   [
+    "release",
+    [
+     1,
+     false
+    ]
+   ],
+   [
+    "ref",
+    [
+     7,
+     null
+    ]
+   ],
+   [
+    "end",
+    1,
+    [
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     2,
+     1,
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "prefix",
+  "check": "prefix_hash",
+  "args": [
+   [
+    [
+     0,
+     [
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     12345,
+     [
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     0,
+     []
+    ]
+   ]
+  ],
+  "expected": [
+   9112394090187407297,
+   13129324767301861196,
+   12161962213042174405
+  ]
+ },
+ {
+  "part": "prefix",
+  "check": "prefix_ops",
+  "args": [
+   1,
+   4,
+   80
+  ],
+  "expected": [
+   [
+    "seq",
+    4,
+    []
+   ],
+   [
+    "seq",
+    13,
+    []
+   ],
+   [
+    "evict",
+    []
+   ],
+   [
+    "seq",
+    8,
+    [
+     1
+    ]
+   ],
+   [
+    "count",
+    5,
+    0
+   ],
+   [
+    "peek",
+    0
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "count",
+    5,
+    5
+   ],
+   [
+    "evict",
+    [
+     0
+    ]
+   ],
+   [
+    "seq",
+    8,
+    []
+   ],
+   [
+    "evict",
+    [
+     3
+    ]
+   ],
+   [
+    "peek",
+    0
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    12,
+    [
+     1,
+     5
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    16,
+    []
+   ],
+   [
+    "seq",
+    13,
+    [
+     1
+    ]
+   ],
+   [
+    "count",
+    12,
+    5
+   ],
+   [
+    "seq",
+    14,
+    []
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    12,
+    [
+     1
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    16,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "peek",
+    3
+   ],
+   [
+    "seq",
+    8,
+    [
+     1
+    ]
+   ],
+   [
+    "count",
+    20,
+    7
+   ],
+   [
+    "seq",
+    13,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    12,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "peek",
+    0
+   ],
+   [
+    "seq",
+    6,
+    []
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    21,
+    [
+     16,
+     17,
+     18
+    ]
+   ],
+   [
+    "evict",
+    [
+     2,
+     8
+    ]
+   ],
+   [
+    "evict",
+    [
+     5,
+     12
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "count",
+    21,
+    9
+   ],
+   [
+    "done"
+   ],
+   [
+    "peek",
+    2
+   ],
+   [
+    "seq",
+    13,
+    [
+     16,
+     17,
+     18
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "peek",
+    2
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    9,
+    [
+     1
+    ]
+   ],
+   [
+    "seq",
+    16,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "evict",
+    [
+     11
+    ]
+   ],
+   [
+    "seq",
+    10,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "seq",
+    16,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "seq",
+    16,
+    [
+     16,
+     17,
+     18
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "evict",
+    [
+     10
+    ]
+   ],
+   [
+    "peek",
+    1
+   ],
+   [
+    "done"
+   ],
+   [
+    "evict",
+    [
+     9
+    ]
+   ],
+   [
+    "count",
+    24,
+    14
+   ],
+   [
+    "seq",
+    18,
+    [
+     16,
+     17,
+     18
+    ]
+   ],
+   [
+    "seq",
+    12,
+    []
+   ],
+   [
+    "peek",
+    2
+   ],
+   [
+    "seq",
+    13,
+    [
+     1
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    11,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "peek",
+    2
+   ],
+   [
+    "count",
+    30,
+    17
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    7,
+    [
+     1
+    ]
+   ],
+   [
+    "seq",
+    10,
+    [
+     44,
+     45
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    6,
+    [
+     1
+    ]
+   ],
+   [
+    "count",
+    30,
+    24
+   ],
+   [
+    "seq",
+    9,
+    [
+     6,
+     7
+    ]
+   ],
+   [
+    "done"
+   ],
+   [
+    "seq",
+    1,
+    []
+   ],
+   [
+    "evict",
+    [
+     14,
+     13,
+     21
+    ]
+   ],
+   [
+    "refcounts",
+    [
+     [
+      1,
+      4
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      22,
+      1
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      24,
+      1
+     ],
+     [
+      25,
+      1
+     ],
+     [
+      27,
+      1
+     ],
+     [
+      28,
+      1
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      34,
+      2
+     ],
+     [
+      35,
+      1
+     ],
+     [
+      36,
+      1
+     ],
+     [
+      37,
+      1
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      40,
+      1
+     ],
+     [
+      41,
+      1
+     ],
+     [
+      42,
+      1
+     ],
+     [
+      44,
+      2
+     ],
+     [
+      45,
+      2
+     ],
+     [
+      46,
+      1
+     ],
+     [
+      47,
+      1
+     ],
+     [
+      48,
+      1
+     ],
+     [
+      51,
+      1
+     ],
+     [
+      52,
+      1
+     ],
+     [
+      53,
+      1
+     ],
+     [
+      54,
+      1
+     ],
+     [
+      55,
+      1
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "spec",
+  "check": "spec_cases",
+  "args": [
+   1,
+   60
+  ],
+  "expected": [
+   [
+    1,
+    0,
+    0
+   ],
+   0,
+   [
+    3,
+    0,
+    0
+   ],
+   1,
+   [
+    0,
+    0
+   ],
+   1,
+   [
+    1
+   ],
+   2,
+   [
+    3,
+    2
+   ],
+   0,
+   [
+    1
+   ],
+   3,
+   [
+    3,
+    2
+   ],
+   2,
+   [
+    0
+   ],
+   1,
+   [
+    2
+   ],
+   1,
+   [
+    0,
+    3,
+    1,
+    2
+   ],
+   4,
+   [
+    0
+   ],
+   1,
+   [
+    2
+   ],
+   2,
+   [
+    1,
+    2,
+    1
+   ],
+   4,
+   [
+    0,
+    0
+   ],
+   2,
+   [
+    1,
+    1,
+    0
+   ],
+   0,
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   0,
+   [
+    1
+   ],
+   0,
+   [
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   0,
+   [
+    0
+   ],
+   1,
+   [
+    1,
+    1
+   ],
+   4,
+   [
+    1
+   ],
+   0,
+   [
+    1
+   ],
+   0,
+   [
+    1
+   ],
+   2,
+   [
+    4
+   ],
+   4,
+   [
+    2,
+    1
+   ],
+   1,
+   [
+    1,
+    0,
+    3
+   ],
+   1,
+   [
+    0,
+    1,
+    1
+   ],
+   1,
+   [
+    1,
+    0
+   ],
+   0,
+   [
+    0,
+    0,
+    0,
+    1
+   ],
+   1,
+   [
+    2,
+    1,
+    1
+   ],
+   2,
+   [
+    2
+   ],
+   2,
+   [
+    1,
+    0,
+    1
+   ],
+   2,
+   [
+    1,
+    3
+   ],
+   2,
+   [
+    3,
+    1,
+    0
+   ],
+   4,
+   [
+    3,
+    3
+   ],
+   0,
+   [
+    4
+   ],
+   4,
+   [
+    3
+   ],
+   2,
+   [
+    2
+   ],
+   0,
+   [
+    1
+   ],
+   1,
+   [
+    0
+   ],
+   3,
+   [
+    2
+   ],
+   1,
+   [
+    1
+   ],
+   1,
+   [
+    0
+   ],
+   0,
+   [
+    0
+   ],
+   0,
+   [
+    1
+   ],
+   1,
+   [
+    3
+   ],
+   1,
+   [
+    0
+   ],
+   2,
+   [
+    0,
+    1,
+    1
+   ],
+   0,
+   [
+    1,
+    0,
+    1,
+    1
+   ],
+   1,
+   [
+    1,
+    1
+   ],
+   0,
+   [
+    0
+   ],
+   0,
+   [
+    0,
+    0
+   ],
+   1,
+   [
+    0,
+    0,
+    3
+   ],
+   2,
+   [
+    3
+   ],
+   2,
+   [
+    2
+   ],
+   0,
+   [
+    1
+   ],
+   1,
+   [
+    1,
+    1
+   ],
+   1,
+   [
+    3
+   ],
+   1,
+   [
+    0
+   ],
+   1,
+   [
+    2,
+    0
+   ],
+   0
+  ]
+ },
+ {
+  "part": "stream",
+  "check": "stream_tricky",
+  "args": [],
+  "expected": [
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "",
+    "EN",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "ok",
+    "",
+    "\nno",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "caf",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "caf",
+    "",
+    "",
+    "\u00e9?",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "",
+    "\ufffdx",
+    "",
+    "\u2192",
+    "",
+    "",
+    "\ufffdEND",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "",
+    "",
+    "<",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "",
+    "a\ufffd",
+    "b",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "stream",
+  "check": "stream_cases",
+  "args": [
+   1,
+   40
+  ],
+  "expected": [
+   [
+    " GPU",
+    "ND",
+    "ab",
+    "ND",
+    "</",
+    "\ufffd\ufffd",
+    "ab",
+    "?",
+    "\ufffd",
+    "ab",
+    "s>",
+    "tok",
+    "s",
+    "b",
+    "\ufffd",
+    "</",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "E",
+    "\u00e9",
+    "\ufffd",
+    "",
+    "\ufffd\n",
+    "s>",
+    "a",
+    "tok",
+    ".",
+    "s",
+    "",
+    [
+     "flush",
+     "\ufffd",
+     false
+    ]
+   ],
+   [
+    " cache",
+    "\ufffd",
+    "END",
+    "N",
+    " kv",
+    "",
+    "\ufffd",
+    "\ufffdEND",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "kv",
+    "\ufffd\ufffd",
+    "\ufffd",
+    "kv",
+    "",
+    "\ufffdno",
+    "\n\n",
+    " kv",
+    ">",
+    "\ufffd",
+    "\ufffd",
+    "en",
+    "",
+    "\ufffds",
+    "no",
+    "\ufffd\ufffd",
+    "\ufffd\ufffd",
+    "",
+    "athe",
+    " the",
+    ".",
+    "tok",
+    "tok",
+    "",
+    "\u00df\ufffd",
+    "</",
+    "no",
+    "",
+    "",
+    [
+     "flush",
+     "\ufffd",
+     false
+    ]
+   ],
+   [
+    "E",
+    "a",
+    "EN",
+    " cache",
+    "\ufffd\ufffd",
+    "b",
+    "END",
+    ".",
+    "",
+    "\n\u00e9",
+    "tok",
+    "",
+    "</\ufffd\ufffd",
+    "caf",
+    " ",
+    "D",
+    "\u00e9",
+    " ",
+    "",
+    "</ kv",
+    " kv",
+    "\ufffd\ufffd",
+    ">",
+    "",
+    "</\ufffd",
+    "\ufffdab",
+    "N",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "cache",
+    "\ufffd",
+    "",
+    "\ufffd>",
+    "\ufffd",
+    " GPU",
+    "E",
+    "\ufffd",
+    "\ufffd",
+    "no",
+    "ab",
+    "D",
+    ",",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "ND",
+    "D",
+    "caf",
+    "cache",
+    "\ufffd",
+    "cache",
+    "\ufffd",
+    "?",
+    "<",
+    "tok",
+    "\ufffd",
+    "s",
+    "EN",
+    "a",
+    "cache",
+    "END",
+    "ND",
+    "\ufffd\ufffd",
+    "\ufffd",
+    "\ufffd\ufffd",
+    "",
+    "\ufffdEND",
+    "\ufffd\ufffd",
+    "N",
+    " ",
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "the",
+    "",
+    "",
+    "\ufffd?",
+    "b",
+    "\ufffd",
+    ">",
+    "no",
+    "the",
+    "/",
+    "",
+    "\ufffda",
+    "\ufffd",
+    "cache",
+    "GPU",
+    "\ufffd",
+    "b",
+    "ab",
+    "",
+    "EN\ufffd\ufffd",
+    "?",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "\ufffd",
+    "cache",
+    " the",
+    "\ufffd",
+    "END",
+    "EN",
+    "ok",
+    "en",
+    ">",
+    "ND",
+    "\ufffd",
+    "\ufffd",
+    "caf",
+    "kv",
+    ",",
+    "s>",
+    " ",
+    "?",
+    "ND",
+    "\u00e9",
+    " GPU",
+    "!",
+    "",
+    "\ufffd\ufffd",
+    "\ufffdGPU",
+    "D",
+    ",",
+    "",
+    "\nab",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    " the",
+    "cache",
+    "\ufffd",
+    "!",
+    "no",
+    "cache",
+    "",
+    "\u00df\ufffd",
+    ">",
+    "N",
+    " GPU",
+    "\ufffd",
+    "D",
+    "ok",
+    "\ufffd",
+    "\ufffd\ufffd",
+    "\n",
+    "b",
+    "caf",
+    "\ufffd\ufffd",
+    "E",
+    "\ufffd\ufffd",
+    "",
+    "\ufffdGPU",
+    "",
+    "\ufffd\n\n",
+    "en",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "no",
+    ".",
+    " GPU",
+    "\ufffd\ufffd",
+    "",
+    "\ufffdkv",
+    "D",
+    "\ufffd",
+    "",
+    "",
+    "\ufffd/",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "\ufffd\ufffd",
+    "ok",
+    "\ufffd",
+    "N",
+    "s",
+    "\ufffd\ufffd",
+    "s",
+    "!",
+    "/",
+    "\u00e9",
+    " ",
+    "",
+    "a</",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "",
+    "<.",
+    "ab",
+    "tok",
+    "the",
+    "s",
+    "",
+    "\ufffd",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    " ",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "\u00e9",
+    "E",
+    ",",
+    "",
+    "",
+    "</\u00e9",
+    "",
+    "<\n",
+    "!",
+    "END",
+    "kv",
+    "",
+    "\ufffd",
+    "",
+    "\ufffds>",
+    "the",
+    "N",
+    "",
+    "\ufffdthe",
+    "",
+    "",
+    "\ufffd",
+    "\ufffdEND",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "s>",
+    "\n\n",
+    "s",
+    "s>",
+    "ND",
+    " the",
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    ",",
+    "\ufffd",
+    "\ufffd\n",
+    "</",
+    "\n",
+    "",
+    "\ufffdEN",
+    "\ufffd\ufffd",
+    "\n",
+    "ND",
+    "no",
+    ">",
+    "cache",
+    "\ufffd",
+    "the",
+    "ND",
+    " ",
+    "D",
+    "\ufffd",
+    [
+     "flush",
+     "\ufffd",
+     false
+    ]
+   ],
+   [
+    "ND",
+    "the",
+    ",",
+    " kv",
+    "END",
+    "\ufffd",
+    "en",
+    "no",
+    "EN",
+    "\ufffd\ufffd",
+    "\ufffd\ufffd",
+    ".",
+    "s",
+    "ND",
+    "\ufffd",
+    "\ufffd the",
+    "s",
+    "kv",
+    "a",
+    "?",
+    "ND",
+    "!",
+    "\u00e9",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "kv",
+    "cache",
+    "\ufffd",
+    "\ufffd",
+    "EN",
+    " the",
+    "?",
+    "\ufffd\ufffd",
+    "</",
+    "\n\n",
+    "ok",
+    "\ufffd",
+    "ND",
+    "no",
+    "N",
+    "",
+    "\ufffd\ufffd",
+    "\ufffd>",
+    "no",
+    "GPU",
+    "\ufffd",
+    " cache",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "<",
+    " GPU",
+    "",
+    "\ufffdEND",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "/",
+    "s",
+    "s>",
+    " ",
+    "\n\n",
+    "END",
+    ",",
+    "/",
+    "",
+    "",
+    "<\ufffd",
+    "\ufffd",
+    "<\n",
+    "",
+    "</\ufffd\ufffd",
+    "\ufffd",
+    "\n\n",
+    "",
+    "\ufffd GPU",
+    "?",
+    "s",
+    "s",
+    " ",
+    "",
+    "</\n\n",
+    "ab",
+    "a",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "the",
+    ".",
+    " GPU",
+    ">",
+    " GPU",
+    "s",
+    ">",
+    "ok",
+    "\ufffd",
+    "\ufffdN",
+    "a",
+    "caf",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "",
+    "\ufffd\n",
+    "\ufffd",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    " ",
+    "!",
+    " GPU",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "/",
+    "en",
+    "",
+    "\ufffda",
+    "caf",
+    "",
+    "\u219f\ufffd",
+    "?",
+    "caf",
+    "caf",
+    "!",
+    "\ufffd",
+    "",
+    "\ufffd kv",
+    " kv",
+    "caf",
+    "\ufffd",
+    "ab",
+    "",
+    "\ufffdGPU",
+    "</",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "END",
+    "b",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    ".",
+    "E",
+    [
+     "flush",
+     "ND",
+     false
+    ]
+   ],
+   [
+    "\ufffd",
+    "EN",
+    "\ufffd",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    ".",
+    "END",
+    "",
+    "\ufffdE",
+    " kv",
+    ",",
+    "\ufffd",
+    "</",
+    "en",
+    "\ufffd",
+    "",
+    "\ufffd the",
+    "N",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "ab",
+    ">",
+    " GPU",
+    "GPU",
+    "",
+    "\ufffdthe",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "ND",
+    "\n\n",
+    " ",
+    "/",
+    "\ufffd",
+    "",
+    "\ufffd>",
+    "\ufffd\ufffd",
+    "END",
+    "no",
+    "the",
+    "GPU",
+    "cache",
+    "/",
+    "ND",
+    "kv",
+    "?",
+    "",
+    "\ufffd\ufffd",
+    " the",
+    "</",
+    ">",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    " GPU",
+    "",
+    "EN\ufffd",
+    "the",
+    "/",
+    "\n\n",
+    "",
+    "",
+    "\ud83c\udc1a\ufffd",
+    " the",
+    "N",
+    " GPU",
+    "tok",
+    ",",
+    "",
+    "\ufffd kv",
+    "?",
+    ".",
+    "<",
+    "\ufffd",
+    "\ufffd\ufffd",
+    " cache",
+    "",
+    "\u2192",
+    "\ufffd",
+    "",
+    "E\ufffd",
+    "\ufffd",
+    [
+     "flush",
+     "",
+     true
+    ]
+   ],
+   [
+    "\ufffd",
+    " kv",
+    " the",
+    "E",
+    "",
+    "\ufffd kv",
+    "",
+    "",
+    "NDab",
+    ">",
+    "kv",
+    "/",
+    "\ufffd",
+    "/",
+    "E",
+    "",
+    "NDED",
+    ">",
+    "",
+    "NDthe",
+    "no",
+    "ok",
+    "\ufffd",
+    "",
+    "ND cache",
+    "tok",
+    "\ufffd",
+    "caf",
+    "a",
+    "E",
+    [
+     "flush",
+     "ND",
+     false
+    ]
+   ],
+   [
+    "\ufffd\ufffd",
+    "\ufffd\ufffd",
+    "cache",
+    "?",
+    "\n\n",
+    "en",
+    "s",
+    "caf",
+    "ab",
+    "\ufffd",
+    " cache",
+    "en",
+    "E",
+    [
+     "flush",
+     "ND",
+     false
+    ]
+   ],
+   [
+    " cache",
+    "\ufffd",
+    " ",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "/",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "<",
+    "\ufffd",
+    "",
+    "\ufffd/",
+    "E",
+    "\ufffd\ufffd",
+    "\ufffd",
+    "\ufffd",
+    " ",
+    "<",
+    ">",
+    "\u00e9",
+    "EN",
+    "",
+    "\ufffd?",
+    ",",
+    " ",
+    "\ufffd",
+    "<",
+    "\ufffd",
+    "a",
+    "caf",
+    "ok",
+    "\ufffd",
+    "E",
+    "ab",
+    "\ufffd\ufffd",
+    " cache",
+    "\ufffd",
+    "END",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "E",
+    "N kv",
+    "caf",
+    "\ufffd",
+    "",
+    "\ufffds>",
+    ",",
+    "<",
+    "ab",
+    "en",
+    ",",
+    "?",
+    "</",
+    " kv",
+    "no",
+    "",
+    "\ufffd",
+    "\ufffd/",
+    "ab",
+    "",
+    "ND kv",
+    "\ufffd",
+    "\u00c6\ufffd",
+    "",
+    "\ufffds",
+    " GPU",
+    "E",
+    [
+     "flush",
+     "ND",
+     false
+    ]
+   ],
+   [
+    "\ufffd",
+    "E",
+    "",
+    "\ufffdEND",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ],
+   [
+    "caf",
+    " cache",
+    "\ufffd\ufffd",
+    "\ufffd",
+    "",
+    "\ufffd cache",
+    "cache",
+    "?",
+    "",
+    "\ufffd</",
+    "s>",
+    "D",
+    "\ufffd",
+    "\ufffd",
+    "\ufffd\ufffd",
+    "GPU",
+    "\ufffd\ufffd",
+    " the",
+    "s",
+    "\u00e9",
+    "\n\n",
+    [
+     "flush",
+     "",
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "scheduler",
+  "check": "scheduler_policy_examples",
+  "args": [],
+  "expected": [
+   {
+    "preempt": [
+     "a"
+    ],
+    "admit": [
+     "c",
+     "d"
+    ]
+   },
+   {
+    "preempt": [
+     "a"
+    ],
+    "admit": [
+     "e"
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     "f"
+    ]
+   }
+  ]
+ },
+ {
+  "part": "scheduler",
+  "check": "scheduler_cases",
+  "args": [
+   1,
+   80
+  ],
+  "expected": [
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     8
+    ],
+    "admit": [
+     64
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     12
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     39,
+     60
+    ]
+   },
+   {
+    "preempt": [
+     8
+    ],
+    "admit": [
+     91,
+     18
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     71
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     61
+    ]
+   },
+   {
+    "preempt": [
+     52
+    ],
+    "admit": [
+     67,
+     77
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     68,
+     54
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     89
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     88
+    ],
+    "admit": [
+     21
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     1,
+     49
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     70
+    ]
+   },
+   {
+    "preempt": [
+     7
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [
+     8
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     41
+    ],
+    "admit": [
+     38
+    ]
+   },
+   {
+    "preempt": [
+     96
+    ],
+    "admit": [
+     76,
+     2
+    ]
+   },
+   {
+    "preempt": [
+     65
+    ],
+    "admit": [
+     54
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     62
+    ]
+   },
+   {
+    "preempt": [
+     83
+    ],
+    "admit": [
+     42
+    ]
+   },
+   {
+    "preempt": [
+     2
+    ],
+    "admit": [
+     49
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     12,
+     5
+    ],
+    "admit": [
+     81
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     64
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     11,
+     88
+    ],
+    "admit": [
+     48
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     56
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     96,
+     59,
+     92
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     4,
+     76
+    ]
+   },
+   {
+    "preempt": [
+     20
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     92
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [
+     91
+    ],
+    "admit": [
+     93
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     62,
+     58
+    ]
+   },
+   {
+    "preempt": [
+     31
+    ],
+    "admit": [
+     13
+    ]
+   },
+   {
+    "preempt": [
+     59
+    ],
+    "admit": [
+     8
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     63
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     83,
+     16
+    ],
+    "admit": [
+     15,
+     95,
+     43
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     59
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     85,
+     3
+    ],
+    "admit": [
+     12
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     57
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     63,
+     91
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     83
+    ]
+   },
+   {
+    "preempt": [
+     9
+    ],
+    "admit": [
+     58,
+     3
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": [
+     12
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     95,
+     34
+    ],
+    "admit": [
+     35,
+     78
+    ]
+   },
+   {
+    "preempt": [
+     52
+    ],
+    "admit": [
+     48
+    ]
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     16
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": [
+     27
+    ]
+   },
+   {
+    "preempt": [
+     23
+    ],
+    "admit": []
+   },
+   {
+    "preempt": [],
+    "admit": []
+   },
+   {
+    "preempt": [
+     36
+    ],
+    "admit": [
+     75,
+     87,
+     34,
+     51
+    ]
+   }
+  ]
+ },
+ {
+  "part": "system",
+  "check": "system",
+  "args": [
+   1,
+   "roomy"
+  ],
+  "expected": {
+   "requests": [
+    {
+     "id": 0,
+     "texts": [
+      "\u00e9theDE cache"
+     ],
+     "finished": 7,
+     "preempted": 0
+    },
+    {
+     "id": 1,
+     "texts": [
+      "END!</\ufffdEcache<D\ufffd"
+     ],
+     "finished": 9,
+     "preempted": 0
+    },
+    {
+     "id": 2,
+     "texts": [
+      " kv\ufffdtokok\ufffdok\u00e9</!,\n\n,GPU,en cacheENENs\ufffd\u00e9\n"
+     ],
+     "finished": 20,
+     "preempted": 0
+    },
+    {
+     "id": 3,
+     "texts": [
+      "\ufffd\ufffdtokcachethe\ufffd GPU kv\n\n"
+     ],
+     "finished": 15,
+     "preempted": 0
+    },
+    {
+     "id": 4,
+     "texts": [
+      "ss\ufffdcache/\n\nenok\ufffd<E\n\n>s>skv\ufffdND\ufffden"
+     ],
+     "finished": 20,
+     "preempted": 0
+    },
+    {
+     "id": 5,
+     "texts": [
+      " no\ufffdtoknocache thetok\ufffd\ufffd?<D cachecacheenGPUs"
+     ],
+     "finished": 21,
+     "preempted": 0
+    },
+    {
+     "id": 6,
+     "texts": [
+      "\ufffdno nothe\ufffd>Dsok\ufffd.., theNDcaf kv\ufffd"
+     ],
+     "finished": 23,
+     "preempted": 0
+    },
+    {
+     "id": 7,
+     "texts": [
+      "\ufffdGPU, cache.GPU\ufffd\ufffdscafEND\n\n?</ENDGPU\n\n\n\ncaf cache\n\nEcaf\ntok\ufffd"
+     ],
+     "finished": 29,
+     "preempted": 0
+    },
+    {
+     "id": 8,
+     "texts": [
+      "cachekvcafDcafkvEcaf GPUok"
+     ],
+     "finished": 26,
+     "preempted": 0
+    },
+    {
+     "id": 9,
+     "texts": [
+      "?caf\ufffd\ufffd .!\ufffd\ufffd\ufffd cache the\ufffdkvs\ufffd no\n!\ufffd\ufffd\ufffd\u27da\ufffd\ufffd\ufffd\ufffd cache."
+     ],
+     "finished": 38,
+     "preempted": 0
+    },
+    {
+     "id": 10,
+     "texts": [
+      "\ufffd\ufffd\ufffd\ufffd GPU\ufffd\ufffd GPU GPU theenno\ncachetok?.!\ufffdEthe\ufffd\ufffd"
+     ],
+     "finished": 36,
+     "preempted": 0
+    },
+    {
+     "id": 11,
+     "texts": [
+      "\ufffd\ufffdDs\ufffd\ufffd</no\ufffdENGPUs\ufffd GPUENGPU\ufffd\ufffd.\ufffd\u00e9\ufffd/!",
+      "enNcaf?\ufffd\ufffdNDEN\ufffds,\nGPUokNEND\ufffden GPUkvNEND"
+     ],
+     "finished": 44,
+     "preempted": 0
+    },
+    {
+     "id": 12,
+     "texts": [
+      "GPU\ufffdcaches>\n\nnoE,! \ufffd/\ufffd\ufffd\ufffd\ufffd\ufffd",
+      "/?cache\ufffd kv cache\ufffd</ GPU\nokno kv\u00e9\ufffd"
+     ],
+     "finished": 37,
+     "preempted": 0
+    },
+    {
+     "id": 13,
+     "texts": [
+      "\ufffd tokno\n<\ufffd/\ufffd"
+     ],
+     "finished": 35,
+     "preempted": 0
+    },
+    {
+     "id": 14,
+     "texts": [
+      ","
+     ],
+     "finished": 36,
+     "preempted": 0
+    },
+    {
+     "id": 15,
+     "texts": [
+      "\ufffd\ufffd,\ud83d\ude86en>END\ufffd\n\n"
+     ],
+     "finished": 39,
+     "preempted": 0
+    },
+    {
+     "id": 16,
+     "texts": [
+      "sok,\u00e9\ufffd\ufffdtok\ufffdsD\ufffd\ufffdD\ufffd cache\ufffd\ufffden\nok. the\nNthe,\ufffd\ufffd\ufffd\ufffden\ufffd\ufffd\ud83c\udd92\ufffd\u00e9s>",
+      "cache theD\ufffd,?\ufffd\ufffd\ufffdokenkv</"
+     ],
+     "finished": 53,
+     "preempted": 0
+    },
+    {
+     "id": 17,
+     "texts": [
+      "END cache\u00e9,\ufffd<E\n\n/tok?>/the\ufffdnoE\u00e9>\ufffd\n\nD\ufffd</\ufffdokthe kv",
+      "\ufffd?tok<<EN/ok<caf\ufffd\ufffdkvEND\ufffd\u219f\ufffd,\ufffd!> cache\ufffd</cacheGPUs/"
+     ],
+     "finished": 51,
+     "preempted": 0
+    },
+    {
+     "id": 18,
+     "texts": [
+      " \ufffd\ufffdok.\u00e9\ufffdN",
+      " the\u00e9ENDD\ufffd>\ufffd"
+     ],
+     "finished": 46,
+     "preempted": 0
+    },
+    {
+     "id": 19,
+     "texts": [
+      " thetokD\ufffd\n\nnook cache</\ufffd</ cache/\u00e9>tok>EN\ufffd\ufffdokcache/\ufffd.ss>E the\ufffd\ufffd</\ufffd"
+     ],
+     "finished": 60,
+     "preempted": 0
+    },
+    {
+     "id": 20,
+     "texts": [
+      "\ufffd\ufffd\nNs\ufffd\ufffd!enEN\ufffd\ufffd. cache\nENDokGPUGPUN/\ufffd\ufffd\n"
+     ],
+     "finished": 61,
+     "preempted": 0
+    },
+    {
+     "id": 21,
+     "texts": [
+      "\ufffd en the\u00e9\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd>\ufffd\n\ufffd\ufffd\ufffds>caf,ok\ufffdDENthe the\ufffd\ufffd theen the<kv"
+     ],
+     "finished": 65,
+     "preempted": 0
+    },
+    {
+     "id": 22,
+     "texts": [
+      "\ufffd</?ENtok\ufffd\ufffd GPUtok\ufffd\ufffd GPUs\ufffdkv\n\n\nN\ufffd\ufffd. the\ufffd!"
+     ],
+     "finished": 58,
+     "preempted": 0
+    },
+    {
+     "id": 23,
+     "texts": [
+      "the!.s\n\nEND cache/ END\ufffd\ufffd/ EN?\n\n!NNDtok EN!the"
+     ],
+     "finished": 61,
+     "preempted": 0
+    },
+    {
+     "id": 24,
+     "texts": [
+      "enkv<okENs\n\n\ufffdN\n\ufffd\ufffd? GPU!\ufffdthe\ufffdok\u00e9\ufffd cache\ufffd\u00df\ufffd"
+     ],
+     "finished": 66,
+     "preempted": 0
+    },
+    {
+     "id": 25,
+     "texts": [
+      "D</!/EkvE",
+      "sEND\ufffd\ufffd\ufffds>\ufffd"
+     ],
+     "finished": 66,
+     "preempted": 0
+    },
+    {
+     "id": 26,
+     "texts": [
+      "s>\ufffd\ufffdcafs cache\ufffd\ufffdND the\ufffd\ufffdD"
+     ],
+     "finished": 69,
+     "preempted": 0
+    },
+    {
+     "id": 27,
+     "texts": [
+      ">tok\ufffd\ufffds>\ufffdokEEENEND"
+     ],
+     "finished": 69,
+     "preempted": 0
+    }
+   ],
+   "steps": 70,
+   "free_blocks": 47,
+   "cached_blocks": 49,
+   "cache_only": 49
+  }
+ },
+ {
+  "part": "system",
+  "check": "system",
+  "args": [
+   2,
+   "tight"
+  ],
+  "expected": {
+   "requests": [
+    {
+     "id": 0,
+     "texts": [
+      "\ufffdND\ufffd\ufffd\ufffdD\ufffd\ufffd!./\u00e9s>the\n\ncaf kv\ufffd cache.ND\ufffd\ufffd NDcache"
+     ],
+     "finished": 9,
+     "preempted": 0
+    },
+    {
+     "id": 1,
+     "texts": [
+      "!\u00e9\u00e9\ufffd\ufffdcache\ufffd"
+     ],
+     "finished": 6,
+     "preempted": 0
+    },
+    {
+     "id": 2,
+     "texts": [
+      "caf kv\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdNDEND\ufffdDthe!./E GPUcaf \ufffd<"
+     ],
+     "finished": 14,
+     "preempted": 0
+    },
+    {
+     "id": 3,
+     "texts": [
+      "\ufffd\ufffdGPU\ufffdEND\ufffd>okcafNN\ufffdEND\ufffdcaf cache\ud865\udfda> cacheENDs>"
+     ],
+     "finished": 17,
+     "preempted": 0
+    },
+    {
+     "id": 4,
+     "texts": [
+      "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffdkv"
+     ],
+     "finished": 12,
+     "preempted": 0
+    },
+    {
+     "id": 5,
+     "texts": [
+      "\ufffd\ufffdtokno! GPUs>\ufffd\ufffd\ufffd.</!\ufffd GPU\ufffd\ufffdcacheNDnoND"
+     ],
+     "finished": 21,
+     "preempted": 0
+    },
+    {
+     "id": 6,
+     "texts": [
+      "s>\ufffd<en\ufffd\ufffd\ufffd\ufffdno DENENNokN><\n.\ufffdok\ufffd\ufffdcache!\n\ufffd"
+     ],
+     "finished": 22,
+     "preempted": 0
+    },
+    {
+     "id": 7,
+     "texts": [
+      "the\ufffd\ufffdno\ufffd\ufffd theGPUtokthe/\ufffd\ufffdkv<\ufffdE\ufffd<\u2186\ufffdEN,s\ufffdok.\ufffd\ufffd"
+     ],
+     "finished": 25,
+     "preempted": 0
+    },
+    {
+     "id": 8,
+     "texts": [
+      ".GPUno the\ufffd\ufffd\ufffdN\ufffdkvkvs> the cache"
+     ],
+     "finished": 22,
+     "preempted": 0
+    },
+    {
+     "id": 9,
+     "texts": [
+      "? \ufffd\ufffd/the\u2186NN/cafcacheskv\ufffd\ufffds> the cache\ufffd?"
+     ],
+     "finished": 29,
+     "preempted": 1
+    },
+    {
+     "id": 10,
+     "texts": [
+      "\u00e9\ufffdDN kv\ufffdcacheE"
+     ],
+     "finished": 16,
+     "preempted": 0
+    },
+    {
+     "id": 11,
+     "texts": [
+      "\ufffd\ufffdthe.GPU\ufffd/\ncaf\ufffd>\ufffdcaf\u00e9<\n"
+     ],
+     "finished": 44,
+     "preempted": 2
+    },
+    {
+     "id": 12,
+     "texts": [
+      "NEN kvthes>\ufffdno\ufffd/okcaf\ufffd\ufffd\ufffden\ufffd\ufffd.<<,\ufffd> !\ufffdD cacheD\ufffdGPU>\ufffd\ufffdcaf\ufffd"
+     ],
+     "finished": 59,
+     "preempted": 2
+    },
+    {
+     "id": 13,
+     "texts": [
+      "NnoEN the<\ufffd?cache\ufffd\ufffd??"
+     ],
+     "finished": 43,
+     "preempted": 1
+    },
+    {
+     "id": 14,
+     "texts": [
+      "EN\ufffd\ufffd! kv\ufffd>cafND\n\nD\ufffd\ufffd kv\ufffd\ufffd\ufffd\ufffden<\ufffd!s>\ufffd"
+     ],
+     "finished": 53,
+     "preempted": 0
+    },
+    {
+     "id": 15,
+     "texts": [
+      "D, \ufffd\ufffdtok.<\ufffd\ufffdss> kv\n /s>\u00e9\ufffd\ufffd\u00df\ufffd GPU\n\nENE"
+     ],
+     "finished": 32,
+     "preempted": 0
+    },
+    {
+     "id": 16,
+     "texts": [
+      "EN\ufffd. GPU\n\n?s>noN.\ufffd\ufffd\ufffds>\ufffd\ufffd\ufffdcacheN/EN\ufffdN\ufffdN kv GPU\ufffd kvtokND",
+      "\u00e9DkvEN,,Nen\ufffd\ufffd\ufffd,D\ufffd\ufffd\ncaftoken\ufffd/\ufffdE?the tok<s>ok /"
+     ],
+     "finished": 62,
+     "preempted": 0
+    },
+    {
+     "id": 17,
+     "texts": [
+      "the\ufffd</\ufffd"
+     ],
+     "finished": 47,
+     "preempted": 0
+    },
+    {
+     "id": 18,
+     "texts": [
+      "en\n\n\ufffd\ufffd/\ufffdok\ufffd?\ufffd>\ufffd\ufffd\ufffd\ufffd\ufffdkvcaf",
+      "tok kvthe kv</ GPU?s/DND GPUcache cacheno"
+     ],
+     "finished": 66,
+     "preempted": 1
+    },
+    {
+     "id": 19,
+     "texts": [
+      "Es cacheno\ufffd</ GPU\ufffd</"
+     ],
+     "finished": 25,
+     "preempted": 0
+    },
+    {
+     "id": 20,
+     "texts": [
+      "GPUEND\ufffdcache\ufffd>\ufffd\ufffd\ufffd\ufffds? cache no\ufffd\ufffd"
+     ],
+     "finished": 33,
+     "preempted": 0
+    },
+    {
+     "id": 21,
+     "texts": [
+      "s\u00e9s\ufffd\ufffd GPU theEN\ufffdcafEN\ufffd/cachesno\ufffdentok\ufffds GPU<\ufffd\ufffdtok<no\ufffd\ufffdE"
+     ],
+     "finished": 41,
+     "preempted": 0
+    },
+    {
+     "id": 22,
+     "texts": [
+      ""
+     ],
+     "finished": 46,
+     "preempted": 0
+    },
+    {
+     "id": 23,
+     "texts": [
+      "N? Den\ufffdGPU kvEN\ufffd <>E the/\ufffd?no?\n\nEND\u00e9 "
+     ],
+     "finished": 69,
+     "preempted": 1
+    },
+    {
+     "id": 24,
+     "texts": [
+      "\u00e9EN the,\ufffd\ufffd kv\ufffd\u00e9\ufffd cache",
+      "\ufffdcaf>D>/\n\ufffdnoen GPU,ND\ufffd\u00e9s>cachetheE\ufffd\ufffd the/>theEN cache</\ufffd\ufffd\u00c6"
+     ],
+     "finished": 75,
+     "preempted": 0
+    },
+    {
+     "id": 25,
+     "texts": [
+      "kvokD</ENthecaf<cacheEEN kv\n</EN\ufffd\ufffdokthe>\ufffd\ufffd!\ufffdDkv\ufffd"
+     ],
+     "finished": 42,
+     "preempted": 0
+    },
+    {
+     "id": 26,
+     "texts": [
+      "\ufffds\u00e9\u00e9\ufffdtok!!\ufffd\ufffd\ufffd cachekvtheDD>/, the",
+      "\ufffd\ufffdN\ufffd\ufffdcache GPUkvkv!tok\ufffdenthe\u00e9\ufffdens>GPU"
+     ],
+     "finished": 72,
+     "preempted": 1
+    },
+    {
+     "id": 27,
+     "texts": [
+      "cache\n cache>\ufffd GPUtok ",
+      "!GPUcaf kv theE/\ufffd\ufffd"
+     ],
+     "finished": 38,
+     "preempted": 0
+    }
+   ],
+   "steps": 76,
+   "free_blocks": 17,
+   "cached_blocks": 17,
+   "cache_only": 17
+  }
+ }
+]

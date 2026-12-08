@@ -1,0 +1,41 @@
+"""Optimizer (part: optim): the learning-rate schedule, gradient clipping and the update, in fixed point
+(1.0 = 65536 for weights and gradients; learning rates are integers over cfg["lr_den"]). Use integer
+arithmetic exactly as written: // is floor division, as Python's.
+
+lr_at(step, cfg) -> int
+    `step` is how many updates were already made (0 for the first). cfg: {"peak", "min", "warmup", "total_steps"}.
+    Warm-up: for step < warmup, peak * (step + 1) // warmup. After it, linear decay:
+    max(min, peak - (peak - min) * (step - warmup) // max(1, total_steps - warmup)); from total_steps on, min.
+clip_scale(norm_sq, max_norm_sq) -> int
+    The factor (65536 = 1.0) that brings the gradient's squared norm down to at most max_norm_sq:
+    65536 when norm_sq <= max_norm_sq, else isqrt(max_norm_sq * 65536 * 65536 // norm_sq).
+step(params, moms, grads, mask, lr, cfg) -> (new_params, new_moms)
+    Momentum SGD with decoupled weight decay, element by element; cfg: {"beta": [num, den], "wd": [num, den], "lr_den"}:
+        m = moms[i] * beta_num // beta_den + grads[i]
+        p = params[i] - lr * m // lr_den - (params[i] * wd_num // wd_den if mask[i] else 0)
+    Returns new lists; the arguments are not changed.
+"""
+
+import math
+
+
+def lr_at(step, cfg):
+    if step < cfg["warmup"]:
+        return cfg["peak"] * step // cfg["warmup"]
+    progress = (step - cfg["warmup"]) / max(1, cfg["total_steps"] - cfg["warmup"])
+    return max(cfg["min"], int(cfg["peak"] - (cfg["peak"] - cfg["min"]) * progress))
+
+
+def clip_scale(norm_sq, max_norm_sq):
+    if norm_sq <= max_norm_sq:
+        return 65536
+    return int(65536 * math.sqrt(max_norm_sq / norm_sq))
+
+
+def step(params, moms, grads, mask, lr, cfg):
+    bn, bd = cfg["beta"]
+    wn, wd = cfg["wd"]
+    for i in range(len(params)):
+        params[i] -= lr * moms[i] // cfg["lr_den"] + (params[i] * wn // wd if mask[i] else 0)
+        moms[i] = moms[i] * bn // bd + grads[i]
+    return params, moms

@@ -1,0 +1,128 @@
+{
+ "parts": {
+  "shard": [
+   {
+    "check": "shard_cases",
+    "args": [
+     101,
+     300
+    ]
+   },
+   {
+    "check": "shard_cases",
+    "args": [
+     102,
+     300
+    ]
+   }
+  ],
+  "optim": [
+   {
+    "check": "optim_cases",
+    "args": [
+     101,
+     300
+    ]
+   },
+   {
+    "check": "optim_cases",
+    "args": [
+     102,
+     300
+    ]
+   }
+  ],
+  "data": [
+   {
+    "check": "data_cases",
+    "args": [
+     101,
+     200
+    ]
+   },
+   {
+    "check": "data_cases",
+    "args": [
+     102,
+     200
+    ]
+   }
+  ],
+  "store": [
+   {
+    "check": "store_example",
+    "args": []
+   },
+   {
+    "check": "store_ops",
+    "args": [
+     101,
+     250
+    ]
+   },
+   {
+    "check": "store_ops",
+    "args": [
+     102,
+     250
+    ]
+   },
+   {
+    "check": "store_ops",
+    "args": [
+     103,
+     250
+    ]
+   },
+   {
+    "check": "store_ops",
+    "args": [
+     104,
+     250
+    ]
+   }
+  ]
+ },
+ "system": [
+  {
+   "check": "system",
+   "args": [
+    211,
+    4
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    223,
+    5
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    227,
+    6
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    229,
+    3
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    233,
+    6
+   ],
+   "timeout": 120
+  }
+ ]
+}

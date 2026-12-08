@@ -1,0 +1,5146 @@
+[
+ {
+  "part": "lease",
+  "check": "lease_cases",
+  "args": [
+   1,
+   60
+  ],
+  "expected": [
+   [
+    "alpha",
+    4,
+    3,
+    null,
+    1,
+    {
+     "holder": "zeta",
+     "expires": 3,
+     "token": 1
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    2,
+    5,
+    null,
+    2,
+    {
+     "holder": "zeta",
+     "expires": 5,
+     "token": 2
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    2,
+    3,
+    null,
+    2,
+    {
+     "holder": "zeta",
+     "expires": 5,
+     "token": 2
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    4,
+    3,
+    null,
+    2,
+    {
+     "holder": "zeta",
+     "expires": 5,
+     "token": 2
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    0,
+    5,
+    null,
+    2,
+    {
+     "holder": "zeta",
+     "expires": 5,
+     "token": 2
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    2,
+    6,
+    null,
+    2,
+    {
+     "holder": "zeta",
+     "expires": 5,
+     "token": 2
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    5,
+    3,
+    3,
+    3,
+    {
+     "holder": "alpha",
+     "expires": 8,
+     "token": 3
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    11,
+    6,
+    4,
+    4,
+    {
+     "holder": "beta",
+     "expires": 17,
+     "token": 4
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   [
+    "alpha",
+    13,
+    6,
+    null,
+    4,
+    {
+     "holder": "beta",
+     "expires": 17,
+     "token": 4
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    19,
+    3,
+    5,
+    5,
+    {
+     "holder": "gamma",
+     "expires": 22,
+     "token": 5
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    29,
+    5,
+    6,
+    6,
+    {
+     "holder": "alpha",
+     "expires": 34,
+     "token": 6
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    28,
+    3,
+    null,
+    6,
+    {
+     "holder": "alpha",
+     "expires": 34,
+     "token": 6
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    31,
+    6,
+    null,
+    6,
+    {
+     "holder": "alpha",
+     "expires": 34,
+     "token": 6
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    39,
+    6,
+    7,
+    7,
+    {
+     "holder": "gamma",
+     "expires": 45,
+     "token": 7
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    39,
+    6,
+    null,
+    7,
+    {
+     "holder": "gamma",
+     "expires": 45,
+     "token": 7
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    39,
+    3,
+    7,
+    8,
+    {
+     "holder": "gamma",
+     "expires": 42,
+     "token": 7
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    39,
+    6,
+    7,
+    9,
+    {
+     "holder": "gamma",
+     "expires": 45,
+     "token": 7
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    45,
+    3,
+    8,
+    10,
+    {
+     "holder": "alpha",
+     "expires": 48,
+     "token": 8
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    46,
+    5,
+    null,
+    10,
+    {
+     "holder": "alpha",
+     "expires": 48,
+     "token": 8
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    46,
+    5,
+    null,
+    10,
+    {
+     "holder": "alpha",
+     "expires": 48,
+     "token": 8
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    52,
+    5,
+    9,
+    11,
+    {
+     "holder": "alpha",
+     "expires": 57,
+     "token": 9
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    54,
+    3,
+    null,
+    11,
+    {
+     "holder": "alpha",
+     "expires": 57,
+     "token": 9
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    53,
+    6,
+    null,
+    11,
+    {
+     "holder": "alpha",
+     "expires": 57,
+     "token": 9
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    57,
+    6,
+    null,
+    12,
+    {
+     "holder": "zeta",
+     "expires": 53,
+     "token": 10
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    61,
+    3,
+    11,
+    13,
+    {
+     "holder": "alpha",
+     "expires": 64,
+     "token": 11
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    62,
+    6,
+    null,
+    13,
+    {
+     "holder": "alpha",
+     "expires": 64,
+     "token": 11
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    63,
+    6,
+    null,
+    13,
+    {
+     "holder": "alpha",
+     "expires": 64,
+     "token": 11
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    66,
+    5,
+    12,
+    14,
+    {
+     "holder": "alpha",
+     "expires": 71,
+     "token": 12
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    67,
+    6,
+    null,
+    15,
+    {
+     "holder": "zeta",
+     "expires": 67,
+     "token": 13
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    65,
+    3,
+    null,
+    15,
+    {
+     "holder": "zeta",
+     "expires": 67,
+     "token": 13
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    67,
+    6,
+    14,
+    16,
+    {
+     "holder": "alpha",
+     "expires": 73,
+     "token": 14
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    72,
+    3,
+    null,
+    17,
+    {
+     "holder": "zeta",
+     "expires": 71,
+     "token": 15
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    73,
+    6,
+    null,
+    18,
+    {
+     "holder": "zeta",
+     "expires": 73,
+     "token": 16
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    75,
+    6,
+    null,
+    19,
+    {
+     "holder": "zeta",
+     "expires": 73,
+     "token": 17
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    77,
+    5,
+    18,
+    20,
+    {
+     "holder": "gamma",
+     "expires": 82,
+     "token": 18
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    77,
+    6,
+    null,
+    20,
+    {
+     "holder": "gamma",
+     "expires": 82,
+     "token": 18
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    78,
+    5,
+    null,
+    20,
+    {
+     "holder": "gamma",
+     "expires": 82,
+     "token": 18
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    86,
+    3,
+    19,
+    21,
+    {
+     "holder": "alpha",
+     "expires": 89,
+     "token": 19
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    86,
+    3,
+    null,
+    21,
+    {
+     "holder": "alpha",
+     "expires": 89,
+     "token": 19
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    86,
+    3,
+    19,
+    22,
+    {
+     "holder": "alpha",
+     "expires": 89,
+     "token": 19
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    86,
+    6,
+    null,
+    22,
+    {
+     "holder": "alpha",
+     "expires": 89,
+     "token": 19
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    88,
+    5,
+    null,
+    22,
+    {
+     "holder": "alpha",
+     "expires": 89,
+     "token": 19
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    91,
+    5,
+    20,
+    23,
+    {
+     "holder": "gamma",
+     "expires": 96,
+     "token": 20
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    90,
+    6,
+    null,
+    23,
+    {
+     "holder": "gamma",
+     "expires": 96,
+     "token": 20
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    95,
+    3,
+    null,
+    23,
+    {
+     "holder": "gamma",
+     "expires": 96,
+     "token": 20
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    95,
+    6,
+    null,
+    23,
+    {
+     "holder": "gamma",
+     "expires": 96,
+     "token": 20
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    96,
+    6,
+    null,
+    24,
+    {
+     "holder": "zeta",
+     "expires": 94,
+     "token": 21
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    93,
+    6,
+    null,
+    24,
+    {
+     "holder": "zeta",
+     "expires": 94,
+     "token": 21
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    97,
+    6,
+    22,
+    25,
+    {
+     "holder": "alpha",
+     "expires": 103,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    101,
+    6,
+    22,
+    26,
+    {
+     "holder": "alpha",
+     "expires": 107,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    101,
+    3,
+    null,
+    26,
+    {
+     "holder": "alpha",
+     "expires": 107,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    103,
+    5,
+    null,
+    26,
+    {
+     "holder": "alpha",
+     "expires": 107,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    103,
+    5,
+    22,
+    27,
+    {
+     "holder": "alpha",
+     "expires": 108,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    106,
+    3,
+    null,
+    27,
+    {
+     "holder": "alpha",
+     "expires": 108,
+     "token": 22
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    116,
+    5,
+    23,
+    28,
+    {
+     "holder": "alpha",
+     "expires": 121,
+     "token": 23
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    116,
+    3,
+    null,
+    28,
+    {
+     "holder": "alpha",
+     "expires": 121,
+     "token": 23
+    }
+   ],
+   [
+    "leader",
+    [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "beta",
+    125,
+    6,
+    24,
+    29,
+    {
+     "holder": "beta",
+     "expires": 131,
+     "token": 24
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   ],
+   [
+    "gamma",
+    128,
+    6,
+    null,
+    29,
+    {
+     "holder": "beta",
+     "expires": 131,
+     "token": 24
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   ],
+   [
+    "gamma",
+    126,
+    6,
+    null,
+    29,
+    {
+     "holder": "beta",
+     "expires": 131,
+     "token": 24
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   ],
+   [
+    "alpha",
+    127,
+    5,
+    null,
+    29,
+    {
+     "holder": "beta",
+     "expires": 131,
+     "token": 24
+    }
+   ],
+   [
+    "leader",
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   ],
+   [
+    "none",
+    false
+   ]
+  ]
+ },
+ {
+  "part": "node",
+  "check": "node_cases",
+  "args": [
+   1,
+   60
+  ],
+  "expected": [
+   [
+    {
+     "token": 1,
+     "op": "drop",
+     "job": "b",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": -1,
+     "op": "unbind",
+     "job": "b",
+     "gpus": [
+      7
+     ]
+    },
+    "stale",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": "x",
+     "op": "bind",
+     "job": "b",
+     "gpus": [
+      5,
+      5
+     ]
+    },
+    "stale",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "bind",
+     "job": "c",
+     "gpus": [
+      5,
+      5
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "drop",
+     "job": "c",
+     "gpus": [
+      1
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "bind",
+     "job": "c",
+     "gpus": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "ok",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "unbind",
+     "job": "b",
+     "gpus": [
+      0
+     ]
+    },
+    "ok",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "bind",
+     "job": "c",
+     "gpus": [
+      6
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "bind",
+     "job": "c",
+     "gpus": [
+      -1
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "unbind",
+     "job": "d",
+     "gpus": []
+    },
+    "ok",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "unbind",
+     "job": "b",
+     "gpus": [
+      0
+     ]
+    },
+    "ok",
+    {
+     "c": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 2,
+     "op": "unbind",
+     "job": "c",
+     "gpus": [
+      7,
+      0
+     ]
+    },
+    "ok",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 3,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      -1
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 1,
+     "op": "unbind",
+     "job": "a",
+     "gpus": [
+      -1
+     ]
+    },
+    "stale",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 4,
+     "op": "drop",
+     "job": "c",
+     "gpus": [
+      2,
+      2
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "unbind",
+     "job": "c",
+     "gpus": [
+      9
+     ]
+    },
+    "ok",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 4,
+     "op": "unbind",
+     "job": "b",
+     "gpus": [
+      3,
+      3
+     ]
+    },
+    "stale",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "unbind",
+     "job": "d",
+     "gpus": [
+      6,
+      6
+     ]
+    },
+    "ok",
+    {},
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      6
+     ]
+    },
+    "ok",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "drop",
+     "job": "b",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "drop",
+     "job": "c",
+     "gpus": [
+      -1
+     ]
+    },
+    "bad",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 4,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      5
+     ]
+    },
+    "stale",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "drop",
+     "job": "b",
+     "gpus": [
+      3,
+      3
+     ]
+    },
+    "bad",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "unbind",
+     "job": "d",
+     "gpus": [
+      5,
+      6
+     ]
+    },
+    "ok",
+    {
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "bind",
+     "job": "d",
+     "gpus": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "drop",
+     "job": "c",
+     "gpus": [
+      2
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "bind",
+     "job": "b",
+     "gpus": [
+      0,
+      0
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "drop",
+     "job": "d",
+     "gpus": [
+      6
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      -1
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "a": [
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     "a",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 6,
+     "op": "unbind",
+     "job": "a",
+     "gpus": [
+      9
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "unbind",
+     "job": "b",
+     "gpus": [
+      6
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "drop",
+     "job": "c",
+     "gpus": []
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "b",
+     "gpus": [
+      9
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "b",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "d",
+     "gpus": [
+      9
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "b",
+     "gpus": []
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "c",
+     "gpus": [
+      2
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "unbind",
+     "job": "a",
+     "gpus": [
+      7,
+      0
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "c",
+     "gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     null,
+     null,
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "c",
+     "gpus": [
+      5,
+      6
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 5,
+     "op": "fence",
+     "job": "c",
+     "gpus": [
+      3
+     ]
+    },
+    "stale",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "c",
+     "gpus": [
+      5,
+      6
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "unbind",
+     "job": "a",
+     "gpus": [
+      6
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "d",
+     "gpus": [
+      4
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "fence",
+     "job": "b",
+     "gpus": [
+      -1
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "drop",
+     "job": "b",
+     "gpus": [
+      5,
+      6
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 6,
+     "op": "fence",
+     "job": "b",
+     "gpus": [
+      2
+     ]
+    },
+    "stale",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 8,
+     "op": "bind",
+     "job": "d",
+     "gpus": [
+      9
+     ]
+    },
+    "bad",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "unbind",
+     "job": "d",
+     "gpus": [
+      6,
+      6
+     ]
+    },
+    "stale",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 8,
+     "op": "fence",
+     "job": "b",
+     "gpus": []
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 8,
+     "op": "unbind",
+     "job": "a",
+     "gpus": [
+      0
+     ]
+    },
+    "ok",
+    {
+     "d": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     "d",
+     "d",
+     "d",
+     "d",
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 8,
+     "op": "unbind",
+     "job": "d",
+     "gpus": [
+      0
+     ]
+    },
+    "ok",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 9,
+     "op": "drop",
+     "job": "d",
+     "gpus": []
+    },
+    "bad",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 9,
+     "op": "drop",
+     "job": "b",
+     "gpus": [
+      3
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 9,
+     "op": "bind",
+     "job": "b",
+     "gpus": [
+      5,
+      5
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 9,
+     "op": "bind",
+     "job": "a",
+     "gpus": [
+      0,
+      0
+     ]
+    },
+    "bad",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ],
+   [
+    {
+     "token": 7,
+     "op": "bind",
+     "job": "c",
+     "gpus": []
+    },
+    "stale",
+    {
+     "c": [
+      5,
+      6
+     ]
+    },
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "c",
+     "c",
+     null
+    ]
+   ]
+  ]
+ },
+ {
+  "part": "placement",
+  "check": "placement_examples",
+  "args": [],
+  "expected": [
+   {
+    "n2": [
+     4
+    ]
+   },
+   {
+    "n2": [
+     4,
+     5
+    ]
+   },
+   {
+    "n1": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "n1": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "n0": [
+     1
+    ]
+   },
+   {
+    "n0": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "part": "placement",
+  "check": "placement_cases",
+  "args": [
+   1,
+   60
+  ],
+  "expected": [
+   {
+    "n1": [
+     0,
+     1
+    ]
+   },
+   null,
+   null,
+   null,
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n1": [
+     0,
+     1
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   null,
+   {
+    "n11": [
+     1
+    ]
+   },
+   null,
+   null,
+   {
+    "n4": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "n4": [
+     6,
+     7
+    ]
+   },
+   {
+    "n4": [
+     2
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n10": [
+     6,
+     7
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n10": [
+     2,
+     3
+    ]
+   },
+   null,
+   {
+    "n11": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   null,
+   {
+    "raised": "ValueError"
+   },
+   {
+    "raised": "ValueError"
+   },
+   null,
+   {
+    "n7": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "n10": [
+     1
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n3": [
+     0,
+     1
+    ]
+   },
+   null,
+   {
+    "n8": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   null,
+   {
+    "n4": [
+     0,
+     1
+    ]
+   },
+   {
+    "n8": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   null,
+   {
+    "n6": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n0": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "n4": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "n0": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   null,
+   null,
+   null,
+   null,
+   {
+    "raised": "ValueError"
+   },
+   {
+    "n11": [
+     6,
+     7
+    ]
+   },
+   {
+    "n0": [
+     1
+    ]
+   },
+   {
+    "n5": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   null,
+   {
+    "n11": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "n2": [
+     3
+    ]
+   },
+   {
+    "n1": [
+     4
+    ]
+   },
+   {
+    "n11": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "n3": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "n4": [
+     0,
+     1
+    ]
+   },
+   null,
+   {
+    "n10": [
+     0,
+     1
+    ]
+   },
+   {
+    "raised": "ValueError"
+   },
+   {
+    "raised": "ValueError"
+   }
+  ]
+ },
+ {
+  "part": "quota",
+  "check": "quota_cases",
+  "args": [
+   1,
+   80
+  ],
+  "expected": [
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [
+     "j43"
+    ],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [
+     "j07"
+    ],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [
+     "j08"
+    ],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [
+     "j31",
+     "j16"
+    ],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [
+     "j19",
+     "j40"
+    ],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [
+     "j13"
+    ],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    null,
+    true
+   ],
+   [
+    [],
+    true
+   ],
+   [
+    [],
+    true
+   ]
+  ]
+ },
+ {
+  "part": "system",
+  "check": "system",
+  "args": [
+   1,
+   50
+  ],
+  "expected": {
+   "ticks": 122,
+   "jobs": [
+    {
+     "id": "j000",
+     "state": "done",
+     "done": 11,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j001",
+     "state": "done",
+     "done": 31,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j002",
+     "state": "done",
+     "done": 30,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j003",
+     "state": "done",
+     "done": 18,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j004",
+     "state": "done",
+     "done": 10,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j005",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j006",
+     "state": "done",
+     "done": 30,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j007",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j008",
+     "state": "done",
+     "done": 18,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j009",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j010",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j011",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j012",
+     "state": "done",
+     "done": 46,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j013",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j014",
+     "state": "done",
+     "done": 50,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j015",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j016",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j017",
+     "state": "done",
+     "done": 57,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j018",
+     "state": "done",
+     "done": 46,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j019",
+     "state": "done",
+     "done": 33,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j020",
+     "state": "done",
+     "done": 33,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j021",
+     "state": "done",
+     "done": 53,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j022",
+     "state": "done",
+     "done": 49,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j023",
+     "state": "done",
+     "done": 75,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j024",
+     "state": "done",
+     "done": 36,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j025",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j026",
+     "state": "done",
+     "done": 60,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j027",
+     "state": "done",
+     "done": 96,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j028",
+     "state": "done",
+     "done": 48,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j029",
+     "state": "done",
+     "done": 71,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j030",
+     "state": "done",
+     "done": 54,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j031",
+     "state": "done",
+     "done": 72,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j032",
+     "state": "done",
+     "done": 54,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j033",
+     "state": "done",
+     "done": 64,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j034",
+     "state": "done",
+     "done": 73,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j035",
+     "state": "done",
+     "done": 65,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j036",
+     "state": "done",
+     "done": 80,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j037",
+     "state": "done",
+     "done": 104,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j038",
+     "state": "done",
+     "done": 85,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j039",
+     "state": "done",
+     "done": 89,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j040",
+     "state": "done",
+     "done": 69,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j041",
+     "state": "done",
+     "done": 83,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j042",
+     "state": "done",
+     "done": 104,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j043",
+     "state": "done",
+     "done": 87,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j044",
+     "state": "done",
+     "done": 94,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j045",
+     "state": "done",
+     "done": 109,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j046",
+     "state": "done",
+     "done": 121,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j047",
+     "state": "done",
+     "done": 102,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j048",
+     "state": "done",
+     "done": 90,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j049",
+     "state": "done",
+     "done": 91,
+     "preempted": 0,
+     "binds": 1
+    }
+   ],
+   "leaders": [
+    [
+     0,
+     "alpha",
+     1
+    ],
+    [
+     18,
+     "alpha",
+     2
+    ],
+    [
+     29,
+     "beta",
+     3
+    ]
+   ],
+   "refused": [],
+   "deliveries": 199,
+   "rejected_writes": 0,
+   "left_bound": {},
+   "violations": []
+  }
+ },
+ {
+  "part": "system",
+  "check": "system",
+  "args": [
+   2,
+   50
+  ],
+  "expected": {
+   "ticks": 130,
+   "jobs": [
+    {
+     "id": "j000",
+     "state": "done",
+     "done": 15,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j001",
+     "state": "done",
+     "done": 25,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j002",
+     "state": "done",
+     "done": 32,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j003",
+     "state": "done",
+     "done": 23,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j004",
+     "state": "done",
+     "done": 19,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j005",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j006",
+     "state": "done",
+     "done": 46,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j007",
+     "state": "done",
+     "done": 46,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j008",
+     "state": "done",
+     "done": 29,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j009",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j010",
+     "state": "done",
+     "done": 33,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j011",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j012",
+     "state": "done",
+     "done": 48,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j013",
+     "state": "done",
+     "done": 42,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j014",
+     "state": "done",
+     "done": 49,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j015",
+     "state": "done",
+     "done": 55,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j016",
+     "state": "done",
+     "done": 52,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j017",
+     "state": "done",
+     "done": 64,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j018",
+     "state": "done",
+     "done": 52,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j019",
+     "state": "done",
+     "done": 64,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j020",
+     "state": "done",
+     "done": 64,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j021",
+     "state": "done",
+     "done": 79,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j022",
+     "state": "done",
+     "done": 68,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j023",
+     "state": "done",
+     "done": 64,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j024",
+     "state": "done",
+     "done": 68,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j025",
+     "state": "done",
+     "done": 68,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j026",
+     "state": "done",
+     "done": 71,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j027",
+     "state": "done",
+     "done": 64,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j028",
+     "state": "done",
+     "done": 72,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j029",
+     "state": "done",
+     "done": 84,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j030",
+     "state": "done",
+     "done": 75,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j031",
+     "state": "done",
+     "done": 90,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j032",
+     "state": "done",
+     "done": 78,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j033",
+     "state": "done",
+     "done": 78,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j034",
+     "state": "done",
+     "done": 87,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j035",
+     "state": "done",
+     "done": 80,
+     "preempted": 1,
+     "binds": 2
+    },
+    {
+     "id": "j036",
+     "state": "done",
+     "done": 93,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j037",
+     "state": "done",
+     "done": 98,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j038",
+     "state": "done",
+     "done": 88,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j039",
+     "state": "done",
+     "done": 96,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j040",
+     "state": "done",
+     "done": 104,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j041",
+     "state": "done",
+     "done": 91,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j042",
+     "state": "done",
+     "done": 100,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j043",
+     "state": "done",
+     "done": 88,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j044",
+     "state": "done",
+     "done": 114,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j045",
+     "state": "done",
+     "done": 97,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j046",
+     "state": "done",
+     "done": 103,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j047",
+     "state": "done",
+     "done": 106,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j048",
+     "state": "done",
+     "done": 125,
+     "preempted": 0,
+     "binds": 1
+    },
+    {
+     "id": "j049",
+     "state": "done",
+     "done": 129,
+     "preempted": 0,
+     "binds": 1
+    }
+   ],
+   "leaders": [
+    [
+     0,
+     "alpha",
+     1
+    ],
+    [
+     42,
+     "alpha",
+     2
+    ],
+    [
+     64,
+     "beta",
+     3
+    ],
+    [
+     113,
+     "alpha",
+     4
+    ]
+   ],
+   "refused": [],
+   "deliveries": 189,
+   "rejected_writes": 0,
+   "left_bound": {},
+   "violations": []
+  }
+ }
+]

@@ -1,0 +1,82 @@
+{
+  "title": "Never give one GPU to two jobs",
+  "difficulty": "hard",
+  "summary": "Team task for people and agents. A GPU cluster scheduler runs as two replicas; after a leader stalls and the other takes over, stale commands kill running jobs, gangs get half bound, 16-GPU jobs straddle racks and teams under quota starve. Four parts: the leader lease (compare-and-set, clock skew), the machine agent (fencing tokens, all-or-nothing binds), gang placement by policy (judgment) and quota preemption. Hidden cluster runs with failovers must end with every job done and nothing stale bound.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 7200,
+      "verify_sec": 300
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/gpu-cluster-failover",
+      "schema": "1.4"
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-gpu-cluster-failover:env-1d3ffe4bb8d8e18d@sha256:86bc17518fe864d8820c9ee5d14c8c752d2356f81f30d52705a6305f6c019054"
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "lease",
+        "title": "Leader lease: compare-and-set, expiry and clock skew",
+        "paths": [
+          "gpusched/lease.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "node",
+        "title": "Machine agent: fencing tokens and all-or-nothing binds",
+        "paths": [
+          "gpusched/node.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "placement",
+        "title": "Gang placement by the infra policy",
+        "paths": [
+          "gpusched/placement.py"
+        ],
+        "weight": 0.2,
+        "kind": "judgment"
+      },
+      {
+        "id": "quota",
+        "title": "Quota preemption picks the wrong victims",
+        "paths": [
+          "gpusched/quota.py"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "system": {
+      "title": "Cluster runs with failovers: every job done, nothing stale bound",
+      "weight": 0.2
+    },
+    "shared": [
+      "sim/cluster.py",
+      "sim/coord.py",
+      "checks.py",
+      "check.py",
+      "examples.json",
+      "PLACEMENT.md",
+      "TEAM.md"
+    ],
+    "suggested_team": [
+      2,
+      5
+    ]
+  },
+  "minutes": 75
+}

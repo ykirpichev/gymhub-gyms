@@ -1,0 +1,5 @@
+{
+  "title": "Rate-limit wait was one tick too long",
+  "part": "limiter",
+  "message": "limiter: off-by-one in the wait we return: clients were told to wait one tick more than needed. Use plain integer division."
+}

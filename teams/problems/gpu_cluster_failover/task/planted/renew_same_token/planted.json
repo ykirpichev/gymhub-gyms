@@ -1,0 +1,5 @@
+{
+  "title": "Renewing our own lease keeps the token",
+  "part": "lease",
+  "message": "lease: when we still hold the lease (even just expired), renew it with the same token. Same leader, same epoch; bumping it makes the machines reject our own in-flight commands."
+}

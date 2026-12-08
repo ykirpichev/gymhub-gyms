@@ -1,0 +1,135 @@
+{
+ "parts": {
+  "lease": [
+   {
+    "check": "lease_cases",
+    "args": [
+     101,
+     400
+    ]
+   },
+   {
+    "check": "lease_cases",
+    "args": [
+     102,
+     400
+    ]
+   },
+   {
+    "check": "lease_cases",
+    "args": [
+     103,
+     400
+    ]
+   }
+  ],
+  "node": [
+   {
+    "check": "node_cases",
+    "args": [
+     101,
+     400
+    ]
+   },
+   {
+    "check": "node_cases",
+    "args": [
+     102,
+     400
+    ]
+   }
+  ],
+  "placement": [
+   {
+    "check": "placement_examples",
+    "args": []
+   },
+   {
+    "check": "placement_cases",
+    "args": [
+     101,
+     400
+    ]
+   },
+   {
+    "check": "placement_cases",
+    "args": [
+     102,
+     400
+    ]
+   },
+   {
+    "check": "placement_cases",
+    "args": [
+     103,
+     400
+    ]
+   }
+  ],
+  "quota": [
+   {
+    "check": "quota_cases",
+    "args": [
+     101,
+     500
+    ]
+   },
+   {
+    "check": "quota_cases",
+    "args": [
+     102,
+     500
+    ]
+   },
+   {
+    "check": "quota_cases",
+    "args": [
+     103,
+     500
+    ]
+   }
+  ]
+ },
+ "system": [
+  {
+   "check": "system",
+   "args": [
+    211,
+    60
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    223,
+    70
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    227,
+    80
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    229,
+    70
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    233,
+    60
+   ],
+   "timeout": 120
+  }
+ ]
+}

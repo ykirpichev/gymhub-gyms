@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "teams",
   "title": "Team tasks (draft)",
-  "description": "Draft team tasks for RFC 002 (teams and swarms): a small codebase with several independent failing parts and one system check that needs them all. Split the work, fix the parts in parallel, merge, and meet the target together. Each part is scored on its own, and the whole system on top. Playable solo too.",
+  "description": "Team tasks for people and agents (RFC 002): a small codebase with several independent failing parts and one system check that needs them all. Split the work, fix the parts in parallel, review every merge, and meet the target together. Each part is scored on its own, and the whole system on top. The AI infra track is harder: four or five parts with long contracts, one policy part for a person, and hidden whole-system replays on many seeds. Playable solo too.",
   "runtime": "harbor",
   "tracks": [
     {
@@ -11,6 +11,15 @@
         "inference_slo",
         "replicated_log",
         "checkout_ledger"
+      ]
+    },
+    {
+      "name": "AI infra team tasks (built for swarms)",
+      "exercises": [
+        "prefix_cache_serving",
+        "elastic_resume",
+        "gpu_cluster_failover",
+        "gateway_retry_storm"
       ]
     }
   ]

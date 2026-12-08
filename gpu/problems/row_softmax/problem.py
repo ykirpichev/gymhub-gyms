@@ -26,7 +26,8 @@ def functional_cases():
         "rows": 1,
         "cols": 3,
     }
-    shapes = [(1, 1), (1, 17), (4, 8), (8, 128)]
+    # Rows longer than any block size, and a width that is not a multiple of 4, so a row loop and its tail are tested.
+    shapes = [(1, 1), (1, 17), (4, 8), (8, 128), (3, 5003), (64, 4096)]
     random_cases = [
         _case(rows, cols, index + 1, f"{rows}x{cols}") for index, (rows, cols) in enumerate(shapes)
     ]
@@ -34,7 +35,8 @@ def functional_cases():
 
 
 def performance_case(seed: int = 123):
-    return _case(128, 4096, seed, "perf")
+    # 128 MiB moved: far larger than any L2, so the benchmark measures DRAM bandwidth (the projects' bound).
+    return _case(4096, 4096, seed, "perf")
 
 
 def traffic(case):

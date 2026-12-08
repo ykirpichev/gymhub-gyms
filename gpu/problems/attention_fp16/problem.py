@@ -7,8 +7,7 @@ from gpu_gym.spec import Param, Problem
 
 
 def reference(Q, K, V, O, G, T, d):
-    # FP32 throughout, without TF32: far more exact than the FP16 output can show. This full-matrix FP32
-    # computation is also what the benchmark times a solution against.
+    # FP32 throughout, without TF32: far more exact than the FP16 output can show.
     saved = torch.backends.cuda.matmul.allow_tf32
     torch.backends.cuda.matmul.allow_tf32 = False
     try:
@@ -18,6 +17,11 @@ def reference(Q, K, V, O, G, T, d):
         O.copy_(torch.matmul(torch.softmax(scores, dim=-1), V.float()).to(torch.float16))
     finally:
         torch.backends.cuda.matmul.allow_tf32 = saved
+
+
+def baseline(Q, K, V, O, G, T, d):
+    """What the benchmark times a solution against: PyTorch's fused attention on the same FP16 tensors."""
+    O.copy_(torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True))
 
 
 def _case(g, t, d, seed, name):
@@ -73,6 +77,8 @@ def build() -> Problem:
             Param("d", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="PyTorch SDPA in FP16",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

@@ -42,7 +42,19 @@ The product of two FP16 numbers is exact in FP32, so the only rounding allowed i
 
 In CUDA, start with the **WMMA API** (`#include <mma.h>`, namespace `nvcuda::wmma`): each warp owns one 16 × 16 tile of `C` as an accumulator *fragment*, loops over `K` in steps of 16, loads a 16 × 16 tile of `A` and of `B` into matrix fragments with `load_matrix_sync`, calls `mma_sync`, and finally stores with `store_matrix_sync`. That alone beats the FP32 `matmul` many times over. Then apply what `matmul` taught: stage tiles of `A` and `B` in shared memory so several warps reuse them, give each warp several output tiles, and double-buffer.
 
-The roofline: `4096³` takes `2 × 4096³ = 137` GFLOP. Compare your TFLOP/s with your GPU's FP16 Tensor Core peak, not its FP32 peak; `gpu-gym bench` also compares with `torch.matmul`, which calls cuBLAS.
+The roofline: `4096³` takes `2 × 4096³ = 137` GFLOP. Compare your TFLOP/s with your GPU's FP16 Tensor Core peak, not its FP32 peak.
+
+## Targets
+
+`gpu-gym bench gemm_fp16` prints your TFLOP/s and the time of `torch.matmul` on the same FP16 inputs, which is cuBLAS on Tensor Cores: the number a production kernel is held to.
+
+| Tier | Target |
+| ---- | ------ |
+| Bronze | Correct on every case |
+| Silver | Within 4 times the time of cuBLAS on the benchmark (`4096 × 4096 × 4096`) |
+| Gold | Within 2 times the time of cuBLAS |
+
+A WMMA kernel with one warp per output tile, straight from global memory, is bronze. Shared-memory tiles reused by several warps reach silver; gold takes register tiles per warp, double buffering and wide loads.
 
 ## In an interview
 

@@ -9,6 +9,11 @@ def reference(A, B, C, M, N, K):
     C.copy_((A.double() @ B.double()).float())
 
 
+def baseline(A, B, C, M, N, K):
+    """What the benchmark times a solution against: cuBLAS on Tensor Cores (FP16 in, FP32 accumulate)."""
+    C.copy_(torch.matmul(A, B))
+
+
 def _case(m, n, k, seed, name):
     return {
         "_name": name,
@@ -59,6 +64,8 @@ def build() -> Problem:
             Param("K", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="cuBLAS (torch.matmul in FP16)",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

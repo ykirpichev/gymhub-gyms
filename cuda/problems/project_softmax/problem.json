@@ -16,7 +16,7 @@
     "v4: `float4` loads and stores",
     "Time each version against `torch.softmax` on `4096 × 4096`, synchronized, median of 50 runs",
     "Profile the last version with `ncu --set full` and record the top stall reason and the sectors per request",
-    "Target met: at least 70% of the copy bandwidth and faster than `torch.softmax`",
+    "Target met: at least 70% of the copy bandwidth, and no more than 10% slower than `torch.softmax` (which already runs near the copy peak on many GPUs)",
     "Write the one-page report: setup, bound, results per version, evidence, remaining gap"
   ]
 }

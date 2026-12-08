@@ -14,6 +14,20 @@ Latencies arrive one at a time. After each one, report the `p`-th percentile of 
 | `p`      | `int`       | percentile, `1 <= p <= 100`            |
 | returns  | `list[int]` | one percentile per prefix of `stream`  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(vector<int>& stream, int p);
+```
+
+In Rust:
+
+```rust
+pub fn solve(stream: Vec<i64>, p: usize) -> Vec<i64>
+```
+
 ## Rules
 
 - `r = ceil(p * n / 100)` is always between `1` and `n`. In integers: `r = (p * n + 99) // 100`.

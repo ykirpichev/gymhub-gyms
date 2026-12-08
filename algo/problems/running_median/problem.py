@@ -46,6 +46,7 @@ def build() -> Problem:
         title="Running median",
         difficulty="medium",
         summary="The median after every new number in a stream, with two heaps.",
+        time_limit_ms={"cpp": 35, "rust": 35},
         params=["nums"],
         reference=reference,
         functional_cases=functional_cases,

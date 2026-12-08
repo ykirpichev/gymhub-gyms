@@ -15,6 +15,20 @@ lines can share a timestamp). For each query `[lo, hi]`, return how many log lin
 | `queries`    | `list[list[int]]` | pairs `[lo, hi]`; `lo > hi` is allowed and counts nothing |
 | returns      | `list[int]`       | one count per query, in query order                       |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(vector<int>& timestamps, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(timestamps: Vec<i64>, queries: Vec<(i64, i64)>) -> Vec<usize>
+```
+
 ## Example
 
 ```

@@ -14,6 +14,20 @@ a job cannot be moved or split. Return the **largest number of jobs** the GPU ca
 | `jobs`  | `list[list[int]]` | `[start, end]` with `start < end`; may be empty |
 | returns | `int`             | the most jobs that fit without overlapping    |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<vector<int>>& jobs);
+```
+
+In Rust:
+
+```rust
+pub fn solve(jobs: Vec<(i64, i64)>) -> usize
+```
+
 ## Example
 
 ```

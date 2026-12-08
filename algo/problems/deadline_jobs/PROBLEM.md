@@ -15,6 +15,20 @@ and is worth `value` only if it **finishes by** `deadline` hours (so it must run
 | `jobs`  | `list[list[int]]` | `[deadline, value]`, `deadline >= 1`, `value >= 1`; may be empty |
 | returns | `int`             | the largest total value                       |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<vector<int>>& jobs);
+```
+
+In Rust:
+
+```rust
+pub fn solve(jobs: Vec<(i64, i64)>) -> i64
+```
+
 ## Example
 
 ```

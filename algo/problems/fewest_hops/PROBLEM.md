@@ -15,6 +15,20 @@ Nodes `0 .. n-1` sit in a row. A message at node `i` can be forwarded in one hop
 | `reach` | `list[int]` | `n >= 1` values, each `>= 0`                   |
 | returns | `int`       | the fewest hops, `0` when `n = 1`, or `-1`     |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<int>& reach);
+```
+
+In Rust:
+
+```rust
+pub fn solve(reach: Vec<i64>) -> i64
+```
+
 ## Example
 
 ```

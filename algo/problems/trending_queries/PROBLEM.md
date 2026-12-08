@@ -22,6 +22,22 @@ Queries with no occurrence in the window are never returned. If fewer than `k` q
 | `k`      | `int`       | how many to return, `>= 1`                |
 | returns  | `list[str]` | at most `k` queries, best first           |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<string> solve(vector<pair<int, string>>& log, int now, int window, int k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(log: Vec<(i64, String)>, now: i64, window: i64, k: usize) -> Vec<String>
+```
+
+In C++ each log entry is a `pair<int, string>`; in Rust a tuple `(t, query)`.
+
 ## Example
 
 ```

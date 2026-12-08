@@ -14,6 +14,20 @@ Packages must leave a warehouse **in the given order**. Each day a truck takes t
 | `days`    | `int`       | days available, `1 <= days <= len(weights)`        |
 | returns   | `int`       | the smallest capacity that works                   |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& weights, int days);
+```
+
+In Rust:
+
+```rust
+pub fn solve(weights: Vec<i64>, days: usize) -> i64
+```
+
 ## Rules
 
 - The capacity must be at least the heaviest package, or that package can never ship.

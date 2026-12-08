@@ -16,6 +16,22 @@ Return `[bottleneck, sizes]`, where `sizes[s]` is the number of layers in stage 
 | `stages` | `int`       | number of stages, `1 <= stages <= len(costs)` |
 | returns  | `list`      | `[bottleneck, sizes]`, `sum(sizes) == len(costs)`, every size `>= 1` |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+pair<long long, vector<int>> solve(vector<int>& costs, int stages);
+```
+
+In Rust:
+
+```rust
+pub fn solve(costs: Vec<i64>, stages: usize) -> (i64, Vec<usize>)
+```
+
+Return `[bottleneck, sizes]`: a `pair` in C++, a tuple in Rust.
+
 ## Example
 
 ```

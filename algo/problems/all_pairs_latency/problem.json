@@ -1,0 +1,7 @@
+{
+  "title": "A latency table for the whole mesh",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "Floyd-Warshall: all-pairs shortest paths in O(n^3) by allowing one more intermediate node per round.",
+  "kind": "code"
+}

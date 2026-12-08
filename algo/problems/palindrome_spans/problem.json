@@ -1,0 +1,7 @@
+{
+  "title": "Mirror-image spans in a genome read",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Manacher's algorithm: every palindrome centre's radius in O(n), giving the count of palindromic substrings and the longest one.",
+  "kind": "code"
+}

@@ -85,7 +85,9 @@
     "gpu": false
   },
   "order": 2,
-  "next": ["ml-coding"],
+  "next": [
+    "ml-coding"
+  ],
   "langs": [
     {
       "id": "python",
@@ -98,6 +100,12 @@
       "file": "solution.cpp",
       "label": "C++",
       "editor": "cpp"
+    },
+    {
+      "id": "rust",
+      "file": "solution.rs",
+      "label": "Rust",
+      "editor": "rust"
     }
   ],
   "tracks": [

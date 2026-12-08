@@ -14,10 +14,18 @@ Slide a window of width `k` across `nums` one step at a time, from the left edge
 | `k`     | `int`       | window width, `1 <= k`, and `k <= len(nums)` when `nums` is non-empty |
 | returns | `list[int]` | `len(nums) - k + 1` maxima (empty if `nums` is empty) |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 vector<int> solve(vector<int>& nums, int k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(nums: Vec<i64>, k: usize) -> Vec<i64>
 ```
 
 ## Formula

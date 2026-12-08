@@ -3,7 +3,7 @@ from collections import deque
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 100, "cpp": 6}
+TIME_LIMIT_MS = {"python": 100, "cpp": 6, "rust": 6}
 
 
 def reference(nums, k):

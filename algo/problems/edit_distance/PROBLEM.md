@@ -14,11 +14,21 @@ Find the smallest number of single-character edits that turn string `a` into str
 | `b`     | `str` | target string, may be empty |
 | returns | `int` | minimum number of edits  |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 int solve(string& a, string& b);
 ```
+
+In Rust:
+
+```rust
+pub fn solve(a: String, b: String) -> i64
+```
+
+The strings are ASCII, so in Rust `a.as_bytes()` gives the characters by index.
 
 ## Formula
 

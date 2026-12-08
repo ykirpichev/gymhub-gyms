@@ -45,6 +45,7 @@ def build() -> Problem:
         title="Top k frequent words",
         difficulty="easy",
         summary="The k most frequent words, ties broken alphabetically.",
+        time_limit_ms={"cpp": 300, "rust": 300},
         params=["words", "k"],
         reference=reference,
         functional_cases=functional_cases,

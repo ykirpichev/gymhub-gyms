@@ -1,0 +1,7 @@
+{
+  "title": "Multiply numbers too big for a register",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Karatsuba multiplication: three half-size products instead of four, O(n^1.585) instead of O(n^2).",
+  "kind": "code"
+}

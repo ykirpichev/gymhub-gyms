@@ -1,0 +1,7 @@
+{
+  "title": "The two closest base stations",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Closest pair of points by divide and conquer: split by x, recurse, and check only a thin strip sorted by y.",
+  "kind": "code"
+}

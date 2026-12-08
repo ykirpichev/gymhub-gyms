@@ -1,0 +1,7 @@
+{
+  "title": "The weakest split of a cluster network",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Global minimum cut: Karger's random contractions explain it, Stoer-Wagner computes it exactly in O(n^3).",
+  "kind": "code"
+}

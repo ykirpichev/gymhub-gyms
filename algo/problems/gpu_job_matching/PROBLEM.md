@@ -17,6 +17,20 @@ Return the largest number of jobs that can be placed at the same time.
 | `fits`  | `list[list[int]]` | `[j, g]`: job `j` can run on GPU `g`         |
 | returns | `int`             | size of a maximum matching                   |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(int jobs, int gpus, vector<vector<int>>& fits);
+```
+
+In Rust:
+
+```rust
+pub fn solve(jobs: usize, gpus: usize, fits: Vec<(usize, usize)>) -> usize
+```
+
 ## Rules
 
 - A pair can be listed more than once.

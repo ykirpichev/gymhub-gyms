@@ -18,6 +18,20 @@ Return the number of routes from `src` to `dst`, modulo `1,000,000,007`. Testing
 | `dst`   | `int`             | last stage                               |
 | returns | `int`             | number of routes modulo `1,000,000,007`  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(int n, vector<vector<int>>& edges, int src, int dst);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize)>, src: usize, dst: usize) -> i64
+```
+
 ## Rules
 
 - The graph has no directed cycle (and so no self-loop).

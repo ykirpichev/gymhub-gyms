@@ -20,6 +20,32 @@ Return `{"cost": total, "links": [...]}`, where `links` is the sorted list of in
 | `dst`   | `int`             | the protected node, `!= src`                             |
 | returns | `dict`            | `{"cost": int, "links": sorted list of link indices}`    |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Cut {
+    long long cost;
+    vector<int> links;  // indices into `links`, sorted
+};
+
+Cut solve(int n, vector<vector<int>>& links, int src, int dst);
+```
+
+In Rust:
+
+```rust
+pub struct Cut {
+    pub cost: i64,
+    pub links: Vec<usize>, // indices into `links`, sorted
+}
+
+pub fn solve(n: usize, links: Vec<(usize, usize, i64)>, src: usize, dst: usize) -> Cut
+```
+
+The starter defines the result struct; keep it as it is, because the tests read it.
+
 ## Rules
 
 - Parallel links are separate links with separate indices.

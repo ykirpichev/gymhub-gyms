@@ -16,6 +16,20 @@ Return a setting of all flags that satisfies every rule, as a list of `n` boolea
 | `clauses` | `list[list[int]]` | `[a, b]`: rule "`a` or `b`", with `1 <= abs(a), abs(b) <= n`  |
 | returns   | `list[bool]`      | a satisfying setting of length `n`, or `[]` if there is none  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<bool> solve(int n, vector<vector<int>>& clauses);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, clauses: Vec<(i64, i64)>) -> Vec<bool>
+```
+
 ## Rules
 
 - Any satisfying setting is accepted; the grader checks every rule against your answer.

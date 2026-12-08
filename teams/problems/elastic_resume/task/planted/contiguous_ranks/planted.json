@@ -1,0 +1,5 @@
+{
+  "title": "Give each rank a contiguous slice of the batch",
+  "part": "data",
+  "message": "data: each rank now takes one contiguous run of the global batch (better locality for the loader). Same samples per step, so the gradients are identical."
+}

@@ -1,0 +1,128 @@
+{
+ "parts": {
+  "ring": [
+   {
+    "check": "ring_cases",
+    "args": [
+     101,
+     200
+    ]
+   },
+   {
+    "check": "ring_cases",
+    "args": [
+     102,
+     200
+    ]
+   }
+  ],
+  "limiter": [
+   {
+    "check": "limiter_cases",
+    "args": [
+     101,
+     400
+    ]
+   },
+   {
+    "check": "limiter_cases",
+    "args": [
+     102,
+     400
+    ]
+   },
+   {
+    "check": "limiter_cases",
+    "args": [
+     103,
+     400
+    ]
+   }
+  ],
+  "breaker": [
+   {
+    "check": "breaker_cases",
+    "args": [
+     101,
+     800
+    ]
+   },
+   {
+    "check": "breaker_cases",
+    "args": [
+     102,
+     800
+    ]
+   }
+  ],
+  "retry": [
+   {
+    "check": "retry_examples",
+    "args": []
+   },
+   {
+    "check": "retry_cases",
+    "args": [
+     101,
+     500
+    ]
+   },
+   {
+    "check": "retry_cases",
+    "args": [
+     102,
+     500
+    ]
+   },
+   {
+    "check": "retry_cases",
+    "args": [
+     103,
+     500
+    ]
+   }
+  ]
+ },
+ "system": [
+  {
+   "check": "system",
+   "args": [
+    211,
+    300
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    223,
+    300
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    227,
+    300
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    229,
+    300
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    233,
+    300
+   ],
+   "timeout": 120
+  }
+ ]
+}

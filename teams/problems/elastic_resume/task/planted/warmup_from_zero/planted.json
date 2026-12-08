@@ -1,0 +1,5 @@
+{
+  "title": "Linear warm-up starts at zero",
+  "part": "optim",
+  "message": "optim: standard linear warm-up starts at lr 0 on step 0; we were starting at peak/warmup. Matches the paper's schedule."
+}

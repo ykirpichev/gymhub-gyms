@@ -1,0 +1,82 @@
+{
+  "title": "Resume the run on a different cluster",
+  "difficulty": "hard",
+  "summary": "Team task for people and agents. A data-parallel training job on preemptible capacity resumes from sharded checkpoints, often on a different number of ranks, and the resumed run is never the same: resharding scrambles weights, warm-up restarts wrong, data order shifts, torn checkpoints crash the resume and retention deletes a pinned eval checkpoint. Four parts: sharding, fixed-point optimizer, data order, and the checkpoint store with its retention policy (judgment). Hidden episodes kill jobs mid-step, mid-save and mid-gc; the final weights must be bit-identical.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 7200,
+      "verify_sec": 300
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/elastic-resume",
+      "schema": "1.4"
+    }
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "shard",
+        "title": "Sharding and resharding the flat parameters",
+        "paths": [
+          "ckpt/shard.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "optim",
+        "title": "Learning-rate schedule, clipping and the update",
+        "paths": [
+          "ckpt/optim.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "data",
+        "title": "Data order across restarts and world sizes",
+        "paths": [
+          "ckpt/data.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "store",
+        "title": "Checkpoint store: torn writes and retention",
+        "paths": [
+          "ckpt/store.py"
+        ],
+        "weight": 0.2,
+        "kind": "judgment"
+      }
+    ],
+    "system": {
+      "title": "Jobs that die and resume on other world sizes end bit-identical",
+      "weight": 0.2
+    },
+    "shared": [
+      "sim/train.py",
+      "sim/fs.py",
+      "sim/model.py",
+      "checks.py",
+      "check.py",
+      "examples.json",
+      "RETENTION.md",
+      "TEAM.md"
+    ],
+    "suggested_team": [
+      2,
+      5
+    ]
+  },
+  "minutes": 75
+}

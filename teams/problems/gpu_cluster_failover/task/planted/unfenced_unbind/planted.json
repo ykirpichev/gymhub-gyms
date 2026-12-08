@@ -1,0 +1,5 @@
+{
+  "title": "Only binds need fencing",
+  "part": "node",
+  "message": "node: apply unbinds even with an old token. Releasing GPUs is idempotent, and we leaked GPUs when a finished job's unbind arrived after a failover."
+}

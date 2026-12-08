@@ -1,0 +1,5 @@
+{
+  "title": "Copy-on-write keeps the old block until the sequence ends",
+  "part": "blocks",
+  "message": "blocks: writable() no longer releases the old block; the sibling might still be reading it, so release it when the sequence finishes."
+}

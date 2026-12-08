@@ -1,0 +1,5 @@
+{
+  "title": "Read LATEST instead of scanning manifests",
+  "part": "store",
+  "message": "store: load_latest reads the LATEST pointer first (written last, so it is the newest complete checkpoint) and only scans if it is missing. Scanning every manifest takes minutes on the real bucket."
+}

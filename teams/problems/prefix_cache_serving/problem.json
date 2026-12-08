@@ -1,0 +1,94 @@
+{
+  "title": "Cache the prompt, keep the answers",
+  "difficulty": "hard",
+  "summary": "Team task for people and agents. An LLM serving engine added a prefix cache, parallel sampling with copy-on-write KV blocks and speculative decoding, and now answers drift, streamed text breaks and interactive users starve. Five parts: block pool, prefix cache, speculative acceptance, streaming detokenizer and the scheduling policy (judgment). Whole-engine replays on hidden seeds must match token for token.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 7200,
+      "verify_sec": 300
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/prefix-cache-serving",
+      "schema": "1.4"
+    }
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "blocks",
+        "title": "Block pool: reference counts and copy-on-write",
+        "paths": [
+          "serve/blocks.py"
+        ],
+        "weight": 0.15
+      },
+      {
+        "id": "prefix",
+        "title": "Prefix cache: hash chains and safe eviction",
+        "paths": [
+          "serve/prefix.py"
+        ],
+        "weight": 0.15
+      },
+      {
+        "id": "spec",
+        "title": "Speculative decoding accepts the wrong tokens",
+        "paths": [
+          "serve/spec.py"
+        ],
+        "weight": 0.15
+      },
+      {
+        "id": "stream",
+        "title": "Streamed text breaks characters and misses stops",
+        "paths": [
+          "serve/stream.py"
+        ],
+        "weight": 0.15
+      },
+      {
+        "id": "scheduler",
+        "title": "Scheduler ignores the serving policy",
+        "paths": [
+          "serve/scheduler.py"
+        ],
+        "weight": 0.15,
+        "kind": "judgment"
+      }
+    ],
+    "system": {
+      "title": "Whole-engine replays match token for token, finish on time and leak no block",
+      "weight": 0.25
+    },
+    "shared": [
+      "sim/engine.py",
+      "sim/model.py",
+      "sim/workload.py",
+      "sim/vocab.py",
+      "sim/rng.py",
+      "sim/fakes.py",
+      "sim/errors.py",
+      "checks.py",
+      "check.py",
+      "examples.json",
+      "POLICY.md",
+      "TEAM.md"
+    ],
+    "suggested_team": [
+      3,
+      6
+    ]
+  },
+  "minutes": 90
+}

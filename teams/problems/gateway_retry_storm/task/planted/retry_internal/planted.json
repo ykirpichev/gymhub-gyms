@@ -1,0 +1,5 @@
+{
+  "title": "Retry internal errors too",
+  "part": "retry",
+  "message": "retry: treat 500 internal like 503. Our model servers' 500s are transient (OOM on a long prompt, then fine), so the idempotent check just loses requests."
+}

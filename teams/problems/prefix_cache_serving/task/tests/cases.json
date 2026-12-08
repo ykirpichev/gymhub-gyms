@@ -1,0 +1,222 @@
+{
+ "parts": {
+  "blocks": [
+   {
+    "check": "blocks_ops",
+    "args": [
+     101,
+     4,
+     200
+    ]
+   },
+   {
+    "check": "blocks_ops",
+    "args": [
+     102,
+     7,
+     200
+    ]
+   },
+   {
+    "check": "blocks_ops",
+    "args": [
+     103,
+     12,
+     200
+    ]
+   },
+   {
+    "check": "blocks_ops",
+    "args": [
+     104,
+     30,
+     200
+    ]
+   }
+  ],
+  "prefix": [
+   {
+    "check": "prefix_hash",
+    "args": [
+     [
+      [
+       0,
+       [
+        7,
+        7,
+        7,
+        7
+       ]
+      ],
+      [
+       18446744073709551615,
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       99,
+       [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       0,
+       [
+        2147483648
+       ]
+      ]
+     ]
+    ]
+   },
+   {
+    "check": "prefix_ops",
+    "args": [
+     101,
+     2,
+     250
+    ]
+   },
+   {
+    "check": "prefix_ops",
+    "args": [
+     102,
+     4,
+     250
+    ]
+   },
+   {
+    "check": "prefix_ops",
+    "args": [
+     103,
+     4,
+     250
+    ]
+   },
+   {
+    "check": "prefix_ops",
+    "args": [
+     104,
+     8,
+     250
+    ]
+   }
+  ],
+  "spec": [
+   {
+    "check": "spec_cases",
+    "args": [
+     101,
+     300
+    ]
+   },
+   {
+    "check": "spec_cases",
+    "args": [
+     102,
+     300
+    ]
+   },
+   {
+    "check": "spec_cases",
+    "args": [
+     103,
+     300
+    ]
+   }
+  ],
+  "stream": [
+   {
+    "check": "stream_tricky",
+    "args": []
+   },
+   {
+    "check": "stream_cases",
+    "args": [
+     101,
+     200
+    ]
+   },
+   {
+    "check": "stream_cases",
+    "args": [
+     102,
+     200
+    ]
+   }
+  ],
+  "scheduler": [
+   {
+    "check": "scheduler_policy_examples",
+    "args": []
+   },
+   {
+    "check": "scheduler_cases",
+    "args": [
+     101,
+     400
+    ]
+   },
+   {
+    "check": "scheduler_cases",
+    "args": [
+     102,
+     400
+    ]
+   },
+   {
+    "check": "scheduler_cases",
+    "args": [
+     103,
+     400
+    ]
+   }
+  ]
+ },
+ "system": [
+  {
+   "check": "system",
+   "args": [
+    211,
+    "roomy",
+    32
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    223,
+    "tight",
+    32
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    227,
+    "wide",
+    32
+   ],
+   "timeout": 120
+  },
+  {
+   "check": "system",
+   "args": [
+    229,
+    "tight",
+    32
+   ],
+   "timeout": 120
+  }
+ ]
+}

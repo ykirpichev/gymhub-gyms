@@ -1,0 +1,80 @@
+{
+  "title": "Stop the retry storm",
+  "difficulty": "hard",
+  "summary": "Team task for people and agents. An LLM inference gateway turned one flaky replica into a 40-minute outage: hot prompts melt one replica, rate limits burst after quiet periods, a failing replica keeps its traffic and every client retries at once. Four parts: prefix-affinity hashing with bounded loads, integer token buckets, a circuit breaker with probes and backoff, and the post-mortem's retry policy (judgment). Hidden gateway runs through replica incidents must match request for request.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 2,
+      "memory_mb": 4096,
+      "storage_mb": 10240,
+      "gpus": 0
+    },
+    "limits": {
+      "wall_sec": 7200,
+      "verify_sec": 300
+    },
+    "workdir": "/app",
+    "source": {
+      "license": "MIT"
+    },
+    "harbor": {
+      "task": "gymhub/gateway-retry-storm",
+      "schema": "1.4"
+    }
+  },
+  "team": {
+    "parts": [
+      {
+        "id": "ring",
+        "title": "Prefix-affinity routing with bounded loads",
+        "paths": [
+          "gw/ring.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "limiter",
+        "title": "Token buckets per tenant",
+        "paths": [
+          "gw/limiter.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "breaker",
+        "title": "Circuit breaker with probes and backoff",
+        "paths": [
+          "gw/breaker.py"
+        ],
+        "weight": 0.2
+      },
+      {
+        "id": "retry",
+        "title": "Retry policy from the post-mortem",
+        "paths": [
+          "gw/retry.py"
+        ],
+        "weight": 0.2,
+        "kind": "judgment"
+      }
+    ],
+    "system": {
+      "title": "Gateway runs through replica incidents match request for request",
+      "weight": 0.2
+    },
+    "shared": [
+      "sim/gateway.py",
+      "checks.py",
+      "check.py",
+      "examples.json",
+      "RETRY_POLICY.md",
+      "TEAM.md"
+    ],
+    "suggested_team": [
+      2,
+      5
+    ]
+  },
+  "minutes": 70
+}

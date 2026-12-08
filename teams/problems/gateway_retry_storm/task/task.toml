@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "gymhub/gateway-retry-storm"
+version = "0.1.0"
+description = "Team task: an LLM inference gateway amplifies a flaky replica into an outage; fix bounded-load prefix-affinity hashing, token-bucket rate limits, the circuit breaker and the post-mortem retry policy."
+authors = [{ name = "GymHub" }]
+keywords = ["python", "llm-serving", "load-balancing", "consistent-hashing", "rate-limiting", "circuit-breaker", "retries", "team", "human-agent"]
+
+[metadata]
+difficulty = "hard"
+category = "team"
+license = "MIT"
+source = "original (GymHub)"
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+workdir = "/app"

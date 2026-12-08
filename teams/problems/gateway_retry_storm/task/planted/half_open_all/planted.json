@@ -1,0 +1,5 @@
+{
+  "title": "Half-open lets traffic back in",
+  "part": "breaker",
+  "message": "breaker: once the cooldown is over, let requests through in half-open instead of one probe at a time. Recovery took far too long with a single probe."
+}

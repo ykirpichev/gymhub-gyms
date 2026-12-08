@@ -27,6 +27,59 @@ def solve(prompt, log):
     return z[len(prompt) + 1:]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Z-function of prompt + '#' + log; the entries after the separator are the answers.
+vector<int> solve(string& prompt, string& log) {
+    string w = prompt + "#" + log;
+    int n = w.size();
+    vector<int> z(n, 0);
+    for (int i = 1, l = 0, r = 0; i < n; ++i) {
+        if (i < r) z[i] = min(r - i, z[i - l]);
+        while (i + z[i] < n && w[z[i]] == w[i + z[i]]) ++z[i];
+        if (i + z[i] > r) l = i, r = i + z[i];
+    }
+    return vector<int>(z.begin() + prompt.size() + 1, z.end());
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Z-function of prompt + '#' + log; the entries after the separator are the answers.
+pub fn solve(prompt: String, log: String) -> Vec<usize> {
+    let mut w = prompt.clone().into_bytes();
+    w.push(b'#');
+    w.extend_from_slice(log.as_bytes());
+    let n = w.len();
+    let mut z = vec![0usize; n];
+    let (mut l, mut r) = (0, 0);
+    for i in 1..n {
+        if i < r {
+            z[i] = (r - i).min(z[i - l]);
+        }
+        while i + z[i] < n && w[z[i]] == w[i + z[i]] {
+            z[i] += 1;
+        }
+        if i + z[i] > r {
+            l = i;
+            r = i + z[i];
+        }
+    }
+    z[prompt.len() + 1..].to_vec()
+}
+```
+
+</details>
+
 #### What it costs
 `O(|prompt| + |log|)` time and memory. The prefix function gives the same answers with a little more work (it
 reports borders ending at each position, not matches starting there).

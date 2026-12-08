@@ -29,6 +29,53 @@ def solve(s):
     return [i + 1 - pi[i] for i in range(n)]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <string>
+#include <vector>
+using namespace std;
+
+// Prefix function; the shortest period of s[:i+1] is i + 1 - pi[i].
+vector<int> solve(string& s) {
+    int n = s.size();
+    vector<int> pi(n, 0), out(n);
+    for (int i = 1, k = 0; i < n; ++i) {
+        while (k && s[i] != s[k]) k = pi[k - 1];
+        if (s[i] == s[k]) ++k;
+        pi[i] = k;
+    }
+    for (int i = 0; i < n; ++i) out[i] = i + 1 - pi[i];
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Prefix function; the shortest period of s[..i+1] is i + 1 - pi[i].
+pub fn solve(s: String) -> Vec<usize> {
+    let s = s.as_bytes();
+    let n = s.len();
+    let mut pi = vec![0usize; n];
+    let mut k = 0;
+    for i in 1..n {
+        while k > 0 && s[i] != s[k] {
+            k = pi[k - 1];
+        }
+        if s[i] == s[k] {
+            k += 1;
+        }
+        pi[i] = k;
+    }
+    (0..n).map(|i| i + 1 - pi[i]).collect()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n)` time, `O(n)` memory. Checking every candidate period directly is `O(n²)` per prefix. The same function finds
 a pattern `P` in a text `T` in `O(|P| + |T|)` by running it over `P + "#" + T`.

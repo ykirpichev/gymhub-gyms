@@ -15,6 +15,22 @@
 | `goal`  | `list[int]` | `[row, col]` of an open cell                           |
 | returns | `int`       | the number of steps, `0` if `start == goal`, `-1` if unreachable |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<string>& grid, vector<int>& start, vector<int>& goal);
+```
+
+In Rust:
+
+```rust
+pub fn solve(grid: Vec<String>, start: (usize, usize), goal: (usize, usize)) -> i64
+```
+
+`start` and `goal` are `{row, col}` in C++ and `(row, col)` tuples in Rust.
+
 ## Example
 
 ```

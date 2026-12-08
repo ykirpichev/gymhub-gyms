@@ -15,6 +15,20 @@ Return the chain's indices. If several chains have the maximum length, return th
 | `losses` | `list[float]` | eval loss per checkpoint (possibly empty) |
 | returns  | `list[int]`   | the chosen indices, increasing           |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(vector<double>& losses);
+```
+
+In Rust:
+
+```rust
+pub fn solve(losses: Vec<f64>) -> Vec<usize>
+```
+
 ## Example
 
 ```

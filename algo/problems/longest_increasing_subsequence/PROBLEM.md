@@ -13,6 +13,20 @@ A subsequence keeps some elements of `nums` in their original order (not necessa
 | `nums`  | `list[int]` | values, may be negative, may repeat; may be empty |
 | returns | `int`       | the length of the longest strictly increasing subsequence |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(vector<int>& nums);
+```
+
+In Rust:
+
+```rust
+pub fn solve(nums: Vec<i64>) -> usize
+```
+
 ## Example
 
 ```

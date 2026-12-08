@@ -1,0 +1,7 @@
+{
+  "title": "Filter log lines without catastrophic backtracking",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Regular expressions by NFA simulation (Thompson): parse the pattern, then track every state at once, O(m·n) per line.",
+  "kind": "code"
+}

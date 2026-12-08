@@ -1,0 +1,7 @@
+{
+  "title": "Unpack a Burrows-Wheeler shard",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Invert the Burrows-Wheeler transform in O(n) with the last-to-first mapping.",
+  "kind": "code"
+}

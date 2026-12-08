@@ -1,0 +1,7 @@
+{
+  "title": "Route each request to the nearest edge node",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "A 2-d tree: split by x, then y, alternately; answer nearest-neighbour queries by pruning whole half-planes.",
+  "kind": "code"
+}

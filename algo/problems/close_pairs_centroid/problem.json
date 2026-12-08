@@ -1,0 +1,7 @@
+{
+  "title": "How many host pairs are within k hops?",
+  "difficulty": "hard",
+  "minutes": 50,
+  "summary": "Centroid decomposition: count tree paths of length at most k by splitting at centroids, O(n log² n).",
+  "kind": "code"
+}

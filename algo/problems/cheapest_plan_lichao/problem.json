@@ -1,0 +1,7 @@
+{
+  "title": "The cheapest compute plan for any job size",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "A Li Chao tree: insert lines and ask for the lowest line at a point, each in O(log C), online.",
+  "kind": "code"
+}

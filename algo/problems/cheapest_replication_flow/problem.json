@@ -1,0 +1,7 @@
+{
+  "title": "Replicate a dataset at the least egress cost",
+  "difficulty": "hard",
+  "minutes": 50,
+  "summary": "Min-cost flow by successive shortest paths: Dijkstra with Johnson potentials on the residual graph.",
+  "kind": "code"
+}

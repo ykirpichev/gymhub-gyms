@@ -1,0 +1,7 @@
+{
+  "title": "A lookup tree shaped by traffic",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Optimal binary search tree: interval DP over which key becomes the root, O(n^3), with Knuth's speed-up as a follow-up.",
+  "kind": "code"
+}

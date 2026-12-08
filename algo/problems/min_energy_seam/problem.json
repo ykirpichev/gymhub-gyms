@@ -1,0 +1,7 @@
+{
+  "title": "Trim a feature map by one column",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "Seam carving: the cheapest top-to-bottom path through a grid by dynamic programming, then the path itself.",
+  "kind": "code"
+}

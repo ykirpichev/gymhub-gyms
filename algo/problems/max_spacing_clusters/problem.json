@@ -1,0 +1,7 @@
+{
+  "title": "Topic clusters as far apart as possible",
+  "difficulty": "medium",
+  "minutes": 20,
+  "summary": "Single-linkage clustering: the best spacing for k clusters is the (k-1)-th largest minimum-spanning-tree edge.",
+  "kind": "code"
+}

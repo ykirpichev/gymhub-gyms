@@ -1,0 +1,7 @@
+{
+  "title": "When does the cold plate leak?",
+  "difficulty": "medium",
+  "minutes": 15,
+  "summary": "Union-find with two virtual sites: report the first moment an open path joins the top row to the bottom row.",
+  "kind": "code"
+}

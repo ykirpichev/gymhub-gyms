@@ -51,6 +51,115 @@ def solve(n, edges, queries):
     return answers
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <climits>
+#include <functional>
+#include <map>
+#include <optional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+// Johnson: potentials from Bellman-Ford with a virtual source, then Dijkstra per distinct query source.
+vector<optional<long long>> solve(int n, vector<vector<int>>& edges, vector<vector<int>>& queries) {
+    vector<long long> h(n, 0);
+    bool settled = false;
+    for (int round = 0; round <= n && !settled; ++round) {
+        settled = true;
+        for (auto& e : edges)
+            if (h[e[0]] + e[2] < h[e[1]]) h[e[1]] = h[e[0]] + e[2], settled = false;
+    }
+    if (!settled) return {};
+    vector<vector<pair<int, long long>>> adj(n);
+    for (auto& e : edges) adj[e[0]].push_back({e[1], e[2] + h[e[0]] - h[e[1]]});
+    const long long INF = LLONG_MAX;
+    map<int, vector<long long>> cache;
+    vector<optional<long long>> out;
+    for (auto& q : queries) {
+        int s = q[0], t = q[1];
+        auto it = cache.find(s);
+        if (it == cache.end()) {
+            vector<long long> dist(n, INF);
+            priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> heap;
+            dist[s] = 0;
+            heap.push({0, s});
+            while (!heap.empty()) {
+                auto [d, u] = heap.top();
+                heap.pop();
+                if (d > dist[u]) continue;
+                for (auto [v, w] : adj[u])
+                    if (d + w < dist[v]) dist[v] = d + w, heap.push({dist[v], v});
+            }
+            it = cache.emplace(s, move(dist)).first;
+        }
+        long long d = it->second[t];
+        out.push_back(d == INF ? optional<long long>() : optional<long long>(d - h[s] + h[t]));
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap};
+
+// Johnson: potentials from Bellman-Ford with a virtual source, then Dijkstra per distinct query source.
+pub fn solve(n: usize, edges: Vec<(usize, usize, i64)>, queries: Vec<(usize, usize)>) -> Vec<Option<i64>> {
+    let mut h = vec![0i64; n];
+    let mut settled = false;
+    for _ in 0..=n {
+        settled = true;
+        for &(u, v, w) in &edges {
+            if h[u] + w < h[v] {
+                h[v] = h[u] + w;
+                settled = false;
+            }
+        }
+        if settled {
+            break;
+        }
+    }
+    if !settled {
+        return Vec::new();
+    }
+    let mut adj: Vec<Vec<(usize, i64)>> = vec![Vec::new(); n];
+    for &(u, v, w) in &edges {
+        adj[u].push((v, w + h[u] - h[v]));
+    }
+    let mut cache: HashMap<usize, Vec<Option<i64>>> = HashMap::new();
+    let mut out = Vec::with_capacity(queries.len());
+    for &(s, t) in &queries {
+        let dist = cache.entry(s).or_insert_with(|| {
+            let mut dist: Vec<Option<i64>> = vec![None; n];
+            let mut heap = BinaryHeap::new();
+            heap.push(Reverse((0i64, s)));
+            while let Some(Reverse((d, u))) = heap.pop() {
+                if dist[u].is_some() {
+                    continue;
+                }
+                dist[u] = Some(d);
+                for &(v, w) in &adj[u] {
+                    if dist[v].is_none() {
+                        heap.push(Reverse((d + w, v)));
+                    }
+                }
+            }
+            dist
+        });
+        out.push(dist[t].map(|d| d - h[s] + h[t]));
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(n · m)` for the potentials, plus `O(m log n)` per distinct source: about `150 · 3,000 · log 600` heap steps on
 the benchmark, against `216` million steps for Floyd-Warshall on 600 services. Memory is `O(n + m)` plus one distance

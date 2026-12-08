@@ -54,7 +54,8 @@ merges in BPE tokenizers.
 
 [Most jobs on one GPU](#/gym/algo/most_jobs),
 [Fewest relay hops across a data-center row](#/gym/algo/fewest_hops),
-[Most valuable eval jobs before their deadlines](#/gym/algo/deadline_jobs) and
+[Most valuable eval jobs before their deadlines](#/gym/algo/deadline_jobs),
+[Order the fine-tuning queue](#/gym/algo/weighted_completion) (the ratio rule) and
 [Cheapest way to merge checkpoint shards](#/gym/algo/merge_cost).
 
 ## Further reading
@@ -64,3 +65,4 @@ merges in BPE tokenizers.
 - David Huffman, [A Method for the Construction of Minimum-Redundancy Codes](https://doi.org/10.1109/JRPROC.1952.273898)
   (1952).
 - Kleinberg and Tardos, *Algorithm Design*, chapter 4, for interval scheduling and scheduling to minimize lateness.
+- Tim Roughgarden, *Algorithms Illuminated*, part 3 (greedy scheduling by ratio, with the exchange argument): [algorithmsilluminated.org](https://www.algorithmsilluminated.org/).

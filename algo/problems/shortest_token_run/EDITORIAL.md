@@ -34,6 +34,53 @@ def solve(tokens, target):
     return best
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// Sliding window: grow on the right; while the window reaches the target, record it and shrink.
+int solve(vector<int>& tokens, long long target) {
+    int best = 0;
+    long long total = 0;
+    size_t l = 0;
+    for (size_t r = 0; r < tokens.size(); ++r) {
+        total += tokens[r];
+        while (total >= target) {
+            int len = r - l + 1;
+            if (best == 0 || len < best) best = len;
+            total -= tokens[l++];
+        }
+    }
+    return best;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Sliding window: grow on the right; while the window reaches the target, record it and shrink.
+pub fn solve(tokens: Vec<i64>, target: i64) -> usize {
+    let (mut best, mut total, mut l) = (0usize, 0i64, 0usize);
+    for r in 0..tokens.len() {
+        total += tokens[r];
+        while total >= target {
+            if best == 0 || r - l + 1 < best {
+                best = r - l + 1;
+            }
+            total -= tokens[l];
+            l += 1;
+        }
+    }
+    best
+}
+```
+
+</details>
+
 #### What it costs
 `O(n)` time and `O(1)` extra memory. All starts and ends is `O(n²)`; prefix sums plus a binary search per end is
 `O(n log n)`.

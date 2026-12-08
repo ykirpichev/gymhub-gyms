@@ -33,6 +33,68 @@ def solve(nums):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <functional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+// Two heaps: low (a max-heap) holds the smaller half, high (a min-heap) the larger half,
+// with low never smaller than high and never more than one bigger.
+vector<double> solve(vector<int>& nums) {
+    priority_queue<long long> low;
+    priority_queue<long long, vector<long long>, greater<long long>> high;
+    vector<double> out;
+    out.reserve(nums.size());
+    for (int x : nums) {
+        low.push(x);
+        high.push(low.top());
+        low.pop();
+        if (high.size() > low.size()) {
+            low.push(high.top());
+            high.pop();
+        }
+        out.push_back(low.size() > high.size() ? double(low.top()) : (low.top() + high.top()) / 2.0);
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+// Two heaps: low (a max-heap) holds the smaller half, high (a min-heap) the larger half,
+// with low never smaller than high and never more than one bigger.
+pub fn solve(nums: Vec<i64>) -> Vec<f64> {
+    let mut low: BinaryHeap<i64> = BinaryHeap::new();
+    let mut high: BinaryHeap<Reverse<i64>> = BinaryHeap::new();
+    let mut out = Vec::with_capacity(nums.len());
+    for x in nums {
+        low.push(x);
+        high.push(Reverse(low.pop().unwrap()));
+        if high.len() > low.len() {
+            low.push(high.pop().unwrap().0);
+        }
+        let top = *low.peek().unwrap();
+        out.push(if low.len() > high.len() {
+            top as f64
+        } else {
+            (top + high.peek().unwrap().0) as f64 / 2.0
+        });
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(log n)` per arrival and `O(n)` memory. A sorted list with `bisect.insort` is `O(n)` per insert (fast memmove in
 practice, quadratic in theory). For a **sliding-window** median you also need deletions: lazy deletion in both heaps,

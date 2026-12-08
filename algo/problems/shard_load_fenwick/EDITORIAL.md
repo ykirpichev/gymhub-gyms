@@ -64,6 +64,114 @@ def solve(n, ops):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+struct Op {
+    char kind;
+    long long x;
+    long long y;
+};
+
+// A Fenwick tree over shard counts. find(k) walks down from the highest power of two, skipping
+// every block whose total is still below k.
+vector<long long> solve(int n, vector<Op>& ops) {
+    vector<long long> tree(n + 1, 0);
+    long long total = 0;
+    int top = 1;
+    while (top * 2 <= n) top *= 2;
+    vector<long long> out;
+    for (const Op& op : ops) {
+        if (op.kind == 'a') {
+            total += op.y;
+            for (int i = op.x + 1; i <= n; i += i & -i) tree[i] += op.y;
+        } else if (op.kind == 's') {
+            long long s = 0;
+            for (int r = op.y + 1; r > 0; r -= r & -r) s += tree[r];
+            for (int l = op.x; l > 0; l -= l & -l) s -= tree[l];
+            out.push_back(s);
+        } else {
+            long long k = op.x;
+            if (k > total) {
+                out.push_back(-1);
+                continue;
+            }
+            int pos = 0;
+            for (int step = top; step; step >>= 1)
+                if (pos + step <= n && tree[pos + step] < k) pos += step, k -= tree[pos];
+            out.push_back(pos);
+        }
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+pub enum Op {
+    Add(usize, i64),
+    Sum(usize, usize),
+    Find(i64),
+}
+
+// A Fenwick tree over shard counts. find(k) walks down from the highest power of two, skipping
+// every block whose total is still below k.
+pub fn solve(n: usize, ops: Vec<Op>) -> Vec<i64> {
+    let mut tree = vec![0i64; n + 1];
+    let mut total = 0i64;
+    let mut top = 1usize;
+    while top * 2 <= n {
+        top *= 2;
+    }
+    let prefix = |tree: &Vec<i64>, mut i: usize| {
+        let mut s = 0;
+        while i > 0 {
+            s += tree[i];
+            i &= i - 1;
+        }
+        s
+    };
+    let mut out = Vec::new();
+    for op in ops {
+        match op {
+            Op::Add(i, d) => {
+                total += d;
+                let mut i = i + 1;
+                while i <= n {
+                    tree[i] += d;
+                    i += i & i.wrapping_neg();
+                }
+            }
+            Op::Sum(l, r) => out.push(prefix(&tree, r + 1) - prefix(&tree, l)),
+            Op::Find(mut k) => {
+                if k > total {
+                    out.push(-1);
+                    continue;
+                }
+                let (mut pos, mut step) = (0usize, top);
+                while step > 0 {
+                    if pos + step <= n && tree[pos + step] < k {
+                        pos += step;
+                        k -= tree[pos];
+                    }
+                    step >>= 1;
+                }
+                out.push(pos as i64);
+            }
+        }
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(log n)` per operation and `n + 1` integers of memory, with tiny constants. Variants worth knowing:
 

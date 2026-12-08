@@ -37,6 +37,47 @@ def solve(nums):
     return len(tails)
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Patience sorting: tails[i] is the smallest tail of an increasing subsequence of length i + 1.
+int solve(vector<int>& nums) {
+    vector<int> tails;
+    for (int x : nums) {
+        auto it = lower_bound(tails.begin(), tails.end(), x);
+        if (it == tails.end()) tails.push_back(x);
+        else *it = x;
+    }
+    return tails.size();
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Patience sorting: tails[i] is the smallest tail of an increasing subsequence of length i + 1.
+pub fn solve(nums: Vec<i64>) -> usize {
+    let mut tails: Vec<i64> = Vec::new();
+    for x in nums {
+        let i = tails.partition_point(|&t| t < x);
+        if i == tails.len() {
+            tails.push(x);
+        } else {
+            tails[i] = x;
+        }
+    }
+    tails.len()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` time and `O(L)` memory, where `L` is the answer. The textbook DP is `O(n²)`: 4·10¹⁰ steps for the
 benchmark. To recover the subsequence itself, store for each element the index of its predecessor (the element at

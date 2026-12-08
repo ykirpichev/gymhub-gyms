@@ -1,0 +1,15 @@
+{
+  "title": "Lesson: shortest paths beyond Dijkstra",
+  "difficulty": "medium",
+  "summary": "A lesson: negative weights, Bellman-Ford and negative cycles, Floyd-Warshall for all pairs, Johnson's reweighting, and shortest paths in DAGs.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "Bellman-Ford",
+    "negative cycle",
+    "Floyd-Warshall",
+    "Johnson's algorithm",
+    "potentials",
+    "DAG shortest path"
+  ]
+}

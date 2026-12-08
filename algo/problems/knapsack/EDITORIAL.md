@@ -25,6 +25,42 @@ def solve(weights, values, capacity):
     return best[capacity]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// 0/1 knapsack over capacities, iterating capacity downward so each item is used at most once.
+long long solve(vector<int>& weights, vector<int>& values, int capacity) {
+    vector<long long> best(capacity + 1, 0);
+    for (size_t i = 0; i < weights.size(); ++i) {
+        int w = weights[i];
+        for (int c = capacity; c >= w; --c) best[c] = max(best[c], best[c - w] + values[i]);
+    }
+    return best[capacity];
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// 0/1 knapsack over capacities, iterating capacity downward so each item is used at most once.
+pub fn solve(weights: Vec<usize>, values: Vec<i64>, capacity: usize) -> i64 {
+    let mut best = vec![0i64; capacity + 1];
+    for (&w, &v) in weights.iter().zip(values.iter()) {
+        for c in (w..=capacity).rev() {
+            best[c] = best[c].max(best[c - w] + v);
+        }
+    }
+    best[capacity]
+}
+```
+
+</details>
+
 #### What it costs
 `O(n · capacity)` time and `O(capacity)` memory: 2 million updates for the benchmark. That is **pseudo-polynomial**:
 polynomial in the numeric value of the budget, not in its number of digits, which is why knapsack is NP-hard yet easy

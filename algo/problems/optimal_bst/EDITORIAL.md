@@ -30,6 +30,56 @@ def solve(freq):
     return cost[0][n]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <climits>
+#include <vector>
+using namespace std;
+
+// cost[i][j]: best total for keys i..j-1. Fill by interval length; try every root.
+long long solve(vector<int>& freq) {
+    int n = freq.size();
+    vector<long long> prefix(n + 1, 0);
+    for (int i = 0; i < n; ++i) prefix[i + 1] = prefix[i] + freq[i];
+    vector<vector<long long>> cost(n + 1, vector<long long>(n + 1, 0));
+    for (int length = 1; length <= n; ++length)
+        for (int i = 0; i + length <= n; ++i) {
+            int j = i + length;
+            long long best = LLONG_MAX;
+            for (int r = i; r < j; ++r) best = min(best, cost[i][r] + cost[r + 1][j]);
+            cost[i][j] = best + prefix[j] - prefix[i];
+        }
+    return cost[0][n];
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// cost[i][j]: best total for keys i..j-1. Fill by interval length; try every root.
+pub fn solve(freq: Vec<i64>) -> i64 {
+    let n = freq.len();
+    let mut prefix = vec![0i64; n + 1];
+    for i in 0..n {
+        prefix[i + 1] = prefix[i] + freq[i];
+    }
+    let mut cost = vec![vec![0i64; n + 1]; n + 1];
+    for length in 1..=n {
+        for i in 0..=n - length {
+            let j = i + length;
+            let best = (i..j).map(|r| cost[i][r] + cost[r + 1][j]).min().unwrap();
+            cost[i][j] = best + prefix[j] - prefix[i];
+        }
+    }
+    cost[0][n]
+}
+```
+
+</details>
+
 #### What it costs
 `O(n³)` time and `O(n²)` memory. **Knuth's optimisation** cuts it to `O(n²)`: the best root of `i..j` lies between
 the best roots of `i..j−1` and `i+1..j`, so each range scans only that window and the windows telescope. The same

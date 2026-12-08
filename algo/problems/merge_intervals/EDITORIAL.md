@@ -27,6 +27,51 @@ def solve(intervals):
     return merged
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+vector<vector<int>> solve(vector<vector<int>>& intervals) {
+    sort(intervals.begin(), intervals.end());
+    vector<vector<int>> merged;
+    for (auto& interval : intervals) {
+        if (!merged.empty() && interval[0] <= merged.back()[1])
+            merged.back()[1] = max(merged.back()[1], interval[1]);
+        else
+            merged.push_back(interval);
+    }
+    return merged;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Sort by start; each interval either stretches the last merged one or starts a new one.
+pub fn solve(intervals: Vec<(i64, i64)>) -> Vec<(i64, i64)> {
+    let mut sorted = intervals;
+    sorted.sort_unstable();
+    let mut merged: Vec<(i64, i64)> = Vec::new();
+    for (start, end) in sorted {
+        if let Some(last) = merged.last_mut() {
+            if start <= last.1 {
+                last.1 = last.1.max(end);
+                continue;
+            }
+        }
+        merged.push((start, end));
+    }
+    merged
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` for the sort and `O(n)` for the sweep; `O(n)` extra memory for the output. The same sort-then-sweep shape
 solves meeting rooms (count overlaps with a sweep over start and end events), interval insertion, and the "minimum

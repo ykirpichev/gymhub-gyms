@@ -25,6 +25,58 @@ def solve(jobs):
     return sum(heap)
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <functional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+// By deadline; keep a min-heap of the chosen values and drop the smallest whenever more jobs
+// are chosen than the current deadline allows.
+long long solve(vector<vector<int>>& jobs) {
+    vector<pair<int, int>> sorted;
+    for (auto& j : jobs) sorted.emplace_back(j[0], j[1]);
+    sort(sorted.begin(), sorted.end());
+    priority_queue<long long, vector<long long>, greater<long long>> heap;
+    for (auto& [deadline, value] : sorted) {
+        heap.push(value);
+        if ((long long)heap.size() > deadline) heap.pop();
+    }
+    long long total = 0;
+    while (!heap.empty()) total += heap.top(), heap.pop();
+    return total;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+// By deadline; keep a min-heap of the chosen values and drop the smallest whenever more jobs
+// are chosen than the current deadline allows.
+pub fn solve(jobs: Vec<(i64, i64)>) -> i64 {
+    let mut sorted = jobs;
+    sorted.sort_unstable();
+    let mut heap = BinaryHeap::new();
+    for (deadline, value) in sorted {
+        heap.push(Reverse(value));
+        if heap.len() as i64 > deadline {
+            heap.pop();
+        }
+    }
+    heap.into_iter().map(|Reverse(v)| v).sum()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)`: the sort plus one push and at most one pop per job. The textbook alternative sorts by value and puts each
 job in the latest free hour before its deadline, `O(n²)` naively or `O(n α(n))` with union-find.

@@ -35,6 +35,65 @@ def solve(last):
     return "".join(reversed(out))
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <string>
+#include <vector>
+using namespace std;
+
+// LF mapping: row -> first[c] + (number of c above row in the last column). Walk from row 0, then reverse.
+string solve(string& last) {
+    int n = last.size();
+    vector<int> count(256, 0), rank(n);
+    for (int i = 0; i < n; ++i) rank[i] = count[(unsigned char)last[i]]++;
+    vector<int> first(256, 0);
+    for (int c = 0, total = 0; c < 256; ++c) first[c] = total, total += count[c];
+    string out(n - 1, ' ');
+    int row = 0;
+    for (int k = n - 2; k >= 0; --k) {
+        unsigned char c = last[row];
+        out[k] = c;
+        row = first[c] + rank[row];
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// LF mapping: row -> first[c] + (number of c above row in the last column). Walk from row 0, then reverse.
+pub fn solve(last: String) -> String {
+    let bytes = last.as_bytes();
+    let n = bytes.len();
+    let mut count = [0usize; 256];
+    let mut rank = vec![0usize; n];
+    for (i, &c) in bytes.iter().enumerate() {
+        rank[i] = count[c as usize];
+        count[c as usize] += 1;
+    }
+    let mut first = [0usize; 256];
+    let mut total = 0;
+    for c in 0..256 {
+        first[c] = total;
+        total += count[c];
+    }
+    let mut out = vec![0u8; n - 1];
+    let mut row = 0;
+    for k in (0..n - 1).rev() {
+        let c = bytes[row];
+        out[k] = c;
+        row = first[c as usize] + rank[row];
+    }
+    String::from_utf8(out).unwrap()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n + σ log σ)` time for an alphabet of `σ` characters and `O(n)` memory. The forward transform needs a suffix array
 (the suffix-array exercise in the string indexes deep dive): sorting rotations of a text ending in a unique smallest

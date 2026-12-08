@@ -44,6 +44,104 @@ def solve(n, links):
     return best
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <climits>
+#include <vector>
+using namespace std;
+
+// Stoer-Wagner: n-1 phases of maximum-adjacency ordering; the last rack of a phase alone is a cut candidate,
+// then it is merged into the second to last.
+long long solve(int n, vector<vector<int>>& links) {
+    vector<vector<long long>> cap(n, vector<long long>(n, 0));
+    for (auto& l : links)
+        if (l[0] != l[1]) cap[l[0]][l[1]] += l[2], cap[l[1]][l[0]] += l[2];
+    vector<int> alive(n);
+    for (int i = 0; i < n; ++i) alive[i] = i;
+    long long best = LLONG_MAX;
+    while (alive.size() > 1) {
+        int m = alive.size();
+        vector<long long> tight(m, 0);
+        vector<char> added(m, 0);
+        int prev = -1, last = -1;
+        long long weight = 0;
+        for (int round = 0; round < m; ++round) {
+            int pick = -1;
+            for (int i = 0; i < m; ++i)
+                if (!added[i] && (pick == -1 || tight[i] > tight[pick])) pick = i;
+            added[pick] = 1;
+            weight = tight[pick];
+            prev = last, last = pick;
+            for (int i = 0; i < m; ++i)
+                if (!added[i]) tight[i] += cap[alive[pick]][alive[i]];
+        }
+        best = min(best, weight);
+        int s = alive[prev], t = alive[last];
+        for (int u : alive) cap[s][u] += cap[t][u], cap[u][s] = cap[s][u];
+        cap[s][s] = 0;
+        alive.erase(alive.begin() + last);
+    }
+    return best;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Stoer-Wagner: n-1 phases of maximum-adjacency ordering; the last rack of a phase alone is a cut candidate,
+// then it is merged into the second to last.
+pub fn solve(n: usize, links: Vec<(usize, usize, i64)>) -> i64 {
+    let mut cap = vec![vec![0i64; n]; n];
+    for &(u, v, w) in &links {
+        if u != v {
+            cap[u][v] += w;
+            cap[v][u] += w;
+        }
+    }
+    let mut alive: Vec<usize> = (0..n).collect();
+    let mut best = i64::MAX;
+    while alive.len() > 1 {
+        let m = alive.len();
+        let mut tight = vec![0i64; m];
+        let mut added = vec![false; m];
+        let (mut prev, mut last, mut weight) = (0, 0, 0);
+        for _ in 0..m {
+            let mut pick = usize::MAX;
+            for i in 0..m {
+                if !added[i] && (pick == usize::MAX || tight[i] > tight[pick]) {
+                    pick = i;
+                }
+            }
+            added[pick] = true;
+            weight = tight[pick];
+            prev = last;
+            last = pick;
+            let row = &cap[alive[pick]];
+            for i in 0..m {
+                if !added[i] {
+                    tight[i] += row[alive[i]];
+                }
+            }
+        }
+        best = best.min(weight);
+        let (s, t) = (alive[prev], alive[last]);
+        for &u in &alive {
+            let merged = cap[s][u] + cap[t][u];
+            cap[s][u] = merged;
+            cap[u][s] = merged;
+        }
+        cap[s][s] = 0;
+        alive.remove(last);
+    }
+    best
+}
+```
+
+</details>
+
 #### What it costs
 `O(n³)` time and `O(n²)` memory. For comparison, `n − 1` max-flow computations from a fixed rack also find the global
 minimum cut, at a much larger constant.

@@ -1,4 +1,4 @@
-# Hints for Checkpoint stations on a ring road
+# Hints for Checkpoints along a pipeline
 
 ## Hint 1
 

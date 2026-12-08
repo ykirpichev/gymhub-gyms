@@ -43,6 +43,73 @@ def solve(events, required):
     return best
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <string>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+// need[tag] counts how many more of each tag the window still needs (negative: spare copies).
+// Grow on the right; while nothing is missing, record the window and shrink from the left.
+int solve(vector<string>& events, vector<string>& required) {
+    unordered_map<string, int> need;
+    for (auto& tag : required) ++need[tag];
+    int missing = required.size(), best = -1;
+    size_t l = 0;
+    for (size_t r = 0; r < events.size(); ++r) {
+        if (need[events[r]]-- > 0) --missing;
+        while (missing == 0) {
+            int len = r - l + 1;
+            if (best == -1 || len < best) best = len;
+            if (++need[events[l++]] > 0) ++missing;
+        }
+    }
+    return best;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::collections::HashMap;
+
+// need[tag] counts how many more of each tag the window still needs (negative: spare copies).
+// Grow on the right; while nothing is missing, record the window and shrink from the left.
+pub fn solve(events: Vec<String>, required: Vec<String>) -> i64 {
+    let mut need: HashMap<&str, i64> = HashMap::new();
+    for tag in &required {
+        *need.entry(tag.as_str()).or_insert(0) += 1;
+    }
+    let (mut missing, mut best, mut l) = (required.len() as i64, -1i64, 0usize);
+    for r in 0..events.len() {
+        let n = need.entry(events[r].as_str()).or_insert(0);
+        if *n > 0 {
+            missing -= 1;
+        }
+        *n -= 1;
+        while missing == 0 {
+            let len = (r - l + 1) as i64;
+            if best == -1 || len < best {
+                best = len;
+            }
+            let n = need.get_mut(events[l].as_str()).unwrap();
+            *n += 1;
+            if *n > 0 {
+                missing += 1;
+            }
+            l += 1;
+        }
+    }
+    best
+}
+```
+
+</details>
+
 #### What it costs
 `O(n + m)` time, `O(distinct tags)` memory. Re-checking each window is `O(n² · m)` or `O(n · m)` with a smarter scan.
 

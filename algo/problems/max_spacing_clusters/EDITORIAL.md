@@ -34,6 +34,76 @@ def solve(points, k):
     return tree[k - 2]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <climits>
+#include <functional>
+#include <vector>
+using namespace std;
+
+// Array Prim over all pairs, keeping the weight of every tree edge it adds; the spacing for k
+// clusters is the (k - 1)-th largest of them.
+long long solve(vector<vector<int>>& points, int k) {
+    int n = points.size();
+    auto dist = [&](int a, int b) {
+        long long dx = points[a][0] - points[b][0], dy = points[a][1] - points[b][1];
+        return dx * dx + dy * dy;
+    };
+    vector<long long> best(n, LLONG_MAX), tree;
+    vector<char> in_tree(n, 0);
+    best[0] = 0;
+    for (int round = 0; round < n; ++round) {
+        int u = -1;
+        for (int v = 0; v < n; ++v)
+            if (!in_tree[v] && (u == -1 || best[v] < best[u])) u = v;
+        in_tree[u] = 1;
+        if (round) tree.push_back(best[u]);
+        for (int v = 0; v < n; ++v)
+            if (!in_tree[v]) best[v] = min(best[v], dist(u, v));
+    }
+    sort(tree.begin(), tree.end(), greater<long long>());
+    return tree[k - 2];
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Array Prim over all pairs, keeping the weight of every tree edge it adds; the spacing for k
+// clusters is the (k - 1)-th largest of them.
+pub fn solve(points: Vec<(i64, i64)>, k: usize) -> i64 {
+    let n = points.len();
+    let dist = |a: usize, b: usize| {
+        let (dx, dy) = (points[a].0 - points[b].0, points[a].1 - points[b].1);
+        dx * dx + dy * dy
+    };
+    let mut best = vec![i64::MAX; n];
+    let mut in_tree = vec![false; n];
+    let mut tree = Vec::with_capacity(n);
+    best[0] = 0;
+    for round in 0..n {
+        let u = (0..n).filter(|&v| !in_tree[v]).min_by_key(|&v| best[v]).unwrap();
+        in_tree[u] = true;
+        if round > 0 {
+            tree.push(best[u]);
+        }
+        for v in 0..n {
+            if !in_tree[v] {
+                best[v] = best[v].min(dist(u, v));
+            }
+        }
+    }
+    tree.sort_unstable_by(|a, b| b.cmp(a));
+    tree[k - 2]
+}
+```
+
+</details>
+
 #### What it costs
 `O(n²)` for Prim plus `O(n log n)` to sort the tree edges. Running Kruskal over all `n²/2` pairs gives the same answer
 in `O(n² log n)` time and `O(n²)` memory. For millions of points, real systems use approximate nearest-neighbour

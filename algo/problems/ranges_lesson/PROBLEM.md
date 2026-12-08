@@ -62,7 +62,9 @@ editable token sequences in data augmentation and text editors (treaps, ropes).
 [Peak memory in any window](#/gym/algo/window_peak_sparse_table),
 [GPU reservation calendar](#/gym/algo/gpu_calendar_lazy),
 [Percentiles of any window](#/gym/algo/window_percentile_persistent) and
-[A token sequence editor](#/gym/algo/token_editor_treap).
+[A token sequence editor](#/gym/algo/token_editor_treap). In two dimensions,
+[Route each request to the nearest edge node](#/gym/algo/nearest_neighbors_2d) builds a kd-tree: split by x, then
+y, and skip any half-plane farther away than the best answer so far.
 
 ## Further reading
 
@@ -74,3 +76,6 @@ editable token sequences in data augmentation and text editors (treaps, ropes).
   Software: Practice and Experience, 1994.
 - MIT 6.851 *Advanced Data Structures* (Erik Demaine), lectures on persistence and dynamic optimality:
   [ocw.mit.edu](https://ocw.mit.edu/courses/6-851-advanced-data-structures-spring-2012/).
+- Robert Sedgewick and Kevin Wayne, *Algorithms*, 4th edition, chapter 3 (symbol tables, balanced search trees) and
+  the geometric applications of search trees (kd-trees): [algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/), taught in
+  [Algorithms, Part I](https://www.coursera.org/learn/algorithms-part1) on Coursera (Princeton).

@@ -79,6 +79,168 @@ def solve(jobs, gpus, fits):
     return sum(1 for g in gpu_of if g != -1)
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Hopcroft-Karp: BFS layers from every free left node, then augment along layered paths with an
+// iterative DFS (no recursion). O(E sqrt(V)).
+static int hopcroft_karp(int left, int right, const vector<vector<int>>& adj) {
+    vector<int> match_left(left, -1), match_right(right, -1);
+    for (int u = 0; u < left; ++u)  // greedy start
+        for (int v : adj[u])
+            if (match_right[v] == -1) {
+                match_left[u] = v, match_right[v] = u;
+                break;
+            }
+    const int INF = 1 << 30;
+    vector<int> dist(left), it(left), stack;
+    while (true) {
+        vector<int> queue;
+        for (int u = 0; u < left; ++u) {
+            dist[u] = match_left[u] == -1 ? 0 : INF;
+            if (dist[u] == 0) queue.push_back(u);
+        }
+        bool found = false;
+        for (size_t head = 0; head < queue.size(); ++head) {
+            int u = queue[head];
+            for (int v : adj[u]) {
+                int w = match_right[v];
+                if (w == -1) found = true;
+                else if (dist[w] == INF) dist[w] = dist[u] + 1, queue.push_back(w);
+            }
+        }
+        if (!found) break;
+        fill(it.begin(), it.end(), 0);
+        for (int start = 0; start < left; ++start) {
+            if (match_left[start] != -1) continue;
+            stack.assign(1, start);
+            while (!stack.empty()) {
+                int u = stack.back();
+                if (it[u] == (int)adj[u].size()) {
+                    dist[u] = INF;
+                    stack.pop_back();
+                    continue;
+                }
+                int v = adj[u][it[u]++];
+                int w = match_right[v];
+                if (w == -1) {  // flip the whole path on the stack
+                    for (int x : stack) {
+                        int y = adj[x][it[x] - 1];
+                        match_left[x] = y, match_right[y] = x;
+                    }
+                    break;
+                }
+                if (dist[w] == dist[u] + 1) stack.push_back(w);
+            }
+        }
+    }
+    int size = 0;
+    for (int v : match_left) size += v != -1;
+    return size;
+}
+
+int solve(int jobs, int gpus, vector<vector<int>>& fits) {
+    vector<vector<int>> adj(jobs);
+    for (auto& f : fits) adj[f[0]].push_back(f[1]);
+    return hopcroft_karp(jobs, gpus, adj);
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Hopcroft-Karp: BFS layers from every free left node, then augment along layered paths with an
+// iterative DFS (no recursion). O(E sqrt(V)).
+fn hopcroft_karp(right: usize, adj: &[Vec<usize>]) -> usize {
+    const NONE: usize = usize::MAX;
+    let left = adj.len();
+    let mut match_left = vec![NONE; left];
+    let mut match_right = vec![NONE; right];
+    for u in 0..left {
+        // greedy start
+        if let Some(&v) = adj[u].iter().find(|&&v| match_right[v] == NONE) {
+            match_left[u] = v;
+            match_right[v] = u;
+        }
+    }
+    let mut dist = vec![0usize; left];
+    let mut it = vec![0usize; left];
+    loop {
+        let mut queue = Vec::new();
+        for u in 0..left {
+            dist[u] = if match_left[u] == NONE { 0 } else { NONE };
+            if dist[u] == 0 {
+                queue.push(u);
+            }
+        }
+        let mut found = false;
+        let mut head = 0;
+        while head < queue.len() {
+            let u = queue[head];
+            head += 1;
+            for &v in &adj[u] {
+                let w = match_right[v];
+                if w == NONE {
+                    found = true;
+                } else if dist[w] == NONE {
+                    dist[w] = dist[u] + 1;
+                    queue.push(w);
+                }
+            }
+        }
+        if !found {
+            break;
+        }
+        it.iter_mut().for_each(|x| *x = 0);
+        for start in 0..left {
+            if match_left[start] != NONE {
+                continue;
+            }
+            let mut stack = vec![start];
+            while let Some(&u) = stack.last() {
+                if it[u] == adj[u].len() {
+                    dist[u] = NONE;
+                    stack.pop();
+                    continue;
+                }
+                let v = adj[u][it[u]];
+                it[u] += 1;
+                let w = match_right[v];
+                if w == NONE {
+                    // flip the whole path on the stack
+                    for &x in &stack {
+                        let y = adj[x][it[x] - 1];
+                        match_left[x] = y;
+                        match_right[y] = x;
+                    }
+                    break;
+                }
+                if dist[w] != NONE && dist[w] == dist[u] + 1 {
+                    stack.push(w);
+                }
+            }
+        }
+    }
+    match_left.iter().filter(|&&v| v != NONE).count()
+}
+
+pub fn solve(jobs: usize, gpus: usize, fits: Vec<(usize, usize)>) -> usize {
+    let mut adj = vec![Vec::new(); jobs];
+    for &(j, g) in &fits {
+        adj[j].push(g);
+    }
+    hopcroft_karp(gpus, &adj)
+}
+```
+
+</details>
+
 The flip works because each job on the stack takes GPU `adj[jj][it[jj] − 1]`, the edge it followed to the next job
 (whose old GPU that was) or, for the last job, to the free GPU.
 

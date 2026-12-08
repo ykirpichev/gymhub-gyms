@@ -28,6 +28,64 @@ def solve(heights):
     return best
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// A stack of indices with increasing heights. When a lower bar arrives, each taller bar popped
+// is the shortest of a rectangle that spans from the new stack top to just before the new bar.
+long long solve(vector<int>& heights) {
+    vector<int> stack;
+    long long best = 0;
+    int n = heights.size();
+    for (int i = 0; i <= n; ++i) {
+        int h = i < n ? heights[i] : 0;
+        while (!stack.empty() && heights[stack.back()] >= h) {
+            long long top = heights[stack.back()];
+            stack.pop_back();
+            int left = stack.empty() ? -1 : stack.back();
+            best = max(best, top * (i - left - 1));
+        }
+        stack.push_back(i);
+    }
+    return best;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// A stack of indices with increasing heights. When a lower bar arrives, each taller bar popped
+// is the shortest of a rectangle that spans from the new stack top to just before the new bar.
+pub fn solve(heights: Vec<i64>) -> i64 {
+    let n = heights.len();
+    let mut stack: Vec<usize> = Vec::with_capacity(n);
+    let mut best = 0i64;
+    for i in 0..=n {
+        let h = if i < n { heights[i] } else { 0 };
+        while let Some(&top) = stack.last() {
+            if heights[top] < h {
+                break;
+            }
+            stack.pop();
+            let width = match stack.last() {
+                Some(&left) => i - left - 1,
+                None => i,
+            };
+            best = best.max(heights[top] * width as i64);
+        }
+        stack.push(i);
+    }
+    best
+}
+```
+
+</details>
+
 Popping on `>=` handles equal heights: the earlier equal bar is popped with a narrower width, and the last one of the
 run gets the full width, which is the one that counts.
 

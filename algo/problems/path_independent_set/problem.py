@@ -36,10 +36,10 @@ def compare(got, want, case):
         raise AssertionError(f"index out of range in {got[:20]!r}")
     for a, b in zip(got, got[1:]):
         if b == a + 1:
-            raise AssertionError(f"stations {a} and {b} are neighbours")
+            raise AssertionError(f"stages {a} and {b} are neighbours")
     total, best = sum(values[i] for i in got), sum(values[i] for i in want)
     if total != best:
-        raise AssertionError(f"your stations sum to {total}; the best is {best}")
+        raise AssertionError(f"your stages sum to {total}; the best is {best}")
 
 
 def _random_case(seed, n, top, name):
@@ -69,7 +69,7 @@ def performance_case(seed: int = 0):
 def build() -> Problem:
     return Problem(
         slug="path_independent_set",
-        title="Checkpoint stations on a ring road",
+        title="Checkpoints along a pipeline",
         difficulty="medium",
         summary="Maximum-weight independent set on a path: a two-line recurrence, then walk the table back to recover the choice.",
         params=["values"],

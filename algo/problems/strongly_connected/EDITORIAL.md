@@ -73,6 +73,148 @@ def solve(n, edges):
     return comps
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Iterative Tarjan: index = discovery order, low = smallest index reachable through the DFS
+// subtree plus one back edge to a node still on the stack. A node with low == index roots a
+// component: pop the stack down to it. Components come out in reverse topological order.
+static vector<int> tarjan(int n, const vector<vector<int>>& adj, int& count) {
+    vector<int> index(n, -1), low(n, 0), comp(n, -1), pos(n, 0), stack, frames;
+    vector<char> on_stack(n, 0);
+    int counter = 0;
+    count = 0;
+    for (int start = 0; start < n; ++start) {
+        if (index[start] != -1) continue;
+        index[start] = low[start] = counter++;
+        stack.push_back(start);
+        on_stack[start] = 1;
+        frames.push_back(start);
+        while (!frames.empty()) {
+            int u = frames.back();
+            if (pos[u] < (int)adj[u].size()) {
+                int v = adj[u][pos[u]++];
+                if (index[v] == -1) {
+                    index[v] = low[v] = counter++;
+                    stack.push_back(v);
+                    on_stack[v] = 1;
+                    frames.push_back(v);
+                } else if (on_stack[v] && index[v] < low[u]) {
+                    low[u] = index[v];
+                }
+            } else {
+                frames.pop_back();
+                if (!frames.empty() && low[u] < low[frames.back()]) low[frames.back()] = low[u];
+                if (low[u] == index[u]) {
+                    while (true) {
+                        int w = stack.back();
+                        stack.pop_back();
+                        on_stack[w] = 0;
+                        comp[w] = count;
+                        if (w == u) break;
+                    }
+                    ++count;
+                }
+            }
+        }
+    }
+    return comp;
+}
+
+vector<vector<int>> solve(int n, vector<vector<int>>& edges) {
+    vector<vector<int>> adj(n);
+    for (auto& e : edges) adj[e[0]].push_back(e[1]);
+    int count;
+    vector<int> comp = tarjan(n, adj, count);
+    vector<vector<int>> comps(count);
+    for (int v = 0; v < n; ++v) comps[comp[v]].push_back(v);  // each comes out sorted
+    sort(comps.begin(), comps.end());
+    return comps;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Iterative Tarjan: index = discovery order, low = smallest index reachable through the DFS
+// subtree plus one back edge to a node still on the stack. A node with low == index roots a
+// component: pop the stack down to it. Components come out in reverse topological order.
+fn tarjan(adj: &[Vec<usize>]) -> (Vec<usize>, usize) {
+    let n = adj.len();
+    const NONE: usize = usize::MAX;
+    let (mut index, mut low, mut comp, mut pos) = (vec![NONE; n], vec![0; n], vec![NONE; n], vec![0; n]);
+    let mut on_stack = vec![false; n];
+    let (mut stack, mut frames): (Vec<usize>, Vec<usize>) = (Vec::new(), Vec::new());
+    let (mut counter, mut count) = (0, 0);
+    for start in 0..n {
+        if index[start] != NONE {
+            continue;
+        }
+        index[start] = counter;
+        low[start] = counter;
+        counter += 1;
+        stack.push(start);
+        on_stack[start] = true;
+        frames.push(start);
+        while let Some(&u) = frames.last() {
+            if pos[u] < adj[u].len() {
+                let v = adj[u][pos[u]];
+                pos[u] += 1;
+                if index[v] == NONE {
+                    index[v] = counter;
+                    low[v] = counter;
+                    counter += 1;
+                    stack.push(v);
+                    on_stack[v] = true;
+                    frames.push(v);
+                } else if on_stack[v] && index[v] < low[u] {
+                    low[u] = index[v];
+                }
+            } else {
+                frames.pop();
+                if let Some(&p) = frames.last() {
+                    low[p] = low[p].min(low[u]);
+                }
+                if low[u] == index[u] {
+                    loop {
+                        let w = stack.pop().unwrap();
+                        on_stack[w] = false;
+                        comp[w] = count;
+                        if w == u {
+                            break;
+                        }
+                    }
+                    count += 1;
+                }
+            }
+        }
+    }
+    (comp, count)
+}
+
+pub fn solve(n: usize, edges: Vec<(usize, usize)>) -> Vec<Vec<usize>> {
+    let mut adj = vec![Vec::new(); n];
+    for &(u, v) in &edges {
+        adj[u].push(v);
+    }
+    let (comp, count) = tarjan(&adj);
+    let mut comps = vec![Vec::new(); count];
+    for v in 0..n {
+        comps[comp[v]].push(v); // each comes out sorted
+    }
+    comps.sort_unstable();
+    comps
+}
+```
+
+</details>
+
 #### What it costs
 `O(n + m)` time and memory: every edge is looked at once. Sorting the output adds `O(n log n)`. Tarjan emits
 components in **reverse topological order** of the condensation (sinks first), which is often exactly what the next

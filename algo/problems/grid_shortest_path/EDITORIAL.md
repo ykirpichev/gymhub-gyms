@@ -43,6 +43,83 @@ def solve(grid, start, goal):
     return -1
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <queue>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Breadth-first search over cells numbered r * cols + c: the first time a cell is reached is
+// along a shortest path.
+int solve(vector<string>& grid, vector<int>& start, vector<int>& goal) {
+    int rows = grid.size(), cols = grid[0].size();
+    int source = start[0] * cols + start[1], target = goal[0] * cols + goal[1];
+    vector<int> dist(rows * cols, -1);
+    dist[source] = 0;
+    queue<int> q;
+    q.push(source);
+    const int dr[] = {-1, 1, 0, 0}, dc[] = {0, 0, -1, 1};
+    while (!q.empty()) {
+        int cell = q.front();
+        q.pop();
+        if (cell == target) return dist[cell];
+        int r = cell / cols, c = cell % cols;
+        for (int d = 0; d < 4; ++d) {
+            int nr = r + dr[d], nc = c + dc[d];
+            if (nr < 0 || nr >= rows || nc < 0 || nc >= cols || grid[nr][nc] == '#') continue;
+            int next = nr * cols + nc;
+            if (dist[next] == -1) {
+                dist[next] = dist[cell] + 1;
+                q.push(next);
+            }
+        }
+    }
+    return -1;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::collections::VecDeque;
+
+// Breadth-first search over cells numbered r * cols + c: the first time a cell is reached is
+// along a shortest path.
+pub fn solve(grid: Vec<String>, start: (usize, usize), goal: (usize, usize)) -> i64 {
+    let rows = grid.len();
+    let cols = grid[0].len();
+    let open: Vec<bool> = grid.iter().flat_map(|line| line.bytes().map(|b| b != b'#')).collect();
+    let (source, target) = (start.0 * cols + start.1, goal.0 * cols + goal.1);
+    let mut dist = vec![-1i64; rows * cols];
+    dist[source] = 0;
+    let mut queue = VecDeque::from(vec![source]);
+    while let Some(cell) = queue.pop_front() {
+        if cell == target {
+            return dist[cell];
+        }
+        let (r, c) = (cell / cols, cell % cols);
+        let mut neighbors = Vec::with_capacity(4);
+        if r > 0 { neighbors.push(cell - cols); }
+        if r + 1 < rows { neighbors.push(cell + cols); }
+        if c > 0 { neighbors.push(cell - 1); }
+        if c + 1 < cols { neighbors.push(cell + 1); }
+        for next in neighbors {
+            if open[next] && dist[next] == -1 {
+                dist[next] = dist[cell] + 1;
+                queue.push_back(next);
+            }
+        }
+    }
+    -1
+}
+```
+
+</details>
+
 #### What it costs
 `O(R·C)` time and memory: each cell is enqueued once and checks four neighbours. Weighted cells need Dijkstra; 0/1 weights
 (free moves and paid moves) need a deque where free moves go to the front. A* with the Manhattan distance as the

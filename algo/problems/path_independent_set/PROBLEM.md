@@ -1,4 +1,4 @@
-# Checkpoint stations on a ring road
+# Checkpoints along a pipeline
 
 **Level:** medium   **Teaches:** dynamic programming on a path, reconstructing a solution from a table
 

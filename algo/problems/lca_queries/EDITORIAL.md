@@ -75,6 +75,113 @@ def solve(parent, queries):
     return answers
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// Binary lifting: up[k][v] is the 2^k-th ancestor of v. Lift the deeper node to the same depth,
+// then lift both while their ancestors differ; the parent of where they stop is the LCA.
+vector<int> solve(vector<int>& parent, vector<vector<int>>& queries) {
+    int n = parent.size(), root = 0;
+    vector<vector<int>> children(n);
+    for (int v = 0; v < n; ++v) {
+        if (parent[v] == -1) root = v;
+        else children[parent[v]].push_back(v);
+    }
+    vector<int> depth(n, 0), order{root};
+    for (size_t h = 0; h < order.size(); ++h)
+        for (int c : children[order[h]]) depth[c] = depth[order[h]] + 1, order.push_back(c);
+    int levels = 1;
+    while ((1 << levels) < n) ++levels;
+    vector<vector<int>> up(levels, vector<int>(n));
+    for (int v = 0; v < n; ++v) up[0][v] = parent[v] == -1 ? root : parent[v];
+    for (int k = 1; k < levels; ++k)
+        for (int v = 0; v < n; ++v) up[k][v] = up[k - 1][up[k - 1][v]];
+    vector<int> answers;
+    answers.reserve(queries.size());
+    for (auto& q : queries) {
+        int a = q[0], b = q[1];
+        if (depth[a] < depth[b]) swap(a, b);
+        for (int diff = depth[a] - depth[b], k = 0; diff; diff >>= 1, ++k)
+            if (diff & 1) a = up[k][a];
+        if (a != b) {
+            for (int k = levels - 1; k >= 0; --k)
+                if (up[k][a] != up[k][b]) a = up[k][a], b = up[k][b];
+            a = up[0][a];
+        }
+        answers.push_back(a);
+    }
+    return answers;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Binary lifting: up[k][v] is the 2^k-th ancestor of v. Lift the deeper node to the same depth,
+// then lift both while their ancestors differ; the parent of where they stop is the LCA.
+pub fn solve(parent: Vec<i64>, queries: Vec<(usize, usize)>) -> Vec<usize> {
+    let n = parent.len();
+    let root = parent.iter().position(|&p| p == -1).unwrap();
+    let mut children = vec![Vec::new(); n];
+    for v in 0..n {
+        if parent[v] >= 0 {
+            children[parent[v] as usize].push(v);
+        }
+    }
+    let mut depth = vec![0usize; n];
+    let mut order = vec![root];
+    let mut h = 0;
+    while h < order.len() {
+        let u = order[h];
+        h += 1;
+        for &c in &children[u] {
+            depth[c] = depth[u] + 1;
+            order.push(c);
+        }
+    }
+    let mut levels = 1;
+    while (1 << levels) < n {
+        levels += 1;
+    }
+    let mut up = vec![(0..n).map(|v| if parent[v] < 0 { root } else { parent[v] as usize }).collect::<Vec<_>>()];
+    for k in 1..levels {
+        let next: Vec<usize> = (0..n).map(|v| up[k - 1][up[k - 1][v]]).collect();
+        up.push(next);
+    }
+    queries
+        .iter()
+        .map(|&(a, b)| {
+            let (mut a, mut b) = if depth[a] < depth[b] { (b, a) } else { (a, b) };
+            let (mut diff, mut k) = (depth[a] - depth[b], 0);
+            while diff > 0 {
+                if diff & 1 == 1 {
+                    a = up[k][a];
+                }
+                diff >>= 1;
+                k += 1;
+            }
+            if a != b {
+                for k in (0..levels).rev() {
+                    if up[k][a] != up[k][b] {
+                        a = up[k][a];
+                        b = up[k][b];
+                    }
+                }
+                a = up[0][a];
+            }
+            a
+        })
+        .collect()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` time and memory to build, `O(log n)` per query. Alternatives:
 

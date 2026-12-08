@@ -18,6 +18,47 @@ def solve(jobs):
     return total
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Ratio rule: run jobs by weight/minutes, largest first. Compare w_a*l_b with w_b*l_a, no division.
+long long solve(vector<vector<int>>& jobs) {
+    sort(jobs.begin(), jobs.end(), [](const vector<int>& a, const vector<int>& b) {
+        return (long long)a[0] * b[1] > (long long)b[0] * a[1];
+    });
+    long long total = 0, clock = 0;
+    for (auto& job : jobs) {
+        clock += job[1];
+        total += job[0] * clock;
+    }
+    return total;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Ratio rule: run jobs by weight/minutes, largest first. Compare w_a*l_b with w_b*l_a, no division.
+pub fn solve(mut jobs: Vec<(i64, i64)>) -> i64 {
+    jobs.sort_by(|a, b| (b.0 * a.1).cmp(&(a.0 * b.1)));
+    let mut total = 0;
+    let mut clock = 0;
+    for &(weight, minutes) in &jobs {
+        clock += minutes;
+        total += weight * clock;
+    }
+    total
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` for the sort. With weights and lengths at most 100 two different ratios differ by at least `1/10⁴`, so
 floats order them correctly; with larger inputs compare cross products, as the C++ and Rust versions do.

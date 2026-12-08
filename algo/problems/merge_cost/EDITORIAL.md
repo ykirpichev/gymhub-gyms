@@ -38,6 +38,52 @@ def solve(sizes):
     return cost
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <functional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+// Huffman's greedy: always merge the two smallest files.
+long long solve(vector<int>& sizes) {
+    priority_queue<long long, vector<long long>, greater<long long>> heap(sizes.begin(), sizes.end());
+    long long cost = 0;
+    while (heap.size() > 1) {
+        long long a = heap.top(); heap.pop();
+        long long b = heap.top(); heap.pop();
+        cost += a + b;
+        heap.push(a + b);
+    }
+    return cost;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+// Huffman's greedy: always merge the two smallest files.
+pub fn solve(sizes: Vec<i64>) -> i64 {
+    let mut heap: BinaryHeap<Reverse<i64>> = sizes.into_iter().map(Reverse).collect();
+    let mut cost = 0i64;
+    while heap.len() > 1 {
+        let Reverse(a) = heap.pop().unwrap();
+        let Reverse(b) = heap.pop().unwrap();
+        cost += a + b;
+        heap.push(Reverse(a + b));
+    }
+    cost
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)`: `n − 1` merges, each a few heap operations. With the sizes already sorted, two queues (the original sizes
 and the merged files, which come out in increasing order) give `O(n)`.

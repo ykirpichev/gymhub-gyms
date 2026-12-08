@@ -33,6 +33,76 @@ def solve(values, k):
         values = [v for v in values if v > pivot]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <random>
+#include <utility>
+#include <vector>
+using namespace std;
+
+// Quickselect with a random pivot and a Dutch-flag (three-way) partition, in place.
+int solve(vector<int>& values, int k) {
+    mt19937 rng(12345);
+    int lo = 0, hi = values.size(), target = k - 1;   // search values[lo, hi)
+    while (true) {
+        int pivot = values[lo + rng() % (hi - lo)];
+        int lt = lo, i = lo, gt = hi;                 // [lo,lt) < pivot, [lt,i) == pivot, [gt,hi) > pivot
+        while (i < gt) {
+            if (values[i] < pivot) swap(values[lt++], values[i++]);
+            else if (values[i] > pivot) swap(values[i], values[--gt]);
+            else ++i;
+        }
+        if (target < lt) hi = lt;
+        else if (target < gt) return pivot;
+        else lo = gt;
+    }
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Quickselect with a random pivot and a Dutch-flag (three-way) partition, in place.
+pub fn solve(mut values: Vec<i64>, k: usize) -> i64 {
+    let mut seed: u64 = 12345;
+    let mut next = move || {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        seed
+    };
+    let (mut lo, mut hi, target) = (0usize, values.len(), k - 1);
+    loop {
+        let pivot = values[lo + (next() % (hi - lo) as u64) as usize];
+        let (mut lt, mut i, mut gt) = (lo, lo, hi);
+        while i < gt {
+            if values[i] < pivot {
+                values.swap(lt, i);
+                lt += 1;
+                i += 1;
+            } else if values[i] > pivot {
+                gt -= 1;
+                values.swap(i, gt);
+            } else {
+                i += 1;
+            }
+        }
+        if target < lt {
+            hi = lt;
+        } else if target < gt {
+            return pivot;
+        } else {
+            lo = gt;
+        }
+    }
+}
+```
+
+</details>
+
 #### What it costs
 Expected `O(n)` time. The Python version builds new lists, `O(n)` extra memory; the C++ and Rust versions partition in
 place with the Dutch-flag scheme and use `O(1)` extra memory. `std::nth_element` and Rust's

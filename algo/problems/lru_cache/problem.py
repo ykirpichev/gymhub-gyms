@@ -3,7 +3,7 @@ from collections import OrderedDict
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 300, "cpp": 50}
+TIME_LIMIT_MS = {"python": 300, "cpp": 50, "rust": 50}
 
 
 class _ReferenceLRU:

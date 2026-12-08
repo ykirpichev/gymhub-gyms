@@ -15,6 +15,20 @@ Each item `i` has a weight `weights[i]` and a value `values[i]`. Choose a set of
 | `capacity` | `int`       | the weight budget, `>= 0`                 |
 | returns    | `int`       | the best total value (0 if nothing fits)  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& weights, vector<int>& values, int capacity);
+```
+
+In Rust:
+
+```rust
+pub fn solve(weights: Vec<usize>, values: Vec<i64>, capacity: usize) -> i64
+```
+
 ## Example
 
 ```

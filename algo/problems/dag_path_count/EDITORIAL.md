@@ -47,6 +47,69 @@ def solve(n, edges, src, dst):
     return ways[dst]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// Count paths in topological order (Kahn): ways[v] += ways[u] for every edge u -> v, mod 1e9+7.
+long long solve(int n, vector<vector<int>>& edges, int src, int dst) {
+    const long long MOD = 1'000'000'007;
+    vector<vector<int>> adj(n);
+    vector<int> indeg(n, 0);
+    for (auto& e : edges) adj[e[0]].push_back(e[1]), ++indeg[e[1]];
+    vector<long long> ways(n, 0);
+    ways[src] = 1;
+    vector<int> queue;
+    for (int i = 0; i < n; ++i)
+        if (indeg[i] == 0) queue.push_back(i);
+    for (size_t h = 0; h < queue.size(); ++h) {
+        int u = queue[h];
+        for (int v : adj[u]) {
+            ways[v] = (ways[v] + ways[u]) % MOD;
+            if (--indeg[v] == 0) queue.push_back(v);
+        }
+    }
+    return ways[dst];
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Count paths in topological order (Kahn): ways[v] += ways[u] for every edge u -> v, mod 1e9+7.
+pub fn solve(n: usize, edges: Vec<(usize, usize)>, src: usize, dst: usize) -> i64 {
+    const MOD: i64 = 1_000_000_007;
+    let mut adj = vec![Vec::new(); n];
+    let mut indeg = vec![0usize; n];
+    for &(u, v) in &edges {
+        adj[u].push(v);
+        indeg[v] += 1;
+    }
+    let mut ways = vec![0i64; n];
+    ways[src] = 1;
+    let mut queue: Vec<usize> = (0..n).filter(|&i| indeg[i] == 0).collect();
+    let mut h = 0;
+    while h < queue.len() {
+        let u = queue[h];
+        h += 1;
+        for &v in &adj[u] {
+            ways[v] = (ways[v] + ways[u]) % MOD;
+            indeg[v] -= 1;
+            if indeg[v] == 0 {
+                queue.push(v);
+            }
+        }
+    }
+    ways[dst]
+}
+```
+
+</details>
+
 The whole graph is ordered, not just the part reachable from `src`: stages that `src` cannot reach simply keep
 `ways = 0` and push nothing.
 

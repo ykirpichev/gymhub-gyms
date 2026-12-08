@@ -30,6 +30,64 @@ def solve(text, vocab):
     return sorted(" ".join(parts) for parts in split(0))
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <string>
+#include <vector>
+using namespace std;
+
+// Memoized backtracking: splits[i] = every segmentation of text[i:], built once per position.
+vector<string> solve(string& text, vector<string>& vocab) {
+    vector<string> pieces(vocab);
+    sort(pieces.begin(), pieces.end());
+    pieces.erase(unique(pieces.begin(), pieces.end()), pieces.end());
+    int n = text.size();
+    vector<vector<string>> splits(n + 1);
+    splits[n] = {""};
+    for (int i = n - 1; i >= 0; --i)
+        for (auto& p : pieces)
+            if (text.compare(i, p.size(), p) == 0 && i + (int)p.size() <= n)
+                for (auto& rest : splits[i + p.size()]) splits[i].push_back(rest.empty() ? p : p + " " + rest);
+    vector<string> out = splits[0];
+    sort(out.begin(), out.end());
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Memoized backtracking: splits[i] = every segmentation of text[i..], built once per position.
+pub fn solve(text: String, vocab: Vec<String>) -> Vec<String> {
+    let mut pieces = vocab;
+    pieces.sort_unstable();
+    pieces.dedup();
+    let n = text.len();
+    let mut splits: Vec<Vec<String>> = vec![Vec::new(); n + 1];
+    splits[n].push(String::new());
+    for i in (0..n).rev() {
+        let mut here = Vec::new();
+        for p in &pieces {
+            if text[i..].starts_with(p.as_str()) {
+                for rest in &splits[i + p.len()] {
+                    here.push(if rest.is_empty() { p.clone() } else { format!("{} {}", p, rest) });
+                }
+            }
+        }
+        splits[i] = here;
+    }
+    let mut out = std::mem::take(&mut splits[0]);
+    out.sort_unstable();
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(n · |vocab| · L)` to find matches (`L` the longest piece), plus the size of the output. Without memoization, the
 cost is the number of root-to-leaf paths, exponential in `n`. A trie over the vocabulary finds the matching pieces at

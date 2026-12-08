@@ -82,6 +82,201 @@ def solve(n, links, src, dst):
     return {"cost": flow, "links": cut}
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+struct Cut {
+    long long cost;
+    vector<int> links;
+};
+
+// Dinic: BFS levels in the residual graph, then blocking flow with an iterative DFS that keeps a
+// per-node edge pointer. Edge e and e ^ 1 are a link and its reverse.
+struct Dinic {
+    int n;
+    vector<int> to, head_next, head;
+    vector<long long> cap;
+    vector<vector<int>> adj;
+    vector<int> level;
+    Dinic(int n) : n(n), adj(n), level(n) {}
+    void add(int u, int v, long long c) {
+        adj[u].push_back(to.size()), to.push_back(v), cap.push_back(c);
+        adj[v].push_back(to.size()), to.push_back(u), cap.push_back(0);
+    }
+    bool bfs(int src, int dst) {
+        fill(level.begin(), level.end(), -1);
+        level[src] = 0;
+        vector<int> queue{src};
+        for (size_t h = 0; h < queue.size(); ++h)
+            for (int e : adj[queue[h]])
+                if (cap[e] > 0 && level[to[e]] < 0) level[to[e]] = level[queue[h]] + 1, queue.push_back(to[e]);
+        return level[dst] >= 0;
+    }
+    long long run(int src, int dst) {
+        long long flow = 0;
+        while (bfs(src, dst)) {
+            vector<int> it(n, 0), path;
+            int u = src;
+            while (true) {
+                if (u == dst) {
+                    long long f = cap[path[0]];
+                    for (int e : path) f = min(f, cap[e]);
+                    for (int e : path) cap[e] -= f, cap[e ^ 1] += f;
+                    flow += f;
+                    path.clear();
+                    u = src;
+                    continue;
+                }
+                while (it[u] < (int)adj[u].size()) {
+                    int e = adj[u][it[u]];
+                    if (cap[e] > 0 && level[to[e]] == level[u] + 1) break;
+                    ++it[u];
+                }
+                if (it[u] < (int)adj[u].size()) {
+                    path.push_back(adj[u][it[u]]);
+                    u = to[path.back()];
+                } else {
+                    if (path.empty()) break;
+                    level[u] = -1;  // dead end: never enter it again in this phase
+                    int e = path.back();
+                    path.pop_back();
+                    u = to[e ^ 1];
+                    ++it[u];
+                }
+            }
+        }
+        return flow;
+    }
+};
+
+// Max flow = min cut. After the last phase, `level` marks what src still reaches in the residual
+// graph: the cut is every link from that side to the other.
+Cut solve(int n, vector<vector<int>>& links, int src, int dst) {
+    Dinic dinic(n);
+    for (auto& l : links) dinic.add(l[0], l[1], l[2]);
+    Cut cut{dinic.run(src, dst), {}};
+    for (int i = 0; i < (int)links.size(); ++i)
+        if (dinic.level[links[i][0]] >= 0 && dinic.level[links[i][1]] < 0) cut.links.push_back(i);
+    return cut;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+pub struct Cut {
+    pub cost: i64,
+    pub links: Vec<usize>,
+}
+
+// Dinic: BFS levels in the residual graph, then blocking flow with an iterative DFS that keeps a
+// per-node edge pointer. Edge e and e ^ 1 are a link and its reverse.
+struct Dinic {
+    to: Vec<usize>,
+    cap: Vec<i64>,
+    adj: Vec<Vec<usize>>,
+    level: Vec<i64>,
+}
+
+impl Dinic {
+    fn new(n: usize) -> Self {
+        Dinic { to: Vec::new(), cap: Vec::new(), adj: vec![Vec::new(); n], level: vec![-1; n] }
+    }
+
+    fn add(&mut self, u: usize, v: usize, c: i64) {
+        self.adj[u].push(self.to.len());
+        self.to.push(v);
+        self.cap.push(c);
+        self.adj[v].push(self.to.len());
+        self.to.push(u);
+        self.cap.push(0);
+    }
+
+    fn bfs(&mut self, src: usize, dst: usize) -> bool {
+        self.level.iter_mut().for_each(|l| *l = -1);
+        self.level[src] = 0;
+        let mut queue = vec![src];
+        let mut h = 0;
+        while h < queue.len() {
+            let u = queue[h];
+            h += 1;
+            for &e in &self.adj[u] {
+                let v = self.to[e];
+                if self.cap[e] > 0 && self.level[v] < 0 {
+                    self.level[v] = self.level[u] + 1;
+                    queue.push(v);
+                }
+            }
+        }
+        self.level[dst] >= 0
+    }
+
+    fn run(&mut self, src: usize, dst: usize) -> i64 {
+        let n = self.adj.len();
+        let mut flow = 0;
+        while self.bfs(src, dst) {
+            let mut it = vec![0usize; n];
+            let mut path: Vec<usize> = Vec::new();
+            let mut u = src;
+            loop {
+                if u == dst {
+                    let f = path.iter().map(|&e| self.cap[e]).min().unwrap();
+                    for &e in &path {
+                        self.cap[e] -= f;
+                        self.cap[e ^ 1] += f;
+                    }
+                    flow += f;
+                    path.clear();
+                    u = src;
+                    continue;
+                }
+                while it[u] < self.adj[u].len() {
+                    let e = self.adj[u][it[u]];
+                    if self.cap[e] > 0 && self.level[self.to[e]] == self.level[u] + 1 {
+                        break;
+                    }
+                    it[u] += 1;
+                }
+                if it[u] < self.adj[u].len() {
+                    let e = self.adj[u][it[u]];
+                    path.push(e);
+                    u = self.to[e];
+                } else {
+                    let e = match path.pop() {
+                        Some(e) => e,
+                        None => break,
+                    };
+                    self.level[u] = -1; // dead end: never enter it again in this phase
+                    u = self.to[e ^ 1];
+                    it[u] += 1;
+                }
+            }
+        }
+        flow
+    }
+}
+
+// Max flow = min cut. After the last phase, `level` marks what src still reaches in the residual
+// graph: the cut is every link from that side to the other.
+pub fn solve(n: usize, links: Vec<(usize, usize, i64)>, src: usize, dst: usize) -> Cut {
+    let mut dinic = Dinic::new(n);
+    for &(u, v, c) in &links {
+        dinic.add(u, v, c);
+    }
+    let cost = dinic.run(src, dst);
+    let cut = (0..links.len()).filter(|&i| dinic.level[links[i].0] >= 0 && dinic.level[links[i].1] < 0).collect();
+    Cut { cost, links: cut }
+}
+```
+
+</details>
+
 #### What it costs
 One max flow plus `O(n + m)` for the final search. The last BFS of Dinic already *is* that search, so the cut comes
 for free.

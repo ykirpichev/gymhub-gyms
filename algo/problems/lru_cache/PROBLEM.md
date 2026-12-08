@@ -24,7 +24,9 @@ Your class:
 | `get(key)`             | value for `key`, or `-1` if absent; a hit makes `key` the most recent    |
 | `put(key, value)`      | insert or overwrite; makes `key` the most recent; evicts the least recent key if the cache now holds more than `capacity` keys |
 
-Solve it in Python or C++. In C++ write the class with these members:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 class LRUCache {
@@ -35,7 +37,19 @@ class LRUCache {
 };
 ```
 
-In C++ keys are always `int`. The few tests that use string keys map each string to a distinct int before calling your class.
+In Rust:
+
+```rust
+pub struct LruCache { /* your fields */ }
+
+impl LruCache {
+    pub fn new(capacity: usize) -> Self;
+    pub fn get(&mut self, key: i64) -> i64;
+    pub fn put(&mut self, key: i64, value: i64);
+}
+```
+
+Keys are always integers in C++ and Rust. The few tests that use string keys map each string to a distinct integer before calling your class.
 
 ## Rules
 

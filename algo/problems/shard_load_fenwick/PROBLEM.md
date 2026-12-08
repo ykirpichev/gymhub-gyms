@@ -20,6 +20,34 @@ Return the answers to every `sum` and `find`, in order. A data loader uses `find
 | `ops`   | `list[list]` | `["add", i, d]`, `["sum", l, r]` with `l <= r`, or `["find", k]` |
 | returns | `list[int]`  | one answer per `sum` and `find`                                  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Op {
+    char kind;    // 'a' for ["add", i, d], 's' for ["sum", l, r], 'f' for ["find", k]
+    long long x;  // i, l or k
+    long long y;  // d or r (unused for find)
+};
+
+vector<long long> solve(int n, vector<Op>& ops);
+```
+
+In Rust:
+
+```rust
+pub enum Op {
+    Add(usize, i64),    // ["add", i, d]
+    Sum(usize, usize),  // ["sum", l, r]
+    Find(i64),          // ["find", k]
+}
+
+pub fn solve(n: usize, ops: Vec<Op>) -> Vec<i64>
+```
+
+The starter defines `Op`; keep it as it is, because the tests build the `ops` list from it.
+
 ## Example
 
 ```

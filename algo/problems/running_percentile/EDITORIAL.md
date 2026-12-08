@@ -22,6 +22,69 @@ def solve(stream, p):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <functional>
+#include <queue>
+#include <vector>
+using namespace std;
+
+// low (max-heap) keeps exactly r = ceil(p * n / 100) smallest values; its top is the percentile.
+vector<int> solve(vector<int>& stream, int p) {
+    priority_queue<int> low;
+    priority_queue<int, vector<int>, greater<int>> high;
+    vector<int> out;
+    out.reserve(stream.size());
+    long long n = 0;
+    for (int x : stream) {
+        ++n;
+        if (!low.empty() && x <= low.top()) low.push(x);
+        else high.push(x);
+        size_t r = (p * n + 99) / 100;
+        while (low.size() > r) high.push(low.top()), low.pop();
+        while (low.size() < r) low.push(high.top()), high.pop();
+        out.push_back(low.top());
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::cmp::Reverse;
+use std::collections::BinaryHeap;
+
+// low (max-heap) keeps exactly r = ceil(p * n / 100) smallest values; its top is the percentile.
+pub fn solve(stream: Vec<i64>, p: usize) -> Vec<i64> {
+    let mut low: BinaryHeap<i64> = BinaryHeap::new();
+    let mut high: BinaryHeap<Reverse<i64>> = BinaryHeap::new();
+    let mut out = Vec::with_capacity(stream.len());
+    for (i, &x) in stream.iter().enumerate() {
+        let n = i + 1;
+        if low.peek().map_or(false, |&top| x <= top) {
+            low.push(x);
+        } else {
+            high.push(Reverse(x));
+        }
+        let r = (p * n + 99) / 100;
+        while low.len() > r {
+            high.push(Reverse(low.pop().unwrap()));
+        }
+        while low.len() < r {
+            low.push(high.pop().unwrap().0);
+        }
+        out.push(*low.peek().unwrap());
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(log n)` per value, `O(n log n)` in total, and `O(n)` memory. Production systems do not keep every value: they compute p99 over sliding windows with mergeable sketches (t-digest, HDR histograms, DDSketch) that trade a small relative error for constant memory. Knowing the exact two-heap version tells you what those sketches approximate, and why "p99 of p99s" across servers is not the p99 of the fleet.
 

@@ -14,6 +14,20 @@ There are `n` courses labelled `0 .. n-1`. Each prerequisite `[a, b]` says cours
 | `prerequisites` | `list[list[int]]` | pairs `[a, b]`: take `b` before `a`           |
 | returns         | `list[int]`       | all `n` courses in order, or `[]` on a cycle  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(int n, vector<vector<int>>& prerequisites);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, prerequisites: Vec<(usize, usize)>) -> Vec<usize>
+```
+
 ## Rules
 
 - A pair may repeat. A course listed as its own prerequisite (`[a, a]`) is a cycle.

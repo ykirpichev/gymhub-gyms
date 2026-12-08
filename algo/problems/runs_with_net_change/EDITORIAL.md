@@ -21,6 +21,52 @@ def solve(deltas, k):
     return runs
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <unordered_map>
+#include <vector>
+using namespace std;
+
+// A run (l, r) sums to k when prefix[r+1] - prefix[l] == k: count earlier prefixes equal to prefix - k.
+long long solve(vector<int>& deltas, long long k) {
+    unordered_map<long long, long long> seen;
+    seen.reserve(2 * deltas.size() + 1);
+    seen[0] = 1;
+    long long prefix = 0, runs = 0;
+    for (int d : deltas) {
+        prefix += d;
+        auto it = seen.find(prefix - k);
+        if (it != seen.end()) runs += it->second;
+        ++seen[prefix];
+    }
+    return runs;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::collections::HashMap;
+
+// A run (l, r) sums to k when prefix[r+1] - prefix[l] == k: count earlier prefixes equal to prefix - k.
+pub fn solve(deltas: Vec<i64>, k: i64) -> i64 {
+    let mut seen: HashMap<i64, i64> = HashMap::with_capacity(2 * deltas.len() + 1);
+    seen.insert(0, 1);
+    let (mut prefix, mut runs) = (0i64, 0i64);
+    for d in deltas {
+        prefix += d;
+        runs += seen.get(&(prefix - k)).copied().unwrap_or(0);
+        *seen.entry(prefix).or_insert(0) += 1;
+    }
+    runs
+}
+```
+
+</details>
+
 #### What it costs
 `O(n)` expected time and `O(n)` memory. All pairs `(l, r)` with a running sum is `O(n²)`.
 

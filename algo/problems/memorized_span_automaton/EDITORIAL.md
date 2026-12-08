@@ -70,6 +70,126 @@ def solve(doc, output):
     return output[best_end - best + 1:best_end + 1] if best else ""
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <array>
+#include <string>
+#include <vector>
+using namespace std;
+
+// A suffix automaton of doc (every substring of doc is a path from the start state), then walk
+// `output` through it: on a missing transition follow suffix links, which keep the longest
+// suffix of the current match that still occurs in doc.
+string solve(string& doc, string& output) {
+    vector<array<int, 26>> next(1);
+    next[0].fill(-1);
+    vector<int> link{-1}, length{0};
+    int last = 0;
+    for (char ch : doc) {
+        int c = ch - 'a', cur = next.size();
+        next.emplace_back();
+        next.back().fill(-1);
+        link.push_back(0);
+        length.push_back(length[last] + 1);
+        int p = last;
+        while (p != -1 && next[p][c] == -1) next[p][c] = cur, p = link[p];
+        if (p != -1) {
+            int q = next[p][c];
+            if (length[q] == length[p] + 1) {
+                link[cur] = q;
+            } else {
+                int clone = next.size();
+                next.push_back(next[q]);
+                link.push_back(link[q]);
+                length.push_back(length[p] + 1);
+                while (p != -1 && next[p][c] == q) next[p][c] = clone, p = link[p];
+                link[q] = link[cur] = clone;
+            }
+        }
+        last = cur;
+    }
+    int v = 0, l = 0, best = 0, best_end = -1;
+    for (int i = 0; i < (int)output.size(); ++i) {
+        int c = output[i] - 'a';
+        while (v && next[v][c] == -1) v = link[v], l = length[v];
+        if (next[v][c] != -1) v = next[v][c], ++l;
+        else l = 0;
+        if (l > best) best = l, best_end = i;
+    }
+    return best ? output.substr(best_end - best + 1, best) : "";
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// A suffix automaton of doc (every substring of doc is a path from the start state), then walk
+// `output` through it: on a missing transition follow suffix links, which keep the longest
+// suffix of the current match that still occurs in doc.
+pub fn solve(doc: String, output: String) -> String {
+    const NONE: usize = usize::MAX;
+    let mut next: Vec<[usize; 26]> = vec![[NONE; 26]];
+    let mut link: Vec<usize> = vec![NONE];
+    let mut length: Vec<usize> = vec![0];
+    let mut last = 0;
+    for b in doc.bytes() {
+        let c = (b - b'a') as usize;
+        let cur = next.len();
+        next.push([NONE; 26]);
+        link.push(0);
+        length.push(length[last] + 1);
+        let mut p = last;
+        while p != NONE && next[p][c] == NONE {
+            next[p][c] = cur;
+            p = link[p];
+        }
+        if p != NONE {
+            let q = next[p][c];
+            if length[q] == length[p] + 1 {
+                link[cur] = q;
+            } else {
+                let clone = next.len();
+                next.push(next[q]);
+                link.push(link[q]);
+                length.push(length[p] + 1);
+                while p != NONE && next[p][c] == q {
+                    next[p][c] = clone;
+                    p = link[p];
+                }
+                link[q] = clone;
+                link[cur] = clone;
+            }
+        }
+        last = cur;
+    }
+    let out = output.as_bytes();
+    let (mut v, mut l, mut best, mut best_end) = (0usize, 0usize, 0usize, 0usize);
+    for (i, &b) in out.iter().enumerate() {
+        let c = (b - b'a') as usize;
+        while v != 0 && next[v][c] == NONE {
+            v = link[v];
+            l = length[v];
+        }
+        if next[v][c] != NONE {
+            v = next[v][c];
+            l += 1;
+        } else {
+            l = 0;
+        }
+        if l > best {
+            best = l;
+            best_end = i;
+        }
+    }
+    if best == 0 { String::new() } else { output[best_end + 1 - best..best_end + 1].to_string() }
+}
+```
+
+</details>
+
 #### What it costs
 Building is `O(n)` amortized states and transitions (with dict children, `O(n log σ)` or `O(n)` expected), and
 streaming the second string is `O(m)` amortized: each letter raises `l` by at most one, and each suffix link lowers it.

@@ -18,6 +18,22 @@ Return the highest total rate, in GB/s, at which `dst` can receive data from `sr
 | `dst`   | `int`             | receiving site, `!= src`                          |
 | returns | `int`             | the maximum flow from `src` to `dst`              |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(int n, vector<vector<long long>>& links, int src, int dst);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, links: Vec<(usize, usize, i64)>, src: usize, dst: usize) -> i64
+```
+
+Capacities can reach 10¹², so in C++ a link is a `vector<long long>` `{u, v, c}`; in Rust a tuple `(u, v, c)`.
+
 ## Rules
 
 - Several links can join the same pair in the same or opposite directions; each has its own capacity.

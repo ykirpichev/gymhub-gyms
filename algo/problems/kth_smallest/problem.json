@@ -1,0 +1,7 @@
+{
+  "title": "The p99 latency without sorting",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "Quickselect: partition around a random pivot and recurse into one side only, expected O(n).",
+  "kind": "code"
+}

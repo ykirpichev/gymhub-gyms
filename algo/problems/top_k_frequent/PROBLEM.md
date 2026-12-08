@@ -14,13 +14,21 @@ Return the `k` words that appear most often in `words`, most frequent first. Whe
 | `k`     | `int`       | how many to return, `1 <= k <=` number of distinct words   |
 | returns | `list[str]` | `k` distinct words in rank order                           |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 vector<string> solve(vector<string>& words, int k);
 ```
 
-`std::string`'s `<` orders strings the same way as Python's for these words.
+In Rust:
+
+```rust
+pub fn solve(words: Vec<String>, k: usize) -> Vec<String>
+```
+
+`std::string`'s `<` and Rust's `String` ordering compare bytes, the same order as Python's for these words.
 
 ## Rules
 

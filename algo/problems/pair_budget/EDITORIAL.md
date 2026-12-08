@@ -34,6 +34,61 @@ def solve(sizes, budget):
     return pairs
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Sort, then two pointers: if the smallest and largest fit, every model between them fits
+// with the smallest too.
+long long solve(vector<int>& sizes, int budget) {
+    vector<long long> a(sizes.begin(), sizes.end());
+    sort(a.begin(), a.end());
+    long long pairs = 0;
+    long long lo = 0, hi = (long long)a.size() - 1;
+    while (lo < hi) {
+        if (a[lo] + a[hi] <= budget) {
+            pairs += hi - lo;
+            ++lo;
+        } else {
+            --hi;
+        }
+    }
+    return pairs;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Sort, then two pointers: if the smallest and largest fit, every model between them fits
+// with the smallest too.
+pub fn solve(sizes: Vec<i64>, budget: i64) -> i64 {
+    let mut a = sizes;
+    a.sort_unstable();
+    let mut pairs = 0i64;
+    if a.len() < 2 {
+        return 0;
+    }
+    let (mut lo, mut hi) = (0usize, a.len() - 1);
+    while lo < hi {
+        if a[lo] + a[hi] <= budget {
+            pairs += (hi - lo) as i64;
+            lo += 1;
+        } else {
+            hi -= 1;
+        }
+    }
+    pairs
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` for the sort and `O(n)` for the walk. Checking all pairs is `O(n²)`: 2 · 10^10 sums for the benchmark.
 An alternative is a binary search per element (`bisect_right(a, budget - a[i], i + 1)`), also `O(n log n)`.

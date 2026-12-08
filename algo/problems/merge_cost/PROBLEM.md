@@ -15,6 +15,20 @@ into one; merging files of sizes `a` and `b` costs `a + b` (it reads and writes 
 | `sizes` | `list[int]` | at least one size, each `>= 1`         |
 | returns | `int`       | the minimum total cost (`0` for one file) |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& sizes);
+```
+
+In Rust:
+
+```rust
+pub fn solve(sizes: Vec<i64>) -> i64
+```
+
 ## Example
 
 ```

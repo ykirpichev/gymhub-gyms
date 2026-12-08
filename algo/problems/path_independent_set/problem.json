@@ -1,0 +1,7 @@
+{
+  "title": "Checkpoints along a pipeline",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "Maximum-weight independent set on a path: a two-line recurrence, then walk the table back to recover the choice.",
+  "kind": "code"
+}

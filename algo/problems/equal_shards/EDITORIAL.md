@@ -42,6 +42,72 @@ def solve(sizes, k):
     return can(0)
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+// DP over subsets: fill[mask] = how full the current shard is after placing `mask`, or -1 if
+// `mask` cannot be placed shard by shard. Adding item i is allowed when it fits the shard.
+bool solve(vector<int>& sizes, int k) {
+    long long total = accumulate(sizes.begin(), sizes.end(), 0LL);
+    if (total % k) return false;
+    long long target = total / k;
+    if (*max_element(sizes.begin(), sizes.end()) > target) return false;
+    int n = sizes.size();
+    vector<long long> fill(1 << n, -1);
+    fill[0] = 0;
+    for (int mask = 0; mask < (1 << n); ++mask) {
+        if (fill[mask] < 0) continue;
+        for (int i = 0; i < n; ++i) {
+            int next = mask | (1 << i);
+            if (next != mask && fill[next] < 0 && fill[mask] + sizes[i] <= target)
+                fill[next] = (fill[mask] + sizes[i]) % target;
+        }
+    }
+    return fill[(1 << n) - 1] == 0;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// DP over subsets: fill[mask] = how full the current shard is after placing `mask`, or -1 if
+// `mask` cannot be placed shard by shard. Adding item i is allowed when it fits the shard.
+pub fn solve(sizes: Vec<i64>, k: i64) -> bool {
+    let total: i64 = sizes.iter().sum();
+    if total % k != 0 {
+        return false;
+    }
+    let target = total / k;
+    if *sizes.iter().max().unwrap() > target {
+        return false;
+    }
+    let n = sizes.len();
+    let mut fill = vec![-1i64; 1 << n];
+    fill[0] = 0;
+    for mask in 0..(1usize << n) {
+        if fill[mask] < 0 {
+            continue;
+        }
+        for i in 0..n {
+            let next = mask | (1 << i);
+            if next != mask && fill[next] < 0 && fill[mask] + sizes[i] <= target {
+                fill[next] = (fill[mask] + sizes[i]) % target;
+            }
+        }
+    }
+    fill[(1 << n) - 1] == 0
+}
+```
+
+</details>
+
 #### What it costs
 At most `2^n` masks, each tried with `n` layers: `O(2^n · n)` time, `O(2^n)` memory. For `n = 18` that is about 4.7
 million steps. Without the cache, an impossible instance explores every ordering of every device's layers.

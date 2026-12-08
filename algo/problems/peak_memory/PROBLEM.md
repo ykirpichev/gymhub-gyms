@@ -15,6 +15,22 @@ With no allocations, return `[0, 0]`.
 | `allocs` | `list[list[int]]` | `[start, end, size]` with `0 <= start < end` and `size >= 1`, in any order     |
 | returns  | `list[int]`       | `[peak, time]`                                                                |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<vector<int>>& allocs);
+```
+
+In Rust:
+
+```rust
+pub fn solve(allocs: Vec<(i64, i64, i64)>) -> (i64, i64)
+```
+
+In C++ each allocation is a 3-element `vector<int>` `{start, end, size}`; in Rust a tuple. Return `[peak, time]`.
+
 ## Rules
 
 - A buffer freed at time `t` no longer counts at `t`: `[0, 4, 8]` and `[4, 9, 8]` never live together, so the peak is `8`.

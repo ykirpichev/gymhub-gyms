@@ -16,6 +16,20 @@ this is possible.
 | `k`     | `int`       | `1 <= k <= len(sizes)`                        |
 | returns | `bool`      | whether an equal split exists                 |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+bool solve(vector<int>& sizes, int k);
+```
+
+In Rust:
+
+```rust
+pub fn solve(sizes: Vec<i64>, k: i64) -> bool
+```
+
 ## Example
 
 ```

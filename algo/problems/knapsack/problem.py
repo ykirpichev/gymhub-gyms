@@ -2,7 +2,7 @@ import random
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 1000}
+TIME_LIMIT_MS = {"python": 1000, "cpp": 14, "rust": 14}
 
 
 def reference(weights, values, capacity):

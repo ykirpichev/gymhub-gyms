@@ -4,6 +4,8 @@ from collections import Counter, defaultdict
 
 from gymkit.spec import Problem
 
+TIME_LIMIT_MS = {"python": 5000, "cpp": 1800, "rust": 1800}
+
 
 def reference(text, num_merges):
     word_freq = Counter(text.split())
@@ -126,5 +128,5 @@ def build() -> Problem:
         functional_cases=functional_cases,
         performance_case=performance_case,
         compare=compare,
-        time_limit_ms=5000,
+        time_limit_ms=TIME_LIMIT_MS,
     )

@@ -55,7 +55,11 @@ longest span a model's output shares with a training document. Prompt caches key
 [Substring lookups in a prompt](#/gym/algo/prompt_suffix_trie),
 [Suffix array and LCP of a token log](#/gym/algo/suffix_array_lcp),
 [Distinct and repeated substrings of a corpus shard](#/gym/algo/corpus_repeats) and
-[Longest memorized span](#/gym/algo/memorized_span_automaton).
+[Longest memorized span](#/gym/algo/memorized_span_automaton). Two more use the same machinery for other jobs:
+[Unpack a Burrows-Wheeler shard](#/gym/algo/inverse_bwt) (the transform behind bzip2 and FM-indexes, invertible
+through the last-to-first mapping) and
+[Filter log lines without catastrophic backtracking](#/gym/algo/log_pattern_match) (regular expressions by
+simulating every state of a Thompson automaton at once).
 
 ## Further reading
 
@@ -67,3 +71,7 @@ longest span a model's output shares with a training document. Prompt caches key
   1993.
 - Lee et al., [Deduplicating Training Data Makes Language Models Better](https://arxiv.org/abs/2107.06499), and its
   suffix-array tool [google-research/deduplicate-text-datasets](https://github.com/google-research/deduplicate-text-datasets).
+- Robert Sedgewick and Kevin Wayne, *Algorithms*, 4th edition, sections 5.4–5.5 (regular expressions by NFA
+  simulation, data compression including the Burrows-Wheeler transform): [algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/),
+  taught in [Algorithms, Part II](https://www.coursera.org/learn/algorithms-part2) on Coursera (Princeton).
+- Russ Cox, [Regular expression matching can be simple and fast](https://swtch.com/~rsc/regexp/regexp1.html).

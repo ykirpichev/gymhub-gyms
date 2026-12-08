@@ -41,6 +41,83 @@ def solve(nums):
     return total
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <vector>
+using namespace std;
+
+// Bottom-up merge sort that counts, for each element taken from the right half,
+// how many left-half elements are still waiting (all of them are larger).
+long long solve(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> a(nums), buf(n);
+    long long count = 0;
+    for (int width = 1; width < n; width *= 2) {
+        for (int lo = 0; lo < n; lo += 2 * width) {
+            int mid = min(lo + width, n), hi = min(lo + 2 * width, n);
+            int i = lo, j = mid, t = lo;
+            while (i < mid && j < hi) {
+                if (a[j] < a[i]) {
+                    buf[t++] = a[j++];
+                    count += mid - i;
+                } else {
+                    buf[t++] = a[i++];
+                }
+            }
+            while (i < mid) buf[t++] = a[i++];
+            while (j < hi) buf[t++] = a[j++];
+        }
+        swap(a, buf);
+    }
+    return count;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Bottom-up merge sort that counts, for each element taken from the right half,
+// how many left-half elements are still waiting (all of them are larger).
+pub fn solve(nums: Vec<i64>) -> i64 {
+    let n = nums.len();
+    let mut a = nums;
+    let mut buf = vec![0i64; n];
+    let mut count = 0i64;
+    let mut width = 1;
+    while width < n {
+        let mut lo = 0;
+        while lo < n {
+            let mid = (lo + width).min(n);
+            let hi = (lo + 2 * width).min(n);
+            let (mut i, mut j, mut t) = (lo, mid, lo);
+            while i < mid && j < hi {
+                if a[j] < a[i] {
+                    buf[t] = a[j];
+                    j += 1;
+                    count += (mid - i) as i64;
+                } else {
+                    buf[t] = a[i];
+                    i += 1;
+                }
+                t += 1;
+            }
+            buf[t..t + mid - i].copy_from_slice(&a[i..mid]);
+            t += mid - i;
+            buf[t..t + hi - j].copy_from_slice(&a[j..hi]);
+            lo += 2 * width;
+        }
+        std::mem::swap(&mut a, &mut buf);
+        width *= 2;
+    }
+    count
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` time and `O(n)` extra memory. In C++ the same merge sort runs in a few milliseconds for 200,000 values;
 keep `total` in `long long`, since the count can reach `n(n−1)/2 ≈ 2·10¹⁰`. In Python, the Fenwick version

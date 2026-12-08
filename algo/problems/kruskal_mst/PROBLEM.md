@@ -14,6 +14,20 @@ An undirected graph has `n` nodes `0 .. n-1` and weighted edges. A spanning tree
 | `edges` | `list[list[int]]` | `[u, v, w]`: an undirected edge of weight `w` (may be negative or 0) |
 | returns | `int`             | the minimum total weight, `0` when `n == 1`, `-1` when disconnected |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize, i64)>) -> i64
+```
+
 ## Rules
 
 - Parallel edges and self-loops can appear. A self-loop never belongs to a spanning tree.

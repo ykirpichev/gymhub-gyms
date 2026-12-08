@@ -1,0 +1,7 @@
+{
+  "title": "Order the fine-tuning queue",
+  "difficulty": "medium",
+  "minutes": 20,
+  "summary": "One GPU, many jobs: minimise the weighted sum of completion times with the ratio rule and an exchange argument.",
+  "kind": "code"
+}

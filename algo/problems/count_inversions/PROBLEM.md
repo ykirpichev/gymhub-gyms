@@ -13,13 +13,21 @@ Count how many pairs of positions are out of order: pairs `i < j` where `nums[i]
 | `nums`  | `list[int]` | values, may be negative, may repeat |
 | returns | `int`       | number of inversions              |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 long long solve(vector<int>& nums);
 ```
 
-The answer can reach n·(n-1)/2, about 2·10¹⁰ for the benchmark, so count in `long long`; an `int` overflows.
+In Rust:
+
+```rust
+pub fn solve(nums: Vec<i64>) -> i64
+```
+
+The answer can reach n·(n-1)/2, about 2·10¹⁰ for the benchmark, so count in `long long` (C++) or `i64` (Rust); a 32-bit counter overflows.
 
 ## Formula
 

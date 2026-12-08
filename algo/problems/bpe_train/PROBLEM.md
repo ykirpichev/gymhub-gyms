@@ -21,6 +21,22 @@ Return the merges in the order they were learned.
 | `num_merges` | `int`  | maximum number of merges to learn                               |
 | returns      | `list` | merges, each a pair of strings `(a, b)` (tuple or 2-item list)  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<pair<string, string>> solve(string& text, int num_merges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(text: String, num_merges: usize) -> Vec<(String, String)>
+```
+
+Return the merges as `vector<pair<string, string>>` in C++ or `Vec<(String, String)>` in Rust. A symbol starts as one character; the corpus can hold non-ASCII characters, which in C++ are UTF-8 sequences of 1 to 4 bytes. Comparing UTF-8 strings byte by byte gives the same order as Python's comparison of characters.
+
 ## Formula
 
 ```

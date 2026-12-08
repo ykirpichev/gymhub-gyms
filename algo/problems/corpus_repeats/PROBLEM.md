@@ -18,6 +18,22 @@ Return `{"distinct": ..., "longest_repeat": ...}`.
 | `text`  | `str`  | lowercase letters, `len(text) >= 1`                      |
 | returns | `dict` | `{"distinct": int, "longest_repeat": str}`               |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+pair<long long, string> solve(string& text);  // {distinct, longest_repeat}
+```
+
+In Rust:
+
+```rust
+pub fn solve(text: String) -> (i64, String) // (distinct, longest_repeat)
+```
+
+Return `{distinct, longest_repeat}` as a pair (C++) or a tuple (Rust); the tests turn it into the dictionary. `distinct` can pass 2³¹.
+
 ## Example
 
 ```

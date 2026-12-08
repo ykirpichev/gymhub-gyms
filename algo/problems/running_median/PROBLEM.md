@@ -13,6 +13,20 @@ Numbers arrive one at a time. After each one, report the median of every number 
 | `nums`    | `list[int]`   | the stream, in arrival order; may be empty      |
 | returns   | `list[float]` | `len(nums)` medians, one after each arrival     |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<double> solve(vector<int>& nums);
+```
+
+In Rust:
+
+```rust
+pub fn solve(nums: Vec<i64>) -> Vec<f64>
+```
+
 ## Example
 
 ```

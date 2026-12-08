@@ -46,13 +46,20 @@ compression and union by size. **Kruskal's algorithm** sorts edges by weight and
 different groups, which builds a minimum spanning tree. The **cut property** says why: the lightest edge across any
 split of the nodes belongs to some minimum spanning tree.
 
+**Prim's algorithm** uses the same property from the other side: grow one tree from any node and always add the
+cheapest edge leaving it. With a heap that is `O(m log n)`, like Dijkstra with "edge weight" in place of "distance".
+On a dense or complete graph (every pair of points is an edge) the array version is better: keep `best[v]`, the
+cheapest edge from `v` into the tree, scan it for the minimum each round and update it through the new node, for
+`O(n²)` time and no edge list at all. Union-find also answers "when does this grid first connect top to bottom?"
+(percolation) by merging cells as they open, with two virtual nodes for the top and bottom rows.
+
 | Question                                   | Tool                    | Cost            |
 | ------------------------------------------ | ----------------------- | --------------- |
 | fewest steps on an unweighted graph or grid | BFS                     | `O(n + m)`      |
 | shortest paths, weights `≥ 0`              | Dijkstra with a heap    | `O(m log n)`    |
 | order respecting dependencies, or a cycle  | Kahn's algorithm        | `O(n + m)`      |
 | connectivity under merges                  | union-find              | `≈ O(1)` each   |
-| cheapest way to connect everything         | Kruskal (or Prim)       | `O(m log m)`    |
+| cheapest way to connect everything         | Kruskal, or Prim        | `O(m log m)`, or `O(n²)` dense |
 
 ## In ML systems
 
@@ -64,8 +71,10 @@ matching pairs), and build systems that rebuild only what depends on a change.
 
 [Shortest path in a grid](#/gym/algo/grid_shortest_path), [Dijkstra shortest paths](#/gym/algo/dijkstra),
 [Course schedule](#/gym/algo/course_schedule), [Critical path of a compute graph](#/gym/algo/critical_path),
-[Union-find](#/gym/algo/union_find) and [Minimum spanning tree](#/gym/algo/kruskal_mst). The deep-dive tracks that
-follow go further: DFS structure, flows and matching, and trees.
+[Union-find](#/gym/algo/union_find), [When does the cold plate leak?](#/gym/algo/percolation_step),
+[Minimum spanning tree](#/gym/algo/kruskal_mst), [Wire the racks (Prim's algorithm)](#/gym/algo/prim_mst) and
+[Topic clusters as far apart as possible](#/gym/algo/max_spacing_clusters). The deep-dive tracks that follow go
+further: divide and conquer, shortest paths with negative weights, DFS structure, flows and matching, and trees.
 
 ## Further reading
 
@@ -77,3 +86,9 @@ follow go further: DFS structure, flows and matching, and trees.
 - Jeff Erickson, *Algorithms*, chapters 5–8 (graphs, depth-first search, minimum spanning trees, shortest paths):
   [jeffe.cs.illinois.edu/teaching/algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/).
 - Cormen, Leiserson, Rivest and Stein, *Introduction to Algorithms*, part VI (graph algorithms).
+- Two free online courses cover these topics in lectures: Tim Roughgarden's
+  [Algorithms Specialization](https://www.coursera.org/specializations/algorithms) (Stanford; book: *Algorithms
+  Illuminated*, [algorithmsilluminated.org](https://www.algorithmsilluminated.org/)) and Robert Sedgewick and Kevin
+  Wayne's [Algorithms, Part I](https://www.coursera.org/learn/algorithms-part1) and
+  [Part II](https://www.coursera.org/learn/algorithms-part2) (Princeton; book: *Algorithms*, 4th edition,
+  [algs4.cs.princeton.edu](https://algs4.cs.princeton.edu/)). The exercises here are our own, not their assignments.

@@ -16,6 +16,20 @@ Return the fewest workers that can run all tasks.
 | `edges` | `list[list[int]]` | `[u, v]`: `v` reads `u`'s output (no cycles) |
 | returns | `int`             | the minimum number of chains covering every task once |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+int solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize)>) -> usize
+```
+
 ## Rules
 
 - Chains are vertex-disjoint: two workers never run the same task.

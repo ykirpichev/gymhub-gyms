@@ -3,7 +3,7 @@ from itertools import accumulate
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 800}
+TIME_LIMIT_MS = {"python": 800, "cpp": 9, "rust": 9}
 
 
 def reference(tokens, queries):

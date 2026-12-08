@@ -3,7 +3,7 @@ import random
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 800}
+TIME_LIMIT_MS = {"python": 800, "cpp": 140, "rust": 140}
 
 
 def reference(n, prerequisites):

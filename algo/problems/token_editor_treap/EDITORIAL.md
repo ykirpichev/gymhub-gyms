@@ -103,6 +103,242 @@ def solve(tokens, ops):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <random>
+#include <utility>
+#include <vector>
+using namespace std;
+
+struct Op {
+    char kind;
+    int a;
+    long long b;
+};
+
+// An implicit treap: the key of a node is its position (the size of what is left of it), so
+// split(t, k) cuts the sequence after k items. Reversal is a lazy flag swapped into children.
+struct Treap {
+    vector<int> l{0}, r{0}, size{0};
+    vector<unsigned> prio{0};
+    vector<long long> val{0}, sum{0};
+    vector<char> flip{0};
+    mt19937 rng{12345};
+
+    int make(long long v) {
+        l.push_back(0), r.push_back(0), size.push_back(1), prio.push_back(rng());
+        val.push_back(v), sum.push_back(v), flip.push_back(0);
+        return val.size() - 1;
+    }
+    void pull(int t) {
+        size[t] = 1 + size[l[t]] + size[r[t]];
+        sum[t] = val[t] + sum[l[t]] + sum[r[t]];
+    }
+    void push(int t) {
+        if (t && flip[t]) {
+            swap(l[t], r[t]);
+            if (l[t]) flip[l[t]] ^= 1;
+            if (r[t]) flip[r[t]] ^= 1;
+            flip[t] = 0;
+        }
+    }
+    pair<int, int> split(int t, int k) {  // first k items, the rest
+        if (!t) return {0, 0};
+        push(t);
+        if (size[l[t]] >= k) {
+            auto [a, b] = split(l[t], k);
+            l[t] = b;
+            pull(t);
+            return {a, t};
+        }
+        auto [a, b] = split(r[t], k - size[l[t]] - 1);
+        r[t] = a;
+        pull(t);
+        return {t, b};
+    }
+    int merge(int a, int b) {
+        if (!a || !b) return a ? a : b;
+        if (prio[a] > prio[b]) {
+            push(a);
+            r[a] = merge(r[a], b);
+            pull(a);
+            return a;
+        }
+        push(b);
+        l[b] = merge(a, l[b]);
+        pull(b);
+        return b;
+    }
+};
+
+vector<long long> solve(vector<int>& tokens, vector<Op>& ops) {
+    Treap tr;
+    int root = 0;
+    for (int v : tokens) root = tr.merge(root, tr.make(v));
+    vector<long long> out;
+    for (const Op& op : ops) {
+        if (op.kind == 'i') {
+            auto [a, b] = tr.split(root, op.a);
+            root = tr.merge(tr.merge(a, tr.make(op.b)), b);
+        } else if (op.kind == 'e') {
+            auto [a, rest] = tr.split(root, op.a);
+            auto [mid, b] = tr.split(rest, 1);
+            root = tr.merge(a, b);
+        } else {
+            auto [a, rest] = tr.split(root, op.a);
+            auto [mid, b] = tr.split(rest, op.b - op.a + 1);
+            if (op.kind == 'r') tr.flip[mid] ^= 1;
+            else out.push_back(tr.sum[mid]);
+            root = tr.merge(tr.merge(a, mid), b);
+        }
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+pub enum Op {
+    Insert(usize, i64),
+    Erase(usize),
+    Reverse(usize, usize),
+    Sum(usize, usize),
+}
+
+// An implicit treap: the key of a node is its position (the size of what is left of it), so
+// split(t, k) cuts the sequence after k items. Reversal is a lazy flag swapped into children.
+// Node 0 is the empty tree.
+struct Treap {
+    l: Vec<usize>,
+    r: Vec<usize>,
+    size: Vec<usize>,
+    prio: Vec<u64>,
+    val: Vec<i64>,
+    sum: Vec<i64>,
+    flip: Vec<bool>,
+    seed: u64,
+}
+
+impl Treap {
+    fn new() -> Self {
+        Treap { l: vec![0], r: vec![0], size: vec![0], prio: vec![0], val: vec![0], sum: vec![0], flip: vec![false], seed: 88172645463325252 }
+    }
+
+    fn make(&mut self, v: i64) -> usize {
+        // xorshift64 for priorities
+        self.seed ^= self.seed << 13;
+        self.seed ^= self.seed >> 7;
+        self.seed ^= self.seed << 17;
+        self.l.push(0);
+        self.r.push(0);
+        self.size.push(1);
+        self.prio.push(self.seed);
+        self.val.push(v);
+        self.sum.push(v);
+        self.flip.push(false);
+        self.val.len() - 1
+    }
+
+    fn pull(&mut self, t: usize) {
+        self.size[t] = 1 + self.size[self.l[t]] + self.size[self.r[t]];
+        self.sum[t] = self.val[t] + self.sum[self.l[t]] + self.sum[self.r[t]];
+    }
+
+    fn push(&mut self, t: usize) {
+        if t != 0 && self.flip[t] {
+            let (a, b) = (self.l[t], self.r[t]);
+            self.l[t] = b;
+            self.r[t] = a;
+            if a != 0 { self.flip[a] ^= true; }
+            if b != 0 { self.flip[b] ^= true; }
+            self.flip[t] = false;
+        }
+    }
+
+    // (first k items, the rest)
+    fn split(&mut self, t: usize, k: usize) -> (usize, usize) {
+        if t == 0 {
+            return (0, 0);
+        }
+        self.push(t);
+        let left_size = self.size[self.l[t]];
+        if left_size >= k {
+            let (a, b) = self.split(self.l[t], k);
+            self.l[t] = b;
+            self.pull(t);
+            (a, t)
+        } else {
+            let (a, b) = self.split(self.r[t], k - left_size - 1);
+            self.r[t] = a;
+            self.pull(t);
+            (t, b)
+        }
+    }
+
+    fn merge(&mut self, a: usize, b: usize) -> usize {
+        if a == 0 || b == 0 {
+            return a + b;
+        }
+        if self.prio[a] > self.prio[b] {
+            self.push(a);
+            let m = self.merge(self.r[a], b);
+            self.r[a] = m;
+            self.pull(a);
+            a
+        } else {
+            self.push(b);
+            let m = self.merge(a, self.l[b]);
+            self.l[b] = m;
+            self.pull(b);
+            b
+        }
+    }
+}
+
+pub fn solve(tokens: Vec<i64>, ops: Vec<Op>) -> Vec<i64> {
+    let mut tr = Treap::new();
+    let mut root = 0;
+    for v in tokens {
+        let node = tr.make(v);
+        root = tr.merge(root, node);
+    }
+    let mut out = Vec::new();
+    for op in ops {
+        match op {
+            Op::Insert(pos, v) => {
+                let (a, b) = tr.split(root, pos);
+                let node = tr.make(v);
+                let left = tr.merge(a, node);
+                root = tr.merge(left, b);
+            }
+            Op::Erase(pos) => {
+                let (a, rest) = tr.split(root, pos);
+                let (_, b) = tr.split(rest, 1);
+                root = tr.merge(a, b);
+            }
+            Op::Reverse(l, r) | Op::Sum(l, r) => {
+                let (a, rest) = tr.split(root, l);
+                let (mid, b) = tr.split(rest, r - l + 1);
+                if let Op::Reverse(..) = op {
+                    tr.flip[mid] ^= true;
+                } else {
+                    out.push(tr.sum[mid]);
+                }
+                let left = tr.merge(a, mid);
+                root = tr.merge(left, b);
+            }
+        }
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(log n)` expected per operation, with a constant of a few dozen function calls. That constant matters in Python:
 for tens of thousands of edits a plain `list` with slice assignment (`a[l:r+1] = a[l:r+1][::-1]`, `insert`, `pop`) is

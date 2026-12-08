@@ -18,6 +18,22 @@ If the dependencies contain a cycle or name an op that doesn't exist, no schedul
 | `ops`   | `list[list]` | `[name, duration, deps]`: unique `str` names, `int` duration `>= 0`, `deps` a list of names |
 | returns | `list`       | `[makespan, path]`                                                       |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+pair<long long, vector<string>> solve(vector<tuple<string, int, vector<string>>>& ops);
+```
+
+In Rust:
+
+```rust
+pub fn solve(ops: Vec<(String, i64, Vec<String>)>) -> (i64, Vec<String>)
+```
+
+In C++ each op is a `tuple<string, int, vector<string>>` (name, duration, deps); in Rust a tuple `(String, i64, Vec<String>)`. Return `[makespan, path]` as a `pair` or a tuple.
+
 ## Example
 
 ```

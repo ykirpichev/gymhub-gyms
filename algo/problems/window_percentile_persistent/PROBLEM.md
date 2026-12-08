@@ -16,6 +16,20 @@ For each query `[l, r, k]`, return the `k`-th smallest value of `latency[l..r]` 
 | `queries` | `list[list[int]]` | `[l, r, k]` with `0 <= l <= r < len` and `1 <= k <= r - l + 1` |
 | returns   | `list[int]`       | the answer to each query, in order                         |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<long long>& latency, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(latency: Vec<i64>, queries: Vec<(usize, usize, usize)>) -> Vec<i64>
+```
+
 ## Example
 
 ```

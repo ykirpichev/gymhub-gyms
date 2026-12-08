@@ -30,6 +30,47 @@ def solve(timestamps, queries):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// Two binary searches per query: the first index >= lo and the first index > hi.
+vector<int> solve(vector<int>& timestamps, vector<vector<int>>& queries) {
+    vector<int> out;
+    out.reserve(queries.size());
+    for (auto& q : queries) {
+        auto first = lower_bound(timestamps.begin(), timestamps.end(), q[0]);
+        auto last = upper_bound(timestamps.begin(), timestamps.end(), q[1]);
+        out.push_back(max(0, int(last - first)));
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Two binary searches per query: the first index >= lo and the first index > hi.
+// partition_point returns the first index where the predicate turns false.
+pub fn solve(timestamps: Vec<i64>, queries: Vec<(i64, i64)>) -> Vec<usize> {
+    queries
+        .iter()
+        .map(|&(lo, hi)| {
+            let first = timestamps.partition_point(|&t| t < lo);
+            let last = timestamps.partition_point(|&t| t <= hi);
+            last.saturating_sub(first)
+        })
+        .collect()
+}
+```
+
+</details>
+
 Writing the search by hand, with the same convention as the lesson's `first_true`:
 
 ```python

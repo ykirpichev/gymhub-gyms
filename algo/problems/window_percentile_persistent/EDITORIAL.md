@@ -78,6 +78,129 @@ def solve(latency, queries):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// A persistent segment tree over value ranks: version i counts the first i values. The counts of
+// latency[l..r] in any rank range are version r+1 minus version l, so walk both trees down,
+// going left while the k-th value is there.
+vector<long long> solve(vector<long long>& latency, vector<vector<int>>& queries) {
+    vector<long long> values(latency);
+    sort(values.begin(), values.end());
+    values.erase(unique(values.begin(), values.end()), values.end());
+    int m = values.size();
+    vector<int> left{0}, right{0}, cnt{0}, roots{0};
+    auto clone = [&](int node) {
+        left.push_back(left[node]), right.push_back(right[node]), cnt.push_back(cnt[node] + 1);
+        return (int)cnt.size() - 1;
+    };
+    for (long long v : latency) {
+        int x = lower_bound(values.begin(), values.end(), v) - values.begin();
+        int prev = roots.back(), root = clone(prev), node = root, lo = 0, hi = m - 1;
+        while (lo < hi) {
+            int mid = (lo + hi) / 2;
+            if (x <= mid) {
+                int child = clone(left[prev]);
+                left[node] = child, prev = left[prev], node = child, hi = mid;
+            } else {
+                int child = clone(right[prev]);
+                right[node] = child, prev = right[prev], node = child, lo = mid + 1;
+            }
+        }
+        roots.push_back(root);
+    }
+    vector<long long> out;
+    out.reserve(queries.size());
+    for (auto& q : queries) {
+        int a = roots[q[0]], b = roots[q[1] + 1], k = q[2], lo = 0, hi = m - 1;
+        while (lo < hi) {
+            int mid = (lo + hi) / 2, c = cnt[left[b]] - cnt[left[a]];
+            if (k <= c) a = left[a], b = left[b], hi = mid;
+            else k -= c, a = right[a], b = right[b], lo = mid + 1;
+        }
+        out.push_back(values[lo]);
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// A persistent segment tree over value ranks: version i counts the first i values. The counts of
+// latency[l..r] in any rank range are version r+1 minus version l, so walk both trees down,
+// going left while the k-th value is there.
+pub fn solve(latency: Vec<i64>, queries: Vec<(usize, usize, usize)>) -> Vec<i64> {
+    let mut values = latency.clone();
+    values.sort_unstable();
+    values.dedup();
+    let m = values.len();
+    let (mut left, mut right, mut cnt) = (vec![0usize], vec![0usize], vec![0usize]);
+    let mut roots = vec![0usize];
+    for &v in &latency {
+        let x = values.binary_search(&v).unwrap();
+        let mut prev = *roots.last().unwrap();
+        let clone = |left: &mut Vec<usize>, right: &mut Vec<usize>, cnt: &mut Vec<usize>, node: usize| {
+            left.push(left[node]);
+            right.push(right[node]);
+            cnt.push(cnt[node] + 1);
+            cnt.len() - 1
+        };
+        let root = clone(&mut left, &mut right, &mut cnt, prev);
+        let (mut node, mut lo, mut hi) = (root, 0, m - 1);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            if x <= mid {
+                let source = left[prev];
+                let child = clone(&mut left, &mut right, &mut cnt, source);
+                left[node] = child;
+                prev = left[prev];
+                node = child;
+                hi = mid;
+            } else {
+                let source = right[prev];
+                let child = clone(&mut left, &mut right, &mut cnt, source);
+                right[node] = child;
+                prev = right[prev];
+                node = child;
+                lo = mid + 1;
+            }
+        }
+        roots.push(root);
+    }
+    queries
+        .iter()
+        .map(|&(l, r, k)| {
+            let (mut a, mut b, mut k) = (roots[l], roots[r + 1], k);
+            let (mut lo, mut hi) = (0, m - 1);
+            while lo < hi {
+                let mid = (lo + hi) / 2;
+                let c = cnt[left[b]] - cnt[left[a]];
+                if k <= c {
+                    a = left[a];
+                    b = left[b];
+                    hi = mid;
+                } else {
+                    k -= c;
+                    a = right[a];
+                    b = right[b];
+                    lo = mid + 1;
+                }
+            }
+            values[lo]
+        })
+        .collect()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` time and memory to build (one path of `⌈log₂ m⌉ + 1` nodes per value) and `O(log n)` per query. The
 alternatives: a **merge-sort tree** (each segment tree node keeps its sorted range) with binary search over the answer,

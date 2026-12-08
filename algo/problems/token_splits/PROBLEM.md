@@ -16,6 +16,20 @@ there is none.
 | `vocab` | `list[str]` | non-empty pieces of lowercase letters; may repeat       |
 | returns | `list[str]` | the segmentations, sorted; at most a few thousand in the tests |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<string> solve(string& text, vector<string>& vocab);
+```
+
+In Rust:
+
+```rust
+pub fn solve(text: String, vocab: Vec<String>) -> Vec<String>
+```
+
 ## Example
 
 ```

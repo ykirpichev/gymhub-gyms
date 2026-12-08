@@ -15,13 +15,21 @@ Given a directed graph with non-negative edge weights, find the length of the sh
 | `src`   | `int`             | start node                                              |
 | returns | `list[int]`       | `dist[i]` for every node, `-1` if unreachable           |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 vector<long long> solve(int n, vector<vector<int>>& edges, int src);
 ```
 
-Each edge is a 3-element `vector<int>` `{u, v, w}`. Path lengths can pass 2³¹, so keep distances in `long long`.
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize, i64)>, src: usize) -> Vec<i64>
+```
+
+In C++ each edge is a 3-element `vector<int>` `{u, v, w}`; in Rust a tuple `(u, v, w)`. Path lengths can pass 2³¹, so keep distances in `long long` or `i64`.
 
 ## Rules
 

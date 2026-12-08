@@ -46,6 +46,7 @@ def build() -> Problem:
         title="Merge intervals",
         difficulty="easy",
         summary="Merge overlapping or touching closed intervals into a sorted, disjoint list.",
+        time_limit_ms={"cpp": 60, "rust": 60},
         params=["intervals"],
         reference=reference,
         functional_cases=functional_cases,

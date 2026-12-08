@@ -53,7 +53,10 @@ which tensors to keep in memory and which to recompute (activation checkpointing
 ## Exercises in this track
 
 [Edit distance](#/gym/algo/edit_distance), [Longest increasing subsequence](#/gym/algo/longest_increasing_subsequence),
-[Longest chain of improving checkpoints](#/gym/algo/checkpoint_chain) and [0/1 knapsack](#/gym/algo/knapsack). Two
+[Checkpoints along a pipeline](#/gym/algo/path_independent_set) (recovering the choice from the table),
+[Longest chain of improving checkpoints](#/gym/algo/checkpoint_chain), [0/1 knapsack](#/gym/algo/knapsack),
+[A lookup tree shaped by traffic](#/gym/algo/optimal_bst) (DP over intervals) and
+[One trip through every data centre](#/gym/algo/tsp_tour) (DP over subsets, the travelling salesman). Two
 deep-dive exercises use DP on graphs: [counting routes through a DAG](#/gym/algo/dag_path_count) and
 [rerooting a tree](#/gym/algo/distance_sums).
 
@@ -64,4 +67,6 @@ deep-dive exercises use DP on graphs: [counting routes through a DAG](#/gym/algo
   [longest increasing subsequence](https://cp-algorithms.com/sequences/longest_increasing_subsequence.html).
 - Jeff Erickson, *Algorithms*, chapter 3 (dynamic programming):
   [jeffe.cs.illinois.edu/teaching/algorithms](https://jeffe.cs.illinois.edu/teaching/algorithms/).
+- Tim Roughgarden, *Algorithms Illuminated*, parts 3 and 4 (weighted independent set, knapsack, optimal binary
+  search trees, the travelling salesman): [algorithmsilluminated.org](https://www.algorithmsilluminated.org/).
 - Aldous and Diaconis, [Longest increasing subsequences: from patience sorting to the Baik–Deift–Johansson theorem](https://doi.org/10.1090/S0273-0979-99-00796-X).

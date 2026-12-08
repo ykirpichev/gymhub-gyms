@@ -24,6 +24,31 @@ Your class:
 | `get(key)`               | the stored token count for `key`, or `-1` if absent; a hit makes `key` the most recently used |
 | `put(key, tokens)`       | store `key` with size `tokens` (`>= 0`) as the most recently used entry, evicting least recently used entries until the total fits in `capacity`; returns the list of evicted keys, oldest first |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+class PrefixCache {
+  public:
+    PrefixCache(int capacity);
+    int get(const string& key);                         // tokens, or -1
+    vector<string> put(const string& key, int tokens);  // evicted keys, oldest first
+};
+```
+
+In Rust:
+
+```rust
+pub struct PrefixCache { /* your fields */ }
+
+impl PrefixCache {
+    pub fn new(capacity: i64) -> Self;
+    pub fn get(&mut self, key: &str) -> i64;                   // tokens, or -1
+    pub fn put(&mut self, key: &str, tokens: i64) -> Vec<String>; // evicted keys, oldest first
+}
+```
+
 ## Rules
 
 - Putting an existing key replaces its old size first. The entry is never evicted to make room for itself.

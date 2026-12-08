@@ -56,6 +56,21 @@ jobs:
         if: steps.changed.outputs.ids != ''
         working-directory: gymhub
         run: python -m gymhub.packages validate $(for id in ${{ steps.changed.outputs.ids }}; do echo "gyms/$id"; done)
+      - name: Grade every starter and reference (Python, C++ and Rust) for changed gymkit gyms
+        if: steps.changed.outputs.ids != ''
+        working-directory: gymhub
+        run: |
+          g++ --version | head -1
+          rustc --version
+          status=0
+          for id in ${{ steps.changed.outputs.ids }}; do
+            grep -q '"runtime": *"gymkit"' "gyms/$id/gym.json" || continue
+            echo "::group::gyms/$id"
+            python -m gymhub.runner.validate "gyms/$id" --out "validate-$id.json" || status=1
+            python -c "import json, sys; d = json.load(open(sys.argv[1])); bad = [c for c in d.get('checks', []) if not c.get('ok')]; print(len(d.get('checks', [])), 'checks,', len(bad), 'failed'); [print('BAD', c) for c in bad]; sys.exit(1 if bad or not d.get('ok', True) else 0)" "validate-$id.json" || status=1
+            echo "::endgroup::"
+          done
+          exit $status
       - name: Environment tasks in Docker (starter fails, reference passes, wrong answers fail)
         if: steps.changed.outputs.ids != ''
         working-directory: gymhub

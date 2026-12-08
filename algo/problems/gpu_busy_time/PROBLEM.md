@@ -20,6 +20,22 @@ With no kernels, return `[0, 0]`.
 | `kernels` | `list[list[int]]` | `[start, end]` pairs with `0 <= start < end`, in any order (possibly empty) |
 | returns   | `list[int]`       | `[busy, longest_gap]`                                                   |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<vector<int>>& kernels);
+```
+
+In Rust:
+
+```rust
+pub fn solve(kernels: Vec<(i64, i64)>) -> (i64, i64)
+```
+
+In C++ each kernel is a 2-element `vector<int>`; in Rust a tuple `(start, end)`. Return `[busy, longest_gap]` as a vector (C++) or a tuple (Rust).
+
 ## Rules
 
 - Intervals are half-open: `[0, 3)` and `[3, 6)` touch, and leave no gap between them.

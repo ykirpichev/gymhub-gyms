@@ -55,6 +55,99 @@ def solve(text, queries):
     return {"distinct": len(children) - 1, "counts": counts}
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <array>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Answer {
+    long long distinct;
+    vector<long long> counts;
+};
+
+// Insert every suffix into a trie: each node is one distinct substring, and the number of
+// suffixes passing through it is how often that substring occurs.
+Answer solve(string& text, vector<string>& queries) {
+    vector<array<int, 26>> child(1);
+    child[0].fill(0);
+    vector<long long> count(1, 0);
+    int n = text.size();
+    for (int i = 0; i < n; ++i) {
+        int node = 0;
+        for (int j = i; j < n; ++j) {
+            int c = text[j] - 'a';
+            if (!child[node][c]) {
+                child[node][c] = child.size();
+                child.emplace_back();
+                child.back().fill(0);
+                count.push_back(0);
+            }
+            node = child[node][c];
+            ++count[node];
+        }
+    }
+    Answer answer{(long long)child.size() - 1, {}};
+    for (auto& q : queries) {
+        int node = 0;
+        for (char ch : q)
+            if (node >= 0) node = child[node][ch - 'a'] ? child[node][ch - 'a'] : -1;
+        answer.counts.push_back(node < 0 ? 0 : count[node]);
+    }
+    return answer;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+pub struct Answer {
+    pub distinct: i64,
+    pub counts: Vec<i64>,
+}
+
+// Insert every suffix into a trie: each node is one distinct substring, and the number of
+// suffixes passing through it is how often that substring occurs.
+pub fn solve(text: String, queries: Vec<String>) -> Answer {
+    let bytes = text.as_bytes();
+    let mut child: Vec<[usize; 26]> = vec![[0; 26]];
+    let mut count = vec![0i64];
+    for i in 0..bytes.len() {
+        let mut node = 0;
+        for &b in &bytes[i..] {
+            let c = (b - b'a') as usize;
+            if child[node][c] == 0 {
+                child[node][c] = child.len();
+                child.push([0; 26]);
+                count.push(0);
+            }
+            node = child[node][c];
+            count[node] += 1;
+        }
+    }
+    let counts = queries
+        .iter()
+        .map(|q| {
+            let mut node = 0;
+            for b in q.bytes() {
+                node = child[node][(b - b'a') as usize];
+                if node == 0 {
+                    return 0;
+                }
+            }
+            count[node]
+        })
+        .collect();
+    Answer { distinct: child.len() as i64 - 1, counts }
+}
+```
+
+</details>
+
 #### What it costs
 `O(n²)` time and nodes to build, `O(|q|)` per query, independent of the text length. For a short text that is queried
 millions of times (a system prompt, a dictionary of codes) that trade is fine. For anything long it is not: a

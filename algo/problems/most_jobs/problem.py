@@ -2,7 +2,7 @@ import random
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 800}
+TIME_LIMIT_MS = {"python": 800, "cpp": 50, "rust": 50}
 
 
 def reference(jobs):

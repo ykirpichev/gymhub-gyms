@@ -25,6 +25,53 @@ def solve(jobs):
     return count
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <climits>
+#include <vector>
+using namespace std;
+
+// Earliest finish first: take every job that starts after the last taken job ends.
+int solve(vector<vector<int>>& jobs) {
+    vector<pair<int, int>> byEnd;  // (end, start)
+    for (auto& j : jobs) byEnd.emplace_back(j[1], j[0]);
+    sort(byEnd.begin(), byEnd.end());
+    int count = 0;
+    long long freeAt = LLONG_MIN;
+    for (auto& [end, start] : byEnd) {
+        if (start >= freeAt) {
+            ++count;
+            freeAt = end;
+        }
+    }
+    return count;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Earliest finish first: take every job that starts after the last taken job ends.
+pub fn solve(jobs: Vec<(i64, i64)>) -> usize {
+    let mut by_end: Vec<(i64, i64)> = jobs.iter().map(|&(s, e)| (e, s)).collect();
+    by_end.sort_unstable();
+    let (mut count, mut free_at) = (0usize, i64::MIN);
+    for (end, start) in by_end {
+        if start >= free_at {
+            count += 1;
+            free_at = end;
+        }
+    }
+    count
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` for the sort, `O(n)` for the sweep.
 

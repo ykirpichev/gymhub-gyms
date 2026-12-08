@@ -1,0 +1,16 @@
+{
+  "title": "Lesson: divide and conquer, and randomized algorithms",
+  "difficulty": "medium",
+  "summary": "A lesson: splitting a problem in parts, the master method, Karatsuba, closest pairs, and why a random pivot or a random contraction is a good idea.",
+  "kind": "lesson",
+  "minutes": 30,
+  "concepts": [
+    "divide and conquer",
+    "master method",
+    "Karatsuba",
+    "quickselect",
+    "expected running time",
+    "Karger's contraction",
+    "closest pair"
+  ]
+}

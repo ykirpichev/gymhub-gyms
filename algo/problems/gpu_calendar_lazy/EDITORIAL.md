@@ -81,6 +81,158 @@ def solve(n, ops):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+struct Op {
+    char kind;
+    int l, r;
+    long long x;
+};
+
+// A segment tree that keeps max and sum per node, with a lazy "add x to the whole range" tag that
+// is pushed to the children only when a query or update goes below the node.
+struct Tree {
+    int n;
+    vector<long long> mx, sm, lz;
+    Tree(int n) : n(n), mx(4 * n, 0), sm(4 * n, 0), lz(4 * n, 0) {}
+    void apply(int i, int lo, int hi, long long x) {
+        mx[i] += x;
+        sm[i] += x * (hi - lo + 1);
+        lz[i] += x;
+    }
+    void push(int i, int lo, int mid, int hi) {
+        if (lz[i]) {
+            apply(2 * i, lo, mid, lz[i]);
+            apply(2 * i + 1, mid + 1, hi, lz[i]);
+            lz[i] = 0;
+        }
+    }
+    void update(int i, int lo, int hi, int l, int r, long long x) {
+        if (l <= lo && hi <= r) return apply(i, lo, hi, x);
+        int mid = (lo + hi) / 2;
+        push(i, lo, mid, hi);
+        if (l <= mid) update(2 * i, lo, mid, l, r, x);
+        if (r > mid) update(2 * i + 1, mid + 1, hi, l, r, x);
+        mx[i] = max(mx[2 * i], mx[2 * i + 1]);
+        sm[i] = sm[2 * i] + sm[2 * i + 1];
+    }
+    pair<long long, long long> query(int i, int lo, int hi, int l, int r) {
+        if (l <= lo && hi <= r) return {mx[i], sm[i]};
+        int mid = (lo + hi) / 2;
+        push(i, lo, mid, hi);
+        if (r <= mid) return query(2 * i, lo, mid, l, r);
+        if (l > mid) return query(2 * i + 1, mid + 1, hi, l, r);
+        auto [m1, s1] = query(2 * i, lo, mid, l, r);
+        auto [m2, s2] = query(2 * i + 1, mid + 1, hi, l, r);
+        return {max(m1, m2), s1 + s2};
+    }
+};
+
+vector<long long> solve(int n, vector<Op>& ops) {
+    Tree tree(n);
+    vector<long long> out;
+    for (const Op& op : ops) {
+        if (op.kind == 'a') {
+            tree.update(1, 0, n - 1, op.l, op.r, op.x);
+        } else {
+            auto [m, s] = tree.query(1, 0, n - 1, op.l, op.r);
+            out.push_back(op.kind == 'm' ? m : s);
+        }
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+pub enum Op {
+    Add(usize, usize, i64),
+    Max(usize, usize),
+    Sum(usize, usize),
+}
+
+// A segment tree that keeps max and sum per node, with a lazy "add x to the whole range" tag that
+// is pushed to the children only when a query or update goes below the node.
+struct Tree {
+    mx: Vec<i64>,
+    sm: Vec<i64>,
+    lz: Vec<i64>,
+}
+
+impl Tree {
+    fn apply(&mut self, i: usize, lo: usize, hi: usize, x: i64) {
+        self.mx[i] += x;
+        self.sm[i] += x * (hi - lo + 1) as i64;
+        self.lz[i] += x;
+    }
+
+    fn push(&mut self, i: usize, lo: usize, mid: usize, hi: usize) {
+        let x = self.lz[i];
+        if x != 0 {
+            self.apply(2 * i, lo, mid, x);
+            self.apply(2 * i + 1, mid + 1, hi, x);
+            self.lz[i] = 0;
+        }
+    }
+
+    fn update(&mut self, i: usize, lo: usize, hi: usize, l: usize, r: usize, x: i64) {
+        if l <= lo && hi <= r {
+            return self.apply(i, lo, hi, x);
+        }
+        let mid = (lo + hi) / 2;
+        self.push(i, lo, mid, hi);
+        if l <= mid {
+            self.update(2 * i, lo, mid, l, r, x);
+        }
+        if r > mid {
+            self.update(2 * i + 1, mid + 1, hi, l, r, x);
+        }
+        self.mx[i] = self.mx[2 * i].max(self.mx[2 * i + 1]);
+        self.sm[i] = self.sm[2 * i] + self.sm[2 * i + 1];
+    }
+
+    fn query(&mut self, i: usize, lo: usize, hi: usize, l: usize, r: usize) -> (i64, i64) {
+        if l <= lo && hi <= r {
+            return (self.mx[i], self.sm[i]);
+        }
+        let mid = (lo + hi) / 2;
+        self.push(i, lo, mid, hi);
+        if r <= mid {
+            return self.query(2 * i, lo, mid, l, r);
+        }
+        if l > mid {
+            return self.query(2 * i + 1, mid + 1, hi, l, r);
+        }
+        let (m1, s1) = self.query(2 * i, lo, mid, l, r);
+        let (m2, s2) = self.query(2 * i + 1, mid + 1, hi, l, r);
+        (m1.max(m2), s1 + s2)
+    }
+}
+
+pub fn solve(n: usize, ops: Vec<Op>) -> Vec<i64> {
+    let mut tree = Tree { mx: vec![0; 4 * n], sm: vec![0; 4 * n], lz: vec![0; 4 * n] };
+    let mut out = Vec::new();
+    for op in ops {
+        match op {
+            Op::Add(l, r, x) => tree.update(1, 0, n - 1, l, r, x),
+            Op::Max(l, r) => out.push(tree.query(1, 0, n - 1, l, r).0),
+            Op::Sum(l, r) => out.push(tree.query(1, 0, n - 1, l, r).1),
+        }
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(log n)` per operation (each level of the tree has at most 4 visited nodes) and `4n` slots per array. Python pays
 heavily for function calls; an iterative bottom-up segment tree (size a power of two, leaves at `size + i`) is

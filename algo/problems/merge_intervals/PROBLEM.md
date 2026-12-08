@@ -13,6 +13,22 @@ You get a list of closed intervals `[start, end]` in no particular order. Combin
 | `intervals` | `list[list[int]]` | pairs `[start, end]` with `start <= end`, unsorted |
 | returns     | `list[list[int]]` | disjoint intervals, sorted by start              |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<vector<int>> solve(vector<vector<int>>& intervals);
+```
+
+In Rust:
+
+```rust
+pub fn solve(intervals: Vec<(i64, i64)>) -> Vec<(i64, i64)>
+```
+
+In C++ each interval is a 2-element `vector<int>` `{start, end}`; in Rust a tuple `(start, end)`.
+
 ## Rules
 
 - Intervals are inclusive on both ends.

@@ -16,6 +16,20 @@ Return the total cost of that tree. Return `-1` if the graph is not connected, o
 | `edges` | `list[list[int]]` | `[u, v, w]`: an undirected edge of cost `w` (can be 0 or negative) |
 | returns | `int`             | the second-smallest distinct spanning-tree cost, or `-1`  |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize, i64)>) -> i64
+```
+
 ## Rules
 
 - Parallel edges are separate edges. Self-loops never belong to a spanning tree.

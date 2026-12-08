@@ -32,6 +32,61 @@ def solve(nums, k):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <deque>
+#include <vector>
+using namespace std;
+
+vector<int> solve(vector<int>& nums, int k) {
+    vector<int> out;
+    if (nums.empty()) return out;
+    out.reserve(nums.size() - k + 1);
+    deque<int> window;  // indices, values decreasing from front to back
+    for (int i = 0; i < (int)nums.size(); ++i) {
+        while (!window.empty() && nums[window.back()] <= nums[i]) window.pop_back();
+        window.push_back(i);
+        if (window.front() <= i - k) window.pop_front();
+        if (i >= k - 1) out.push_back(nums[window.front()]);
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+use std::collections::VecDeque;
+
+// A deque of indices whose values decrease from front to back: the front is the window's max.
+pub fn solve(nums: Vec<i64>, k: usize) -> Vec<i64> {
+    let mut window: VecDeque<usize> = VecDeque::new();
+    let mut out = Vec::with_capacity(nums.len().saturating_sub(k) + 1);
+    for i in 0..nums.len() {
+        while let Some(&back) = window.back() {
+            if nums[back] <= nums[i] {
+                window.pop_back();
+            } else {
+                break;
+            }
+        }
+        window.push_back(i);
+        if window[0] + k <= i {
+            window.pop_front();
+        }
+        if i + 1 >= k {
+            out.push(nums[window[0]]);
+        }
+    }
+    out
+}
+```
+
+</details>
+
 #### What it costs
 `O(n)` time: every index is pushed once and popped at most once, so the inner `while` loops add up to `n` iterations in
 total. `O(k)` memory for the deque. A heap with lazy deletion is `O(n log n)` and a sparse table `O(n log n)` memory;

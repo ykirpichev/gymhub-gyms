@@ -16,6 +16,20 @@ Return every strongly connected component as a sorted list of services. Order th
 | `edges` | `list[list[int]]` | `[u, v]`: `u` calls `v` (directed)               |
 | returns | `list[list[int]]` | the components, each sorted, ordered by first element |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<vector<int>> solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize)>) -> Vec<Vec<usize>>
+```
+
 ## Rules
 
 - Self-loops and repeated edges can appear. A self-loop does not change the answer.

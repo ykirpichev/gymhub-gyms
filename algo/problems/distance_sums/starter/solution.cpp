@@ -1,0 +1,6 @@
+#include <vector>
+using namespace std;
+
+vector<long long> solve(int n, vector<vector<int>>& edges) {
+    return {};
+}

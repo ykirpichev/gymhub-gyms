@@ -14,7 +14,9 @@ There are `n` items numbered `0 .. n-1`, each starting in its own group. Process
 | `ops`   | `list[list]` | `["union", a, b]` or `["same", a, b]` with `0 <= a, b < n` |
 | returns | `list[bool]` | one answer per `same`, in order                        |
 
-Solve it in Python or C++. In C++ the function is:
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
 
 ```cpp
 struct Op {
@@ -25,7 +27,18 @@ struct Op {
 vector<bool> solve(int n, vector<Op>& ops);
 ```
 
-The starter file defines `Op`; keep it as it is, because the tests build the `ops` vector from it.
+In Rust:
+
+```rust
+pub enum Op {
+    Union(usize, usize), // ["union", a, b]
+    Same(usize, usize),  // ["same", a, b]
+}
+
+pub fn solve(n: usize, ops: Vec<Op>) -> Vec<bool>
+```
+
+The starter defines `Op`; keep it as it is, because the tests build the `ops` list from it.
 
 ## Rules
 

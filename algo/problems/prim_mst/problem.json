@@ -1,0 +1,7 @@
+{
+  "title": "Wire the racks (Prim's algorithm)",
+  "difficulty": "medium",
+  "minutes": 20,
+  "summary": "Prim's algorithm on a complete graph: grow one tree from a start rack, always adding the cheapest rack to reach.",
+  "kind": "code"
+}

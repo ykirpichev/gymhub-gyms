@@ -28,6 +28,58 @@ def solve(reach):
     return hops
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// BFS by levels without a queue: [.., end] is reachable in `hops` hops; far is the next level's end.
+int solve(vector<int>& reach) {
+    int n = reach.size(), hops = 0;
+    long long end = 0, far = 0;
+    for (int i = 0; i < n - 1; ++i) {
+        far = max(far, (long long)i + reach[i]);
+        if (i == end) {
+            if (far <= i) return -1;
+            ++hops;
+            end = far;
+            if (end >= n - 1) return hops;
+        }
+    }
+    return hops;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// BFS by levels without a queue: [.., end] is reachable in `hops` hops; far is the next level's end.
+pub fn solve(reach: Vec<i64>) -> i64 {
+    let n = reach.len() as i64;
+    let (mut hops, mut end, mut far) = (0i64, 0i64, 0i64);
+    for i in 0..n - 1 {
+        far = far.max(i + reach[i as usize]);
+        if i == end {
+            if far <= i {
+                return -1;
+            }
+            hops += 1;
+            end = far;
+            if end >= n - 1 {
+                return hops;
+            }
+        }
+    }
+    hops
+}
+```
+
+</details>
+
 #### What it costs
 `O(n)` time, `O(1)` memory. A BFS that enumerates every edge is `O(n · max reach)`; a DP that tries every next node is
 the same.

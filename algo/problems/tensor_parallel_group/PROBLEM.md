@@ -15,6 +15,22 @@ Return `[size, start, k]` for the group that holds the largest model. If several
 | `free`  | `list[int]` | free memory per GPU, each `>= 0`; at least one GPU |
 | returns | `list[int]` | `[size, start, k]`                                 |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<int>& free);
+```
+
+In Rust:
+
+```rust
+pub fn solve(free: Vec<i64>) -> (i64, usize, usize)
+```
+
+Return `[size, start, k]`: a 3-element vector in C++, a tuple in Rust.
+
 ## Example
 
 ```

@@ -2,7 +2,7 @@ import random
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 2000}
+TIME_LIMIT_MS = {"python": 2000, "cpp": 180, "rust": 180}
 
 
 def reference(latency, queries):

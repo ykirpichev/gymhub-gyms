@@ -16,6 +16,20 @@ Return, for every worker `x`, that total: `answer[x] = sum of dist(x, y) over al
 | `edges` | `list[list[int]]` | `n - 1` links `[u, v, w]` forming a tree, `w >= 0`    |
 | returns | `list[int]`       | `answer[x]` for `x = 0 .. n-1`                        |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, edges: Vec<(usize, usize, i64)>) -> Vec<i64>
+```
+
 ## Rules
 
 - The links always form one tree.

@@ -42,6 +42,63 @@ def solve(mem, queries):
     return out
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <vector>
+using namespace std;
+
+// table[k][i] = max of mem[i .. i + 2^k - 1]. A query [l, r] is covered by two overlapping blocks
+// of length 2^k with 2^k <= r - l + 1 < 2^(k+1): O(1) per query after O(n log n) building.
+vector<long long> solve(vector<long long>& mem, vector<vector<int>>& queries) {
+    int n = mem.size();
+    vector<vector<long long>> table{mem};
+    for (int half = 1; 2 * half <= n; half *= 2) {
+        const vector<long long>& prev = table.back();
+        vector<long long> row(n - 2 * half + 1);
+        for (size_t i = 0; i < row.size(); ++i) row[i] = max(prev[i], prev[i + half]);
+        table.push_back(move(row));
+    }
+    vector<long long> out;
+    out.reserve(queries.size());
+    for (auto& q : queries) {
+        int l = q[0], r = q[1], k = 31 - __builtin_clz(r - l + 1);
+        out.push_back(max(table[k][l], table[k][r - (1 << k) + 1]));
+    }
+    return out;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// table[k][i] = max of mem[i .. i + 2^k - 1]. A query [l, r] is covered by two overlapping blocks
+// of length 2^k with 2^k <= r - l + 1 < 2^(k+1): O(1) per query after O(n log n) building.
+pub fn solve(mem: Vec<i64>, queries: Vec<(usize, usize)>) -> Vec<i64> {
+    let n = mem.len();
+    let mut table = vec![mem];
+    let mut half = 1;
+    while 2 * half <= n {
+        let prev = table.last().unwrap();
+        let row: Vec<i64> = (0..=n - 2 * half).map(|i| prev[i].max(prev[i + half])).collect();
+        table.push(row);
+        half *= 2;
+    }
+    queries
+        .iter()
+        .map(|&(l, r)| {
+            let k = (usize::BITS - 1 - (r - l + 1).leading_zeros()) as usize;
+            table[k][l].max(table[k][r + 1 - (1 << k)])
+        })
+        .collect()
+}
+```
+
+</details>
+
 #### What it costs
 `O(n log n)` time and memory to build, `O(1)` per query. A segment tree builds in `O(n)` and answers in `O(log n)`,
 but also supports updates; a sparse table is for data that never changes.

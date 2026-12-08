@@ -1,0 +1,7 @@
+{
+  "title": "Region hops with rebates",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "Bellman-Ford: shortest paths with negative edges in O(nm), and a reachable negative cycle detected by one more round.",
+  "kind": "code"
+}

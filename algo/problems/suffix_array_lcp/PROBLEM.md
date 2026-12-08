@@ -18,6 +18,22 @@ Return `{"sa": sa, "lcp": lcp}`.
 | `text`  | `str`  | lowercase letters, `len(text) >= 1`           |
 | returns | `dict` | `{"sa": list[int], "lcp": list[int]}`, both of length `len(text)` |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+pair<vector<int>, vector<int>> solve(string& text);  // {sa, lcp}
+```
+
+In Rust:
+
+```rust
+pub fn solve(text: String) -> (Vec<usize>, Vec<usize>) // (sa, lcp)
+```
+
+Return the two arrays as a pair `{sa, lcp}` (C++) or a tuple `(sa, lcp)` (Rust); the tests turn it into the dictionary.
+
 ## Rules
 
 - A suffix that is a prefix of another sorts first: `"a" < "ab"`.

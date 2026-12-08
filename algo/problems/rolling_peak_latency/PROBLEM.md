@@ -15,6 +15,20 @@ An inference server logs one sample per finished request: `times[i]` (seconds, n
 | `window`    | `int`       | window length in seconds, `>= 1`                          |
 | returns     | `list[int]` | one value per request                                     |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(vector<int>& times, vector<int>& latencies, int window);
+```
+
+In Rust:
+
+```rust
+pub fn solve(times: Vec<i64>, latencies: Vec<i64>, window: i64) -> Vec<i64>
+```
+
 ## Rules
 
 - The window for sample `i` is `(times[i] - window, times[i]]`, and it always contains sample `i` itself.

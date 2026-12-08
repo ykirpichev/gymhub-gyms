@@ -16,6 +16,22 @@ names the rows `r1..r2` and columns `c1..c2`, inclusive. Return the sum of each 
 | `queries` | `list[list[int]]` | `[r1, c1, r2, c2]` with `0 <= r1 <= r2 < R`, `0 <= c1 <= c2 < C` |
 | returns   | `list[int]`       | one sum per query                                            |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<vector<int>>& grid, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(grid: Vec<Vec<i64>>, queries: Vec<(usize, usize, usize, usize)>) -> Vec<i64>
+```
+
+In C++ each query is a 4-element `vector<int>` `{r1, c1, r2, c2}`; in Rust a tuple.
+
 ## Example
 
 ```

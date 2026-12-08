@@ -27,6 +27,60 @@ def solve(a, b):
     return prev[-1]
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <string>
+#include <vector>
+using namespace std;
+
+int solve(string& a, string& b) {
+    const string& outer = a.size() >= b.size() ? a : b;
+    const string& inner = a.size() >= b.size() ? b : a;
+    int m = inner.size();
+    vector<int> row(m + 1);  // one rolling row plus a saved diagonal value
+    iota(row.begin(), row.end(), 0);
+    for (int i = 1; i <= (int)outer.size(); ++i) {
+        int diagonal = row[0];
+        row[0] = i;
+        char ca = outer[i - 1];
+        for (int j = 1; j <= m; ++j) {
+            int up = row[j];
+            row[j] = ca == inner[j - 1] ? diagonal : 1 + min({diagonal, up, row[j - 1]});
+            diagonal = up;
+        }
+    }
+    return row[m];
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Two rolling rows of the DP table: prev is row i-1, cur is row i.
+pub fn solve(a: String, b: String) -> i64 {
+    let a = a.as_bytes();
+    let b = b.as_bytes();
+    let mut prev: Vec<i64> = (0..=b.len() as i64).collect();
+    let mut cur = vec![0i64; b.len() + 1];
+    for i in 1..=a.len() {
+        cur[0] = i as i64;
+        for j in 1..=b.len() {
+            let replace = prev[j - 1] + if a[i - 1] == b[j - 1] { 0 } else { 1 };
+            cur[j] = replace.min(prev[j] + 1).min(cur[j - 1] + 1);
+        }
+        std::mem::swap(&mut prev, &mut cur);
+    }
+    prev[b.len()]
+}
+```
+
+</details>
+
 Edit distance is symmetric, so swapping the strings does not change the answer.
 
 #### What it costs

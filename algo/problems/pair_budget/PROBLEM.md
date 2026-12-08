@@ -15,6 +15,22 @@ A serving team wants to co-locate two models on one GPU. Model `i` needs `sizes[
 | `budget` | `int`       | GPU memory in GB                      |
 | returns  | `int`       | the number of pairs that fit          |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+long long solve(vector<int>& sizes, int budget);
+```
+
+In Rust:
+
+```rust
+pub fn solve(sizes: Vec<i64>, budget: i64) -> i64
+```
+
+The number of pairs can pass 2³¹: return `long long` or `i64`.
+
 ## Example
 
 ```

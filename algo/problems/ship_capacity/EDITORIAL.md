@@ -36,6 +36,75 @@ def solve(weights, days):
     return lo
 ```
 
+<details><summary>The same in C++</summary>
+
+```cpp
+#include <algorithm>
+#include <numeric>
+#include <vector>
+using namespace std;
+
+// Days needed is monotone in the capacity: binary search the smallest capacity that needs <= days.
+static int days_needed(const vector<int>& weights, long long capacity) {
+    int days = 1;
+    long long load = 0;
+    for (int w : weights) {
+        if (load + w > capacity) {
+            ++days;
+            load = 0;
+        }
+        load += w;
+    }
+    return days;
+}
+
+long long solve(vector<int>& weights, int days) {
+    long long lo = *max_element(weights.begin(), weights.end());
+    long long hi = accumulate(weights.begin(), weights.end(), 0LL);
+    while (lo < hi) {
+        long long mid = (lo + hi) / 2;
+        if (days_needed(weights, mid) <= days) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
+```
+
+</details>
+
+<details><summary>The same in Rust</summary>
+
+```rust
+// Days needed is monotone in the capacity: binary search the smallest capacity that needs <= days.
+fn days_needed(weights: &[i64], capacity: i64) -> usize {
+    let (mut days, mut load) = (1usize, 0i64);
+    for &w in weights {
+        if load + w > capacity {
+            days += 1;
+            load = 0;
+        }
+        load += w;
+    }
+    days
+}
+
+pub fn solve(weights: Vec<i64>, days: usize) -> i64 {
+    let mut lo = *weights.iter().max().unwrap();
+    let mut hi: i64 = weights.iter().sum();
+    while lo < hi {
+        let mid = (lo + hi) / 2;
+        if days_needed(&weights, mid) <= days {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    lo
+}
+```
+
+</details>
+
 #### What it costs
 `O(n · log(sum − max))`: about 30 greedy passes over 100,000 packages for the benchmark. Trying every capacity from
 the heaviest package upward is `O(n · answer)`. The same shape solves "split an array into k parts minimising the

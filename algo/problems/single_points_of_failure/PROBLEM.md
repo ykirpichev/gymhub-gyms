@@ -19,6 +19,32 @@ Return `{"bridges": [...], "cut_vertices": [...]}`. Write each bridge as `[u, v]
 | `edges` | `list[list[int]]` | `[u, v]`: an undirected cable                                 |
 | returns | `dict`            | `{"bridges": sorted list of [u, v], "cut_vertices": sorted list}` |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Result {
+    vector<pair<int, int>> bridges;  // sorted, each with u < v
+    vector<int> cut_vertices;        // sorted
+};
+
+Result solve(int n, vector<vector<int>>& edges);
+```
+
+In Rust:
+
+```rust
+pub struct Answer {
+    pub bridges: Vec<(usize, usize)>, // sorted, each with u < v
+    pub cut_vertices: Vec<usize>,     // sorted
+}
+
+pub fn solve(n: usize, edges: Vec<(usize, usize)>) -> Answer
+```
+
+The starter defines the result struct; keep it as it is, because the tests read it.
+
 ## Rules
 
 - The network can be disconnected. Each connected part is judged on its own.

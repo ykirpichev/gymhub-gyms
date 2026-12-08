@@ -1,0 +1,7 @@
+{
+  "title": "Many route queries on a sparse mesh",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Johnson's algorithm: Bellman-Ford once to find potentials, then Dijkstra from each source on non-negative weights.",
+  "kind": "code"
+}

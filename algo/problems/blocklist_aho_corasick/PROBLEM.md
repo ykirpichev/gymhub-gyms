@@ -14,6 +14,20 @@ A safety filter scans generated text against a blocklist of `patterns`. For ever
 | `patterns` | `list[str]` | non-empty lowercase strings; the same pattern may appear twice |
 | returns    | `list[int]` | occurrence count of each pattern, in order            |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(string& text, vector<string>& patterns);
+```
+
+In Rust:
+
+```rust
+pub fn solve(text: String, patterns: Vec<String>) -> Vec<i64>
+```
+
 ## Example
 
 ```

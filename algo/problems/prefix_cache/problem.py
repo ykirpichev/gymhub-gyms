@@ -3,7 +3,7 @@ from collections import OrderedDict
 
 from gymkit.spec import Problem
 
-TIME_LIMIT_MS = {"python": 600}
+TIME_LIMIT_MS = {"python": 600, "cpp": 350, "rust": 350}
 
 
 class _ReferenceCache:

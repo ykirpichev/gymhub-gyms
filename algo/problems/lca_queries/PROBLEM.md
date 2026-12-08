@@ -16,6 +16,20 @@ For each query `[a, b]`, return the **lowest common ancestor**: the checkpoint t
 | `queries` | `list[list[int]]` | `[a, b]` pairs of checkpoints                            |
 | returns   | `list[int]`       | the LCA of each query, in order                          |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<int> solve(vector<int>& parent, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(parent: Vec<i64>, queries: Vec<(usize, usize)>) -> Vec<usize>
+```
+
 ## Rules
 
 - `parent` describes one tree: exactly one `-1`, no cycles. A parent may have a larger number than its child.

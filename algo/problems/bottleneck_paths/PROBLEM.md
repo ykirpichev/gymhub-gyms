@@ -15,6 +15,20 @@ A cluster has `n` hosts numbered `0 .. n-1` and two-way links `[u, v, b]` of ban
 | `queries` | `list[list[int]]` | `[a, b]` with `a != b`                            |
 | returns   | `list[int]`       | the widest-route bandwidth per query, or `-1`     |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(int n, vector<vector<int>>& links, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(n: usize, links: Vec<(usize, usize, i64)>, queries: Vec<(usize, usize)>) -> Vec<i64>
+```
+
 ## Rules
 
 - Parallel links and self-loops can appear.

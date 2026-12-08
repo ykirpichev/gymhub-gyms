@@ -16,6 +16,22 @@ For each query `[l, r]`, return `max(mem[l..r])` (both ends included).
 | `queries` | `list[list[int]]` | `[l, r]` with `0 <= l <= r < len(mem)`       |
 | returns   | `list[int]`       | the maximum of each window, in order         |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+vector<long long> solve(vector<long long>& mem, vector<vector<int>>& queries);
+```
+
+In Rust:
+
+```rust
+pub fn solve(mem: Vec<i64>, queries: Vec<(usize, usize)>) -> Vec<i64>
+```
+
+Memory values can pass 2³¹: use `long long` in C++ and `i64` in Rust.
+
 ## Example
 
 ```

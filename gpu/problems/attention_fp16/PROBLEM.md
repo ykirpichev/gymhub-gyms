@@ -73,15 +73,15 @@ A block that owns a 64-row query tile with one warp per 16 rows, staging each `K
 
 ## Targets
 
-`gpu-gym bench attention_fp16` prints your TFLOP/s (counting the unmasked half only) and the time of the PyTorch reference, which builds the full `T × T` score matrix in **FP32** without Tensor Cores.
+`gpu-gym bench attention_fp16` prints your TFLOP/s (counting the unmasked half only) and the time of `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on the same FP16 tensors: PyTorch's fused flash attention, the kernel production code calls.
 
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct on every case |
-| Silver | Faster than your own FP32 `causal_attention` kernel on the same shape (`16 × 2048 × 64`) |
-| Gold | At least 3 times faster than the FP32 reference |
+| Silver | Within 6 times the time of PyTorch's fused attention on the benchmark (`16 × 2048 × 64`) |
+| Gold | Within 3 times its time |
 
-To see how far the hardware goes, time `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on the FP16 tensors on the same GPU.
+The editorial's baseline, one warp per 16 query rows with only the scores on Tensor Cores, is bronze. Silver takes `P V` on Tensor Cores too, with the accumulator in registers; gold takes several warps per block sharing staged `K` and `V` tiles.
 
 ## In an interview
 

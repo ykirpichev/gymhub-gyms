@@ -2,7 +2,8 @@ import torch
 import triton
 import triton.language as tl
 
-# This softmax already works: Submit passes the tests. It is just slow, because it is three kernels.
+# This softmax already gives the right answers, but Submit says "too slow": it is three kernels, about
+# 1.25x torch.compile's time, and the exercise counts as solved at torch.compile's time or better.
 # Bench it, then follow the Ladder above the statement to make it fast.
 
 CHUNK = 256

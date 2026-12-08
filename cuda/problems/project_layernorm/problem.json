@@ -16,7 +16,7 @@
     "v3: shuffle reductions, one `rsqrtf` per row, multiply instead of divide",
     "v4: `float4` loads and stores",
     "Time each version against PyTorch, synchronized, median of 50 runs",
-    "Target met: at least 70% of the copy bandwidth, faster than PyTorch, and correct on the offset row",
+    "Target met: at least 70% of the copy bandwidth, no more than 10% slower than PyTorch, and correct on the offset row",
     "Write the one-page report, including what the offset test showed for the one-pass formula"
   ]
 }

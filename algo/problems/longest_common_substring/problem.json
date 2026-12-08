@@ -1,0 +1,7 @@
+{
+  "title": "The longest passage two model outputs share",
+  "difficulty": "hard",
+  "minutes": 50,
+  "summary": "Suffix trees with Ukkonen's online construction: a generalised suffix tree finds the longest common substring in linear time.",
+  "kind": "code"
+}

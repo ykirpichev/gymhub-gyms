@@ -1,0 +1,7 @@
+{
+  "title": "The hottest link on a route through the fabric",
+  "difficulty": "hard",
+  "minutes": 50,
+  "summary": "Heavy-light decomposition: any tree path crosses O(log n) heavy chains, so a segment tree over chains answers path queries with updates.",
+  "kind": "code"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Which tokens repeat inside each window?",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Mo's algorithm: answer offline range queries by reordering them so a sliding window moves O((n + q)·sqrt n) steps in total.",
+  "kind": "code"
+}

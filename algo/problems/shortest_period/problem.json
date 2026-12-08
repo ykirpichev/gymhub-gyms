@@ -1,0 +1,7 @@
+{
+  "title": "The repeating unit of a heartbeat log",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "The prefix function (KMP failure links): the shortest period of every prefix in O(n) total.",
+  "kind": "code"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Where two spans of a corpus stop agreeing",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Polynomial rolling hashes: compare any two substrings in O(1), then binary-search the longest common prefix of two suffixes.",
+  "kind": "code"
+}

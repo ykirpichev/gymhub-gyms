@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: advanced techniques",
+  "difficulty": "easy",
+  "summary": "A lesson: seven tools that turn a too-slow solution into a fast one: FFT/NTT convolution, heavy-light and centroid decomposition of trees, min-cost flow, the Hungarian algorithm, Li Chao trees for line queries and Mo's algorithm for offline ranges.",
+  "kind": "lesson",
+  "minutes": 45,
+  "concepts": [
+    "FFT",
+    "number-theoretic transform",
+    "heavy-light decomposition",
+    "centroid decomposition",
+    "min-cost flow",
+    "Hungarian algorithm",
+    "Li Chao tree",
+    "Mo's algorithm"
+  ]
+}

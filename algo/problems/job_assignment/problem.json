@@ -1,0 +1,7 @@
+{
+  "title": "One training job per node at the least cost",
+  "difficulty": "hard",
+  "minutes": 50,
+  "summary": "The Hungarian algorithm: the cheapest perfect assignment in an n×n cost matrix in O(n^3), with dual potentials.",
+  "kind": "code"
+}

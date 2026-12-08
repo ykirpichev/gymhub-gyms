@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: advanced strings",
+  "difficulty": "easy",
+  "summary": "A lesson: linear-time tools that look at a string against itself (prefix function, Z-function, Manacher), hashing for O(1) substring comparison, and suffix trees built online by Ukkonen's algorithm.",
+  "kind": "lesson",
+  "minutes": 40,
+  "concepts": [
+    "prefix function",
+    "KMP",
+    "Z-function",
+    "periods",
+    "Manacher's algorithm",
+    "rolling hash",
+    "suffix tree",
+    "Ukkonen's algorithm"
+  ]
+}

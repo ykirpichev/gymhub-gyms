@@ -1,0 +1,7 @@
+{
+  "title": "How much of the system prompt leaked here?",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "The Z-function: for every position of a text, the longest prefix of a pattern that starts there, in linear time.",
+  "kind": "code"
+}

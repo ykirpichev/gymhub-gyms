@@ -1,0 +1,7 @@
+{
+  "title": "The latency histogram of a two-stage pipeline",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Convolution with the number-theoretic transform (FFT modulo a prime): O(n log n) instead of O(n^2).",
+  "kind": "code"
+}

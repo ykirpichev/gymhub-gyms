@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/prefix-cache-serving",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-prefix-cache-serving:env-acbf05a1bc051fcf@sha256:dcf1d1dd2d9828f91e542e2bf9f9a1114b162008e4531c9467fe82cdc01249f7"
   },
   "team": {
     "parts": [

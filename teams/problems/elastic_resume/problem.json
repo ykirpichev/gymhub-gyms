@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/elastic-resume",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-elastic-resume:env-e28abcc6f021df2b@sha256:3cac1b16e60dead917ee4e110c5ff09f4755fdaed3f3a0a5590f7db59c58477f"
   },
   "team": {
     "parts": [

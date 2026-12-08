@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/gpu-cluster-failover",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-gpu-cluster-failover:env-1d3ffe4bb8d8e18d@sha256:86bc17518fe864d8820c9ee5d14c8c752d2356f81f30d52705a6305f6c019054"
   },
   "team": {
     "parts": [

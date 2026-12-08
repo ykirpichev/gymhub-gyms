@@ -21,7 +21,8 @@
     "harbor": {
       "task": "gymhub/gateway-retry-storm",
       "schema": "1.4"
-    }
+    },
+    "image": "ghcr.io/ykirpichev/gymhub-task-teams-gateway-retry-storm:env-943325768604752b@sha256:f3446b51f95873b355672278e761c4d819f0ac54f30dadc0608edf8f7452727c"
   },
   "team": {
     "parts": [

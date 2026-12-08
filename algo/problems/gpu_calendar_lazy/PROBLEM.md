@@ -20,6 +20,34 @@ All ranges include both ends. Return the answers to every `max` and `sum`, in or
 | `ops`   | `list[list]` | `["add", l, r, x]`, `["max", l, r]` or `["sum", l, r]`, `0 <= l <= r < n`  |
 | returns | `list[int]`  | one answer per `max` and `sum`                                             |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Op {
+    char kind;    // 'a' for ["add", l, r, x], 'm' for ["max", l, r], 's' for ["sum", l, r]
+    int l, r;
+    long long x;  // only for add
+};
+
+vector<long long> solve(int n, vector<Op>& ops);
+```
+
+In Rust:
+
+```rust
+pub enum Op {
+    Add(usize, usize, i64), // ["add", l, r, x]
+    Max(usize, usize),      // ["max", l, r]
+    Sum(usize, usize),      // ["sum", l, r]
+}
+
+pub fn solve(n: usize, ops: Vec<Op>) -> Vec<i64>
+```
+
+The starter defines `Op`; keep it as it is, because the tests build the `ops` list from it.
+
 ## Rules
 
 - Bookings can go negative in the middle of a stream; just apply the arithmetic.

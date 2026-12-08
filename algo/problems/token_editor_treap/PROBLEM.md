@@ -21,6 +21,35 @@ Return the answers to every `sum`, in order.
 | `ops`    | `list[list]` | the edits and queries, always valid for the current length |
 | returns  | `list[int]`  | one answer per `sum`                                   |
 
+## In C++ and Rust
+
+Solve it in Python, C++ or Rust. In C++ the function is:
+
+```cpp
+struct Op {
+    char kind;  // 'i' ["insert", pos, value], 'e' ["erase", pos], 'r' ["reverse", l, r], 's' ["sum", l, r]
+    int a;      // pos or l
+    long long b;  // value or r (unused for erase)
+};
+
+vector<long long> solve(vector<int>& tokens, vector<Op>& ops);
+```
+
+In Rust:
+
+```rust
+pub enum Op {
+    Insert(usize, i64),     // ["insert", pos, value]
+    Erase(usize),           // ["erase", pos]
+    Reverse(usize, usize),  // ["reverse", l, r]
+    Sum(usize, usize),      // ["sum", l, r]
+}
+
+pub fn solve(tokens: Vec<i64>, ops: Vec<Op>) -> Vec<i64>
+```
+
+The starter defines `Op`; keep it as it is, because the tests build the `ops` list from it.
+
 ## Example
 
 ```

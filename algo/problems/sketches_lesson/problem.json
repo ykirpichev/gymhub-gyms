@@ -1,0 +1,17 @@
+{
+  "title": "Lesson: streaming and sketches",
+  "difficulty": "easy",
+  "summary": "A lesson: answering questions about data too big to store, with small randomized summaries: reservoir samples, Bloom filters, heavy hitters, count-min, HyperLogLog, consistent hashing and MinHash.",
+  "kind": "lesson",
+  "minutes": 40,
+  "concepts": [
+    "reservoir sampling",
+    "Bloom filter",
+    "Misra-Gries",
+    "count-min sketch",
+    "HyperLogLog",
+    "consistent hashing",
+    "MinHash and LSH",
+    "error versus memory"
+  ]
+}

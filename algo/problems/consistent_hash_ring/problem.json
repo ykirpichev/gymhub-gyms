@@ -1,0 +1,7 @@
+{
+  "title": "Route cache keys to shards as nodes come and go",
+  "difficulty": "medium",
+  "minutes": 35,
+  "summary": "Consistent hashing with virtual nodes: a sorted ring of hash points, so adding or removing a node moves only about 1/n of the keys.",
+  "kind": "code"
+}

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "algo",
   "title": "Algo gym",
-  "description": "A tutorial course in algorithms and data structures, in Python, C++ or Rust. Each track opens with a theory lesson that ends with further reading, then pairs every classic idea with a problem from ML systems: sorting and sweeping (kernel traces, peak memory), two pointers and sliding windows, prefix sums and difference arrays, monotonic stacks and deques, binary search on arrays and on the answer, heaps and streams (running p99), greedy choices with exchange-argument proofs, hash maps, LRU caches and tries, recursion and backtracking, graph basics (BFS, Dijkstra, topological order, union-find, Kruskal's and Prim's spanning trees) and dynamic programming. Nine deep dives follow: divide and conquer and randomized algorithms (Karatsuba, quickselect, closest pair, minimum cut), shortest paths beyond Dijkstra (Bellman-Ford, Floyd-Warshall, Johnson), what depth-first search reveals (SCC, 2-SAT, bridges), flows and matchings, trees (LCA, binary lifting, MST variants, rerooting), range data structures (Fenwick, sparse table, lazy and persistent segment trees, treaps, kd-trees) and string indexes (Aho-Corasick, suffix tries, suffix arrays, suffix automata, the Burrows-Wheeler transform, regular expressions by NFA), advanced strings (prefix function, Z-function, Manacher, rolling hashes, Ukkonen's suffix tree) and advanced techniques (FFT/NTT, heavy-light and centroid decomposition, min-cost flow, the Hungarian algorithm, Li Chao trees, Mo's algorithm). Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
+  "description": "A tutorial course in algorithms and data structures, in Python, C++ or Rust. Each track opens with a theory lesson that ends with further reading, then pairs every classic idea with a problem from ML systems: sorting and sweeping (kernel traces, peak memory), two pointers and sliding windows, prefix sums and difference arrays, monotonic stacks and deques, binary search on arrays and on the answer, heaps and streams (running p99), greedy choices with exchange-argument proofs, hash maps, LRU caches and tries, recursion and backtracking, graph basics (BFS, Dijkstra, topological order, union-find, Kruskal's and Prim's spanning trees) and dynamic programming. Ten deep dives follow: divide and conquer and randomized algorithms (Karatsuba, quickselect, closest pair, minimum cut), shortest paths beyond Dijkstra (Bellman-Ford, Floyd-Warshall, Johnson), what depth-first search reveals (SCC, 2-SAT, bridges), flows and matchings, trees (LCA, binary lifting, MST variants, rerooting), range data structures (Fenwick, sparse table, lazy and persistent segment trees, treaps, kd-trees) and string indexes (Aho-Corasick, suffix tries, suffix arrays, suffix automata, the Burrows-Wheeler transform, regular expressions by NFA), advanced strings (prefix function, Z-function, Manacher, rolling hashes, Ukkonen's suffix tree) and advanced techniques (FFT/NTT, heavy-light and centroid decomposition, min-cost flow, the Hungarian algorithm, Li Chao trees, Mo's algorithm) and streaming sketches (reservoir sampling, Bloom filters, heavy hitters, count-min, HyperLogLog, consistent hashing, MinHash with LSH). Every exercise has an editorial with the idea, the cost and the pitfalls. Hidden-size tests and time limits reward the right complexity, not just a right answer.",
   "sources": [
     {
       "title": "CP-Algorithms",
@@ -370,6 +370,20 @@
         "job_assignment",
         "cheapest_plan_lichao",
         "repeated_tokens_mo"
+      ]
+    },
+    {
+      "name": "Deep dive: streaming and sketches",
+      "summary": "Small one-pass summaries of huge streams: reservoir sampling, Bloom filters, Misra-Gries heavy hitters, count-min, HyperLogLog, consistent hashing and MinHash with LSH.",
+      "exercises": [
+        "sketches_lesson",
+        "reservoir_shard_sample",
+        "bloom_seen_urls",
+        "heavy_hitters_misra_gries",
+        "count_min_tokens",
+        "hll_distinct_users",
+        "consistent_hash_ring",
+        "minhash_near_duplicates"
       ]
     }
   ]

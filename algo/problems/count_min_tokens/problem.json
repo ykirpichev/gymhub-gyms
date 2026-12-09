@@ -1,0 +1,7 @@
+{
+  "title": "Approximate token counts in fixed memory",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "The count-min sketch: d rows of w counters estimate any item's count, never below the truth, with error about e·n/w.",
+  "kind": "code"
+}

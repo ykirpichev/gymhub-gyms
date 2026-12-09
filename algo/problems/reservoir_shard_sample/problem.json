@@ -1,0 +1,7 @@
+{
+  "title": "A fixed-size sample of an endless log",
+  "difficulty": "easy",
+  "minutes": 20,
+  "summary": "Reservoir sampling (Algorithm R): keep a uniform sample of k items from a stream of unknown length in O(k) memory.",
+  "kind": "code"
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Distinct users per day in 16 KB",
+  "difficulty": "medium",
+  "minutes": 35,
+  "summary": "HyperLogLog: estimate the number of distinct items in a stream from m small registers, about 1.04/sqrt(m) relative error.",
+  "kind": "code"
+}

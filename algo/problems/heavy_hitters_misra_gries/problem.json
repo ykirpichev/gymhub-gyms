@@ -1,0 +1,7 @@
+{
+  "title": "The most frequent tokens in one pass",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "The Misra-Gries summary: k counters find every token that occurs more than n/(k+1) times in a stream, deterministically.",
+  "kind": "code"
+}

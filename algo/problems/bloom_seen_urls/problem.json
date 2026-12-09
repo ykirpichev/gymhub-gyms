@@ -1,0 +1,7 @@
+{
+  "title": "Skip URLs the crawler has already fetched",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "A Bloom filter: set membership in a fixed bit array with no false negatives and a tunable false-positive rate.",
+  "kind": "code"
+}

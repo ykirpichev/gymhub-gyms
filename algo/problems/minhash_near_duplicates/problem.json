@@ -1,0 +1,7 @@
+{
+  "title": "Near-duplicate documents in a training corpus",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "MinHash signatures estimate Jaccard similarity; locality-sensitive hashing by bands finds the similar pairs without comparing all of them.",
+  "kind": "code"
+}

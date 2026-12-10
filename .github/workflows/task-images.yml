@@ -1,4 +1,5 @@
-# Builds the image of every environment task (runtime "harbor" gyms) for amd64 and arm64, pushes it to
+# Builds the image of every environment task (runtime "harbor" gyms) for amd64 and arm64 (or only the
+# env.requires.arch its problem.json names), pushes it to
 # GHCR as ghcr.io/<owner>/gymhub-task-<gym>-<slug>:env-<digest of task/environment>, and pins
 # problem.json's env.image to repo:tag@sha256 (ADR D4: workers and Modal only run images by digest).
 # The tag is content-addressed, so an unchanged environment is never rebuilt.
@@ -66,7 +67,15 @@ jobs:
               if docker buildx imagetools inspect "$repo:$tag" > /dev/null 2>&1; then
                 echo "$repo:$tag exists"
               else
-                docker buildx build --platform linux/amd64,linux/arm64 --push \
+                # A task whose upstream base image is single-arch (e.g. Terminal-Bench 2: amd64 only) says so in
+                # problem.json env.requires.arch; everything else is built for both.
+                arch=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['env'].get('requires', {}).get('arch', ''))" "$problem/problem.json")
+                case "$arch" in
+                  "") platforms=linux/amd64,linux/arm64 ;;
+                  amd64|arm64) platforms=linux/$arch ;;
+                  *) echo "::error file=$problem/problem.json::unknown env.requires.arch '$arch'"; exit 1 ;;
+                esac
+                docker buildx build --platform "$platforms" --push \
                   --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
                   --label "org.opencontainers.image.description=GymHub task $id/$slug" \
                   -t "$repo:$tag" "$problem/task/environment"

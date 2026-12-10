@@ -1,0 +1,35 @@
+{
+  "title": "Recover rows from a truncated SQLite database",
+  "difficulty": "medium",
+  "summary": "Terminal-Bench 2 \u00b7 debugging \u00b7 a binary-truncated SQLite file: recover as many rows as you can into JSON. Adapted to run offline.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0,
+      "arch": "amd64"
+    },
+    "limits": {
+      "wall_sec": 900,
+      "verify_sec": 900
+    },
+    "workdir": "/app",
+    "image": "",
+    "source": {
+      "name": "terminal-bench",
+      "release": "2.0",
+      "task": "sqlite-db-truncate",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6/sqlite-db-truncate",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "license": "Apache-2.0",
+      "equivalence": "adapted"
+    },
+    "harbor": {
+      "task": "terminal-bench/sqlite-db-truncate",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 60
+}

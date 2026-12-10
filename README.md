@@ -17,7 +17,7 @@ Every pull request is validated against the platform: every grader must load, ev
 
 ## Licence
 
-The course content (statements, hints, lessons, editorials, questions and answer keys) is licensed under [CC BY 4.0](LICENSE): reuse it, with credit to this repository. The code in it (starters, reference solutions and graders: files ending in `.py`, `.cu`, `.cpp`, `.h` and similar) is licensed under the [MIT licence](LICENSE-CODE).
+The course content (statements, hints, lessons, editorials, questions and answer keys) is licensed under [CC BY 4.0](LICENSE): reuse it, with credit to this repository. The code in it (starters, reference solutions and graders: files ending in `.py`, `.cu`, `.cpp`, `.h` and similar) is licensed under the [MIT licence](LICENSE-CODE). The exception is [`terminal-bench`](terminal-bench), adapted from Terminal-Bench 2 under the Apache License 2.0 (its own `LICENSE` and `NOTICE`).
 
 ## Courses
 
@@ -46,6 +46,12 @@ access log in bash, and fix a rate limiter in a small Python repo. Add one with
 `problems/<slug>/wrong/*.sh`, and check it with `GYMHUB_ENV_BUILD=1 python -m gymhub.envtasks check
 gyms/terminal/problems/<slug>` (Docker). CI runs the same check, and the **Task images** workflow builds each task's
 image for amd64 and arm64 and pins it by digest in `problem.json`.
+
+[`terminal-bench`](terminal-bench) holds three tasks adapted from [Terminal-Bench 2](https://github.com/laude-institute/terminal-bench-2)
+(Apache-2.0, see that folder's `LICENSE` and `NOTICE`) by gymhub's Terminal-Bench importer: `tb_sqlite_db_truncate`,
+`tb_polyglot_c_py` and `tb_distribution_search`. Each was compared with the official Harbor harness on its
+starter, its reference and its wrong answers. Their upstream images are amd64 only, so `problem.json` sets
+`env.requires.arch` to `amd64` and the Task images workflow builds only that platform.
 
 ## Publish a course
 

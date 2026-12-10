@@ -9,7 +9,8 @@ name: Task images
 on:
   push:
     branches: ["**"]
-    paths: ["*/problems/*/task/environment/**", ".github/workflows/task-images.yml"]
+    paths: ["*/problems/*/task/environment/**", "*/problems/*/problem.json", ".github/workflows/task-images.yml",
+            ".github/scripts/task_platforms.py"]
   workflow_dispatch:
 
 permissions:
@@ -64,17 +65,22 @@ jobs:
               slug=$(basename "$problem")
               tag="env-$(python -m gymhub.envtasks env-digest "$problem")"
               repo="ghcr.io/$owner/gymhub-task-$id-$(echo "$slug" | tr '_' '-')"
-              if docker buildx imagetools inspect "$repo:$tag" > /dev/null 2>&1; then
-                echo "$repo:$tag exists"
-              else
-                # A task whose upstream base image is single-arch (e.g. Terminal-Bench 2: amd64 only) says so in
-                # problem.json env.requires.arch; everything else is built for both.
-                arch=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['env'].get('requires', {}).get('arch', ''))" "$problem/problem.json")
-                case "$arch" in
-                  "") platforms=linux/amd64,linux/arm64 ;;
-                  amd64|arm64) platforms=linux/$arch ;;
-                  *) echo "::error file=$problem/problem.json::unknown env.requires.arch '$arch'"; exit 1 ;;
-                esac
+              # Platforms first, before any cache lookup: env.requires.arch absent means amd64 and arm64;
+              # "amd64"/"arm64" only that one; any other value (null and "" too) fails the run.
+              platforms=$(python .github/scripts/task_platforms.py platforms "$problem/problem.json") || {
+                echo "::error file=$problem/problem.json::env.requires.arch must be absent, amd64 or arm64"; exit 1; }
+              # The tag only hashes task/environment, so a cached image is reused only when it was built for
+              # exactly these platforms; otherwise it is rebuilt (and the new digest pinned).
+              reuse=0
+              if docker buildx imagetools inspect --raw "$repo:$tag" > "$RUNNER_TEMP/raw.json" 2>/dev/null; then
+                if python .github/scripts/task_platforms.py matches "$problem/problem.json" "$RUNNER_TEMP/raw.json"; then
+                  reuse=1
+                  echo "$repo:$tag exists for $platforms"
+                else
+                  echo "$repo:$tag exists for other platforms: rebuilding for $platforms"
+                fi
+              fi
+              if [ "$reuse" = 0 ]; then
                 docker buildx build --platform "$platforms" --push \
                   --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
                   --label "org.opencontainers.image.description=GymHub task $id/$slug" \

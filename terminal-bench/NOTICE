@@ -1,0 +1,17 @@
+The tasks in this folder are adapted from Terminal-Bench 2
+(https://github.com/laude-institute/terminal-bench-2, commit 2fd12b88aafdd04a52c298e3940bcb189f9766d6),
+licensed under the Apache License 2.0 (LICENSE in this folder). Task authors: Nicholas Carlini
+(sqlite-db-truncate, polyglot-c-py) and Xuandong Zhao (distribution-search).
+
+Changes made for GymHub, by gymhub's Terminal-Bench importer (gymhub/envtasks/terminalbench.py):
+- task.toml rewritten to Harbor schema 1.4 for GymHub: no network for the workspace or the verifier,
+  a separate verifier environment, /app as the artifact.
+- environment/Dockerfile now builds FROM the upstream image and runs gymhub-prewarm.sh, which installs
+  the verifier's dependencies at build time (taken from tests/test.sh) so verification works offline.
+- environment/ keeps only the Dockerfile and gymhub-prewarm.sh: the upstream image already holds the
+  task's files (e.g. trunc.db). README.md and .gitignore are not copied.
+- problem.json (titles and summaries written for GymHub), PROBLEM.md and wrong/*.sh were added by
+  GymHub. instruction.md, tests/ and solution/ are unchanged.
+
+Everything else in this repository keeps its own licence (CC BY 4.0 for content, MIT for code); this
+folder is Apache-2.0.

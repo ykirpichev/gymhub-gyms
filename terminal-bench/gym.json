@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "terminal-bench",
+  "title": "Terminal-Bench 2 tasks",
+  "description": "Three tasks from Terminal-Bench 2, the agent benchmark, adapted to run offline in GymHub: recover rows from a truncated SQLite file, write a C/Python polyglot, and search for a probability distribution that hits two KL-divergence targets. Each task was checked against the official Harbor harness: the starter fails, the reference passes and plausible wrong answers fail in both. Tasks, tests and reference solutions are Apache-2.0 (see LICENSE and NOTICE in this folder).",
+  "runtime": "harbor",
+  "sources": [
+    {
+      "title": "Terminal-Bench 2 (laude-institute/terminal-bench-2)",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "note": "Apache-2.0. The tasks here come from this commit; sqlite-db-truncate and polyglot-c-py by Nicholas Carlini, distribution-search by Xuandong Zhao."
+    },
+    {
+      "title": "Harbor",
+      "url": "https://pypi.org/project/harbor/",
+      "note": "The harness the tasks were compared against (0.28.0, built-in nop and oracle agents)."
+    }
+  ],
+  "tracks": [
+    {
+      "name": "Terminal-Bench 2",
+      "summary": "Upstream benchmark tasks, verified offline with a separate verifier.",
+      "exercises": [
+        "tb_sqlite_db_truncate",
+        "tb_polyglot_c_py",
+        "tb_distribution_search"
+      ]
+    }
+  ]
+}

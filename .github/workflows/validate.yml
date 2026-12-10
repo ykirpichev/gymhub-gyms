@@ -52,6 +52,9 @@ jobs:
           fi
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           echo "Validating: ${ids:-nothing}"
+      - name: Task image platform rules (unit tests)
+        working-directory: gyms-repo
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py'
       - name: Validate
         if: steps.changed.outputs.ids != ''
         working-directory: gymhub
@@ -66,8 +69,11 @@ jobs:
           for id in ${{ steps.changed.outputs.ids }}; do
             grep -q '"runtime": *"gymkit"' "gyms/$id/gym.json" || continue
             echo "::group::gyms/$id"
-            python -m gymhub.runner.validate "gyms/$id" --out "validate-$id.json" || status=1
-            python -c "import json, sys; d = json.load(open(sys.argv[1])); bad = [c for c in d.get('checks', []) if not c.get('ok')]; print(len(d.get('checks', [])), 'checks,', len(bad), 'failed'); [print('BAD', c) for c in bad]; sys.exit(1 if bad or not d.get('ok', True) else 0)" "validate-$id.json" || status=1
+            # The validator's own stdout/stderr and its report (grader details) stay on the runner; the public
+            # log gets the bounded summary only. The validator's exit status stays authoritative.
+            python -m gymhub.runner.validate "gyms/$id" --out "$RUNNER_TEMP/validate-$id.json" \
+              > "$RUNNER_TEMP/validate-$id.out" 2>&1 || status=1
+            python "$GITHUB_WORKSPACE/gyms-repo/.github/scripts/check_summary.py" gymkit "$RUNNER_TEMP/validate-$id.json" || status=1
             echo "::endgroup::"
           done
           exit $status
@@ -83,8 +89,11 @@ jobs:
             for problem in gyms/$id/problems/*/; do
               [ -f "$problem/task/task.toml" ] || continue
               echo "::group::$problem"
-              python -m gymhub.envtasks check "$problem" > check.json || status=1
-              python -c "import json; d = json.load(open('check.json')); [print(('ok  ' if c['ok'] else 'BAD ') + c['check'] + ': ' + c['status'] + (' ' + c['error'] if c.get('error') else '')) for c in d['checks']]; [print('--- ' + c['check'] + ' verifier output ---\n' + c['log']) for c in d['checks'] if c.get('log')]"
+              # Public log: the bounded summary only (.github/scripts/check_summary.py). Verifier output, error
+              # strings and stderr stay on the runner, never printed or uploaded: hidden tests and reference
+              # solutions must not leak. The check's own exit status stays authoritative.
+              python -m gymhub.envtasks check "$problem" > "$RUNNER_TEMP/check.json" 2> "$RUNNER_TEMP/check.err" || status=1
+              python "$GITHUB_WORKSPACE/gyms-repo/.github/scripts/check_summary.py" env "$RUNNER_TEMP/check.json" || status=1
               image=$(python -c "import json; print(json.load(open('$problem/problem.json'))['env'].get('image', ''))")
               [ -n "$image" ] || echo "::warning file=$id::$(basename "$problem") has no pinned image yet: the Task images workflow builds and pins it"
               echo "::endgroup::"

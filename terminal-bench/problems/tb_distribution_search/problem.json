@@ -1,0 +1,35 @@
+{
+  "title": "Find a distribution with two KL targets",
+  "difficulty": "medium",
+  "summary": "Terminal-Bench 2 \u00b7 machine learning \u00b7 search for a probability distribution whose forward and backward KL divergence from uniform both hit their targets. Adapted to run offline.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0,
+      "arch": "amd64"
+    },
+    "limits": {
+      "wall_sec": 3600,
+      "verify_sec": 3600
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-distribution-search:env-098103d0bb4d9261@sha256:242cfefb3e8b4517abdc18a889fae0105e87b393d08065895963b4a927a76848",
+    "source": {
+      "name": "terminal-bench",
+      "release": "2.0",
+      "task": "distribution-search",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6/distribution-search",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "license": "Apache-2.0",
+      "equivalence": "adapted"
+    },
+    "harbor": {
+      "task": "terminal-bench/distribution-search",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 120
+}

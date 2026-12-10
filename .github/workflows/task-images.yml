@@ -87,6 +87,14 @@ jobs:
                   -t "$repo:$tag" "$problem/task/environment"
               fi
               digest=$(docker buildx imagetools inspect "$repo:$tag" --format '{{json .Manifest.Digest}}' | tr -d '"')
+              # The tag is shared by branches with the same environment bytes, so it can be replaced between
+              # the reads above. Check the platforms of the exact immutable digest that will be pinned; a
+              # mismatch fails the run (re-run it) and never reaches problem.json.
+              docker buildx imagetools inspect --raw "$repo@$digest" > "$RUNNER_TEMP/pinned.json"
+              if ! python .github/scripts/task_platforms.py matches "$problem/problem.json" "$RUNNER_TEMP/pinned.json"; then
+                echo "::error file=$problem/problem.json::$repo@$digest is not built for exactly $platforms (the tag changed underneath); re-run this workflow"
+                exit 1
+              fi
               image="$repo:$tag@$digest"
               current=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['env'].get('image', ''))" "$problem/problem.json")
               if [ "$current" != "$image" ]; then

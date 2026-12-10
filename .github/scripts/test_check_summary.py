@@ -46,7 +46,8 @@ class EnvSummary(unittest.TestCase):
         self.assertNotIn("Traceback", out)
         self.assertIn("BAD wrong/a.sh: other", out)
         self.assertIn("BAD reference: other", out)  # ok must be exactly true
-        self.assertIn("4 checks, 2 failed", out)
+        self.assertIn("BAD x: other", out)  # ok but an unhashable status: failed
+        self.assertIn("4 checks, 3 failed", out)
 
     def test_malformed_reports_fail_cleanly(self):
         cases = [None, b"", b"{", b"[]", json.dumps({"checks": None}).encode(), json.dumps({"checks": "x"}).encode(),
@@ -64,6 +65,21 @@ class EnvSummary(unittest.TestCase):
                 self.assertTrue(out.startswith("BAD "), out)
                 self.assertNotIn("Traceback", out)
                 self.assertNotIn("SENTINEL", out)
+
+    def test_an_ok_row_with_a_missing_or_unknown_status_fails_on_its_own(self):
+        for status in (None, {}, [], "unrecognized", "", 1, True, "PASSED"):
+            with self.subTest(status=status):
+                code, out = run("env", {"checks": [{"check": "reference", "ok": True, "status": status}]})
+                self.assertEqual(code, 1)
+                self.assertEqual(out.splitlines(), ["BAD reference: other", "1 checks, 1 failed"])
+        code, out = run("env", {"checks": [{"check": "reference", "ok": True}]})  # no status key
+        self.assertEqual((code, out.splitlines()[0]), (1, "BAD reference: other"))
+
+    def test_deeply_nested_json_is_unreadable_not_a_traceback(self):
+        code, out = run("env", raw=b"[" * 100000 + b"]" * 100000)
+        self.assertEqual(code, 1)
+        self.assertTrue(out.startswith("BAD report is not readable JSON"), out[:200])
+        self.assertNotIn("Traceback", out)
 
     def test_rows_are_bounded(self):
         code, out = run("env", {"checks": [{"check": f"c{i}", "ok": True, "status": "passed"} for i in range(cs.MAX_CHECKS["env"])]})

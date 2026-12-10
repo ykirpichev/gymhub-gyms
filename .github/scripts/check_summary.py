@@ -42,8 +42,8 @@ def _load(path: str, kind: str) -> list | str:
         return "report too large"
     try:
         report = json.loads(data)
-    except ValueError:
-        return "report is not JSON"
+    except (ValueError, RecursionError):
+        return "report is not readable JSON"
     checks = report.get("checks") if isinstance(report, dict) else None
     if not isinstance(checks, list):
         return "report has no list of checks"
@@ -63,7 +63,11 @@ def summarize(kind: str, path: str, out=print) -> int:
         return 1
     rows, bad = [], 0
     for check in checks:
-        ok = check.get("ok") is True
+        status = check.get("status")
+        known = isinstance(status, str) and status in STATUSES
+        # env: a check counts as ok only with ok == true AND a known status; a missing or unknown status
+        # is a malformed row whatever `ok` says.
+        ok = check.get("ok") is True and (kind != "env" or known)
         bad += not ok
         if kind == "env":
             row = f"{_name(check.get('check'))}: {_status(check.get('status'), STATUSES)}"

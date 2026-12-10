@@ -16,7 +16,7 @@
       "verify_sec": 900
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-polyglot-c-py:env-084902f3d0840109@sha256:8ca48ed143e7a0ba1c57029300997684ad60caa8e5d2d40b7c4893c8c59c144a",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

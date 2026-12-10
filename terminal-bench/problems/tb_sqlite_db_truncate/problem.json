@@ -16,7 +16,7 @@
       "verify_sec": 900
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-sqlite-db-truncate:env-94be73f9c418d512@sha256:3a297fdcf3eb52d2d2486c77d5c98fcea0ca9e6e70ba35f7ba075c88c99c3fe7",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

@@ -16,7 +16,7 @@
       "verify_sec": 900
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-extract-elf:env-e92d4ea5613b5911@sha256:b28c03ac4a14a412d36fe7d70844a02bcef0870167490557c9425a25434ef5c4",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

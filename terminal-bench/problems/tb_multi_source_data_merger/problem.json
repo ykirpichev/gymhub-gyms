@@ -16,7 +16,7 @@
       "verify_sec": 900
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-multi-source-data-merger:env-7ef27d2b42c6902a@sha256:9a3e442d0536e00907a5a9dea9c6c409efd8bdf5dfb232e8f8f6bc2c720d9996",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

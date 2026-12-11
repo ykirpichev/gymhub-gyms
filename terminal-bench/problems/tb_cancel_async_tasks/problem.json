@@ -16,7 +16,7 @@
       "verify_sec": 900
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-cancel-async-tasks:env-4098fd57f40acbfa@sha256:55b2f1209ae1aa3ac96adf60643bd7e5b54e9e7486d612b73207e02d61debca7",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

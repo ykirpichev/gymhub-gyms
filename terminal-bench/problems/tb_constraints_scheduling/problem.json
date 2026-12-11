@@ -16,7 +16,7 @@
       "verify_sec": 1200
     },
     "workdir": "/app",
-    "image": "",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-constraints-scheduling:env-89e490e22453557b@sha256:451f55a8695776e922b3fd71727f48c69787c3ed534833042d0018ceeeff800a",
     "source": {
       "name": "terminal-bench",
       "release": "2.0",

@@ -1,0 +1,27 @@
+# Converted by gymhub.envtasks.terminalbench from
+# https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6 (Apache-2.0). Instruction, tests and solution are unchanged.
+schema_version = "1.4"
+artifacts = ["/app"]
+
+[task]
+name = "terminal-bench/cancel-async-tasks"
+version = "2.0+2fd12b88aafd"
+
+[environment]
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+network_mode = "no-network"
+workdir = "/app"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 900.0

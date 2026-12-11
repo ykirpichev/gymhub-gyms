@@ -1,0 +1,35 @@
+{
+  "title": "Schedule a meeting across three calendars",
+  "difficulty": "medium",
+  "summary": "Terminal-Bench 2 \u00b7 personal assistant \u00b7 read three ICS calendars and book the earliest slot that meets every person's hard constraints and tie-breakers. Adapted to run offline.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0,
+      "arch": "amd64"
+    },
+    "limits": {
+      "wall_sec": 1200,
+      "verify_sec": 1200
+    },
+    "workdir": "/app",
+    "image": "",
+    "source": {
+      "name": "terminal-bench",
+      "release": "2.0",
+      "task": "constraints-scheduling",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6/constraints-scheduling",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "license": "Apache-2.0",
+      "equivalence": "adapted"
+    },
+    "harbor": {
+      "task": "terminal-bench/constraints-scheduling",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 45
+}

@@ -1,2 +1,2 @@
-def solve(lanes):
+def solve(lanes: list[float]) -> list[list[float]]:
     pass

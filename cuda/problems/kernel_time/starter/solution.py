@@ -1,2 +1,3 @@
-def solve(flops, bytes, peak_tflops, bw_tbs):
+def solve(flops: int, bytes: int, peak_tflops: float, bw_tbs: float) -> list[float | str]:
+    """Return [time_us, bound]."""
     pass

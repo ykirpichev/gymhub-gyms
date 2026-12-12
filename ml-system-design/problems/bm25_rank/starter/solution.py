@@ -1,5 +1,5 @@
 import math
 
 
-def solve(docs, query, k1, b):
+def solve(docs: list[list[str]], query: list[str], k1: float, b: float) -> list[int]:
     pass

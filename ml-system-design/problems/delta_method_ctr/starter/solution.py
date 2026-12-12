@@ -1,5 +1,6 @@
 import numpy as np
 
 
-def solve(clicks, views):
+def solve(clicks: list[int], views: list[int]) -> list[float]:
+    """Return [ctr, se]."""
     pass

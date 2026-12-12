@@ -1,2 +1,11 @@
-def solve(mem_bytes, util, weight_bytes, layers, kv_heads, head_dim, kv_bytes, context):
+def solve(
+    mem_bytes: float,
+    util: float,
+    weight_bytes: float,
+    layers: int,
+    kv_heads: int,
+    head_dim: int,
+    kv_bytes: int,
+    context: int,
+) -> int:
     pass

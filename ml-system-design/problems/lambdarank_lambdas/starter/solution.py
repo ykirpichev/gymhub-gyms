@@ -1,5 +1,5 @@
 import math
 
 
-def solve(scores, labels):
+def solve(scores: list[float], labels: list[int]) -> list[float]:
     pass

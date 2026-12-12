@@ -1,2 +1,2 @@
-def solve(words):
+def solve(words: list[int]) -> int:
     pass

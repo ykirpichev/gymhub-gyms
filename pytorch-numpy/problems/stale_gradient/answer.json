@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "-1"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The first gradient is 8, so the weight becomes 2. Backward adds 4 to the stored 8. The second update subtracts 3 from 2 and lands at −1. **Try one change.** Call `opt.zero_grad()` before each backward pass. Check whether the sign still flips."
+}

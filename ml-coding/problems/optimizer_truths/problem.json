@@ -1,7 +1,7 @@
 {
   "title": "Which statements about optimizers are true?",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Separate the effects of momentum, bias correction, clipping and weight decay.",
   "kind": "choice",
   "minutes": 4,
   "concepts": [
@@ -17,7 +17,7 @@
     },
     {
       "id": "b",
-      "text": "Without bias correction, Adam's `m` underestimates the average gradient in the first steps."
+      "text": "For a constant nonzero gradient and `0 < b1 < 1`, the uncorrected first moment has smaller magnitude than the gradient at step one."
     },
     {
       "id": "c",
@@ -25,15 +25,15 @@
     },
     {
       "id": "d",
-      "text": "Adam's update size is, to first order, invariant to multiplying the loss by a constant."
+      "text": "With no decay, multiplying every loss by the same positive constant from step one leaves Adam’s update approximately unchanged when epsilon is negligible."
     },
     {
       "id": "e",
-      "text": "Clipping each tensor's gradient to a maximum norm keeps the direction of the overall update."
+      "text": "Clipping each parameter tensor separately always preserves the direction of the combined gradient."
     },
     {
       "id": "f",
-      "text": "Adam keeps two extra floats per parameter, so its state is twice the size of the weights in the same dtype."
+      "text": "Adam stores two moment values per parameter, requiring twice the memory of the weights under these assumptions."
     }
   ],
   "multiple": true

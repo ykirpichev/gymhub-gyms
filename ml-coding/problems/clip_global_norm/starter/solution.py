@@ -1,5 +1,9 @@
 import numpy as np
 
 
-def solve(grads, max_norm):
-    pass
+Gradient = list["float | Gradient"]
+
+
+def solve(grads: list[Gradient], max_norm: float) -> list[float | list[Gradient]]:
+    """Return [norm, clipped]."""
+    raise NotImplementedError

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "2000"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The shifted scores are 0 and −2000. The denominator rounds to 1. Subtracting the target score gives 2000. Taking the log of the rounded target probability would lose that information. **Try a variation.** Add 500 to both inputs. Explain why the loss stays fixed."
+}

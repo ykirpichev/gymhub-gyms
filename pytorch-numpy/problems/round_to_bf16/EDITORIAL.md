@@ -9,12 +9,12 @@ next binade, which is also correct.
 import numpy as np
 
 
-def solve(values):
+def solve(values: list[float]) -> list[float]:
     x = np.asarray(values, dtype=np.float32)
     bits = x.view(np.uint32).astype(np.uint64)
-    lsb = (bits >> 16) & 1                       # the last bit we keep
-    bits = (bits + 0x7FFF + lsb) & 0xFFFF0000    # round half to even, then drop 16 bits
-    return bits.astype(np.uint32).view(np.float32).astype(np.float64).tolist()
+    lsb = (bits >> 16) & 1
+    rounded = (bits + 0x7FFF + lsb) & 0xFFFF0000
+    return rounded.astype(np.uint32).view(np.float32).astype(np.float64).tolist()
 ```
 
 #### Why the constant works

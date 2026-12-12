@@ -1,3 +1,3 @@
-# Which runs need a GradScaler?
+# Which run uses gradient scaling?
 
-Which of these setups need a `GradScaler`? **Select all that apply.**
+You are configuring a CUDA training job. Which setup is the conventional use of `torch.amp.GradScaler("cuda")` to reduce the risk of small gradients rounding to zero?

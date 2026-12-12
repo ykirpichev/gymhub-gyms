@@ -1,7 +1,7 @@
 {
   "title": "A pre-norm decoder block",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Assemble a pre-normalized decoder with causal attention and a gated MLP.",
   "kind": "code",
   "minutes": 45,
   "concepts": [

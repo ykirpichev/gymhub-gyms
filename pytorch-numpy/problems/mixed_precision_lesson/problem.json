@@ -1,7 +1,7 @@
 {
   "title": "Mixed precision, bit by bit",
   "difficulty": "easy",
-  "summary": "A lesson: float formats, autocast's op lists, loss scaling, master weights, TF32 and where precision is lost.",
+  "summary": "The optimizer reports a nonzero step, yet a stored weight stays exactly the same. How small is too small?",
   "kind": "lesson",
   "minutes": 14,
   "concepts": [

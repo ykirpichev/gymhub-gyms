@@ -1,9 +1,10 @@
 from collections import Counter
 
+
 END = "</w>"
 
 
-def _apply(symbols, pair):
+def _apply(symbols: list[str], pair: tuple[str, str]) -> list[str]:
     merged, i = [], 0
     while i < len(symbols):
         if i + 1 < len(symbols) and symbols[i] == pair[0] and symbols[i + 1] == pair[1]:
@@ -15,14 +16,18 @@ def _apply(symbols, pair):
     return merged
 
 
-def solve(corpus, num_merges, words):
+def solve(
+    corpus: list[str],
+    num_merges: int,
+    words: list[str],
+) -> tuple[list[tuple[str, str]], list[list[str]]]:
     if num_merges < 0:
         raise ValueError("num_merges must be >= 0")
     freq = Counter(corpus)
     split = {word: list(word) + [END] for word in freq}
     merges = []
     for _ in range(num_merges):
-        pairs = Counter()
+        pairs: Counter[tuple[str, str]] = Counter()
         for word, symbols in split.items():
             for pair in zip(symbols, symbols[1:]):
                 pairs[pair] += freq[word]

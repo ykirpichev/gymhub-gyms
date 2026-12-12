@@ -1,3 +1,3 @@
 ## Hint 1
 
-The scaler protects gradients from underflow. Which formats can underflow at gradient magnitudes, and which runs compute gradients at all?
+Which run has a backward pass through FP16 operations while keeping optimizer parameters in FP32?

@@ -1,5 +1,7 @@
 # Feature standardization with training statistics
 
+A new customer arrives far outside the training range. Transform that row without letting it change any feature statistics learned from training.
+
 Write `solve(train, test)`.
 
 - `train`: `N × D` list of lists of numbers, `N >= 1`, `D >= 1`.

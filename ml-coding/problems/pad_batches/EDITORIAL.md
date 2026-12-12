@@ -6,9 +6,14 @@ each row into its left part. The mask, not the token value, says what is real, b
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(sequences, pad_id=0, max_len=None):
+def solve(
+    sequences: list[list[int]],
+    pad_id: int = 0,
+    max_len: int | None = None,
+) -> tuple[NDArray[np.int64], NDArray[np.bool_], list[int]]:
     if max_len is not None and (isinstance(max_len, bool) or not isinstance(max_len, int) or max_len < 0):
         raise ValueError("max_len must be None or an int >= 0")
     if len(sequences) == 0:

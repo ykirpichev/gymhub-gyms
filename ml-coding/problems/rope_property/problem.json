@@ -1,7 +1,7 @@
 {
   "title": "What RoPE preserves",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Predict which position shifts leave a rotary attention score unchanged.",
   "kind": "choice",
   "minutes": 3,
   "concepts": [

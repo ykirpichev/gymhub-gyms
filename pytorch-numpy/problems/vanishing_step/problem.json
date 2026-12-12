@@ -1,0 +1,13 @@
+{
+  "title": "The update that disappeared",
+  "difficulty": "medium",
+  "summary": "What value is stored after all eight updates?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "FP16",
+    "rounding",
+    "master weights"
+  ],
+  "placeholder": "Enter a number"
+}

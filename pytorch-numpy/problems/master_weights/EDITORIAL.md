@@ -8,7 +8,7 @@ gap and is lost each time. In FP32 the update survives, and the drift adds up.
 import numpy as np
 
 
-def solve(w0, grads, lr):
+def solve(w0: float, grads: list[float], lr: float) -> list[float]:
     w16 = np.float16(w0)
     w32 = np.float32(w0)
     for g in grads:

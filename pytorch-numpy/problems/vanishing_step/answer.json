@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Above 1 the FP16 spacing is 2⁻¹⁰. Each increment is too small to reach the midpoint, so all eight updates round back to 1. **Try one change.** Keep the running weight in FP32 and cast once after the loop. How many FP16 gaps did you move?"
+}

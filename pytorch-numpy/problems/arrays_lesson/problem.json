@@ -1,7 +1,7 @@
 {
   "title": "Arrays in memory",
   "difficulty": "easy",
-  "summary": "A lesson: buffer, shape, strides, dtype, views versus copies, and contiguity.",
+  "summary": "You darken a crop for a preview. Why did the original photo change too?",
   "kind": "lesson",
   "minutes": 8,
   "concepts": [

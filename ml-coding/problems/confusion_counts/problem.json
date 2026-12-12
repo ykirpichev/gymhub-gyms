@@ -1,0 +1,12 @@
+{
+  "title": "Where did the returns go?",
+  "difficulty": "easy",
+  "summary": "Build a confusion matrix that counts repeated mistakes and keeps missing classes visible.",
+  "kind": "code",
+  "minutes": 10,
+  "concepts": [
+    "vectorization",
+    "metrics",
+    "indexing"
+  ]
+}

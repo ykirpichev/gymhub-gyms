@@ -1,8 +1,8 @@
 {
   "answers": [
-    "218.1"
+    "218.112"
   ],
   "match": "number",
-  "tolerance": 0.2,
-  "explanation": "Attention: `2 · 4096² + 2 · 4096 · 1024 = 41,943,040`. MLP: `3 · 4096 · 14336 = 176,160,768`. Norms: `8,192`. Total\n`218,112,000`, about 218.1 M. These are Llama 3 8B's shapes: 32 blocks give 6.98 B, and an untied embedding and\nunembedding over a 128,256-token vocabulary add 1.05 B, for 8.03 B. Note how the MLP holds 80% of a block and how\nGQA cut the key/value projections to a quarter."
+  "tolerance": 0.015,
+  "explanation": "Query and output each have 4096² weights. Keys and values each use 4096 × 1024. The three MLP projections add 176,160,768 and the two norms add 8,192. This gives 218,112,000 parameters, or 218.112 million."
 }

@@ -1,0 +1,30 @@
+{
+  "title": "The test set moves the goalposts",
+  "difficulty": "easy",
+  "summary": "A model released on Friday changes its predictions when a new test batch arrives. No weights changed.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "data leakage",
+    "preprocessing"
+  ],
+  "multiple": false,
+  "choices": [
+    {
+      "id": "a",
+      "text": "Shuffle both arrays before computing the combined mean."
+    },
+    {
+      "id": "b",
+      "text": "Subtract each split’s own mean."
+    },
+    {
+      "id": "c",
+      "text": "Subtract `train.mean()` from both splits."
+    },
+    {
+      "id": "d",
+      "text": "Subtract the test mean from both splits."
+    }
+  ]
+}

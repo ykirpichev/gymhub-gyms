@@ -16,7 +16,7 @@
     },
     {
       "id": "b",
-      "text": "Raises an error, because `y` is not contiguous and `view` never copies; `y.reshape(24)` would copy."
+      "text": "Raises a stride error. Flattening in row order needs a copy, which `reshape` can make."
     },
     {
       "id": "c",

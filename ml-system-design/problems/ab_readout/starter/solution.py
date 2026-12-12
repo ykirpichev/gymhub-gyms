@@ -1,5 +1,17 @@
 import math
+from typing import Literal
 
 
-def solve(n_c, conv_c, n_t, conv_t, err_c, err_t):
+Decision = Literal["invalid", "guardrail", "launch", "worse", "flat"]
+
+
+def solve(
+    n_c: int,
+    conv_c: int,
+    n_t: int,
+    conv_t: int,
+    err_c: int,
+    err_t: int,
+) -> list[Decision | float]:
+    """Return [decision, lift]."""
     pass

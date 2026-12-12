@@ -1,5 +1,7 @@
 # Stable softmax and cross-entropy
 
+A classifier marks an urgent ticket as routine with near certainty. The monitoring job logs infinity. Return probabilities for the dashboard and a finite loss for training.
+
 Write `solve(logits, labels)` for a batch of `N` examples and `C` classes.
 
 - `logits`: an `N × C` list of lists (or array) of floats. `N ≥ 1`, `C ≥ 1`.

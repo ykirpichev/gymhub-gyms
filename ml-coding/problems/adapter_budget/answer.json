@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "40"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The down projection contributes 24 parameters and the up projection adds 16. Forming their product creates a 96-entry update without training 96 independent parameters. **Try a variation.** Increase rank to 5. Does this particular projection still save parameters?"
+}

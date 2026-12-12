@@ -1,5 +1,9 @@
 # Language-model mechanics in NumPy
 
+**Interview warm-up**
+
+A sequence has two real tokens and one padding token. The mask below filters keys but forgets to filter queries. Which axis names the token asking the question?
+
 This track builds the pieces of a language model from their definitions, small enough to write in an interview.
 
 **From counts to vectors.** **TF-IDF** weights a term's count in a document by how rare it is across documents, $\text{tf}(t, d) \cdot \log \frac{N}{\text{df}(t)}$ (libraries add smoothing), so common words matter less. It is still a strong retrieval baseline.

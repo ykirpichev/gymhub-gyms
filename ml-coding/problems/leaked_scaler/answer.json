@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "Fit the center on training data. Its value is 1, so the centered training values are −1 and 1. The test values become 3 and 5 using the same center. **Try a variation.** Append a test value of 1000 and check that the transformed training rows stay fixed."
+}

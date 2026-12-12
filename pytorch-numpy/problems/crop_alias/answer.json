@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "51"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The original sum is 66. Row zero of the strip points at column one of the image. Zeroing 1, 5 and 9 removes 15, leaving 51. **Try one change.** Add `.copy()` after the slice. Which array still changes?"
+}

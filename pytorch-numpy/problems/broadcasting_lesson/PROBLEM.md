@@ -1,5 +1,7 @@
 # Broadcasting and einsum in one page
 
+**Every prediction matches its target. How could the loss still be positive?**
+
 **Broadcasting** lets elementwise operations combine arrays of different shapes without copying. Line the shapes up **from the right**. For each position, the two sizes must be equal, or one of them must be 1 (or missing, which counts as 1). The result takes the larger size; a size-1 axis is stretched with stride 0.
 
 | `a` | `b` | `a + b` |

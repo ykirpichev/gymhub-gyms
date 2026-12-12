@@ -17,7 +17,7 @@
     },
     {
       "id": "b",
-      "text": "The sequence length keeps changing; once the limit is hit the function runs eagerly. Mark it dynamic or pad to a few lengths."
+      "text": "Varying lengths exhaust the recompile limit. Try dynamic shapes or pad to a few fixed lengths."
     },
     {
       "id": "c",

@@ -1,3 +1,8 @@
-def solve(sizes_mb, ready_ms, cap_mb, mb_per_ms):
+def solve(
+    sizes_mb: list[float],
+    ready_ms: list[float],
+    cap_mb: float,
+    mb_per_ms: float,
+) -> list[float | list[list[int]]]:
     """Return [buckets, finish time of the last all-reduce, exposed communication time]."""
-    pass
+    raise NotImplementedError

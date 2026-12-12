@@ -1,6 +1,8 @@
 # Autograd in one page
 
-When a tensor has `requires_grad=True`, every operation on it records a node in a graph: the operation, its inputs, and whatever it saved for the backward pass (for `y = x.sigmoid()`, it saves `y`, since $\sigma' = \sigma(1-\sigma)$). Calling `loss.backward()` walks the graph from the loss back to the leaves, applying the chain rule as **vector-Jacobian products**, and **adds** each leaf's gradient into its `.grad`.
+**How can removing a single `.detach()` call change the gradient while leaving the price on the screen unchanged?**
+
+With gradient recording enabled, differentiable operations on tensors that require gradients record graph nodes with information needed for the backward pass (for `y = x.sigmoid()`, it saves `y`, since $\sigma' = \sigma(1-\sigma)$). Calling `loss.backward()` walks the graph from the loss back to the leaves, applying the chain rule as **vector-Jacobian products**, and **adds** each leaf's gradient into its `.grad`.
 
 ```python
 w = torch.tensor([1.0, 2.0], requires_grad=True)

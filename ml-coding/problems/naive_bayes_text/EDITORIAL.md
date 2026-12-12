@@ -11,12 +11,17 @@ import math
 from collections import Counter
 
 
-def solve(train_docs, train_labels, test_docs, alpha):
+def solve(
+    train_docs: list[list[str]],
+    train_labels: list[str],
+    test_docs: list[list[str]],
+    alpha: float,
+) -> tuple[list[str], list[list[float]]]:
     if alpha <= 0:
         raise ValueError("alpha must be positive")
     classes = sorted(set(train_labels))
     vocab = {token for doc in train_docs for token in doc}
-    counts = {c: Counter() for c in classes}
+    counts: dict[str, Counter[str]] = {c: Counter() for c in classes}
     n_docs = Counter(train_labels)
     for doc, label in zip(train_docs, train_labels):
         counts[label].update(doc)

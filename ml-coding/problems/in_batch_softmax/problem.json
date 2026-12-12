@@ -1,7 +1,7 @@
 {
   "title": "Two-tower loss with in-batch negatives",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Use other documents in a batch as negatives and correct for sampling bias.",
   "kind": "code",
   "minutes": 30,
   "concepts": [

@@ -1,0 +1,30 @@
+{
+  "title": "A timeout after checkout",
+  "difficulty": "easy",
+  "summary": "A checkout tool records a purchase, then times out before returning. The caller has no cached result. The checkout service supports atomic deduplication by request key.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "idempotency",
+    "retries"
+  ],
+  "multiple": false,
+  "choices": [
+    {
+      "id": "a",
+      "text": "Generate a fresh key for every attempt."
+    },
+    {
+      "id": "b",
+      "text": "Reuse the purchase key so the service can deduplicate retries."
+    },
+    {
+      "id": "c",
+      "text": "Wait twice as long and retry without a key."
+    },
+    {
+      "id": "d",
+      "text": "Cache only successful replies in the caller and retry with a new key."
+    }
+  ]
+}

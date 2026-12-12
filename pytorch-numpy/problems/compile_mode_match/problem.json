@@ -43,11 +43,11 @@
     },
     {
       "id": "d",
-      "text": "Traces with symbolic sizes from the first call"
+      "text": "Requests symbolic sizes starting with the first trace"
     },
     {
       "id": "e",
-      "text": "Replays kernel launches with CUDA graphs to cut Python and launch overhead"
+      "text": "Can replay eligible CUDA workloads with CUDA graphs to reduce launch overhead"
     }
   ]
 }

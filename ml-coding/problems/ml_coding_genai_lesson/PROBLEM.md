@@ -1,5 +1,9 @@
 # Generative-AI building blocks
 
+**Interview warm-up**
+
+You freeze a dense projection and train only two low-rank matrices. The training budget counts scalar parameters. What are the input and output widths of each trainable matrix?
+
 Each exercise in this track is a short formula with a few traps. The formulas:
 
 **LoRA linear layer.** $y = x W^\top + b + \frac{\alpha}{r}\, x A^\top B^\top$, with $W$ frozen, $A$ of shape $r \times d_\text{in}$ and $B$ of shape $d_\text{out} \times r$. Watch the scale $\alpha / r$ and the transposes; with $B = 0$ the output equals the base layer.

@@ -1,5 +1,7 @@
 # Buckets and overlap
 
+The last gradient is ready, but the optimizer is still waiting for the network. Measure the part of communication that backward could not hide.
+
 A model has parameters `0 .. n − 1` in registration order, with gradient sizes `sizes_mb[i]`. In this simplified version of DDP's bucketing:
 
 1. Go through the parameters in **reverse** order (`n − 1` down to 0), adding each to the current bucket. When the bucket's total size reaches or exceeds `cap_mb`, close it and start a new one. A final, partly filled bucket is closed at the end.

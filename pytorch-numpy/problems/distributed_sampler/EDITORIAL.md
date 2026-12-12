@@ -3,15 +3,20 @@
 import math
 
 
-def solve(n, num_replicas, rank, drop_last):
+def solve(n: int, num_replicas: int, rank: int, drop_last: bool) -> list[int]:
     indices = list(range(n))
-    num_samples = n // num_replicas if drop_last else math.ceil(n / num_replicas)
+    if drop_last:
+        num_samples = n // num_replicas
+    else:
+        num_samples = math.ceil(n / num_replicas)
     total = num_samples * num_replicas
     if drop_last:
         indices = indices[:total]
-    elif total > n:
+    else:
         padding = total - n
-        indices += (indices * math.ceil(padding / n))[:padding]
+        if padding and indices:
+            reps = math.ceil(padding / len(indices))
+            indices = indices + (indices * reps)[:padding]
     return indices[rank:total:num_replicas]
 ```
 

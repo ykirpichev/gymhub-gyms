@@ -1,7 +1,7 @@
 {
   "title": "Project: a miniature inference server",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Measure how caching and batching change latency on a repeatable trace.",
   "kind": "checklist",
   "minutes": 240,
   "concepts": [

@@ -1,11 +1,11 @@
-def _row_major(shape):
+def _row_major(shape: list[int]) -> list[int]:
     strides = [1] * len(shape)
     for i in range(len(shape) - 2, -1, -1):
         strides[i] = strides[i + 1] * shape[i + 1]
     return strides
 
 
-def solve(shape, perm):
+def solve(shape: list[int], perm: list[int]) -> tuple[list[int], list[int], bool]:
     strides = _row_major(shape)
     new_shape = [shape[p] for p in perm]
     new_strides = [strides[p] for p in perm]

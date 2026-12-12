@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "2"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Lengths 8 and 16 occupy both slots. Both calls with length 24 miss, and the return to 16 still hits. **Try one change.** Move the first 24 to the front of the list. Compare the identities of the fallback calls. Real compiler guards can also allow ranges of lengths."
+}

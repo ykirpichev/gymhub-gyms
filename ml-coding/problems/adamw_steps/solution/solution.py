@@ -1,15 +1,23 @@
 import numpy as np
 
 
-def solve(w, grads, lr, b1, b2, eps, wd):
-    w = np.asarray(w, dtype=float).copy()
-    m = np.zeros_like(w)
-    v = np.zeros_like(w)
+def solve(
+    w: list[float],
+    grads: list[list[float]],
+    lr: float,
+    b1: float,
+    b2: float,
+    eps: float,
+    wd: float,
+) -> list[float]:
+    weights = np.asarray(w, dtype=float).copy()
+    m = np.zeros_like(weights)
+    v = np.zeros_like(weights)
     for t, g in enumerate(grads, start=1):
-        g = np.asarray(g, dtype=float)
-        m = b1 * m + (1 - b1) * g
-        v = b2 * v + (1 - b2) * g * g
+        gradient = np.asarray(g, dtype=float)
+        m = b1 * m + (1 - b1) * gradient
+        v = b2 * v + (1 - b2) * gradient * gradient
         m_hat = m / (1 - b1 ** t)
         v_hat = v / (1 - b2 ** t)
-        w = w - lr * (m_hat / (np.sqrt(v_hat) + eps) + wd * w)
-    return w.tolist()
+        weights = weights - lr * (m_hat / (np.sqrt(v_hat) + eps) + wd * weights)
+    return weights.tolist()

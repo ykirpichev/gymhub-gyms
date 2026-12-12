@@ -1,7 +1,20 @@
 import json
+from typing import TypedDict
 
 
-def json_type(value):
+class Property(TypedDict, total=False):
+    type: str
+    enum: list[object]
+
+
+class Schema(TypedDict, total=False):
+    type: str
+    properties: dict[str, Property]
+    required: list[str]
+    additionalProperties: bool
+
+
+def json_type(value: object) -> str:
     if value is None:
         return "null"
     if isinstance(value, bool):
@@ -28,11 +41,11 @@ ACCEPTS = {
 }
 
 
-def in_enum(value, options):
+def in_enum(value: object, options: list[object]) -> bool:
     return any(value == option and isinstance(value, bool) == isinstance(option, bool) for option in options)
 
 
-def solve(schema, args):
+def solve(schema: Schema, args: object) -> list[str]:
     if not isinstance(args, dict):
         return [f"arguments: expected object, got {json_type(args)}"]
     properties = schema.get("properties", {})

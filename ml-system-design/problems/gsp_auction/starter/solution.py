@@ -1,2 +1,2 @@
-def solve(bids, pctrs, n_slots, reserve):
+def solve(bids: list[float], pctrs: list[float], n_slots: int, reserve: float) -> list[list[float]]:
     pass

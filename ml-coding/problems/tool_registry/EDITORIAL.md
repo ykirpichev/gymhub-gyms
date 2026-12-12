@@ -21,6 +21,29 @@ The approval check comes after validation, so a human is only asked to approve a
 #### A solution
 ```python
 import inspect
+from typing import Callable, Literal, TypedDict
+
+
+ToolType = Literal["string", "integer", "number", "boolean", "array", "object"]
+
+
+class Status(TypedDict):
+    ok: bool
+
+
+class ToolResult(Status, total=False):
+    result: object
+    error: str
+    details: list[str]
+    message: str
+
+
+class RegisteredTool(TypedDict):
+    fn: Callable[..., object]
+    schema: dict[str, ToolType]
+    required: set[str]
+    side_effect: bool
+
 
 ACCEPTS = {
     "string": {"string"},
@@ -32,7 +55,7 @@ ACCEPTS = {
 }
 
 
-def json_type(value):
+def json_type(value: object) -> str:
     if value is None:
         return "null"
     if isinstance(value, bool):
@@ -51,10 +74,16 @@ def json_type(value):
 
 
 class ToolRegistry:
-    def __init__(self):
-        self.tools = {}
+    def __init__(self) -> None:
+        self.tools: dict[str, RegisteredTool] = {}
 
-    def register(self, name, fn, schema, side_effect=False):
+    def register(
+        self,
+        name: str,
+        fn: Callable[..., object],
+        schema: dict[str, ToolType],
+        side_effect: bool = False,
+    ) -> None:
         if name in self.tools:
             raise ValueError(f"tool {name!r} is already registered")
         params = inspect.signature(fn).parameters
@@ -68,7 +97,7 @@ class ToolRegistry:
             raise ValueError(f"{name}: required parameters missing from the schema: {sorted(required - set(schema))}")
         self.tools[name] = {"fn": fn, "schema": dict(schema), "required": required, "side_effect": side_effect}
 
-    def _validate(self, tool, args):
+    def _validate(self, tool: RegisteredTool, args: dict[str, object]) -> list[str]:
         details = []
         for arg in sorted(set(args) | tool["required"]):
             if arg not in args:
@@ -79,7 +108,7 @@ class ToolRegistry:
                 details.append(f"{arg}: expected {tool['schema'][arg]}, got {json_type(args[arg])}")
         return details
 
-    def call(self, name, args, approved=False):
+    def call(self, name: str, args: dict[str, object], approved: bool = False) -> ToolResult:
         tool = self.tools.get(name)
         if tool is None:
             return {"ok": False, "error": "unknown_tool"}

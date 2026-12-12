@@ -1,0 +1,13 @@
+{
+  "title": "A padded token can still listen",
+  "difficulty": "easy",
+  "summary": "A sequence has two real tokens and one padding token. The mask below filters keys but forgets to filter queries.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "attention",
+    "padding",
+    "broadcasting"
+  ],
+  "placeholder": "Enter a number"
+}

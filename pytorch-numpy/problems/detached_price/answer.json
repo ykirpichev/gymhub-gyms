@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "2"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The discount is 2. Autograd follows the direct path from price to total, so the derivative is 2. **Try one change.** Remove `.detach()`. The forward value stays 8. Can you account for both contributions to the new gradient?"
+}

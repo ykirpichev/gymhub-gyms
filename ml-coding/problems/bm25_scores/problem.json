@@ -1,7 +1,7 @@
 {
   "title": "BM25 scores",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Rank documents using term frequency, rarity and document length.",
   "kind": "code",
   "minutes": 20,
   "concepts": [

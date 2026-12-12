@@ -1,7 +1,7 @@
 {
   "title": "Reading a gradient check",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Distinguish a genuine gradient bug from a finite difference across a kink.",
   "kind": "choice",
   "minutes": 4,
   "concepts": [
@@ -19,7 +19,7 @@
     },
     {
       "id": "c",
-      "text": "The two small errors look correct; the large one comes from the kink at 0, so check a coordinate away from it."
+      "text": "Check on both smooth sides of zero and test the chosen derivative at zero separately."
     },
     {
       "id": "d",

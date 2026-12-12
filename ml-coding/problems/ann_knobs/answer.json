@@ -5,5 +5,5 @@
     "p3": "e",
     "p4": "a"
   },
-  "explanation": "Every ANN index has a knob that spends compute for recall: `nprobe` for IVF, `efSearch` for HNSW. PQ's `m` spends\nmemory for accuracy. More IVF cells make each cell smaller (fewer items to scan) but put more true neighbours in cells\nyou do not probe. Exact search, the distractor, is what a flat index does."
+  "explanation": "Probing more IVF cells expands the candidate set. More cells at fixed probe count usually means fewer vectors scanned, though choosing centroids also takes work. A wider HNSW search explores more graph candidates. Splitting a PQ code into more parts uses more bits and can improve reconstruction."
 }

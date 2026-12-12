@@ -1,7 +1,7 @@
 {
   "title": "The first Adam step",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Compute the size of a bias-corrected update by hand.",
   "kind": "answer",
   "minutes": 4,
   "concepts": [

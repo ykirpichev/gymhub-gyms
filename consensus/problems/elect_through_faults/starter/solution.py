@@ -1,11 +1,27 @@
+from random import Random
+from typing import Literal, TypedDict
+
+
+class Header(TypedDict):
+    type: Literal["request_vote", "vote", "append", "append_reply"]
+    term: int
+
+
+class Message(Header, total=False):
+    granted: bool
+
+
+Outbox = list[tuple[int, Message]]  # (destination node, message)
+
+
 class Node:
-    def __init__(self, node_id, peers, rng):
+    def __init__(self, node_id: int, peers: list[int], rng: Random) -> None:
         self.id, self.peers, self.rng = node_id, list(peers), rng
         self.term, self.role = 0, "follower"
-        self.votes = set()
+        self.votes: set[int] = set()
         self.deadline = 150
 
-    def tick(self, now):
+    def tick(self, now: int) -> Outbox:
         if self.role == "leader":
             return [(p, {"type": "append", "term": self.term}) for p in self.peers]
         if now < self.deadline:
@@ -15,7 +31,7 @@ class Node:
         self.deadline = now + 150
         return [(p, {"type": "request_vote", "term": self.term}) for p in self.peers]
 
-    def receive(self, now, src, msg):
+    def receive(self, now: int, src: int, msg: Message) -> Outbox:
         kind = msg["type"]
         if kind == "request_vote":
             granted = msg["term"] >= self.term

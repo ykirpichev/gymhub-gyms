@@ -1,5 +1,7 @@
 # Grouped-query causal attention
 
+A decoder shares key and value heads to reduce cache memory. Everyone gets the right output shape, but some tokens attend to the wrong group.
+
 Compute causal grouped-query attention.
 
 - `q`: `Hq × T × d` (one sequence, `Hq` query heads).

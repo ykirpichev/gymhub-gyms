@@ -4,9 +4,14 @@ each bucket waits for its own gradients and for the network, whichever comes lat
 
 #### A solution
 ```python
-def solve(sizes_mb, ready_ms, cap_mb, mb_per_ms):
+def solve(
+    sizes_mb: list[float],
+    ready_ms: list[float],
+    cap_mb: float,
+    mb_per_ms: float,
+) -> list[float | list[list[int]]]:
     buckets, current, total = [], [], 0.0
-    for i in reversed(range(len(sizes_mb))):
+    for i in range(len(sizes_mb) - 1, -1, -1):
         current.append(i)
         total += sizes_mb[i]
         if total >= cap_mb:
@@ -15,10 +20,11 @@ def solve(sizes_mb, ready_ms, cap_mb, mb_per_ms):
     if current:
         buckets.append(current)
     t = 0.0
-    for b in buckets:
-        t = max(t, max(ready_ms[i] for i in b)) + sum(sizes_mb[i] for i in b) / mb_per_ms
-    last = max(ready_ms, default=0.0)
-    return [buckets, float(t), float(t - last)]
+    for bucket in buckets:
+        start = max(t, max(ready_ms[i] for i in bucket))
+        t = start + sum(sizes_mb[i] for i in bucket) / mb_per_ms
+    last_ready = max(ready_ms) if ready_ms else 0.0
+    return [buckets, float(t), float(t - last_ready)]
 ```
 
 #### What it shows

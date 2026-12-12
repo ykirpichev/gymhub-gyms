@@ -32,7 +32,7 @@
     },
     {
       "id": "f",
-      "text": "A call to a function from a compiled C extension that is not registered as a PyTorch custom op"
+      "text": "A call to an opaque C extension for which Dynamo has no tracing rule or custom operator."
     }
   ],
   "multiple": true

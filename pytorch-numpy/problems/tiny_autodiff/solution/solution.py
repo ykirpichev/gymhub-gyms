@@ -1,11 +1,12 @@
 import math
 
 
-def solve(program, output):
+def solve(program: list[list[float | str]], output: str) -> list[float | dict[str, float]]:
     nodes = {ins[0]: ins for ins in program}
-    order, seen = [], set()
+    order: list[str] = []
+    seen: set[str] = set()
 
-    def visit(name):
+    def visit(name: str) -> None:
         stack = [(name, False)]
         while stack:
             cur, done = stack.pop()
@@ -19,11 +20,12 @@ def solve(program, output):
             ins = nodes[cur]
             if ins[1] not in ("input", "const"):
                 for arg in reversed(ins[2:]):
+                    assert isinstance(arg, str)
                     if arg not in seen:
                         stack.append((arg, False))
 
     visit(output)
-    val = {}
+    val: dict[float | str, float] = {}
     for name in order:
         ins = nodes[name]
         op = ins[1]
@@ -31,7 +33,8 @@ def solve(program, output):
             val[name] = float(ins[2])
             continue
         a = val[ins[2]]
-        b = val[ins[3]] if len(ins) > 3 else None
+        if op in ("add", "sub", "mul", "div"):
+            b = val[ins[3]]
         if op == "add":
             val[name] = a + b
         elif op == "sub":
@@ -59,9 +62,11 @@ def solve(program, output):
             continue
         g = grad[name]
         a_name = ins[2]
+        assert isinstance(a_name, str)
         a = val[a_name]
         if op in ("add", "sub", "mul", "div"):
             b_name = ins[3]
+            assert isinstance(b_name, str)
             b = val[b_name]
             if op == "add":
                 grad[a_name] += g
@@ -85,5 +90,5 @@ def solve(program, output):
             grad[a_name] += g * (1.0 - val[name] ** 2)
         elif op == "relu":
             grad[a_name] += g if a > 0 else 0.0
-    inputs = [ins[0] for ins in program if ins[1] == "input"]
+    inputs = [str(ins[0]) for ins in program if ins[1] == "input"]
     return [val[output], {name: grad.get(name, 0.0) for name in inputs}]

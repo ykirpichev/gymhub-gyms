@@ -1,0 +1,12 @@
+{
+  "title": "The dashboard is one update behind",
+  "difficulty": "medium",
+  "summary": "A training loop logs the weight before every update. A teammate uses the final log entry to reconstruct the exported model.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "training loop",
+    "evaluation"
+  ],
+  "placeholder": "Enter a number"
+}

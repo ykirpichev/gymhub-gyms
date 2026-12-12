@@ -1,0 +1,13 @@
+{
+  "title": "A discount with a frozen branch",
+  "difficulty": "easy",
+  "summary": "What number is in `price.grad`?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "autograd",
+    "detach",
+    "chain rule"
+  ],
+  "placeholder": "Enter a number"
+}

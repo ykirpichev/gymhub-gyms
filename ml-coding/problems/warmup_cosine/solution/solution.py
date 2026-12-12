@@ -1,7 +1,7 @@
 import math
 
 
-def solve(max_lr, min_lr, warmup, total):
+def solve(max_lr: float, min_lr: float, warmup: int, total: int) -> list[float]:
     out = []
     for step in range(total):
         if step < warmup:

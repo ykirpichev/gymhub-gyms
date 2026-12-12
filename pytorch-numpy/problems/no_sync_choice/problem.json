@@ -12,19 +12,19 @@
   "choices": [
     {
       "id": "a",
-      "text": "Call `backward()` on all 4 losses as usual; DDP notices the accumulation and syncs once."
+      "text": "Call backward on all four scaled losses outside `no_sync()`. DDP automatically waits until the final micro-batch."
     },
     {
       "id": "b",
-      "text": "Run the first 3 backward passes in `model.no_sync()` and the 4th outside, each loss divided by 4."
+      "text": "Divide each loss by four. Use `model.no_sync()` for forward and backward on batches 1–3 only."
     },
     {
       "id": "c",
-      "text": "Run all 4 backward passes inside `model.no_sync()`, then call `optimizer.step()`."
+      "text": "Wrap all four forward and backward pairs in `model.no_sync()`, then call `optimizer.step()`."
     },
     {
       "id": "d",
-      "text": "Sum the 4 losses into one tensor and call `backward()` once, which is the same as `no_sync`."
+      "text": "Compute all four losses, keep all four graphs and call backward on their mean once."
     }
   ],
   "multiple": false

@@ -1,4 +1,3 @@
 # Silent attention bugs
 
-Each change below is made to a correct implementation of causal multi-head attention with `T = H = 4` and `d = 4`.
-Which of them produce outputs of the **right shape** but **wrong values**, without raising?
+A causal attention layer uses `T = H = d = 4`. After splitting, each head has shape `(T, d)`. Try each edit independently with generic nonzero inputs. Which edits can keep the expected output shape while giving incorrect values, including NaNs? Assume NumPy warnings do not raise exceptions. **Select all that apply.**

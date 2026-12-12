@@ -1,5 +1,9 @@
 # Data handling and metrics in code
 
+**Interview warm-up**
+
+A model released on Friday changes its predictions when a new test batch arrives. No weights changed. Which values would be available when training finishes?
+
 Half of real ML code is not the model: it is splitting, transforming and scoring data. Interviewers use these exercises to see whether you avoid the subtle bugs.
 
 **Metrics from counts.** Build the confusion matrix first, then every metric is a ratio of its cells. Decide what to return when a denominator is zero (no predicted positives means precision is undefined; libraries return 0 with a warning). **ROC AUC** is the probability that a random positive outscores a random negative, so it can be computed by sorting the scores once and counting, $O(N \log N)$, with ties counting one half. Multi-class metrics come in **macro** (average per class) and **micro** (pool counts) flavours.

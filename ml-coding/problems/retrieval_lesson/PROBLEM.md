@@ -1,5 +1,9 @@
 # Lesson: from a query to a ranked list
 
+**Interview warm-up**
+
+Two shards return documents with equal scores. The service concatenates whichever shard responds first, then uses a stable sort by score alone. What order does a stable sort preserve when scores tie?
+
 Retrieval-augmented generation, web search, ads and feed recommendation all share one architecture: a cheap stage
 that narrows millions of items to hundreds, then more expensive stages that reorder them.
 

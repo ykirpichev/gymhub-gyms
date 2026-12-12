@@ -1,5 +1,7 @@
 # Segment sums
 
+An event stream arrives out of order. You need one summary per user, including users with no events. Repeated user IDs must contribute every time.
+
 Write `solve(values, segment_ids, num_segments)`:
 
 - `values`: an `N × D` array of floats.

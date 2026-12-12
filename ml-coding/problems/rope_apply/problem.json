@@ -1,7 +1,7 @@
 {
   "title": "Rotary position embeddings",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Rotate paired coordinates at each token position.",
   "kind": "code",
   "minutes": 20,
   "concepts": [

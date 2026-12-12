@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "6"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The three contributions add to 6. Dividing again by the batch size would apply an extra reduction. **Try a variation.** Replace the scalar with one independent bias per example. What shape should the gradient have?"
+}

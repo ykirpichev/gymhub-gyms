@@ -1,5 +1,7 @@
 # A GPT forward pass
 
+A model conversion passed every shape check. Build a CPU reference that can reveal a missing residual connection or a misaligned causal mask.
+
 Compute the logits of a small GPT-2-style model for a token sequence.
 
 - `tokens`: `T` token ids; `n_heads`: the number of heads (`D` divisible by it).

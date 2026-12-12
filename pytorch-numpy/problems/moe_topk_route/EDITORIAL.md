@@ -6,9 +6,14 @@ softmax over just those `k` to get the gates, gather the chosen experts' outputs
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(router_logits, expert_outputs, k):
+def solve(
+    router_logits: list[list[float]],
+    expert_outputs: list[list[list[float]]],
+    k: int,
+) -> tuple[NDArray[np.float64], NDArray[np.intp], NDArray[np.float64], NDArray[np.intp]]:
     logits = np.asarray(router_logits, dtype=np.float64)
     outs = np.asarray(expert_outputs, dtype=np.float64)
     tokens, num_experts = logits.shape
@@ -16,7 +21,7 @@ def solve(router_logits, expert_outputs, k):
     top = np.take_along_axis(logits, experts, axis=1)
     gates = np.exp(top - top.max(axis=1, keepdims=True))
     gates = gates / gates.sum(axis=1, keepdims=True)
-    chosen = outs[experts, np.arange(tokens)[:, None]]        # [T, k, D]
+    chosen = outs[experts, np.arange(tokens)[:, None]]
     output = (gates[:, :, None] * chosen).sum(axis=1)
     load = np.bincount(experts.ravel(), minlength=num_experts)
     return (output, experts, gates, load)

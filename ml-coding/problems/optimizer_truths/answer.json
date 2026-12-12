@@ -4,5 +4,5 @@
     "d",
     "f"
   ],
-  "explanation": "L2 in the gradient is rescaled by `1/√v`; AdamW's decay is not. `m` starts at zero, so `1 − b1^t` corrects it.\nMomentum needs one buffer (`v`), Adam two (`m`, `v`): that is the \"2 × weights\" of optimizer state in a training\nmemory budget. Scaling the loss scales `m` and `√v` alike, so the ratio is unchanged (up to `eps`). Clipping each\ntensor separately shortens some tensors more than others and so changes the direction; global-norm clipping does not."
+  "explanation": "With a constant gradient `g`, Adam’s first moment before correction is `(1 − b1^t)g`. Under a positive rescaling from the start, the first moment and square root of the second moment scale together. Epsilon can break that cancellation. Separate clipping can change the joint direction. Coupled decay affects the moments, while AdamW applies decay separately."
 }

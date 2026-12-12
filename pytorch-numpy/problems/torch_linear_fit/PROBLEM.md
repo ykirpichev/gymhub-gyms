@@ -1,5 +1,7 @@
 # Fit a linear model with autograd
 
+An experiment log has only one training step. Recover the model it produced and the loss it saw before updating the weights.
+
 Write `solve(X, y, w0, b0, lr, steps)` that fits `y ≈ X @ w + b` by full-batch gradient descent in PyTorch:
 
 - `X`: `N × D`, `y`: `N`, `w0`: `D` initial weights, `b0`: initial bias (a float). Use float64.
@@ -9,7 +11,7 @@ Return `(w, b, losses)`: the final weights (a tensor), the final bias (a float) 
 
 ```
 solve([[1.0], [2.0]], [2.0, 4.0], [0.0], 0.0, 0.1, 1)
--> (tensor([1.]), 0.6, [10.0])
+-> (tensor([1.], dtype=torch.float64), 0.6, [10.0])
 ```
 
 #### What interviewers look for

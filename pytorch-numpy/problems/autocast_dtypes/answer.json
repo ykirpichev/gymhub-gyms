@@ -7,5 +7,5 @@
     "p5": "c",
     "p6": "c"
   },
-  "explanation": "Matmuls and `linear` are on autocast's lower-precision list, so they cast their inputs to FP16 and return FP16. `softmax`, `layer_norm` and the losses are on the FP32 list: they need the range of `exp` and careful sums. An operation on neither list, like `+`, runs in the widest input type, so FP16 plus FP32 is FP32. Nothing here produces BF16, because this block asked for FP16."
+  "explanation": "Linear layers and matrix products use FP16 here. CUDA autocast uses FP32 for softmax, layer normalization and cross entropy. Adding the two tensors follows ordinary type promotion to FP32."
 }

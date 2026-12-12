@@ -18,4 +18,4 @@ b.add_(1)
 c.sum().backward()
 ```
 
-What happens?
+In eager PyTorch, which outcome and explanation are correct?

@@ -4,5 +4,5 @@
     "c",
     "d"
   ],
-  "explanation": "The guards check each input's dtype, device and sizes (plus strides and `requires_grad`), not its values. A new tensor with the same properties, or larger values, passes them and reuses the graph. A different dtype or device fails a guard and needs a new graph. The first size change also recompiles, this time with the first dimension marked dynamic, so later batch sizes like 2 or 32 reuse that graph instead of compiling again."
+  "explanation": "The graph specializes on dtype, device and exact sizes here. Half precision, a shorter first dimension and moving to CPU each fail a guard. Ordinary changes in values or allocation address leave these guards intact."
 }

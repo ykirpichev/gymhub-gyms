@@ -9,5 +9,5 @@ def solve(
     dy: list[list[float]],
     eps: float,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
-    """Return (y, dx, dgamma, dbeta) for layer norm over the last axis."""
-    pass
+    """x and dy are (N, D). Return y, dx of shape (N, D) and dgamma, dbeta of shape (D,)."""
+    raise NotImplementedError

@@ -1,5 +1,7 @@
 # The training loop in one page
 
+**A second training step overshoots the target. Where did the extra push come from?**
+
 An `nn.Module` holds **parameters** (tensors the optimizer updates, registered by assigning an `nn.Parameter` or a submodule as an attribute) and **buffers** (state that is saved but not trained, such as batch norm's running mean, registered with `register_buffer`). `model.parameters()` walks both the module and its submodules, which is why a layer kept in a plain Python list is invisible to the optimizer: use `nn.ModuleList`.
 
 One training step, in order:
@@ -22,7 +24,7 @@ flowchart LR
 
 *One training step. Skipping zero_grad accumulates gradients across steps; calling step before backward updates with stale gradients.*
 
-For evaluation, `model.eval()` switches dropout off and makes batch norm use its running statistics, and `torch.no_grad()` (or `torch.inference_mode()`) stops recording the graph. They do different things and you usually want both.
+For evaluation, `model.eval()` disables standard dropout and tells batch norm to use running statistics when it tracks them. Use `torch.no_grad()` or `torch.inference_mode()` separately when you also want to skip gradient recording.
 
 **Optimizers keep state.** SGD with momentum keeps one buffer per parameter; Adam keeps two (the first and second moments), which is why Adam's memory is three times the parameters. **AdamW** applies weight decay directly to the weights instead of adding it to the gradient, so the decay is not rescaled by Adam's per-parameter step size.
 

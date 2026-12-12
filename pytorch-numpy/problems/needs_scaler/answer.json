@@ -1,7 +1,6 @@
 {
   "correct": [
-    "b",
-    "e"
+    "b"
   ],
-  "explanation": "Loss scaling exists because small gradients underflow in FP16's narrow exponent range. Any FP16 training needs it: with autocast, and even more with `model.half()`, which also needs FP32 master weights to be safe. BF16 and TF32 both have FP32's 8-bit exponent, so gradients do not underflow there. Inference has no backward pass and no gradients to protect."
+  "explanation": "In the standard FP16 AMP recipe, autocast selects lower precision for eligible operations. The scaler enlarges the loss before backward, then unscales gradients for the FP32 parameters. A blanket `model.half()` can leave FP16 gradients that the standard scaler refuses to unscale. BF16 usually has enough range without scaling. Inference has no backward pass."
 }

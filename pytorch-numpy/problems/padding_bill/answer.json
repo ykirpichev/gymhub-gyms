@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "12"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The first pair needs 7 padding tokens and the second needs 5. The model processes 34 slots for 22 real tokens. **Try one change.** Pair 2 with 3 and 8 with 9. How many slots does that save?"
+}

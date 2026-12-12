@@ -1,0 +1,13 @@
+{
+  "title": "The crop that changed the photo",
+  "difficulty": "easy",
+  "summary": "What is the sum of the original image buffer after the edit?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "views",
+    "slicing",
+    "aliasing"
+  ],
+  "placeholder": "Enter a number"
+}

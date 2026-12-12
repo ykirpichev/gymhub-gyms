@@ -1,0 +1,13 @@
+{
+  "title": "The missing votes",
+  "difficulty": "easy",
+  "summary": "How many points does photo 2 receive?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "scatter",
+    "np.add.at",
+    "repeated indices"
+  ],
+  "placeholder": "Enter a number"
+}

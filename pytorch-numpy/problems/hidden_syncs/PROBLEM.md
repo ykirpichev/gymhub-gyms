@@ -1,3 +1,3 @@
 # Hidden synchronizations
 
-Inside a GPU training loop, which of these make the CPU wait for the GPU to finish its queued work? **Select all that apply.**
+A profiler shows a gap in an otherwise asynchronous CUDA training loop. Which lines require Python to read a GPU result before continuing? Assume `loss` is a scalar CUDA tensor, `total` a Python float, and ordinary tensor-only forward, loss and SGD operations without callbacks. **Select all that apply.**

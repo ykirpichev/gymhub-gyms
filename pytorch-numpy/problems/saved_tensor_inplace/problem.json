@@ -1,7 +1,7 @@
 {
   "title": "The saved tensor that went missing",
   "difficulty": "medium",
-  "summary": "Which in-place edit breaks backward and which one is safe.",
+  "summary": "Predict whether changing the input invalidates values needed by backward.",
   "kind": "choice",
   "minutes": 4,
   "concepts": [
@@ -16,11 +16,11 @@
     },
     {
       "id": "b",
-      "text": "Both run, because `add_` has a simple backward and autograd records it."
+      "text": "A runs and B fails because `exp` saves its input for backward."
     },
     {
       "id": "c",
-      "text": "Both run: `relu` and `exp` save their outputs, not `b`, so changing `b` breaks nothing."
+      "text": "Both run. ReLU and exp can compute their derivatives from their saved outputs, which the edit leaves intact."
     },
     {
       "id": "d",

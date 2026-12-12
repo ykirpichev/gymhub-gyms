@@ -3,5 +3,5 @@ from numpy.typing import NDArray
 
 
 def solve(X: list[list[float]], Y: list[list[float]]) -> NDArray[np.float64]:
-    """Return the N x M matrix of squared distances between rows of X and rows of Y."""
-    pass
+    """X (N, D), Y (M, D). Return float64 squared distances of shape (N, M)."""
+    raise NotImplementedError

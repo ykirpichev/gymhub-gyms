@@ -1,7 +1,7 @@
 {
   "title": "Autograd in one page",
   "difficulty": "easy",
-  "summary": "A lesson: the recorded graph, backward, gradient accumulation, no_grad, detach and in-place operations.",
+  "summary": "Two terms have the same value. Why does only one of them contribute a gradient?",
   "kind": "lesson",
   "minutes": 9,
   "concepts": [

@@ -5,4 +5,4 @@ def solve(
     mb_per_ms: float,
 ) -> list[float | list[list[int]]]:
     """Return [buckets, finish time of the last all-reduce, exposed communication time]."""
-    pass
+    raise NotImplementedError

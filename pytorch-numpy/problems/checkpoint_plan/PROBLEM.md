@@ -1,6 +1,8 @@
 # Plan activation checkpointing
 
-A network has `n` layers in a chain; layer `i` produces an activation of `sizes[i]` megabytes. With activation checkpointing in segments of `k` layers (layers `0..k−1`, `k..2k−1`, and so on; the last segment may be shorter):
+Your training job runs out of memory halfway through backward. How often should you keep an activation if the others can be recomputed?
+
+A network has `n >= 1` layers in a chain; layer `i` produces an activation of `sizes[i]` megabytes. With activation checkpointing in segments of `k` layers (layers `0..k−1`, `k..2k−1`, and so on; the last segment may be shorter):
 
 - The forward pass keeps only each segment's **last** activation.
 - The backward pass handles one segment at a time: it recomputes that segment and holds all of its activations at once.

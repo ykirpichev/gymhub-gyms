@@ -6,5 +6,5 @@ def solve(
     x: list[float],
     v: list[float],
 ) -> tuple[float, list[float], list[float]]:
-    """Return (f, grad, hvp) for f(x) = sum(tanh(A @ x))."""
-    pass
+    """A (M, D), x and v (D,). Return the scalar objective, gradient and Hessian-vector product."""
+    raise NotImplementedError

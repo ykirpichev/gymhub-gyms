@@ -1,7 +1,7 @@
 {
   "title": "How the autograd engine works",
   "difficulty": "easy",
-  "summary": "A lesson: grad_fn graphs, the engine's order, saved tensors and version counters, hooks, double backward and checkpointing.",
+  "summary": "Two branches send gradients into the same activation. What reaches its hook?",
   "kind": "lesson",
   "minutes": 14,
   "concepts": [

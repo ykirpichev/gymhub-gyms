@@ -1,3 +1,3 @@
 # A broadcasting bug in a loss
 
-A model returns `pred` of shape `(N, 1)`. The targets `y` have shape `(N,)`. The loss is `((pred - y) ** 2).mean()`. Training runs without errors but the model barely learns. Why?
+Your regression model emits one prediction per example as `pred` of shape `(N, 1)`. A loader returns `y` of shape `(N,)`, with `N > 1`. Why can `((pred - y) ** 2).mean()` report a positive loss even when every prediction equals its paired target?

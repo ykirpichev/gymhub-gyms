@@ -6,9 +6,14 @@ version that applies every addition.
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(values, segment_ids, num_segments):
+def solve(
+    values: list[list[float]],
+    segment_ids: list[int],
+    num_segments: int,
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     x = np.asarray(values, dtype=np.float64)
     ids = np.asarray(segment_ids, dtype=np.int64)
     sums = np.zeros((num_segments, x.shape[1]))

@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "4"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The ranks together report 20 units of loss on 5 samples. Averaging local means instead gives (3 + 8) / 2 = 5.5 because the single example gets half the weight. **Try one change.** Give the second rank four samples with mean 8. Under what condition do both averaging methods agree?"
+}

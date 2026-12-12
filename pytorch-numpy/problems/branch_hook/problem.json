@@ -1,0 +1,13 @@
+{
+  "title": "One hook, two paths",
+  "difficulty": "medium",
+  "summary": "What gradient does the hook record?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "hooks",
+    "autograd",
+    "fan-out"
+  ],
+  "placeholder": "Enter a number"
+}

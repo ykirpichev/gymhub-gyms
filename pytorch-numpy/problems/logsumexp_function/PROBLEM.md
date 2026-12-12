@@ -1,5 +1,7 @@
 # A custom autograd Function
 
+A text model produces logits near 1,000. Its forward pass must stay finite, and its backward pass must respect a different incoming gradient for each row.
+
 Write a `torch.autograd.Function` subclass `LogSumExp` that computes $y_i = \log \sum_j e^{x_{ij}}$ over the last axis of a 2-D tensor:
 
 - `forward(ctx, x)`: compute it stably (subtract the row max) and save what backward needs.
@@ -8,7 +10,7 @@ Write a `torch.autograd.Function` subclass `LogSumExp` that computes $y_i = \log
 Then write `solve(x, grad_y)`: make `x` a float64 tensor that requires grad, compute `y = LogSumExp.apply(x)`, call `y.backward(grad_y)`, and return `(y, x.grad)` as tensors (detached).
 
 ```
-solve([[0.0, 0.0]], [1.0])  ->  (tensor([0.6931]), tensor([[0.5, 0.5]]))
+solve([[0.0, 0.0]], [1.0])  ->  (tensor([0.6931], dtype=torch.float64), tensor([[0.5, 0.5]], dtype=torch.float64))
 ```
 
 #### What interviewers look for

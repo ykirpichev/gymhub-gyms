@@ -1,6 +1,8 @@
 # torch.compile from the inside
 
-`model = torch.compile(model)` is one line, and it usually makes training and inference faster. When it doesn't, or when the first step takes four minutes, or when the speed-up disappears after a change to the data, the reasons are always the same handful, and they follow from how the compiler is built.
+**A deployment hits its compile limit. Can it still serve a familiar shape from cache?**
+
+A slow first batch can reflect tracing and code generation. Repeated slow batches may signal a guard failure. Follow one call through the pipeline, then look for the evidence that distinguishes these cases.
 
 #### The pipeline
 
@@ -23,16 +25,16 @@ flowchart LR
 
 The graph is only valid for inputs like the ones it was traced with. Dynamo attaches **guards** to it: checks on each tensor's dtype, device, rank, sizes and `requires_grad`, and on the Python values the trace depended on (a global flag, an integer argument, `self.training`). Every call checks the guards of the cached graphs; if none pass, Dynamo traces again: a **recompile**.
 
-Shapes get special treatment. The first trace specializes on exact sizes. When a later call differs in some dimension, Dynamo recompiles with that dimension marked **dynamic** (a symbolic size), so one graph then serves all values of it ("automatic dynamic shapes"). `dynamic=True` asks for symbolic sizes from the start; `torch._dynamo.mark_dynamic(x, 0)` marks one dimension.
+With automatic dynamic shapes, the compiler can first specialize on exact sizes and later generalize dimensions it sees change. `dynamic=True` requests symbolic sizes from the start. Some operations still impose size constraints.
 
-After a fixed number of recompiles of the same function (`torch._dynamo.config.recompile_limit`, 8 by default; called `cache_size_limit` in older releases), Dynamo gives up on it and runs it eagerly from then on, with a warning in the log. A model that is fast for the first few batches and then exactly as slow as eager has usually hit this limit.
+A per-function limit bounds how many graph variants Dynamo caches. Under ordinary partial-graph compilation, a new unmatched input can fall back to eager execution once the cache is full. Earlier variants can still serve matching calls. Inspect `TORCH_LOGS="recompiles"` to see which guards failed.
 
 #### Graph breaks
 
 When Dynamo meets something it cannot record, it ends the graph, runs that bytecode in plain Python, and starts a new graph afterwards: a **graph break**. Common causes:
 
 - A Python branch on a tensor's **value**: `if loss > 0:`, `if x.sum() == 0:`.
-- Reading a value to the host: `.item()`, `.tolist()`, `.numpy()` (unless scalar capture is turned on).
+- Extracting a scalar with `.item()` when scalar capture is disabled. Even when extraction is captured, a Python branch on the value can still split the graph.
 - Calls into code Dynamo cannot see into: C extensions that are not registered as PyTorch custom ops, some third-party libraries.
 
 Each break costs a round trip through Python and splits the graph, so fusion stops at the break. A few breaks are fine; one inside a transformer block, repeated 48 times, is not. `torch.compile(fn, fullgraph=True)` turns any break into an error, which is the quickest way to find them.

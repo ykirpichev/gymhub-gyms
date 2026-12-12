@@ -4,7 +4,13 @@ the scale before applying the step's outcome, because that is the scale the step
 
 #### A solution
 ```python
-def solve(overflow, init_scale, growth_factor, backoff_factor, growth_interval):
+def solve(
+    overflow: list[bool],
+    init_scale: float,
+    growth_factor: float,
+    backoff_factor: float,
+    growth_interval: int,
+) -> list[list[float] | list[int] | float]:
     scale = float(init_scale)
     good = 0
     scales, skipped = [], []

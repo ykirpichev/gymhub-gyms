@@ -1,5 +1,7 @@
 # Batched attention scores with einsum
 
+Your attention layer passes every single-head test. With two heads, one starts copying the other’s values. Keep the head label alive through both contractions.
+
 Write `solve(q, k, v)` for tensors shaped `(B, T, H, D)`: batch, time, heads, head dimension (the layout projections produce before any transpose). Compute, per batch and head:
 
 - scores `s[b, h, i, j] = q[b, i, h, :] · k[b, j, h, :] / sqrt(D)`,
@@ -10,7 +12,7 @@ Return `out` in the input layout `(B, T, H, D)`, as a NumPy array. Use einsum; n
 
 ```
 solve([[[[1, 0]], [[0, 1]]]], [[[[1, 0]], [[0, 1]]]], [[[[1, 2]], [[3, 4]]]])
--> array([[[[1.6604, 2.6604]], [[2.3396, 3.3396]]]])
+-> array([[[[1.6605, 2.6605]], [[2.3395, 3.3395]]]])
 ```
 
 #### What interviewers look for

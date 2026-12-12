@@ -1,4 +1,4 @@
-def solve(n, nbytes, ops):
+def solve(n: int, nbytes: int, ops: list[str]) -> list[int]:
     size = n
     eager_kernels = eager_bytes = 0
     for op in ops:
@@ -9,7 +9,8 @@ def solve(n, nbytes, ops):
             eager_kernels += 1
             eager_bytes += size * nbytes + nbytes
             size = 1
-    groups, current = [], []
+    groups: list[list[str]] = []
+    current: list[str] = []
     for op in ops:
         if op == "break":
             if current:

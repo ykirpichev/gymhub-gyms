@@ -6,9 +6,10 @@ slicing it with `[::step]` multiplies the row stride by `step`. Nothing is copie
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(x, window, step):
+def solve(x: list[float], window: int, step: int) -> tuple[NDArray[np.number], NDArray[np.float64]]:
     if window < 1 or step < 1:
         raise ValueError("window and step must be >= 1")
     a = np.asarray(x)

@@ -1,5 +1,7 @@
 # Simulate the guard cache
 
+A service keeps compiling at new sequence lengths. Replay its requests and separate the calls that compiled, reused a graph or fell back to Python.
+
 Model a compiled function with one tensor input. Each call is `[shape, dtype]`, like `[[8, 16], "float32"]`. The cache holds **entries**, each with a dtype and a pattern: one value per dimension, either a fixed size or `-1` for a dynamic dimension.
 
 For each call, in order:

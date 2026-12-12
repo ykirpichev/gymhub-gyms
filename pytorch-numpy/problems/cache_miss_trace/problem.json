@@ -1,0 +1,13 @@
+{
+  "title": "Can the old batch still run?",
+  "difficulty": "medium",
+  "summary": "How many calls run eagerly in this simulation?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "guards",
+    "graph cache",
+    "recompilation"
+  ],
+  "placeholder": "Enter a number"
+}

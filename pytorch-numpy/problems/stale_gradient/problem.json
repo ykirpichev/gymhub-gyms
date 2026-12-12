@@ -1,0 +1,13 @@
+{
+  "title": "The step that overshot",
+  "difficulty": "easy",
+  "summary": "What weight remains after the second update?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "SGD",
+    "gradient accumulation",
+    "zero_grad"
+  ],
+  "placeholder": "Enter a number"
+}

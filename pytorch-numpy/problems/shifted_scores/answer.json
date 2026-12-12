@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "0.5"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The shifted scores are `[0, 0, -1000]`. Float64 rounds the last exponential to zero. Each winner gets 1 / 2. **Try one change.** Subtract 1000 from every original score and rerun. Why does the answer stay the same?"
+}

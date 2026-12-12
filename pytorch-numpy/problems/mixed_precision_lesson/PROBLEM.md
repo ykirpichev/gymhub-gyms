@@ -1,6 +1,8 @@
 # Mixed precision, bit by bit
 
-Training in 16-bit floats halves activation memory and runs matmuls on Tensor Cores at several times the FP32 rate. It also gives you fewer bits, and knowing exactly which bits is what separates "it trains" from "it diverged at step 40,000".
+**The optimizer reports a nonzero step, yet a stored weight stays exactly the same. How small is too small?**
+
+Storing an activation in 16 bits halves its size compared with FP32. Lower-precision matrix products can also run faster on Tensor Cores. Two distinct failure modes matter here. A small gradient can round to zero, and a nonzero update can vanish when added to a much larger weight.
 
 #### The formats
 
@@ -11,7 +13,7 @@ Training in 16-bit floats halves activation memory and runs matmuls on Tensor Co
 | BF16 | 8 | 7 | $3.4 \times 10^{38}$ | $2^{-7} \approx 0.0078$ | $1.2 \times 10^{-38}$ |
 | FP16 | 5 | 10 | 65504 | $2^{-10} \approx 0.00098$ | $6.1 \times 10^{-5}$ |
 
-The exponent bits set the **range**, the mantissa bits the **precision**. FP16 is more precise than BF16 but tops out at 65504, and anything below about $6 \times 10^{-8}$ (its smallest subnormal) becomes zero. BF16 has FP32's range with only 8 significant bits, so between 256 and 512 it can only represent even numbers. Move the value below and watch each format round it:
+The exponent bits set the **range**, the mantissa bits the **precision**. FP16 is more precise than BF16 but tops out at 65504, and its smallest positive subnormal is $2^{-24}$. With round-to-nearest-even, positive values at or below $2^{-25}$ round to zero. BF16 has FP32's range with only 8 significant bits, so between 256 and 512 it can only represent even numbers. Move the value below and watch each format round it:
 
 ```widget
 formats value=0.1
@@ -25,7 +27,7 @@ The gap between neighbouring numbers grows with the magnitude: a 16-bit number n
 
 - **Low precision**: matmuls, `linear`, convolutions, `bmm`, `baddbmm`: the operations that run on Tensor Cores and dominate the time.
 - **FP32**: operations that need range or precision: `softmax`, `log_softmax`, `layer_norm`, `group_norm`, `exp`, `log`, `pow`, `sum`, `cumsum`, `norm` and the losses (`mse_loss`, `cross_entropy`, `binary_cross_entropy_with_logits`).
-- **Everything else** runs in the widest dtype of its inputs: adding an FP16 tensor to an FP32 one gives FP32.
+- **Other operations** follow their own dtype rules. Elementwise addition of same-shaped FP16 and FP32 tensors produces FP32 through ordinary type promotion.
 
 The parameters stay FP32 ("master weights"); autocast casts them to 16 bits on the fly and caches the cast inside the block. The gradients reaching the parameters are FP32, and the optimizer updates FP32 weights. Only the forward and backward of the heavy operations run in 16 bits.
 
@@ -44,7 +46,7 @@ scaler.step(optimizer)                        # skips the step on inf/NaN
 scaler.update()                               # adjusts S
 ```
 
-BF16 has FP32's exponent range, so gradients do not underflow and no scaler is needed. That is the main reason BF16 replaced FP16 for training on hardware that has it (A100 and later).
+BF16 has the same exponent width as FP32. Standard BF16 training usually works without a scaler. Very small values can still underflow. Keep trainable parameters in FP32 when using the usual AMP recipe.
 
 #### Where precision is lost anyway
 
@@ -54,7 +56,7 @@ BF16 has FP32's exponent range, so gradients do not underflow and no scaler is n
 
 #### TF32
 
-On Ampere and later GPUs, FP32 matmuls can run on Tensor Cores with TF32 inputs (10 mantissa bits) and FP32 accumulation. `torch.set_float32_matmul_precision("high")` allows it; `"highest"` keeps full FP32. It is a free speed-up for most training and a source of surprise in numerical tests that compare with tight tolerances.
+On supported NVIDIA hardware, TF32 can accelerate FP32 matrix multiplication by reducing input precision while accumulating in FP32. Measure speed and check error against your tolerance before enabling reduced precision.
 
 > [!NOTE]
 > FP8 (E4M3 and E5M2) goes further: per-tensor or per-block scale factors, because the range is tiny. The CUDA course's low-precision tracks cover it.

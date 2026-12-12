@@ -1,0 +1,13 @@
+{
+  "title": "The last batch lies",
+  "difficulty": "medium",
+  "summary": "What is the global mean loss per example?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "distributed evaluation",
+    "reduction",
+    "weighted mean"
+  ],
+  "placeholder": "Enter a number"
+}

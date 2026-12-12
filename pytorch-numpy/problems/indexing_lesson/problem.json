@@ -1,7 +1,7 @@
 {
   "title": "Indexing in one page",
   "difficulty": "easy",
-  "summary": "A lesson: basic and advanced indexing, gather, take_along_axis, and scatter-add with repeated indices.",
+  "summary": "Three people vote for the same photo. Why does its counter go up only once?",
   "kind": "lesson",
   "minutes": 8,
   "concepts": [

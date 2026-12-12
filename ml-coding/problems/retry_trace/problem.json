@@ -16,7 +16,7 @@
     },
     {
       "id": "b",
-      "text": "Send the same purchase key on every attempt and let the service deduplicate atomically."
+      "text": "Reuse the purchase key so the service can deduplicate retries."
     },
     {
       "id": "c",

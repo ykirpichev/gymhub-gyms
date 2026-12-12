@@ -16,7 +16,7 @@
     },
     {
       "id": "b",
-      "text": "Enclose both forward and backward for each of the first three micro-batches in `model.no_sync()`. Run both normally on the fourth. Divide every loss by four before backward."
+      "text": "Divide each loss by four. Use `model.no_sync()` for forward and backward on batches 1–3 only."
     },
     {
       "id": "c",

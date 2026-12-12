@@ -17,7 +17,7 @@
     },
     {
       "id": "b",
-      "text": "New lengths keep failing size guards. Unmatched shapes fall back to eager execution at the limit. Try dynamic lengths or a few padded sizes."
+      "text": "Varying lengths exhaust the recompile limit. Try dynamic shapes or pad to a few fixed lengths."
     },
     {
       "id": "c",

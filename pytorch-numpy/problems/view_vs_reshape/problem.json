@@ -16,7 +16,7 @@
     },
     {
       "id": "b",
-      "text": "Raises a stride compatibility error. Flattening this transpose in row order requires a copy, which `y.reshape(24)` can make."
+      "text": "Raises a stride error. Flattening in row order needs a copy, which `reshape` can make."
     },
     {
       "id": "c",

@@ -1,4 +1,7 @@
-def solve(layout, coords):
+from typing import Literal
+
+
+def solve(layout: Literal["plain", "pad", "xor"], coords: list[list[int]]) -> int:
     banks = {}
     for r, c in coords:
         if layout == "plain":

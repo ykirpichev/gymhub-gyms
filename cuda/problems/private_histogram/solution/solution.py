@@ -1,4 +1,4 @@
-def solve(values, bins, block):
+def solve(values: list[int], bins: int, block: int) -> list[int | list[int]]:
     hist = [0] * bins
     shared = glob = 0
     for start in range(0, len(values), block):

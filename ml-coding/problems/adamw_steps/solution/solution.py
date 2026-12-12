@@ -1,7 +1,15 @@
 import numpy as np
 
 
-def solve(w, grads, lr, b1, b2, eps, wd):
+def solve(
+    w: list[float],
+    grads: list[list[float]],
+    lr: float,
+    b1: float,
+    b2: float,
+    eps: float,
+    wd: float,
+) -> list[float]:
     w = np.asarray(w, dtype=float).copy()
     m = np.zeros_like(w)
     v = np.zeros_like(w)

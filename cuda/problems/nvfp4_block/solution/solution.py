@@ -1,4 +1,7 @@
-def solve(block, scheme):
+from typing import Literal
+
+
+def solve(block: list[float], scheme: Literal["nvfp4", "mxfp4"]) -> list[float | list[float]]:
     grid = [0, 0.5, 1, 1.5, 2, 3, 4, 6]
     amax = max((abs(x) for x in block), default=0)
     if amax == 0:

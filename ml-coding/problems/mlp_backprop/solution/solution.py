@@ -1,7 +1,15 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, y, W1, b1, W2, b2):
+def solve(
+    X: list[list[float]],
+    y: list[int],
+    W1: list[list[float]],
+    b1: list[float],
+    W2: list[list[float]],
+    b2: list[float],
+) -> tuple[float, NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     X = np.asarray(X, dtype=np.float64)
     y = np.asarray(y, dtype=np.int64)
     W1, b1, W2, b2 = (np.asarray(a, dtype=np.float64) for a in (W1, b1, W2, b2))

@@ -1,2 +1,3 @@
-def solve(M, N, K, m, n, k):
+def solve(M: int, N: int, K: int, m: int, n: int, k: int) -> list[float]:
+    """Return [instructions, utilization]."""
     pass

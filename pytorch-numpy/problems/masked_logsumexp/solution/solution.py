@@ -1,7 +1,8 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(x, mask):
+def solve(x: list[list[float]], mask: list[list[bool]]) -> NDArray[np.float64]:
     x = np.where(np.asarray(mask, dtype=bool), np.asarray(x, dtype=np.float64), -np.inf)
     m = x.max(axis=1, keepdims=True)
     m = np.where(np.isfinite(m), m, 0.0)

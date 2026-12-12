@@ -1,5 +1,14 @@
 import math
 
 
-def solve(dau, requests_per_user, peak_factor, candidates, us_per_candidate, cores_per_server, utilization):
+def solve(
+    dau: int,
+    requests_per_user: int,
+    peak_factor: float,
+    candidates: int,
+    us_per_candidate: float,
+    cores_per_server: int,
+    utilization: float,
+) -> list[float]:
+    """Return [peak_qps, servers]."""
     pass

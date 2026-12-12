@@ -1,4 +1,4 @@
-def solve(keys, values, sort_first):
+def solve(keys: list[int], values: list[int], sort_first: bool) -> list[list[int]]:
     if sort_first:
         order = sorted(range(len(keys)), key=lambda i: keys[i])
         keys = [keys[i] for i in order]

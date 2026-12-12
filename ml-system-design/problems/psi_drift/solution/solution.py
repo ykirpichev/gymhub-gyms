@@ -9,7 +9,7 @@ def _shares(values, edges):
     return [c / len(values) or 0.0001 for c in counts]
 
 
-def solve(baseline, current, edges):
+def solve(baseline: list[float], current: list[float], edges: list[float]) -> tuple[float, str]:
     e = _shares(baseline, edges)
     a = _shares(current, edges)
     psi = sum((ai - ei) * math.log(ai / ei) for ai, ei in zip(a, e))

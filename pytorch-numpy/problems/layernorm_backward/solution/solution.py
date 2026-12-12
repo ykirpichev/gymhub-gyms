@@ -1,7 +1,14 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(x, gamma, beta, dy, eps):
+def solve(
+    x: list[list[float]],
+    gamma: list[float],
+    beta: list[float],
+    dy: list[list[float]],
+    eps: float,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     x = np.asarray(x, dtype=np.float64)
     gamma = np.asarray(gamma, dtype=np.float64)
     beta = np.asarray(beta, dtype=np.float64)

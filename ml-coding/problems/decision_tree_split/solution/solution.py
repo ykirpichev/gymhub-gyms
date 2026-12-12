@@ -3,7 +3,7 @@ import numpy as np
 TIE_TOL = 1e-12
 
 
-def solve(X, y):
+def solve(X: list[list[float]], y: list[int]) -> tuple[int, float, float] | None:
     features = np.asarray(X, dtype=np.float64)
     labels = np.asarray(y)
     if features.ndim != 2 or labels.ndim != 1 or features.shape[0] != labels.shape[0]:

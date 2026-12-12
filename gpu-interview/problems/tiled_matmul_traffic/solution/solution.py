@@ -1,4 +1,4 @@
-def solve(M, N, K, BM, BN, elem_bytes):
+def solve(M: int, N: int, K: int, BM: int, BN: int, elem_bytes: int) -> tuple[int, float]:
     if M % BM or N % BN:
         raise ValueError("tiles must divide the matrix")
     blocks = (M // BM) * (N // BN)

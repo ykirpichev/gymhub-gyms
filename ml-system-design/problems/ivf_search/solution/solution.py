@@ -1,4 +1,11 @@
-def solve(centroids, vectors, assign, query, nprobe, k):
+def solve(
+    centroids: list[list[float]],
+    vectors: list[list[float]],
+    assign: list[int],
+    query: list[float],
+    nprobe: int,
+    k: int,
+) -> list[int]:
     def dist(c):
         return sum((a - b) ** 2 for a, b in zip(c, query))
 

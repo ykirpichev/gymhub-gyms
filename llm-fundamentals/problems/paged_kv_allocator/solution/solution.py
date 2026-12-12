@@ -1,7 +1,15 @@
 import heapq
+from typing import TypedDict
 
 
-def solve(block_size, num_blocks, ops):
+class Allocation(TypedDict):
+    free: int
+    lengths: dict[str, int]
+    rejected: list[int]
+    tables: dict[str, list[int]]
+
+
+def solve(block_size: int, num_blocks: int, ops: list[list[int | str]]) -> Allocation:
     free = list(range(num_blocks))
     heapq.heapify(free)
     tables, lengths, rejected = {}, {}, []

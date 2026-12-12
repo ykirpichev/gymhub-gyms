@@ -1,7 +1,7 @@
 import math
 
 
-def solve(x, chunk):
+def solve(x: list[float], chunk: int) -> tuple[float, float, list[float]]:
     if not x or chunk < 1:
         raise ValueError("need a non-empty x and chunk >= 1")
     m, l = -math.inf, 0.0

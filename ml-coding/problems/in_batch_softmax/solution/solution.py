@@ -1,7 +1,12 @@
 import numpy as np
 
 
-def solve(q, d, tau, logq):
+def solve(
+    q: list[list[float]],
+    d: list[list[float]],
+    tau: float,
+    logq: list[float] | None,
+) -> float:
     q = np.asarray(q, dtype=float)
     d = np.asarray(d, dtype=float)
     s = q @ d.T / tau

@@ -1,7 +1,7 @@
 import math
 
 
-def solve(n, num_replicas, rank, drop_last):
+def solve(n: int, num_replicas: int, rank: int, drop_last: bool) -> list[int]:
     indices = list(range(n))
     if drop_last:
         num_samples = n // num_replicas

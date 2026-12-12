@@ -7,7 +7,7 @@ def merge(x, y):
     return [m, x[1] * fx + y[1] * fy, x[2] * fx + y[2] * fy]
 
 
-def solve(scores, values, chunk):
+def solve(scores: list[float], values: list[float], chunk: int) -> list[float]:
     total = None
     for start in range(0, len(scores), chunk):
         state = None

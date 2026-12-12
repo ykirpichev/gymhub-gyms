@@ -1,4 +1,4 @@
-def solve(xs):
+def solve(xs: list[int]) -> list[int | list[int]]:
     v = list(xs)
     d, steps, adds = 1, 0, 0
     while d < len(v):

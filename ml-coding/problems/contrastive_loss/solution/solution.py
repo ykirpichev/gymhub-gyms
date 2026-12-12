@@ -11,7 +11,7 @@ def _cross_entropy_diagonal(logits):
     return float(np.mean(lse - np.diag(logits)))
 
 
-def solve(img, txt, temperature):
+def solve(img: list[list[float]], txt: list[list[float]], temperature: float) -> float:
     img = np.asarray(img, dtype=np.float64)
     txt = np.asarray(txt, dtype=np.float64)
     if img.ndim != 2 or img.shape != txt.shape or not temperature > 0:

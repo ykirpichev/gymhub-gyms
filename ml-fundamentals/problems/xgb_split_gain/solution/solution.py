@@ -1,4 +1,10 @@
-def solve(x, g, h, lam, gamma):
+def solve(
+    x: list[float],
+    g: list[float],
+    h: list[float],
+    lam: float,
+    gamma: float,
+) -> list[float | None]:
     order = sorted(range(len(x)), key=lambda i: x[i])
     G, H = sum(g), sum(h)
     parent = G * G / (H + lam)

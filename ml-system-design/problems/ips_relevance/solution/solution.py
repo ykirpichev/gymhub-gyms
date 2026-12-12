@@ -1,4 +1,4 @@
-def solve(logs, propensity, n_items, clip):
+def solve(logs: list[list[int]], propensity: list[float], n_items: int, clip: float) -> list[float]:
     total = [0.0] * n_items
     count = [0] * n_items
     for item, pos, clicked in logs:

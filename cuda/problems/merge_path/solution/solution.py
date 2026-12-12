@@ -1,4 +1,4 @@
-def solve(a, b, diag):
+def solve(a: list[int], b: list[int], diag: int) -> list[int]:
     lo = max(0, diag - len(b))
     hi = min(diag, len(a))
     while lo < hi:

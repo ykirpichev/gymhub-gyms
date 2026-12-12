@@ -1,7 +1,19 @@
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-def solve(param, grad, m, v, t, lr, beta1, beta2, eps, weight_decay):
+def solve(
+    param: ArrayLike,
+    grad: ArrayLike,
+    m: ArrayLike,
+    v: ArrayLike,
+    t: int,
+    lr: float,
+    beta1: float,
+    beta2: float,
+    eps: float,
+    weight_decay: float,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     p = np.asarray(param, dtype=np.float64)
     g = np.asarray(grad, dtype=np.float64)
     m = beta1 * np.asarray(m, dtype=np.float64) + (1 - beta1) * g

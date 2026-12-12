@@ -1,4 +1,4 @@
-def solve(lists, k):
+def solve(lists: list[list[str]], k: int) -> list[str]:
     score = {}
     for ranking in lists:
         for rank, doc in enumerate(ranking, start=1):

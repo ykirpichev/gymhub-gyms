@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
 def sigmoid(z):
@@ -6,7 +7,14 @@ def sigmoid(z):
     return np.where(z >= 0, 1.0 / (1.0 + e), e / (1.0 + e))
 
 
-def solve(X, y, lr, steps, l2=0.0, threshold=0.5):
+def solve(
+    X: list[list[float]],
+    y: list[int],
+    lr: float,
+    steps: int,
+    l2: float = 0.0,
+    threshold: float = 0.5,
+) -> tuple[NDArray[np.float64], float, float, NDArray[np.int64]]:
     X = np.asarray(X, dtype=np.float64)
     y = np.asarray(y, dtype=np.float64)
     n, d = X.shape

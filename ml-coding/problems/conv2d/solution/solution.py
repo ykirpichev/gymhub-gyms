@@ -1,7 +1,14 @@
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-def solve(x, weight, bias, stride, padding):
+def solve(
+    x: ArrayLike,
+    weight: ArrayLike,
+    bias: ArrayLike,
+    stride: int,
+    padding: int,
+) -> NDArray[np.float64]:
     image = np.asarray(x, dtype=np.float64)
     kernel = np.asarray(weight, dtype=np.float64)
     offset = np.asarray(bias, dtype=np.float64)

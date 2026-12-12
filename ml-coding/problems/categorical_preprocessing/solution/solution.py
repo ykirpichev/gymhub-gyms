@@ -1,7 +1,16 @@
 from collections import Counter
+from typing import Literal, TypedDict
 
 
-def solve(train, test, kinds):
+Table = list[list[float | str | None]]
+
+
+class Split(TypedDict):
+    train: list[list[float]]
+    test: list[list[float]]
+
+
+def solve(train: Table, test: Table, kinds: list[Literal["numeric", "categorical"]]) -> Split:
     _validate(train, kinds, "train")
     _validate(test, kinds, "test")
     plans = [_fit_column(train, kinds, j) for j in range(len(kinds))]

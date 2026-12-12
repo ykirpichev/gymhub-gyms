@@ -1,4 +1,4 @@
-def solve(addresses, size):
+def solve(addresses: list[int], size: int) -> list[float]:
     sectors, used = set(), set()
     for a in addresses:
         for s in range(a // 32, (a + size - 1) // 32 + 1):

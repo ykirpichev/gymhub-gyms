@@ -1,7 +1,11 @@
 import torch
 
 
-def solve(A, x, v):
+def solve(
+    A: list[list[float]],
+    x: list[float],
+    v: list[float],
+) -> tuple[float, list[float], list[float]]:
     A = torch.tensor(A, dtype=torch.float64)
     x = torch.tensor(x, dtype=torch.float64, requires_grad=True)
     v = torch.tensor(v, dtype=torch.float64)

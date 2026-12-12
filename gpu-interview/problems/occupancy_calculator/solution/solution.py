@@ -1,4 +1,20 @@
-def solve(threads_per_block, regs_per_thread, smem_per_block, sm):
+from typing import TypedDict
+
+
+class SMLimits(TypedDict):
+    max_blocks: int
+    max_threads: int
+    max_threads_per_block: int
+    registers: int
+    shared: int
+
+
+def solve(
+    threads_per_block: int,
+    regs_per_thread: int,
+    smem_per_block: int,
+    sm: SMLimits,
+) -> tuple[int, float, str]:
     if threads_per_block < 1 or threads_per_block > sm["max_threads_per_block"]:
         raise ValueError("bad block size")
     warps = (threads_per_block + 31) // 32

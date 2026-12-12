@@ -1,7 +1,14 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, y, lam, lr, steps):
+def solve(
+    X: list[list[float]],
+    y: list[int],
+    lam: float,
+    lr: float,
+    steps: int,
+) -> tuple[NDArray[np.float64], float, float]:
     X = np.asarray(X, dtype=np.float64)
     y = np.asarray(y, dtype=np.float64)
     if not np.all((y == 1) | (y == -1)):

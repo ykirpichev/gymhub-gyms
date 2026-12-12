@@ -1,4 +1,4 @@
-def solve(values):
+def solve(values: list[float]) -> tuple[list[float], list[float]]:
     a = list(values)
     n = len(a)
     if n == 0 or n & (n - 1):

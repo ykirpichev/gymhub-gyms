@@ -1,4 +1,4 @@
-def solve(packed):
+def solve(packed: list[int]) -> list[int]:
     out = []
     for byte in packed:
         for nibble in (byte & 0xF, (byte >> 4) & 0xF):

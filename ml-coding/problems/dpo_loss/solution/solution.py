@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
 def _log_sigmoid(z):
@@ -6,7 +7,13 @@ def _log_sigmoid(z):
     return np.minimum(z, 0.0) - np.log1p(np.exp(-np.abs(z)))
 
 
-def solve(policy_chosen, policy_rejected, ref_chosen, ref_rejected, beta):
+def solve(
+    policy_chosen: list[float],
+    policy_rejected: list[float],
+    ref_chosen: list[float],
+    ref_rejected: list[float],
+    beta: float,
+) -> tuple[float, NDArray[np.float64], NDArray[np.float64], float]:
     arrays = [np.asarray(v, dtype=np.float64) for v in (policy_chosen, policy_rejected, ref_chosen, ref_rejected)]
     pc, pr, rc, rr = arrays
     if pc.ndim != 1 or pc.size == 0 or any(a.shape != pc.shape for a in arrays) or not beta > 0:

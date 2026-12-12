@@ -1,4 +1,4 @@
-def solve(tiles, load, math, stages):
+def solve(tiles: int, load: int, math: int, stages: int) -> int:
     load_end, math_end = [], []
     for t in range(tiles):
         start = load_end[t - 1] if t else 0

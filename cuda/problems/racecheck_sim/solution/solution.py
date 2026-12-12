@@ -1,4 +1,4 @@
-def solve(trace):
+def solve(trace: list[list[int | str]]) -> list[list[int | str]]:
     hazards = []
     epoch = 0
     writers, readers = {}, {}

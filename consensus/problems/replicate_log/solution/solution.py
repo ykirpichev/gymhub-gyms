@@ -1,8 +1,15 @@
+from random import Random
+
+
+Message = dict[str, int | bool | str | list[list[int]]]
+Outbox = list[tuple[int, Message]]  # (destination node, message)
+
+
 class Node:
     HEARTBEAT_MS = 50
     BATCH = 64
 
-    def __init__(self, node_id, peers, rng):
+    def __init__(self, node_id: int, peers: list[int], rng: Random) -> None:
         self.id, self.peers, self.rng = node_id, list(peers), rng
         self.term, self.role, self.voted_for = 0, "follower", None
         self.log, self.commit_index = [], 0
@@ -12,24 +19,24 @@ class Node:
         self.next_index, self.match_index = {}, {}
 
     # -- helpers ---------------------------------------------------------------
-    def reset_timer(self, now):
+    def reset_timer(self, now: int) -> None:
         self.deadline = now + self.rng.randint(150, 300)
 
-    def last_term(self):
+    def last_term(self) -> int:
         return self.log[-1][0] if self.log else 0
 
-    def append_for(self, peer):
+    def append_for(self, peer: int) -> Message:
         prev = self.next_index[peer]
         return {"type": "append", "term": self.term, "prev_index": prev,
                 "prev_term": self.log[prev - 1][0] if prev else 0,
                 "entries": self.log[prev:prev + self.BATCH], "commit": self.commit_index}
 
-    def heartbeat(self, now):
+    def heartbeat(self, now: int) -> Outbox:
         self.next_heartbeat = now + self.HEARTBEAT_MS
         return [(p, self.append_for(p)) for p in self.peers]
 
     # -- the three entry points ------------------------------------------------
-    def tick(self, now):
+    def tick(self, now: int) -> Outbox:
         if self.deadline is None:
             self.reset_timer(now)
         if self.role == "leader":
@@ -42,12 +49,12 @@ class Node:
         msg = {"type": "request_vote", "term": self.term, "last_index": len(self.log), "last_term": self.last_term()}
         return [(p, dict(msg)) for p in self.peers]
 
-    def submit(self, now, command):
+    def submit(self, now: int, command: int) -> Outbox:
         if self.role == "leader":
             self.log.append([self.term, command])
         return []
 
-    def receive(self, now, src, msg):
+    def receive(self, now: int, src: int, msg: Message) -> Outbox:
         if msg["term"] > self.term:
             self.term, self.role, self.voted_for = msg["term"], "follower", None
         kind = msg["type"]

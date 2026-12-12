@@ -1,4 +1,24 @@
 import re
+from typing import Callable, Literal, TypedDict
+
+
+class Step(TypedDict):
+    id: str
+    tool: str
+    args: dict[str, object]
+
+
+class StepStatus(TypedDict):
+    id: str
+    tool: str
+    status: Literal["ok", "error", "skipped"]
+
+
+class TraceEntry(StepStatus, total=False):
+    output: object
+    error: str
+    blocked_by: list[str]
+
 
 REF = re.compile(r"\$([A-Za-z0-9_]+)\.output")
 
@@ -26,7 +46,11 @@ def resolve(value, outputs):
     return value
 
 
-def solve(plan, tools, max_steps):
+def solve(
+    plan: list[Step],
+    tools: dict[str, Callable[..., object]],
+    max_steps: int,
+) -> list[TraceEntry]:
     if len(plan) > max_steps:
         raise ValueError(f"plan has {len(plan)} steps, the limit is {max_steps}")
     seen = set()

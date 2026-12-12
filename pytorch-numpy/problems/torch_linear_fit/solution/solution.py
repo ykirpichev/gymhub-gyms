@@ -1,7 +1,14 @@
 import torch
 
 
-def solve(X, y, w0, b0, lr, steps):
+def solve(
+    X: list[list[float]],
+    y: list[float],
+    w0: list[float],
+    b0: float,
+    lr: float,
+    steps: int,
+) -> tuple[torch.Tensor, float, list[float]]:
     X = torch.tensor(X, dtype=torch.float64)
     y = torch.tensor(y, dtype=torch.float64)
     w = torch.tensor(w0, dtype=torch.float64, requires_grad=True)

@@ -1,7 +1,13 @@
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-def solve(q, k, v, mask=None):
+def solve(
+    q: ArrayLike,
+    k: ArrayLike,
+    v: ArrayLike,
+    mask: ArrayLike | None = None,
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     q, k, v = (np.asarray(a, dtype=np.float64) for a in (q, k, v))
     scores = q @ np.swapaxes(k, -1, -2) / np.sqrt(q.shape[-1])
     if mask is not None:

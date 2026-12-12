@@ -1,7 +1,7 @@
 import math
 
 
-def solve(nodes):
+def solve(nodes: list[list[float | int | str]]) -> list[float | list[float]]:
     val = []
     for node in nodes:
         op = node[0]

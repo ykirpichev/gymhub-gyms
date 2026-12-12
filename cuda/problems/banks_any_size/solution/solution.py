@@ -1,4 +1,4 @@
-def solve(addresses, size):
+def solve(addresses: list[int], size: int) -> int:
     banks = {}
     for a in addresses:
         for w in range(a // 4, (a + size - 1) // 4 + 1):

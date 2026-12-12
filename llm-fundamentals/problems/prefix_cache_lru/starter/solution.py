@@ -1,2 +1,2 @@
-def solve(requests, block_size, capacity):
+def solve(requests: list[list[int]], block_size: int, capacity: int) -> list[int]:
     pass

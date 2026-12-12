@@ -1,5 +1,13 @@
 import math
 
 
-def solve(n_c, conv_c, n_t, conv_t, err_c, err_t):
+def solve(
+    n_c: int,
+    conv_c: int,
+    n_t: int,
+    conv_t: int,
+    err_c: int,
+    err_t: int,
+) -> list[float | str]:
+    """Return [decision, lift]."""
     pass

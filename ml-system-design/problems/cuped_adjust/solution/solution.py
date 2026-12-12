@@ -1,7 +1,12 @@
 import numpy as np
 
 
-def solve(x_control, y_control, x_treat, y_treat):
+def solve(
+    x_control: list[float],
+    y_control: list[float],
+    x_treat: list[float],
+    y_treat: list[float],
+) -> list[float]:
     xc, yc = np.asarray(x_control, float), np.asarray(y_control, float)
     xt, yt = np.asarray(x_treat, float), np.asarray(y_treat, float)
     x = np.concatenate([xc, xt])

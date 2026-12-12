@@ -1,4 +1,4 @@
-def solve(params_billion, world_size, gpu_gb):
+def solve(params_billion: float, world_size: int, gpu_gb: float) -> list[int | list[float]]:
     p = float(params_billion)
     n = world_size
     per_stage = [16 * p, 4 * p + 12 * p / n, 2 * p + 14 * p / n, 16 * p / n]

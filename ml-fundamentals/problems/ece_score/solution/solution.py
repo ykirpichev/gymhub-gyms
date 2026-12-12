@@ -1,7 +1,7 @@
 import math
 
 
-def solve(conf, correct, bins):
+def solve(conf: list[float], correct: list[int], bins: int) -> float:
     groups = {}
     for c, ok in zip(conf, correct):
         b = min(int(math.floor(c * bins)), bins - 1)

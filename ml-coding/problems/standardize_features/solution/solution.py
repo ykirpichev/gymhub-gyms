@@ -1,7 +1,13 @@
 import math
+from typing import TypedDict
 
 
-def solve(train, test):
+class Split(TypedDict):
+    train: list[list[float]]
+    test: list[list[float]]
+
+
+def solve(train: list[list[float]], test: list[list[float]]) -> Split:
     if len(train) == 0:
         raise ValueError("train must contain at least one row")
     width = len(train[0])

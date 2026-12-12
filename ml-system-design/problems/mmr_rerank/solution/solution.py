@@ -1,4 +1,4 @@
-def solve(relevance, similarity, k, lam):
+def solve(relevance: list[float], similarity: list[list[float]], k: int, lam: float) -> list[int]:
     n = len(relevance)
     closest = [0.0] * n            # max similarity to anything already chosen
     chosen, taken = [], [False] * n

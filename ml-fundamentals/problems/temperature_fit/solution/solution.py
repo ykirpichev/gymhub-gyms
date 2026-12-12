@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(logits, labels, temps):
+def solve(logits: list[list[float]], labels: list[int], temps: list[float]) -> list[float]:
     z = np.asarray(logits, dtype=float)
     y = np.asarray(labels)
     best = None

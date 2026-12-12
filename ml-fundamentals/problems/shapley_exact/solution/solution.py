@@ -2,7 +2,7 @@ import itertools
 import math
 
 
-def solve(n, v):
+def solve(n: int, v: dict[str, float]) -> list[float]:
     def key(s):
         return ",".join(str(i) for i in sorted(s))
 

@@ -1,4 +1,4 @@
-def solve(words):
+def solve(words: list[int | None]) -> int:
     banks = {}
     for word in words:
         if word is None:

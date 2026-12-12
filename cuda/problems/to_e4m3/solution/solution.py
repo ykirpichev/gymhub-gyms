@@ -1,6 +1,6 @@
 import math
 
-def solve(x):
+def solve(x: float) -> float:
     if x == 0:
         return 0.0
     a = abs(x)

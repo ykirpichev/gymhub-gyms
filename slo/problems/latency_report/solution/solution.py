@@ -1,7 +1,11 @@
 import math
 
 
-def solve(latencies, ps, deadline_ms):
+def solve(
+    latencies: list[float | int | None],
+    ps: list[float],
+    deadline_ms: float,
+) -> list[float | list[float | int | None]]:
     answered = sorted(x for x in latencies if x is not None)
     if answered:
         n = len(answered)

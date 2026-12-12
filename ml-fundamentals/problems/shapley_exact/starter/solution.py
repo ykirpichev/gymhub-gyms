@@ -1,2 +1,2 @@
-def solve(n, v):
+def solve(n: int, v: dict[str, float]) -> list[float]:
     pass

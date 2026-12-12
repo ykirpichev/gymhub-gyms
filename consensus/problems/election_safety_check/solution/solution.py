@@ -1,4 +1,4 @@
-def solve(events):
+def solve(events: list[list[int | str]]) -> list[int] | None:
     first = {}
     for time_ms, node, term, role in events:
         if role != "leader":

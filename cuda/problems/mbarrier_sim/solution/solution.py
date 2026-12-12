@@ -1,4 +1,4 @@
-def solve(count, events):
+def solve(count: int, events: list[list[int | str]]) -> list[int | list[bool]]:
     phase, arrivals, pending = 0, count, 0
     results = []
     for event in events:

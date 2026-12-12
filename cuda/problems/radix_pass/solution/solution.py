@@ -1,4 +1,4 @@
-def solve(keys, shift, bits):
+def solve(keys: list[int], shift: int, bits: int) -> list[list[int]]:
     mask = (1 << bits) - 1
     counts = [0] * (1 << bits)
     for k in keys:

@@ -1,7 +1,13 @@
 import math
 
 
-def solve(arrivals, max_batch, max_wait, base_ms, per_item_ms):
+def solve(
+    arrivals: list[float],
+    max_batch: int,
+    max_wait: float,
+    base_ms: float,
+    per_item_ms: float,
+) -> list[float]:
     n = len(arrivals)
     latency = [0] * n
     i, free = 0, 0

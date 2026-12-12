@@ -1,4 +1,4 @@
-def solve(n_params, gpus, stage):
+def solve(n_params: float, gpus: int, stage: int) -> float:
     w, g, o = 2.0, 2.0, 12.0
     if stage >= 1:
         o /= gpus

@@ -1,17 +1,24 @@
+from random import Random
+
+
+Message = dict[str, int | bool | str]
+Outbox = list[tuple[int, Message]]  # (destination node, message)
+
+
 class Node:
     HEARTBEAT_MS = 50
 
-    def __init__(self, node_id, peers, rng):
+    def __init__(self, node_id: int, peers: list[int], rng: Random) -> None:
         self.id, self.peers, self.rng = node_id, list(peers), rng
         self.term, self.role, self.voted_for = 0, "follower", None
         self.votes = set()
         self.deadline = None
         self.next_heartbeat = 0
 
-    def reset_timer(self, now):
+    def reset_timer(self, now: int) -> None:
         self.deadline = now + self.rng.randint(150, 300)
 
-    def tick(self, now):
+    def tick(self, now: int) -> Outbox:
         if self.deadline is None:
             self.reset_timer(now)
         if self.role == "leader":
@@ -26,7 +33,7 @@ class Node:
         self.reset_timer(now)
         return [(p, {"type": "request_vote", "term": self.term}) for p in self.peers]
 
-    def receive(self, now, src, msg):
+    def receive(self, now: int, src: int, msg: Message) -> Outbox:
         if msg["term"] > self.term:
             self.term, self.role, self.voted_for = msg["term"], "follower", None
         kind = msg["type"]

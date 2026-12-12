@@ -2,7 +2,11 @@ import bisect
 from collections import defaultdict
 
 
-def solve(events, features, max_age):
+def solve(
+    events: list[list[int | str]],
+    features: list[list[float | int | str]],
+    max_age: int,
+) -> list[float | int | str | None]:
     rows = defaultdict(list)
     for order, (entity, ts, value) in enumerate(features):
         rows[entity].append((ts, order, value))

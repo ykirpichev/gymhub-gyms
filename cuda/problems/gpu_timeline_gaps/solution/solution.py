@@ -1,4 +1,4 @@
-def solve(intervals):
+def solve(intervals: list[list[int]]) -> list[int]:
     if not intervals:
         return [0, 0, 0]
     spans = sorted(intervals)

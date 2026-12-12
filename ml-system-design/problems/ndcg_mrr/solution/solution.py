@@ -1,11 +1,17 @@
 import math
+from typing import TypedDict
+
+
+class RankingMetrics(TypedDict):
+    ndcg: float
+    mrr: float
 
 
 def _dcg(grades, k):
     return sum((2 ** g - 1) / math.log2(i + 2) for i, g in enumerate(grades[:k]))
 
 
-def solve(rankings, k):
+def solve(rankings: list[list[int]], k: int) -> RankingMetrics:
     ndcgs, rrs = [], []
     for grades in rankings:
         ideal = _dcg(sorted(grades, reverse=True), k)

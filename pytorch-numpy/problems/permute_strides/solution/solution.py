@@ -5,7 +5,7 @@ def _row_major(shape):
     return strides
 
 
-def solve(shape, perm):
+def solve(shape: list[int], perm: list[int]) -> tuple[list[int], list[int], bool]:
     strides = _row_major(shape)
     new_shape = [shape[p] for p in perm]
     new_strides = [strides[p] for p in perm]

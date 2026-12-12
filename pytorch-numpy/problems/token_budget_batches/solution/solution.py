@@ -1,4 +1,4 @@
-def solve(lengths, max_tokens):
+def solve(lengths: list[int], max_tokens: int) -> list[int | list[list[int]]]:
     order = sorted(range(len(lengths)), key=lambda i: lengths[i])
     batches, current, current_max = [], [], 0
     for i in order:

@@ -2,7 +2,7 @@ import math
 from collections import Counter
 
 
-def solve(docs, query, k1, b):
+def solve(docs: list[list[str]], query: list[str], k1: float, b: float) -> list[int]:
     n = len(docs)
     avgdl = sum(len(d) for d in docs) / n
     terms = sorted(set(query))

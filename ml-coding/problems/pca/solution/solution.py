@@ -1,7 +1,8 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, k):
+def solve(X: list[list[float]], k: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     data = np.asarray(X, dtype=np.float64)
     if data.ndim != 2:
         raise ValueError("X must be N x D")

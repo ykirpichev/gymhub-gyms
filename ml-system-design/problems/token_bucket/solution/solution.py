@@ -1,4 +1,4 @@
-def solve(rate, capacity, requests):
+def solve(rate: float, capacity: float, requests: list[list[float]]) -> list[bool]:
     tokens = float(capacity)
     last = 0.0
     out = []

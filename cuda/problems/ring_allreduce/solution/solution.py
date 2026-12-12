@@ -1,4 +1,4 @@
-def solve(data):
+def solve(data: list[list[float]]) -> list[list[list[float]]]:
     P = len(data)
     v = [list(row) for row in data]
     for s in range(P - 1):

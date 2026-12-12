@@ -1,12 +1,23 @@
 import math
 import random
 from collections import Counter, defaultdict
+from typing import Literal
+
+
+SamplingMode = Literal["uniform_with_replacement", "uniform_without_replacement", "weighted", "stratified"]
 
 
 _MODES = ("uniform_with_replacement", "uniform_without_replacement", "weighted", "stratified")
 
 
-def solve(n, k, mode, seed, weights, labels):
+def solve(
+    n: int,
+    k: int,
+    mode: SamplingMode,
+    seed: int,
+    weights: list[float] | None,
+    labels: list[int | str] | None,
+) -> list[int]:
     if isinstance(n, bool) or not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
     if isinstance(k, bool) or not isinstance(k, int) or k < 0:

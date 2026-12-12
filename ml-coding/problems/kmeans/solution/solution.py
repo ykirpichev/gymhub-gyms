@@ -1,7 +1,12 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, centroids, max_iter):
+def solve(
+    X: list[list[float]],
+    centroids: list[list[float]],
+    max_iter: int,
+) -> tuple[NDArray[np.float64], NDArray[np.intp]]:
     points = np.asarray(X, dtype=np.float64)
     centers = np.asarray(centroids, dtype=np.float64).copy()
     if points.ndim != 2 or centers.ndim != 2 or points.shape[1] != centers.shape[1]:

@@ -1,4 +1,14 @@
-def solve(user, items, creators, ages, seen, n_retrieve, w, n_final, max_per_creator):
+def solve(
+    user: list[float],
+    items: list[list[float]],
+    creators: list[str],
+    ages: list[float],
+    seen: list[int],
+    n_retrieve: int,
+    w: list[float],
+    n_final: int,
+    max_per_creator: int,
+) -> list[int]:
     seen = set(seen)
     dots = {i: sum(a * b for a, b in zip(user, v)) for i, v in enumerate(items) if i not in seen}
     retrieved = sorted(dots, key=lambda i: (-dots[i], i))[:n_retrieve]

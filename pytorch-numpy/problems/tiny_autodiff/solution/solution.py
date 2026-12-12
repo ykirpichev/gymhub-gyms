@@ -1,7 +1,7 @@
 import math
 
 
-def solve(program, output):
+def solve(program: list[list[float | str]], output: str) -> list[float | dict[str, float]]:
     nodes = {ins[0]: ins for ins in program}
     order, seen = [], set()
 

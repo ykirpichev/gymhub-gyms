@@ -1,4 +1,4 @@
-def solve(bids: list[float], pctrs: list[float], n_slots: int, reserve: float) -> list[list[float]]:
+def solve(bids, pctrs, n_slots, reserve):
     eligible = [i for i in range(len(bids)) if bids[i] >= reserve]
     eligible.sort(key=lambda i: (-bids[i] * pctrs[i], i))
     out = []

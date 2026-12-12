@@ -1,12 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    router_logits: list[list[float]],
-    expert_outputs: list[list[list[float]]],
-    k: int,
-) -> tuple[NDArray[np.float64], NDArray[np.intp], NDArray[np.float64], NDArray[np.intp]]:
+def solve(router_logits, expert_outputs, k):
     logits = np.asarray(router_logits, dtype=np.float64)
     outs = np.asarray(expert_outputs, dtype=np.float64)
     tokens, num_experts = logits.shape

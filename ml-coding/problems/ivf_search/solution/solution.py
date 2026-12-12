@@ -1,14 +1,7 @@
 import numpy as np
 
 
-def solve(
-    centroids: list[list[float]],
-    cells: list[list[int]],
-    vectors: list[list[float]],
-    query: list[float],
-    nprobe: int,
-    k: int,
-) -> list[int]:
+def solve(centroids, cells, vectors, query, nprobe, k):
     c = np.asarray(centroids, dtype=float)
     x = np.asarray(vectors, dtype=float)
     q = np.asarray(query, dtype=float)

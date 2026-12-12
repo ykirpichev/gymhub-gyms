@@ -1,12 +1,7 @@
 import numpy as np
 
 
-def solve(
-    xq: list[list[int]],
-    xs: list[float],
-    wq: list[list[int]],
-    ws: list[float],
-) -> tuple[list[list[int]], list[list[float]]]:
+def solve(xq, xs, wq, ws):
     x = np.asarray(xq, dtype=np.int64)
     w = np.asarray(wq, dtype=np.int64)
     acc = x @ w.T

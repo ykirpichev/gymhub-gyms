@@ -1,7 +1,7 @@
 import math
 
 
-def solve(rewards: list[list[float]]) -> list[list[float]]:
+def solve(rewards):
     out = []
     for group in rewards:
         mean = sum(group) / len(group)

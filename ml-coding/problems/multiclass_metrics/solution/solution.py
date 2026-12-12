@@ -1,23 +1,7 @@
-from typing import TypedDict
-
 import numpy as np
-from numpy.typing import NDArray
 
 
-class Metrics(TypedDict):
-    confusion: NDArray[np.int64]
-    precision: NDArray[np.float64]
-    recall: NDArray[np.float64]
-    f1: NDArray[np.float64]
-    macro_precision: float
-    macro_recall: float
-    macro_f1: float
-    micro_precision: float
-    micro_recall: float
-    micro_f1: float
-
-
-def solve(y_true: list[int], y_pred: list[int], num_classes: int) -> Metrics:
+def solve(y_true, y_pred, num_classes):
     t = np.asarray(y_true, dtype=np.int64)
     p = np.asarray(y_pred, dtype=np.int64)
     k = num_classes

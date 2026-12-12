@@ -1,15 +1,7 @@
 import math
-from typing import Literal
 
 
-def solve(
-    base_errors: int,
-    base_n: int,
-    canary_errors: int,
-    canary_n: int,
-    min_n: int,
-    z_crit: float,
-) -> Literal["wait", "promote", "rollback"]:
+def solve(base_errors, base_n, canary_errors, canary_n, min_n, z_crit):
     if canary_n < min_n:
         return "wait"
     p = (base_errors + canary_errors) / (base_n + canary_n)

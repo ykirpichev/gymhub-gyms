@@ -15,11 +15,7 @@ def _apply(symbols, pair):
     return merged
 
 
-def solve(
-    corpus: list[str],
-    num_merges: int,
-    words: list[str],
-) -> tuple[list[tuple[str, str]], list[list[str]]]:
+def solve(corpus, num_merges, words):
     if num_merges < 0:
         raise ValueError("num_merges must be >= 0")
     freq = Counter(corpus)

@@ -1,4 +1,4 @@
-def solve(values: list[float], steps: int) -> list[float]:
+def solve(values, steps):
     lanes = list(values)
     offset = 16
     for _ in range(steps):

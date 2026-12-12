@@ -1,4 +1,4 @@
-def solve(addresses: list[int], line: int, sets: int, ways: int) -> list[int]:
+def solve(addresses, line, sets, ways):
     cache = [[] for _ in range(sets)]
     hits = misses = 0
     for a in addresses:

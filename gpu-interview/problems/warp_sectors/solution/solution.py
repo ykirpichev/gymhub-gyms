@@ -1,4 +1,4 @@
-def solve(addresses: list[int | None], size: int) -> tuple[int, float]:
+def solve(addresses, size):
     sectors = set()
     wanted = set()
     for address in addresses:

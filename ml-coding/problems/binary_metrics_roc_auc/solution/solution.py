@@ -1,14 +1,4 @@
-from typing import TypedDict
-
 import numpy as np
-
-
-class Metrics(TypedDict):
-    accuracy: float
-    precision: float
-    recall: float
-    f1: float
-    auc: float | None
 
 
 def _average_ranks(x):
@@ -26,7 +16,7 @@ def _average_ranks(x):
     return ranks
 
 
-def solve(y_true: list[int], scores: list[float], threshold: float) -> Metrics:
+def solve(y_true, scores, threshold):
     if len(y_true) == 0 or len(y_true) != len(scores):
         raise ValueError("y_true and scores must be non-empty and the same length")
     y = np.asarray(y_true)

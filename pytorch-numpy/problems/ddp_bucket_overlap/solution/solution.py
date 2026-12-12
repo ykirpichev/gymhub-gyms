@@ -1,9 +1,4 @@
-def solve(
-    sizes_mb: list[float],
-    ready_ms: list[float],
-    cap_mb: float,
-    mb_per_ms: float,
-) -> list[float | list[list[int]]]:
+def solve(sizes_mb, ready_ms, cap_mb, mb_per_ms):
     buckets, current, total = [], [], 0.0
     for i in range(len(sizes_mb) - 1, -1, -1):
         current.append(i)

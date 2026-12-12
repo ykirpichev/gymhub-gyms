@@ -24,7 +24,20 @@ def interfaces(path):
     return dict(functions(ast.parse(path.read_text(encoding="utf-8")).body))
 
 
+def call_signature(fn):
+    """Compare parameter names, kinds and defaults independently of annotations."""
+    args = fn.args
+    for arg in (*args.posonlyargs, *args.args, *args.kwonlyargs, args.vararg, args.kwarg):
+        if arg:
+            arg.annotation = None
+    return ast.dump(args)
+
+
 class PythonStarters(unittest.TestCase):
+    def check_type(self, annotation, label):
+        self.assertIsNotNone(annotation, f"Missing type for {label}")
+        self.assertNotIn(ast.unparse(annotation), {"Any", "list", "dict", "tuple", "set"})
+
     def test_task_signatures(self):
         starters = sorted(ROOT.glob("*/problems/*/starter/*.py"))
         self.assertTrue(starters)
@@ -37,12 +50,10 @@ class PythonStarters(unittest.TestCase):
                     params = (*args.posonlyargs, *args.args, *args.kwonlyargs)
                     for arg in (*params, args.vararg, args.kwarg):
                         if arg and arg.arg not in ("self", "cls"):
-                            self.assertIsNotNone(arg.annotation, f"Missing type for {arg.arg}")
-                    self.assertIsNotNone(fn.returns, "Missing return type")
+                            self.check_type(arg.annotation, arg.arg)
+                    self.check_type(fn.returns, "return")
                     if name in solutions:
-                        impl = solutions[name]
-                        self.assertTrue(ast.dump(args) == ast.dump(impl.args), "Parameter mismatch")
-                        self.assertIsNotNone(impl.returns, "Missing reference return type")
                         self.assertTrue(
-                            ast.dump(fn.returns) == ast.dump(impl.returns), "Return type mismatch"
+                            call_signature(fn) == call_signature(solutions[name]),
+                            "Starter parameters differ from the reference",
                         )

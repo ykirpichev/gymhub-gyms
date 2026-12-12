@@ -1,10 +1,9 @@
 from collections import Counter
 
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(docs: list[list[str]]) -> tuple[list[str], NDArray[np.float64]]:
+def solve(docs):
     vocab = sorted({token for doc in docs for token in doc})
     column = {token: j for j, token in enumerate(vocab)}
     n = len(docs)

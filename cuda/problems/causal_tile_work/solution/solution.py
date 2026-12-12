@@ -1,4 +1,4 @@
-def solve(T: int, bq: int, bk: int) -> list[float]:
+def solve(T, bq, bk):
     visited = diagonal = computed = 0
     for q0 in range(0, T, bq):
         q1 = min(q0 + bq, T) - 1

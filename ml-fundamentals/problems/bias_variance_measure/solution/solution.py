@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(preds: list[list[float]], truth: list[float]) -> list[float]:
+def solve(preds, truth):
     p = np.asarray(preds, dtype=float)
     t = np.asarray(truth, dtype=float)
     mean = p.mean(axis=0)

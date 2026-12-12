@@ -1,4 +1,4 @@
-def solve(p: list[float], q: float) -> list[int]:
+def solve(p, q):
     m = len(p)
     order = sorted(range(m), key=lambda i: (p[i], i))
     k = 0

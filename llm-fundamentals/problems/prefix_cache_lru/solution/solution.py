@@ -1,7 +1,7 @@
 from collections import OrderedDict
 
 
-def solve(requests: list[list[int]], block_size: int, capacity: int) -> list[int]:
+def solve(requests, block_size, capacity):
     cache = OrderedDict()
     out = []
     for tokens in requests:

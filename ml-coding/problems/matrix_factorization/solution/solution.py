@@ -1,15 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    ratings: list[list[float]],
-    P: list[list[float]],
-    Q: list[list[float]],
-    lr: float,
-    lam: float,
-    epochs: int,
-) -> tuple[NDArray[np.float64], NDArray[np.float64], float]:
+def solve(ratings, P, Q, lr, lam, epochs):
     P = np.array(P, dtype=np.float64)
     Q = np.array(Q, dtype=np.float64)
     if P.shape[1] != Q.shape[1]:

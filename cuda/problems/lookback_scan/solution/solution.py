@@ -1,4 +1,4 @@
-def solve(aggregates: list[int], status: str) -> list[list[int]]:
+def solve(aggregates, status):
     inclusive, total = [], 0
     for a in aggregates:
         total += a

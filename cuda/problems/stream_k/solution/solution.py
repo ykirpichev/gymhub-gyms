@@ -1,4 +1,4 @@
-def solve(tiles: int, iters: int, blocks: int) -> list[list[list[int]]]:
+def solve(tiles, iters, blocks):
     total = tiles * iters
     out = []
     for g in range(blocks):

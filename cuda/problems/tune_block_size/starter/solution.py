@@ -4,6 +4,6 @@ def solve(
     max_blocks: int,
     regs_per_sm: int,
     smem_per_sm: int,
-) -> list[int | list[int | str]]:
+) -> list[int | list[int] | list[str]]:
     """Return [best, warps, limiters]."""
     pass

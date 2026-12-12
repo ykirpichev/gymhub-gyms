@@ -1,13 +1,7 @@
 import numpy as np
 
 
-def solve(
-    x: list[list[float]],
-    gamma: list[float],
-    beta: list[float],
-    eps: float,
-    dy: list[list[float]],
-) -> list[list[list[float]] | list[float]]:
+def solve(x, gamma, beta, eps, dy):
     x = np.asarray(x, dtype=float)
     gamma = np.asarray(gamma, dtype=float)
     dy = np.asarray(dy, dtype=float)

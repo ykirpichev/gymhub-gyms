@@ -1,7 +1,16 @@
 from random import Random
+from typing import Literal, TypedDict
 
 
-Message = dict[str, int | bool | str]
+class Header(TypedDict):
+    type: Literal["request_vote", "vote", "append", "append_reply"]
+    term: int
+
+
+class Message(Header, total=False):
+    granted: bool
+
+
 Outbox = list[tuple[int, Message]]  # (destination node, message)
 
 
@@ -9,7 +18,7 @@ class Node:
     def __init__(self, node_id: int, peers: list[int], rng: Random) -> None:
         self.id, self.peers, self.rng = node_id, list(peers), rng
         self.term, self.role = 0, "follower"
-        self.votes = set()
+        self.votes: set[int] = set()
         self.deadline = 150
 
     def tick(self, now: int) -> Outbox:

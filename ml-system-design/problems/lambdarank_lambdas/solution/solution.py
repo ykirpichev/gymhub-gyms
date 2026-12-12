@@ -1,7 +1,7 @@
 import math
 
 
-def solve(scores: list[float], labels: list[int]) -> list[float]:
+def solve(scores, labels):
     n = len(scores)
     order = sorted(range(n), key=lambda i: (-scores[i], i))
     rank = [0] * n

@@ -1,10 +1,7 @@
 import numpy as np
 
 
-Gradient = list["float | Gradient"]
-
-
-def solve(grads: list[Gradient], max_norm: float) -> list[float | list[Gradient]]:
+def solve(grads, max_norm):
     arrays = [np.asarray(g, dtype=float) for g in grads]
     norm = float(np.sqrt(sum(float((a * a).sum()) for a in arrays)))
     if norm > max_norm:

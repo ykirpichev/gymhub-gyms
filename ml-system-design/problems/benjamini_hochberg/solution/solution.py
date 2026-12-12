@@ -1,4 +1,4 @@
-def solve(pvalues: list[float], alpha: float) -> list[int]:
+def solve(pvalues, alpha):
     m = len(pvalues)
     order = sorted(range(m), key=lambda i: (pvalues[i], i))
     k = 0

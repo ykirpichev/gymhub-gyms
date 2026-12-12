@@ -1,16 +1,7 @@
 import numpy as np
 
 
-def solve(
-    X: list[list[float]],
-    y: list[int],
-    W1: list[list[float]],
-    b1: list[float],
-    W2: list[list[float]],
-    b2: list[float],
-    lr: float,
-    steps: int,
-) -> list[float | list[float]]:
+def solve(X, y, W1, b1, W2, b2, lr, steps):
     X = np.asarray(X, dtype=float)
     y = np.asarray(y)
     W1, b1, W2, b2 = (np.asarray(p, dtype=float).copy() for p in (W1, b1, W2, b2))

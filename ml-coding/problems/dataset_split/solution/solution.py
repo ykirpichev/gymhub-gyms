@@ -1,16 +1,9 @@
 import math
 import random
 from collections import defaultdict
-from typing import TypedDict
 
 
-class Split(TypedDict):
-    train: list[int]
-    validation: list[int]
-    test: list[int]
-
-
-def solve(n: int, fractions: list[float], labels: list[int | str] | None, seed: int) -> Split:
+def solve(n, fractions, labels, seed):
     sizes = _sizes(n, fractions)
     if labels is not None and len(labels) != n:
         raise ValueError("labels must have length n")

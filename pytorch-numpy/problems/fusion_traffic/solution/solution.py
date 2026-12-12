@@ -1,4 +1,4 @@
-def solve(n: int, nbytes: int, ops: list[str]) -> list[int]:
+def solve(n, nbytes, ops):
     size = n
     eager_kernels = eager_bytes = 0
     for op in ops:

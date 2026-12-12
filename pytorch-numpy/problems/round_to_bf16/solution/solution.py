@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(values: list[float]) -> list[float]:
+def solve(values):
     x = np.asarray(values, dtype=np.float32)
     bits = x.view(np.uint32).astype(np.uint64)
     lsb = (bits >> 16) & 1

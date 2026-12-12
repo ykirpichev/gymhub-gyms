@@ -1,35 +1,8 @@
-from typing import TypedDict
-
-
-class Request(TypedDict):
-    id: int
-    arrival: float
-    prompt: int
-    prefilled: int
-    generated: int
-    to_prefill: int
-
-
-class Prefill(TypedDict):
-    prefill: dict[int, int]
-
-
-class Plan(Prefill, total=False):
-    preempt: list[int]
-
-
 class Scheduler:
     BUDGET = 1024      # prefill tokens per step
     RESERVE = 0.15     # share of the KV cache kept free for decode growth
 
-    def plan(
-        self,
-        now: float,
-        waiting: list[Request],
-        running: list[Request],
-        kv_used: int,
-        kv_capacity: int,
-    ) -> Plan:
+    def plan(self, now, waiting, running, kv_used, kv_capacity):
         prefill, budget, pending = {}, self.BUDGET, 0
         for r in running:
             left = r["to_prefill"]

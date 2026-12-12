@@ -1,7 +1,4 @@
-Layout = int | list["Layout"]
-
-
-def solve(shape: Layout, stride: Layout) -> list[int]:
+def solve(shape, stride):
     def size(s):
         if isinstance(s, int):
             return s

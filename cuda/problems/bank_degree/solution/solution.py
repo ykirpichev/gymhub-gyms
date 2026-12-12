@@ -1,4 +1,4 @@
-def solve(words: list[int]) -> int:
+def solve(words):
     banks = {}
     for w in words:
         banks.setdefault(w % 32, set()).add(w)

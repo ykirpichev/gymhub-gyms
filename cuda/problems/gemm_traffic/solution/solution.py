@@ -1,4 +1,4 @@
-def solve(M: int, N: int, K: int, BM: int, BN: int, BK: int, TM: int, TN: int) -> list[float]:
+def solve(M, N, K, BM, BN, BK, TM, TN):
     blocks = (M // BM) * (N // BN)
     steps = K // BK
     global_loads = blocks * steps * (BM * BK + BK * BN)

@@ -1,4 +1,4 @@
-def solve(chunks: int, h2d: float, kernel: float, d2h: float) -> float:
+def solve(chunks, h2d, kernel, d2h):
     a, k, d = h2d / chunks, kernel / chunks, d2h / chunks
     free_in = free_sm = free_out = 0.0
     for _ in range(chunks):

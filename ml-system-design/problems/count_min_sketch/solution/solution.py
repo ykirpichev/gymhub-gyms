@@ -1,4 +1,4 @@
-def solve(width: int, params: list[list[int]], stream: list[int], queries: list[int]) -> list[int]:
+def solve(width, params, stream, queries):
     p = 2147483647
     table = [[0] * width for _ in params]
 

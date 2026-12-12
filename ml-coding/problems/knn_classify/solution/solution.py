@@ -1,13 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    X_train: list[list[float]],
-    y_train: list[int],
-    X_test: list[list[float]],
-    k: int,
-) -> NDArray[np.int64]:
+def solve(X_train, y_train, X_test, k):
     A = np.asarray(X_train, dtype=np.float64)
     y = np.asarray(y_train, dtype=np.intp)  # np.bincount takes intp (int32 in a browser's 32-bit Python)
     B = np.asarray(X_test, dtype=np.float64)

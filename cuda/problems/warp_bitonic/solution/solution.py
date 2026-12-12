@@ -1,4 +1,4 @@
-def solve(lanes: list[float]) -> list[list[float]]:
+def solve(lanes):
     v = list(lanes)
     n = len(v)
     steps = []

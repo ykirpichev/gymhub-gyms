@@ -1,10 +1,4 @@
-def solve(
-    ranking_a: list[str],
-    ranking_b: list[str],
-    coins: list[bool],
-    k: int,
-    clicks: list[str],
-) -> list[list[str] | str]:
+def solve(ranking_a, ranking_b, coins, k, clicks):
     merged, team = [], {}
     na = nb = 0
     coin = iter(coins)

@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(clicks: list[int], views: list[int]) -> list[float]:
+def solve(clicks, views):
     c = np.asarray(clicks, float)
     v = np.asarray(views, float)
     n = len(c)

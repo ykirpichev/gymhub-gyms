@@ -1,16 +1,15 @@
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
 
 
 class KVCache:
-    def __init__(self, capacity: int) -> None:
+    def __init__(self, capacity):
         if isinstance(capacity, bool) or not isinstance(capacity, int) or capacity <= 0:
             raise ValueError("capacity must be a positive int")
         self.capacity = capacity
         self.k = None
         self.v = None
 
-    def prefill(self, K: ArrayLike, V: ArrayLike) -> None:
+    def prefill(self, K, V):
         if self.k is not None:
             raise ValueError("prefill requires an empty cache")
         keys = np.asarray(K, dtype=np.float64)
@@ -23,7 +22,7 @@ class KVCache:
         self.k = keys.copy()
         self.v = values.copy()
 
-    def append(self, k: ArrayLike, v: ArrayLike) -> None:
+    def append(self, k, v):
         key = np.asarray(k, dtype=np.float64)
         value = np.asarray(v, dtype=np.float64)
         if key.ndim != 2 or key.shape != value.shape:
@@ -42,12 +41,12 @@ class KVCache:
         self.k = np.concatenate([self.k, key[:, None, :]], axis=1)
         self.v = np.concatenate([self.v, value[:, None, :]], axis=1)
 
-    def get(self) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    def get(self):
         if self.k is None:
             raise ValueError("empty cache")
         return self.k.copy(), self.v.copy()
 
-    def attention(self, query: ArrayLike) -> NDArray[np.float64]:
+    def attention(self, query):
         if self.k is None:
             raise ValueError("empty cache")
         q = np.asarray(query, dtype=np.float64)
@@ -61,7 +60,7 @@ class KVCache:
         return np.einsum("ht,htd->hd", weights, self.v)
 
     @staticmethod
-    def memory_bytes(layers: int, heads: int, dim: int, seq: int, batch: int, dtype: str) -> int:
+    def memory_bytes(layers, heads, dim, seq, batch, dtype):
         dims = (layers, heads, dim, seq, batch)
         if any(isinstance(n, bool) or not isinstance(n, int) or n < 0 for n in dims):
             raise ValueError("layers, heads, dim, seq, and batch must be non-negative ints")

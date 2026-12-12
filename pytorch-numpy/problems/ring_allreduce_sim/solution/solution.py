@@ -1,4 +1,4 @@
-def solve(data: list[list[float]], steps: int) -> list[list[float]]:
+def solve(data, steps):
     p = len(data)
     buf = [[float(v) for v in row] for row in data]
     if p == 0:

@@ -1,8 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(seq_len: int, d_model: int) -> NDArray[np.float64]:
+def solve(seq_len, d_model):
     if seq_len < 0 or d_model < 1:
         raise ValueError("need seq_len >= 0 and d_model >= 1")
     pos = np.arange(seq_len)[:, None]

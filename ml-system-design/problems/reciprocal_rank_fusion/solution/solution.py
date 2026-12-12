@@ -1,7 +1,7 @@
 from collections import defaultdict
 
 
-def solve(rankings: list[list[str]], k: int, top_n: int) -> list[str]:
+def solve(rankings, k, top_n):
     scores = defaultdict(float)
     for ranking in rankings:
         for rank, doc in enumerate(ranking, start=1):

@@ -1,11 +1,7 @@
 import random
-from typing import Iterable, TypeVar
 
 
-T = TypeVar("T")
-
-
-def solve(stream: Iterable[T], k: int, seed: int) -> list[T]:
+def solve(stream, k, seed):
     if k < 0:
         raise ValueError("k must be non-negative")
     rng = random.Random(seed)

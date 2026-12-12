@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(logits: list[list[list[float]]], tokens: list[list[int]], ignore: int) -> float:
+def solve(logits, tokens, ignore):
     z = np.asarray(logits, dtype=float)[:, :-1]
     y = np.asarray(tokens)[:, 1:]
     keep = y != ignore

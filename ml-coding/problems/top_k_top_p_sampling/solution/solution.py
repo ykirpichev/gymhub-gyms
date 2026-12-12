@@ -1,14 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    logits: list[float],
-    temperature: float,
-    k: int,
-    p: float,
-    u: float,
-) -> tuple[NDArray[np.float64], int]:
+def solve(logits, temperature, k, p, u):
     logits = np.asarray(logits, dtype=np.float64)
     if logits.ndim != 1 or logits.size == 0:
         raise ValueError("logits must be a non-empty 1-D sequence")

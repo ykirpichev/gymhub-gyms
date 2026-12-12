@@ -1,19 +1,4 @@
 import inspect
-from typing import Callable, Literal, TypedDict
-
-
-ToolType = Literal["string", "integer", "number", "boolean", "array", "object"]
-
-
-class Status(TypedDict):
-    ok: bool
-
-
-class ToolResult(Status, total=False):
-    result: object
-    error: str
-    details: list[str]
-
 
 ACCEPTS = {
     "string": {"string"},
@@ -44,16 +29,10 @@ def json_type(value):
 
 
 class ToolRegistry:
-    def __init__(self) -> None:
+    def __init__(self):
         self.tools = {}
 
-    def register(
-        self,
-        name: str,
-        fn: Callable[..., object],
-        schema: dict[str, ToolType],
-        side_effect: bool = False,
-    ) -> None:
+    def register(self, name, fn, schema, side_effect=False):
         if name in self.tools:
             raise ValueError(f"tool {name!r} is already registered")
         params = inspect.signature(fn).parameters
@@ -78,7 +57,7 @@ class ToolRegistry:
                 details.append(f"{arg}: expected {tool['schema'][arg]}, got {json_type(args[arg])}")
         return details
 
-    def call(self, name: str, args: dict[str, object], approved: bool = False) -> ToolResult:
+    def call(self, name, args, approved=False):
         tool = self.tools.get(name)
         if tool is None:
             return {"ok": False, "error": "unknown_tool"}

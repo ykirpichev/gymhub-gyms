@@ -1,12 +1,7 @@
 import numpy as np
 
 
-def solve(
-    user_emb: list[list[float]],
-    item_emb: list[list[float]],
-    item_prob: list[float],
-    temperature: float,
-) -> float:
+def solve(user_emb, item_emb, item_prob, temperature):
     u = np.asarray(user_emb, dtype=float)
     v = np.asarray(item_emb, dtype=float)
     q = np.asarray(item_prob, dtype=float)

@@ -1,10 +1,4 @@
-def solve(
-    overflow: list[bool],
-    init_scale: float,
-    growth_factor: float,
-    backoff_factor: float,
-    growth_interval: int,
-) -> list[float | list[float]]:
+def solve(overflow, init_scale, growth_factor, backoff_factor, growth_interval):
     scale = float(init_scale)
     good = 0
     scales, skipped = [], []

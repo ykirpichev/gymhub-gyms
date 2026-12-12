@@ -1,4 +1,4 @@
-def solve(n_tokens: int, size: int, overlap: int) -> list[list[int]]:
+def solve(n_tokens, size, overlap):
     out = []
     start = 0
     step = size - overlap

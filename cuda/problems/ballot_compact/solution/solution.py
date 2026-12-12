@@ -1,4 +1,4 @@
-def solve(values: list[int], keep: list[int]) -> list[int | list[int]]:
+def solve(values, keep):
     mask = 0
     for i, k in enumerate(keep):
         if k:

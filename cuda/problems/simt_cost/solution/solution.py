@@ -1,4 +1,4 @@
-def solve(taken: list[bool], then_cost: int, else_cost: int) -> list[int]:
+def solve(taken, then_cost, else_cost):
     issued = useful = 0
     for w in range(0, len(taken), 32):
         lanes = taken[w:w + 32]

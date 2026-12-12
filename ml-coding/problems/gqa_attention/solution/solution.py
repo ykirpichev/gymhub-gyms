@@ -1,8 +1,7 @@
 import numpy as np
-from numpy.typing import ArrayLike, NDArray
 
 
-def solve(q: ArrayLike, k: ArrayLike, v: ArrayLike) -> NDArray[np.float64]:
+def solve(q, k, v):
     q = np.asarray(q, dtype=float)
     k = np.asarray(k, dtype=float)
     v = np.asarray(v, dtype=float)

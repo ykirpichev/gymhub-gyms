@@ -8,14 +8,7 @@ def _z(x1, n1, x2, n2):
     return (x2 / n2 - x1 / n1) / math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
 
 
-def solve(
-    n_c: int,
-    conv_c: int,
-    n_t: int,
-    conv_t: int,
-    err_c: int,
-    err_t: int,
-) -> list[float | str]:
+def solve(n_c, conv_c, n_t, conv_t, err_c, err_t):
     e = (n_c + n_t) / 2
     chi2 = (n_c - e) ** 2 / e + (n_t - e) ** 2 / e
     if chi2 > 10.83:

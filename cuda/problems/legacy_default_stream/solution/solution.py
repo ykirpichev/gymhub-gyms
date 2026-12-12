@@ -1,4 +1,4 @@
-def solve(ops: list[list[int]]) -> list[int]:
+def solve(ops):
     last = {}
     latest = 0
     default_end = 0

@@ -1,10 +1,4 @@
-def solve(
-    configs: list[list[int]],
-    max_warps: int,
-    max_blocks: int,
-    regs_per_sm: int,
-    smem_per_sm: int,
-) -> list[int | list[int | str]]:
+def solve(configs, max_warps, max_blocks, regs_per_sm, smem_per_sm):
     warps, limiters = [], []
     for threads, regs, smem in configs:
         wpb = (threads + 31) // 32

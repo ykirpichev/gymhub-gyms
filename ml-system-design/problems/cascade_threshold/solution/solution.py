@@ -1,12 +1,4 @@
-def solve(
-    conf: list[float],
-    small_ok: list[bool],
-    large_ok: list[bool],
-    thresholds: list[float],
-    small_cost: float,
-    large_cost: float,
-    target: float,
-) -> list[float] | None:
+def solve(conf, small_ok, large_ok, thresholds, small_cost, large_cost, target):
     n = len(conf)
     best = None
     for t in thresholds:

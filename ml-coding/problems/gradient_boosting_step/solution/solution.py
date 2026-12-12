@@ -1,13 +1,7 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    X: list[list[float]],
-    y: list[float],
-    F: list[float],
-    learning_rate: float,
-) -> tuple[int, float, float, float, NDArray[np.float64]]:
+def solve(X, y, F, learning_rate):
     X = np.asarray(X, dtype=np.float64)
     residual = np.asarray(y, dtype=np.float64) - np.asarray(F, dtype=np.float64)
 

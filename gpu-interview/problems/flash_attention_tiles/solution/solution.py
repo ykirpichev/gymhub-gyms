@@ -1,16 +1,9 @@
 import math
 
 import numpy as np
-from numpy.typing import NDArray
 
 
-def solve(
-    Q: list[list[float]],
-    K: list[list[float]],
-    V: list[list[float]],
-    block: int,
-    causal: bool,
-) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+def solve(Q, K, V, block, causal):
     q = np.asarray(Q, dtype=np.float64)
     k = np.asarray(K, dtype=np.float64)
     v = np.asarray(V, dtype=np.float64)

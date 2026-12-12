@@ -1,11 +1,32 @@
 from random import Random
+from typing import Literal, TypedDict, cast
 
 
-Message = dict[str, int | bool | str | list[list[int]]]
+class Header(TypedDict):
+    type: Literal["request_vote", "vote", "append", "append_reply"]
+    term: int
+
+
+class Message(Header, total=False):
+    granted: bool
+    last_index: int
+    last_term: int
+    prev_index: int
+    prev_term: int
+    entries: list[list[int]]
+    commit: int
+    success: bool
+    match: int
+
+
 Outbox = list[tuple[int, Message]]  # (destination node, message)
 
 
 class Node:
+    log: list[list[int]]
+    next_index: dict[int, int]
+    match_index: dict[int, int]
+    voted_for: int | None
     HEARTBEAT_MS = 50
     BATCH = 64
 
@@ -13,8 +34,8 @@ class Node:
         self.id, self.peers, self.rng = node_id, list(peers), rng
         self.term, self.role, self.voted_for = 0, "follower", None
         self.log, self.commit_index = [], 0
-        self.votes = set()
-        self.deadline = None
+        self.votes: set[int] = set()
+        self.deadline: int | None = None
         self.next_heartbeat = 0
         self.next_index, self.match_index = {}, {}
 
@@ -41,13 +62,13 @@ class Node:
             self.reset_timer(now)
         if self.role == "leader":
             return self.heartbeat(now) if now >= self.next_heartbeat else []
-        if now < self.deadline:
+        if now < cast(int, self.deadline):
             return []
         self.term += 1
         self.role, self.voted_for, self.votes = "candidate", self.id, {self.id}
         self.reset_timer(now)
-        msg = {"type": "request_vote", "term": self.term, "last_index": len(self.log), "last_term": self.last_term()}
-        return [(p, dict(msg)) for p in self.peers]
+        msg: Message = {"type": "request_vote", "term": self.term, "last_index": len(self.log), "last_term": self.last_term()}
+        return [(p, msg.copy()) for p in self.peers]
 
     def submit(self, now: int, command: int) -> Outbox:
         if self.role == "leader":

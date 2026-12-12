@@ -1,7 +1,4 @@
-from typing import Literal
-
-
-def solve(grid: int, block: int, n: int, mode: Literal["single", "stride"]) -> list[int]:
+def solve(grid, block, n, mode):
     total = grid * block
     if mode == "stride":
         return [j % total for j in range(n)]

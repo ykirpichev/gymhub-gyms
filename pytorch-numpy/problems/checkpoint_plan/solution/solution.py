@@ -1,4 +1,4 @@
-def solve(sizes: list[int]) -> list[int]:
+def solve(sizes):
     n = len(sizes)
     best = None
     for k in range(1, n + 1):

@@ -1,4 +1,4 @@
-def solve(events: list[list[int | str]], gap: int) -> list[list[int | str]]:
+def solve(events, gap):
     by_user = {}
     for user, t in events:
         by_user.setdefault(user, []).append(t)

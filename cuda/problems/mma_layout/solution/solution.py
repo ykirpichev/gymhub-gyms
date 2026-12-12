@@ -1,4 +1,4 @@
-def solve(row: int, col: int) -> list[int | list[int]]:
+def solve(row, col):
     def one(r, c):
         lane = (r % 8) * 4 + c // 2
         i = (2 if r >= 8 else 0) + c % 2

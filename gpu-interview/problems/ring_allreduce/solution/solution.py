@@ -1,4 +1,4 @@
-def solve(buffers: list[list[float]]) -> tuple[list[list[float]], list[list[float]], int]:
+def solve(buffers):
     n = len(buffers)
     if n == 0:
         raise ValueError("need at least one rank")

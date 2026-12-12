@@ -1,4 +1,4 @@
-def solve(keys: list[int]) -> list[list[int]]:
+def solve(keys):
     masks = []
     for k in keys:
         m = 0

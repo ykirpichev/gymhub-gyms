@@ -1,4 +1,4 @@
-def solve(lines: list[str]) -> list[list[int | str]]:
+def solve(lines):
     categories = {
         "global": {"LDG", "STG"},
         "shared": {"LDS", "STS"},

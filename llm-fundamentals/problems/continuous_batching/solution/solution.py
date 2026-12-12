@@ -1,11 +1,4 @@
-from typing import Literal
-
-
-def solve(
-    requests: list[list[int]],
-    max_batch: int,
-    mode: Literal["continuous", "static"],
-) -> list[int]:
+def solve(requests, max_batch, mode):
     if mode not in ("continuous", "static") or max_batch < 1:
         raise ValueError("bad mode or batch size")
     waiting = sorted(range(len(requests)), key=lambda i: (requests[i][0], i))

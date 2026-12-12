@@ -1,8 +1,4 @@
-def solve(
-    events: list[list[int | str]],
-    size: int,
-    lateness: int,
-) -> list[int | list[list[int | str]]]:
+def solve(events, size, lateness):
     watermark = float("-inf")
     counts = {}
     dropped = 0

@@ -1,4 +1,4 @@
-def solve(a: list[list[float]], b: list[list[float]], t: int) -> list[int | list[list[float]]]:
+def solve(a, b, t):
     n, k, m = len(a), len(b), len(b[0])
     c = [[0] * m for _ in range(n)]
     loads = 0

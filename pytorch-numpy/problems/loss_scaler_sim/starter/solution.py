@@ -4,6 +4,6 @@ def solve(
     growth_factor: float,
     backoff_factor: float,
     growth_interval: int,
-) -> list[float | list[float]]:
+) -> list[list[float] | list[int] | float]:
     """Return [scales used per step, indices of skipped steps, final scale]."""
     pass

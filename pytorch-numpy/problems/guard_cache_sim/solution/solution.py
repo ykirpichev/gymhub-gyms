@@ -1,8 +1,4 @@
-Call = list[list[int] | str]  # [shape, dtype]
-CacheEntry = list[str | list[int]]  # [dtype, pattern]
-
-
-def solve(calls: list[Call], limit: int) -> list[int | list[CacheEntry]]:
+def solve(calls, limit):
     first = {}
     dynamic = {}
     entries = []

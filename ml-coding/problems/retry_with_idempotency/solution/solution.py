@@ -1,32 +1,12 @@
-from typing import Callable, TypedDict
-
-
-class RunStatus(TypedDict):
-    ok: bool
-    attempts: int
-    delays: list[float]
-
-
-class RunResult(RunStatus, total=False):
-    value: object
-    error: str
-
-
 class IdempotentExecutor:
-    def __init__(
-        self,
-        sleep: Callable[[float], None],
-        base: float,
-        cap: float,
-        max_attempts: int,
-    ) -> None:
+    def __init__(self, sleep, base, cap, max_attempts):
         self.sleep = sleep
         self.base = base
         self.cap = cap
         self.max_attempts = max_attempts
         self.stored = {}
 
-    def run(self, key: str, fn: Callable[[], object], transient: type[Exception]) -> RunResult:
+    def run(self, key, fn, transient):
         if key in self.stored:
             return self.stored[key]
         delays = []

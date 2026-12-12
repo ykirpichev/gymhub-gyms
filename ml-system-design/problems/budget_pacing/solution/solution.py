@@ -1,4 +1,4 @@
-def solve(budget: float, forecast: list[float], actual: list[float]) -> list[float | list[float]]:
+def solve(budget, forecast, actual):
     remaining = float(budget)
     spends = []
     for h in range(len(forecast)):

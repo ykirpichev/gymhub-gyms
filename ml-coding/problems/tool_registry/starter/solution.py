@@ -12,6 +12,7 @@ class ToolResult(Status, total=False):
     result: object
     error: str
     details: list[str]
+    message: str
 
 
 class ToolRegistry:

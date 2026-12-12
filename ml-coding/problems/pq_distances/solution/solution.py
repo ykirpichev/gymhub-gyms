@@ -1,11 +1,7 @@
 import numpy as np
 
 
-def solve(
-    codebooks: list[list[list[float]]],
-    vectors: list[list[float]],
-    query: list[float],
-) -> list[list[list[int]] | list[float]]:
+def solve(codebooks, vectors, query):
     cb = [np.asarray(c, dtype=float) for c in codebooks]
     m = len(cb)
     w = cb[0].shape[1]

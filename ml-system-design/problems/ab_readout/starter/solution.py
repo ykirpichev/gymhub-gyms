@@ -1,4 +1,8 @@
 import math
+from typing import Literal
+
+
+Decision = Literal["invalid", "guardrail", "launch", "worse", "flat"]
 
 
 def solve(
@@ -8,6 +12,6 @@ def solve(
     conv_t: int,
     err_c: int,
     err_t: int,
-) -> list[float | str]:
+) -> list[Decision | float]:
     """Return [decision, lift]."""
     pass

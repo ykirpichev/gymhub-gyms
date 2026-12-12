@@ -1,5 +1,4 @@
 import numpy as np
-from numpy.typing import NDArray
 
 
 def _normalize(x):
@@ -7,11 +6,7 @@ def _normalize(x):
     return x / np.where(norms == 0, 1.0, norms)
 
 
-def solve(
-    queries: list[list[float]],
-    docs: list[list[float]],
-    k: int,
-) -> tuple[NDArray[np.intp], NDArray[np.float64]]:
+def solve(queries, docs, k):
     q = np.asarray(queries, dtype=np.float64)
     d = np.asarray(docs, dtype=np.float64)
     if q.ndim != 2 or d.ndim != 2 or q.shape[1] != d.shape[1] or k < 1:

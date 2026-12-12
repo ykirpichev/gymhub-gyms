@@ -1,4 +1,4 @@
-def solve(history: list[list[int | str]]) -> bool:
+def solve(history):
     ops = [tuple(op) for op in history]
     n = len(ops)
     full = (1 << n) - 1

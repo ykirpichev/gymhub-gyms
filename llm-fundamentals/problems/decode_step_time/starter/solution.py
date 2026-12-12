@@ -1,3 +1,6 @@
+from typing import Literal
+
+
 def solve(
     n_params: float,
     bytes_per_param: float,
@@ -6,6 +9,6 @@ def solve(
     context: int,
     bandwidth: float,
     peak: float,
-) -> list[float | str]:
+) -> list[float | Literal["memory", "compute"]]:
     """Return [milliseconds, bottleneck]."""
     pass

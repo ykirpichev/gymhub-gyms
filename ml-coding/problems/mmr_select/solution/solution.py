@@ -1,4 +1,4 @@
-def solve(rel: list[float], sim: list[list[float]], k: int, lam: float) -> list[int]:
+def solve(rel, sim, k, lam):
     selected = []
     rest = list(range(len(rel)))
     while len(selected) < k:

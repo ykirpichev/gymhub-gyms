@@ -1,14 +1,7 @@
 import numpy as np
 
 
-def solve(
-    diag: list[float],
-    w0: list[float],
-    lr: float,
-    mu: float,
-    tol: float,
-    max_steps: int,
-) -> int:
+def solve(diag, w0, lr, mu, tol, max_steps):
     h = np.asarray(diag, dtype=float)
     w = np.asarray(w0, dtype=float)
     v = np.zeros_like(w)

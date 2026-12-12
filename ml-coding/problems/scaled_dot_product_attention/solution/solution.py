@@ -1,9 +1,15 @@
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-def solve(q, k, v, mask=None):
-    q, k, v = (np.asarray(a, dtype=np.float64) for a in (q, k, v))
-    scores = q @ np.swapaxes(k, -1, -2) / np.sqrt(q.shape[-1])
+def solve(
+    q: ArrayLike,
+    k: ArrayLike,
+    v: ArrayLike,
+    mask: ArrayLike | None = None,
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    queries, k, v = (np.asarray(a, dtype=np.float64) for a in (q, k, v))
+    scores = queries @ np.swapaxes(k, -1, -2) / np.sqrt(queries.shape[-1])
     if mask is not None:
         scores = np.where(np.asarray(mask, dtype=bool), scores, -np.inf)
     row_max = scores.max(axis=-1, keepdims=True)

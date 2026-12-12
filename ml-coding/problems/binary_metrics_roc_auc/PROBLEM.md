@@ -1,5 +1,7 @@
 # Binary metrics and ROC-AUC
 
+A review team can only investigate a few alerts. Separate the quality of one threshold from the ranking quality across all thresholds.
+
 Write `solve(y_true, scores, threshold)` for a binary classifier evaluated on `N` examples.
 
 - `y_true`: `N` integer labels, each `0` or `1`.

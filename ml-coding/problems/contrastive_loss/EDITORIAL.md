@@ -22,24 +22,28 @@ Normalise first, so the logits are cosine similarities over the temperature, the
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def _normalize(x):
+FloatArray = NDArray[np.float64]
+
+
+def _normalize(x: FloatArray) -> FloatArray:
     return x / np.maximum(np.linalg.norm(x, axis=1, keepdims=True), 1e-12)
 
 
-def _cross_entropy_diagonal(logits):
+def _cross_entropy_diagonal(logits: FloatArray) -> float:
     m = logits.max(axis=1, keepdims=True)
-    lse = m[:, 0] + np.log(np.exp(logits - m).sum(axis=1))
-    return float(np.mean(lse - np.diag(logits)))
+    shifted = logits - m
+    return float(np.mean(np.log(np.exp(shifted).sum(axis=1)) - np.diag(shifted)))
 
 
-def solve(img, txt, temperature):
-    img = np.asarray(img, dtype=np.float64)
-    txt = np.asarray(txt, dtype=np.float64)
-    if img.ndim != 2 or img.shape != txt.shape or not temperature > 0:
+def solve(img: list[list[float]], txt: list[list[float]], temperature: float) -> float:
+    images = np.asarray(img, dtype=np.float64)
+    texts = np.asarray(txt, dtype=np.float64)
+    if images.ndim != 2 or images.shape != texts.shape or not temperature > 0:
         raise ValueError("img and txt must both be N x d, and temperature must be positive")
-    logits = _normalize(img) @ _normalize(txt).T / temperature
+    logits = _normalize(images) @ _normalize(texts).T / temperature
     return (_cross_entropy_diagonal(logits) + _cross_entropy_diagonal(logits.T)) / 2
 ```
 

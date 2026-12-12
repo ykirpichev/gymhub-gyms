@@ -1,3 +1,3 @@
 # The compile pipeline, in order
 
-Put the stages of the **first** call of a compiled training function in order.
+Trace a simplified training graph through Dynamo, AOTAutograd and Inductor. Order the stages from the **first** invocation through a **second** call with matching guards. Assume no graph breaks and no separate lazy backward compilation.

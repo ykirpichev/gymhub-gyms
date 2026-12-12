@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pytorch-numpy",
   "title": "PyTorch and NumPy",
-  "description": "Tensor fluency for ML engineers, the skill every ML coding round assumes and few courses teach directly. Six core tracks cover arrays, views and strides; broadcasting and einsum; indexing, gathers and scatters; autograd; modules and training loops; and the numerics and performance traps that cost hours in real code. Five deep dives then go where production training lives: autograd internals, mixed precision, torch.compile, data loading, and distributed data parallel with ZeRO. Each track starts with a lesson, then has questions and coding exercises with hints and editorials. Everything runs on a CPU. The PyTorch exercises need `torch` on the grading machine, so they run on the board's runners, not in the browser.",
+  "description": "Why can a perfect prediction give a nonzero loss? Why does an update disappear in half precision? Start each track with a short lesson, predict a result, then run a small experiment and change one line. Build from NumPy memory layouts to PyTorch training, compiler guards and distributed updates. The coding exercises use typed Python and run on CPU. PyTorch tasks use a GymHub runner.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -114,6 +114,16 @@
       "title": "PyTorch Distributed: Experiences on Accelerating Data Parallel Training (Li et al., 2020)",
       "url": "https://arxiv.org/abs/2006.15704",
       "note": "The design of DDP's bucketing and overlap."
+    },
+    {
+      "title": "Tensor.view and stride compatibility",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.Tensor.view.html",
+      "note": "When a new shape can share the existing storage."
+    },
+    {
+      "title": "DistributedDataParallel.no_sync",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.no_sync",
+      "note": "How to accumulate gradients over several forward and backward passes."
     }
   ],
   "langs": [
@@ -127,9 +137,10 @@
   "tracks": [
     {
       "name": "Arrays, views and strides",
-      "summary": "What an array is in memory (a buffer, a shape, strides and a dtype), and which operations share that buffer.",
+      "summary": "Trace a pixel through a slice, a transpose and a copy. Use strides to decide when two arrays share storage.",
       "exercises": [
         "arrays_lesson",
+        "crop_alias",
         "view_or_copy",
         "transpose_strides",
         "permute_strides",
@@ -138,9 +149,10 @@
     },
     {
       "name": "Broadcasting and einsum",
-      "summary": "The two tools that replace most loops in tensor code: broadcasting for elementwise work across shapes, einsum for every kind of contraction.",
+      "summary": "Find the axis that pairs each prediction with the wrong target, then use explicit labels to build attention.",
       "exercises": [
         "broadcasting_lesson",
+        "perfect_mse",
         "broadcast_shape_answer",
         "broadcast_bug",
         "einsum_match",
@@ -150,9 +162,10 @@
     },
     {
       "name": "Indexing, gathers and scatters",
-      "summary": "Picking, masking and accumulating by index: the operations behind embeddings, losses, top-k, segment sums and MoE routing.",
+      "summary": "Count repeated indices correctly, gather scores by row and route tokens to their top experts.",
       "exercises": [
         "indexing_lesson",
+        "vote_collision",
         "repeated_index_add",
         "gather_logprobs",
         "segment_sum",
@@ -161,9 +174,10 @@
     },
     {
       "name": "Autograd",
-      "summary": "How PyTorch computes gradients: the graph it records, when it frees it, what `no_grad` and `detach` cut, and how to write a backward by hand.",
+      "summary": "Trace which paths reach a parameter, then write a stable custom backward pass.",
       "exercises": [
         "autograd_lesson",
+        "detached_price",
         "grad_accumulation",
         "chain_rule_value",
         "no_grad_vs_detach",
@@ -174,9 +188,10 @@
     },
     {
       "name": "Modules, optimizers and training loops",
-      "summary": "`nn.Module`, the training step in the right order, optimizers written from their update rules, and the layers interviewers ask you to derive.",
+      "summary": "Debug stale gradients, distinguish evaluation from inference and implement a complete optimizer step.",
       "exercises": [
         "training_loop_lesson",
+        "stale_gradient",
         "training_step_order",
         "eval_mode",
         "adamw_step",
@@ -187,9 +202,10 @@
     },
     {
       "name": "Numerics and performance",
-      "summary": "Float precision, stable formulas, dtypes, randomness and the GPU's asynchrony: the details that make tensor code right and fast.",
+      "summary": "Keep probabilities stable near overflow and spot operations that make the CPU wait for the GPU.",
       "exercises": [
         "numerics_lesson",
+        "shifted_scores",
         "gpu_timing",
         "hidden_syncs",
         "dtype_promotion",
@@ -200,9 +216,10 @@
     },
     {
       "name": "Deep dive: autograd internals",
-      "summary": "Inside the engine: grad_fn nodes and saved tensors, version counters, hooks, gradients of gradients, activation checkpointing, and a reverse-mode engine you write yourself.",
+      "summary": "Follow gradients through shared nodes and hooks, then plan what the engine must save for backward.",
       "exercises": [
         "autograd_internals_lesson",
+        "branch_hook",
         "retain_grad_choice",
         "used_twice_grad",
         "backward_twice",
@@ -215,9 +232,10 @@
     },
     {
       "name": "Deep dive: mixed precision",
-      "summary": "FP16, BF16 and TF32 bit by bit: what autocast runs in which dtype, why FP16 needs loss scaling and BF16 does not, and where low precision silently drops information.",
+      "summary": "Predict which updates survive rounding, then simulate loss scaling and master weights.",
       "exercises": [
         "mixed_precision_lesson",
+        "vanishing_step",
         "fp16_max",
         "bf16_add",
         "fp16_sum_stall",
@@ -231,9 +249,10 @@
     },
     {
       "name": "Deep dive: torch.compile",
-      "summary": "What torch.compile does to your Python: graph capture and guards, graph breaks and recompiles, fusion and what it saves, CUDA graphs, and how to find out why a compiled model is slow.",
+      "summary": "Trace cache misses by hand, then diagnose graph breaks and measure the cost of losing fusion.",
       "exercises": [
         "compile_lesson",
+        "cache_miss_trace",
         "graph_break_choice",
         "recompile_choice",
         "compile_pipeline_order",
@@ -245,9 +264,10 @@
     },
     {
       "name": "Deep dive: data loading",
-      "summary": "Feeding the GPU: Dataset and DataLoader, samplers and collate functions, worker processes and their random seeds, pinned memory, padding and bucketing variable-length data, and sharding data across ranks.",
+      "summary": "Count padding, batch by a token budget and keep worker randomness independent.",
       "exercises": [
         "data_loading_lesson",
+        "padding_bill",
         "steps_per_epoch",
         "worker_rng_bug",
         "iterable_duplicates",
@@ -258,9 +278,10 @@
     },
     {
       "name": "Deep dive: distributed data parallel",
-      "summary": "Training on many GPUs: processes and ranks, all-reduce and what it costs, how DDP buckets gradients and overlaps them with backward, accumulation with no_sync, and how ZeRO and FSDP shard memory.",
+      "summary": "Weight per-rank metrics by sample count, trace collective calls and budget memory for distributed training.",
       "exercises": [
         "ddp_lesson",
+        "rank_mean",
         "ring_bytes",
         "no_sync_choice",
         "ddp_hang",

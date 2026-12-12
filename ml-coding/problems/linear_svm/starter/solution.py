@@ -10,4 +10,4 @@ def solve(
     steps: int,
 ) -> tuple[NDArray[np.float64], float, float]:
     """Train a linear SVM by subgradient descent; return (w, b, objective)."""
-    pass
+    raise NotImplementedError

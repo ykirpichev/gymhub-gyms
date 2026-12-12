@@ -10,4 +10,5 @@ def solve(
     eps: float,
     wd: float,
 ) -> list[float]:
-    pass
+    """Track two optimizer moments and apply decoupled decay across a gradient sequence."""
+    raise NotImplementedError

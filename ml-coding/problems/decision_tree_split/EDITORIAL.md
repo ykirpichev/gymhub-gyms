@@ -19,7 +19,7 @@ import numpy as np
 TIE_TOL = 1e-12
 
 
-def solve(X, y):
+def solve(X: list[list[float]], y: list[int]) -> tuple[int, float, float] | None:
     features = np.asarray(X, dtype=np.float64)
     labels = np.asarray(y)
     if features.ndim != 2 or labels.ndim != 1 or features.shape[0] != labels.shape[0]:
@@ -56,7 +56,7 @@ def solve(X, y):
 ```
 
 #### What it costs
-`O(D·N log N)` time and `O(N·C)` memory. A full tree repeats this at every node, so building it costs about
+`O(D·N·(log N + C))` time and `O(N·C)` memory for `C` classes. A full tree repeats this at every node, so building it costs about
 `O(D·N log N · depth)`. Gradient-boosting libraries (LightGBM, XGBoost's `hist`) go further: they bucket each feature
 into ~256 bins once, so a split search is a histogram scan of 256 entries, not a sort.
 

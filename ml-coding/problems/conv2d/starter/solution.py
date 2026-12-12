@@ -10,4 +10,4 @@ def solve(
     padding: int,
 ) -> NDArray[np.float64]:
     """Cross-correlate x (C_in, H, W) with weight and add bias. Return (C_out, H_out, W_out)."""
-    pass
+    raise NotImplementedError

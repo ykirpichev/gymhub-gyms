@@ -1,6 +1,8 @@
 # The input pipeline
 
-A training step is only as fast as the slowest thing feeding it. When GPU utilization shows gaps between steps, the model is waiting for data, and no amount of kernel tuning helps.
+**Padding eats up your token budget. Which sequences should share a batch?**
+
+If a GPU goes idle between steps, time the next batch separately from the model. Long waits can come from disk access, decoding, padding, or a slow transfer to the device.
 
 #### The pieces
 

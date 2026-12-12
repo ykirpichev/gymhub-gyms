@@ -1,3 +1,3 @@
 # Which lines break the graph?
 
-Inside a function compiled with the default `torch.compile` settings, which of these cause a graph break? **Select all that apply.**
+Trace each line independently in a `torch.compile` forward pass with `fullgraph=False` and scalar output capture **disabled**. Assume `x` is a contiguous float matrix, `loss` is a scalar tensor, and every computed result is used. Which lines split the graph? **Select all that apply.**

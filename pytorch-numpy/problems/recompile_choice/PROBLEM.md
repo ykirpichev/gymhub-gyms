@@ -1,3 +1,3 @@
 # What triggers a recompile?
 
-`f = torch.compile(g)`. The first call is `f(x)` with `x` a `float32` CUDA tensor of shape `(8, 16)`. Which of these **next** calls (each considered on its own, right after the first one) cause a recompile? **Select all that apply.**
+Start with `f = torch.compile(lambda x: x.sin() + 1, dynamic=False)` and a fresh cache. Its first input is a contiguous `(8, 16)` float32 CUDA tensor without gradients. With the usual float32 default, which **next** calls fail an input guard and need a new graph? Treat each call independently. **Select all that apply.**

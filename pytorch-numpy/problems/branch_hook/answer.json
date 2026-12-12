@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "16"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "At `h = 6`, the square contributes 12 and the linear path contributes 4. The hook sees their sum of 16. **Try one change.** Move the hook to `x`. Which factor appears now?"
+}

@@ -21,3 +21,30 @@ Relative errors near `1e-8` in float64 mean the formula is right.
 **Follow-ups:** What changes for RMSNorm? (No mean path: `dx = rstd · (g − xhat · mean(g · xhat))`.) Why do fused
 kernels recompute `xhat` in the backward pass instead of saving it? (It is cheaper to recompute from `mu` and `rstd`
 than to store an `N × D` tensor.)
+
+#### Worked solution
+
+```python
+import numpy as np
+
+
+def solve(
+    x: list[list[float]],
+    gamma: list[float],
+    beta: list[float],
+    eps: float,
+    dy: list[list[float]],
+) -> list[list[list[float]] | list[float]]:
+    inputs = np.asarray(x, dtype=float)
+    scale = np.asarray(gamma, dtype=float)
+    upstream = np.asarray(dy, dtype=float)
+    mu = inputs.mean(axis=1, keepdims=True)
+    var = ((inputs - mu) ** 2).mean(axis=1, keepdims=True)
+    rstd = 1.0 / np.sqrt(var + eps)
+    xhat = (inputs - mu) * rstd
+    dbeta = upstream.sum(axis=0)
+    dgamma = (upstream * xhat).sum(axis=0)
+    g = upstream * scale
+    dx = rstd * (g - g.mean(axis=1, keepdims=True) - xhat * (g * xhat).mean(axis=1, keepdims=True))
+    return [dx.tolist(), dgamma.tolist(), dbeta.tolist()]
+```

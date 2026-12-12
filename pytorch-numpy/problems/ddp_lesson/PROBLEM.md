@@ -1,5 +1,7 @@
 # Data parallel training
 
+**Two workers report their mean losses. Can averaging those numbers give the wrong validation score?**
+
 Data parallelism is the first thing to reach for when one GPU is too slow: every GPU holds a full copy of the model, processes a different slice of each batch, and the GPUs average their gradients before every optimizer step, so all copies stay identical.
 
 #### Processes and ranks
@@ -30,7 +32,7 @@ DDP registers a hook on every parameter. Gradients are grouped into **buckets** 
 
 #### Things that go wrong
 
-- **Gradient accumulation.** Every `backward()` under DDP triggers an all-reduce. To accumulate over `k` micro-batches, run the first `k − 1` backward passes inside `with model.no_sync():` and only the last one outside, so gradients are communicated once per step.
+- **Gradient accumulation.** To average `k` equal-size micro-batches, clear gradients once. Enclose **both forward and backward** in `with model.no_sync():` for the first `k − 1` micro-batches. Run the last pair outside the context so DDP synchronizes the accumulated gradients. Divide each mean loss by `k` before backward, then take one optimizer step.
 - **Same order every epoch.** With `DistributedSampler(shuffle=True)`, call `sampler.set_epoch(epoch)` each epoch.
 - **Hangs.** All ranks must call the same collectives in the same order. A rank with one fewer batch, a rank that skips a step after a NaN check the others didn't make, or evaluation through the DDP model on rank 0 only, and the others wait forever.
 - **Unused parameters.** If some parameters get no gradient in a step (a branch that wasn't taken), DDP waits for them. `find_unused_parameters=True` handles it at a cost.

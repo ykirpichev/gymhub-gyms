@@ -10,4 +10,4 @@ class Split(TypedDict):
 
 def solve(train: list[list[float]], test: list[list[float]]) -> Split:
     """Standardize columns with the training mean and population standard deviation."""
-    pass
+    raise NotImplementedError

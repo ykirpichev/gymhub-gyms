@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "The service can recognize the same purchase key and return its saved outcome. A caller-side cache cannot fill the gap between committing the purchase and receiving the reply. **Try a variation.** Sketch what the caller should do if the service can only look up prior requests."
+}

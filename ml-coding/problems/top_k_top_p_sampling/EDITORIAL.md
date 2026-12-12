@@ -16,11 +16,21 @@ first index whose cumulative probability exceeds `u`.
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(logits, temperature, k, p, u):
-    logits = np.asarray(logits, dtype=np.float64)
-    if logits.ndim != 1 or logits.size == 0:
+FloatArray = NDArray[np.float64]
+
+
+def solve(
+    logits: list[float],
+    temperature: float,
+    k: int,
+    p: float,
+    u: float,
+) -> tuple[NDArray[np.float64], int]:
+    scores = np.asarray(logits, dtype=np.float64)
+    if scores.ndim != 1 or scores.size == 0:
         raise ValueError("logits must be a non-empty 1-D sequence")
     if isinstance(temperature, bool) or not isinstance(temperature, (int, float)):
         raise ValueError("temperature must be >= 0")
@@ -33,19 +43,19 @@ def solve(logits, temperature, k, p, u):
     if isinstance(u, bool) or not isinstance(u, (int, float)) or not np.isfinite(u) or u < 0 or u >= 1:
         raise ValueError("u must be in [0, 1)")
 
-    vocab = int(logits.shape[0])
+    vocab = int(scores.shape[0])
     if float(temperature) == 0.0:
-        token = int(np.argmax(logits))
+        token = int(np.argmax(scores))
         probs = np.zeros(vocab, dtype=np.float64)
         probs[token] = 1.0
         return probs, token
 
-    scaled = logits / float(temperature)
+    scaled = scores / float(temperature)
     scaled = scaled - np.max(scaled)
     exp = np.exp(scaled)
     probs = exp / np.sum(exp)
 
-    def rank(weights):
+    def rank(weights: FloatArray) -> NDArray[np.intp]:
         # Higher probability first. Equal probabilities keep the lower index first.
         return np.lexsort((np.arange(weights.shape[0]), -weights))
 

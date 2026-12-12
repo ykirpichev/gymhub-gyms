@@ -10,9 +10,10 @@ offsets are linear functions of the encoding, which is the property the original
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(seq_len, d_model):
+def solve(seq_len: int, d_model: int) -> NDArray[np.float64]:
     if seq_len < 0 or d_model < 1:
         raise ValueError("need seq_len >= 0 and d_model >= 1")
     pos = np.arange(seq_len)[:, None]

@@ -25,4 +25,4 @@ def solve(
     loop_limit: int,
 ) -> LoopResult:
     """Run the scripted model until a final answer, the step budget, or a repeated tool call."""
-    pass
+    raise NotImplementedError

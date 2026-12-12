@@ -7,5 +7,5 @@ def solve(
     segment_ids: list[int],
     num_segments: int,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
-    """Return (per-segment sums, per-segment means)."""
-    pass
+    """Values (N, D), IDs (N,). Return sums and means of shape (num_segments, D)."""
+    raise NotImplementedError

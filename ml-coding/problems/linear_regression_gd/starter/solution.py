@@ -9,4 +9,4 @@ def solve(
     steps: int,
 ) -> tuple[NDArray[np.float64], float, list[float]]:
     """Return (w, b, losses) after `steps` full-batch gradient-descent steps on the MSE, starting from zeros."""
-    pass
+    raise NotImplementedError

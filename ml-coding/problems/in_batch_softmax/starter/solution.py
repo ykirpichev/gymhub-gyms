@@ -7,4 +7,5 @@ def solve(
     tau: float,
     logq: list[float] | None,
 ) -> float:
-    pass
+    """Use other documents in a batch as negatives and correct for sampling bias."""
+    raise NotImplementedError

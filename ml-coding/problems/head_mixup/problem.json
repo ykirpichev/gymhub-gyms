@@ -1,0 +1,13 @@
+{
+  "title": "A token in the wrong head",
+  "difficulty": "medium",
+  "summary": "A developer packs two heads at each of three time steps. The tens digit marks the time step and the units digit marks the head.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "multi-head attention",
+    "reshape",
+    "transpose"
+  ],
+  "placeholder": "Enter a number"
+}

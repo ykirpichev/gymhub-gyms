@@ -1,5 +1,7 @@
 # Symmetric contrastive loss
 
+An image search team wants both image-to-text and text-to-image results to improve. Compute the training objective in both directions.
+
 Write `solve(img, txt, temperature)`: the symmetric InfoNCE loss used to train CLIP on a batch of `N` matching pairs.
 
 - `img`, `txt`: `N × d` embeddings (list of lists or array). Row `i` of `img` and row `i` of `txt` are a positive pair; every other row in the batch is a negative. `N ≥ 1`, `d ≥ 1`.

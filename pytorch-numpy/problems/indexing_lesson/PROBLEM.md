@@ -1,6 +1,8 @@
 # Indexing in one page
 
-**Basic indexing** (integers and slices) returns a view. **Advanced indexing** (integer arrays, boolean masks) returns a copy, and its shape follows the index arrays:
+**Three people vote for the same photo. Why does its counter go up only once?**
+
+A basic slice returns a view. Indexing every axis of a NumPy array with integers gives a scalar. **Advanced indexing** (integer arrays, boolean masks) returns a copy, and its shape follows the index arrays:
 
 ```python
 x = np.arange(20).reshape(4, 5)

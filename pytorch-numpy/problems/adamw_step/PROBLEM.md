@@ -16,7 +16,7 @@ solve([1.0], [0.5], [0.0], [0.0], 1, 0.1, 0.9, 0.999, 1e-8, 0.0)
 -> (array([0.9]), array([0.05]), array([0.00025]))
 ```
 
-On the first step, bias correction makes `m_hat / sqrt(v_hat)` equal to `sign(grad)`, so every parameter moves by about `lr`.
+With zero initial moments and no decay, the first update has magnitude `lr × abs(grad) / (abs(grad) + eps)`. A zero gradient leaves the parameter unchanged in this case.
 
 #### What interviewers look for
 

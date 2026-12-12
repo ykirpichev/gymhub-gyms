@@ -1,7 +1,7 @@
 {
   "title": "A scalar autograd engine",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Backpropagate through a tape with shared inputs and unused leaves.",
   "kind": "code",
   "minutes": 40,
   "concepts": [

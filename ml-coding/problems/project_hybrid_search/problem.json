@@ -1,7 +1,7 @@
 {
   "title": "Project: a hybrid search engine with an evaluation",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Measure lexical, dense and fused retrieval on the same evaluation queries.",
   "kind": "checklist",
   "minutes": 240,
   "concepts": [

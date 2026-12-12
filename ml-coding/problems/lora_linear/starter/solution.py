@@ -11,4 +11,4 @@ def solve(
     alpha: float,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], int, int]:
     """Return (y, W_merged, lora_params, full_params) for a LoRA-adapted linear layer; ValueError on bad shapes."""
-    pass
+    raise NotImplementedError

@@ -1,0 +1,12 @@
+{
+  "title": "A low-rank adapter on a tight budget",
+  "difficulty": "easy",
+  "summary": "You freeze a dense projection and train only two low-rank matrices. The training budget counts scalar parameters.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "LoRA",
+    "matrix shapes"
+  ],
+  "placeholder": "Enter a number"
+}

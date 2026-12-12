@@ -1,7 +1,7 @@
 {
   "title": "Parameters of a Llama-style block",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Budget attention, feed-forward and normalization weights in a decoder.",
   "kind": "answer",
   "minutes": 5,
   "concepts": [

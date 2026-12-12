@@ -1,5 +1,7 @@
 # How the autograd engine works
 
+**Two branches send gradients into the same activation. What reaches its hook?**
+
 The first autograd track showed what `backward()` computes. This one shows how, because most hard autograd bugs (memory that never frees, a gradient that is `None`, an error about a modified tensor, a model that doesn't fit until you checkpoint it) only make sense once you can picture the engine.
 
 #### The graph is made of `grad_fn` nodes

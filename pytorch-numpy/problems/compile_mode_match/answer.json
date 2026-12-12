@@ -5,5 +5,5 @@
     "p3": "b",
     "p4": "d"
   },
-  "explanation": "`reduce-overhead` targets launch-bound workloads (small batches, decoding) by capturing CUDA graphs. `max-autotune` spends compile time searching kernel configurations. `fullgraph=True` makes graph breaks errors, the fastest way to find them. `dynamic=True` avoids the specialize-then-recompile cycle for inputs whose sizes vary. No option turns off guards: a graph reused for inputs it was not traced for would compute wrong results."
+  "explanation": "`reduce-overhead` can replay eligible workloads using CUDA graphs. `max-autotune` searches kernel configurations. `fullgraph=True` reports graph breaks as errors. `dynamic=True` requests symbolic dimensions up front, though some operations still specialize on particular sizes. All four modes can use guards."
 }

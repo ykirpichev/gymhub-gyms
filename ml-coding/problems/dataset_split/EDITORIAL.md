@@ -20,12 +20,22 @@ flowchart TD
 
 #### A solution
 ```python
+from collections import defaultdict
 import math
 import random
-from collections import defaultdict
+from typing import TypedDict
 
 
-def solve(n, fractions, labels, seed):
+class Split(TypedDict):
+    train: list[int]
+    validation: list[int]
+    test: list[int]
+
+
+Label = int | str
+
+
+def solve(n: int, fractions: list[float], labels: list[int | str] | None, seed: int) -> Split:
     sizes = _sizes(n, fractions)
     if labels is not None and len(labels) != n:
         raise ValueError("labels must have length n")
@@ -55,7 +65,7 @@ def solve(n, fractions, labels, seed):
     return {"train": parts[0], "validation": parts[1], "test": parts[2]}
 
 
-def _sizes(n, fractions):
+def _sizes(n: int, fractions: list[float]) -> list[int]:
     if isinstance(n, bool) or not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
     if not isinstance(fractions, (list, tuple)) or len(fractions) != 3:
@@ -71,7 +81,7 @@ def _sizes(n, fractions):
     return sizes
 
 
-def _minima(count):
+def _minima(count: int) -> list[int]:
     if count >= 3:
         return [1, 1, 1]
     if count == 2:
@@ -81,7 +91,7 @@ def _minima(count):
     return [0, 0, 0]
 
 
-def _apportion(count, sizes, n):
+def _apportion(count: int, sizes: list[int], n: int) -> list[int]:
     quotas = [count * size / n for size in sizes]
     counts = [int(math.floor(quota + 1e-12)) for quota in quotas]
     left = count - sum(counts)
@@ -91,7 +101,7 @@ def _apportion(count, sizes, n):
     return counts
 
 
-def _enforce_minima(counts, count, sizes, n):
+def _enforce_minima(counts: list[int], count: int, sizes: list[int], n: int) -> list[int] | None:
     minima = _minima(count)
     targets = [count * sizes[s] / n for s in range(3)]
     counts = counts[:]
@@ -114,7 +124,7 @@ def _enforce_minima(counts, count, sizes, n):
     return counts
 
 
-def _allocate(class_sizes, sizes, n):
+def _allocate(class_sizes: dict[Label, int], sizes: list[int], n: int) -> dict[Label, list[int]] | None:
     if n == 0:
         return {}
     counts = {}
@@ -125,7 +135,7 @@ def _allocate(class_sizes, sizes, n):
         counts[label] = placed
     targets = {label: [class_sizes[label] * sizes[s] / n for s in range(3)] for label in class_sizes}
 
-    def ok(label, trial):
+    def ok(label: Label, trial: list[int]) -> bool:
         count = class_sizes[label]
         minima = _minima(count)
         return sum(trial) == count and all(

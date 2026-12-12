@@ -1,7 +1,10 @@
 # Lesson: gradients by machine
 
-Every exercise in the first tracks asked you for a gradient you derived by hand. Frameworks do not derive anything: they
-record what the forward pass did and replay it backwards. Once you can build that machine yourself, any interview
+**Interview warm-up**
+
+One scalar bias is shared across three predictions. Their upstream gradients have different signs. How many paths reach the one shared bias?
+
+You have already computed gradients by hand. A reverse-mode engine records operations on a tape and applies their local derivative rules in reverse order. Once you can build that machine yourself, any interview
 question of the form "write the backward pass of X" becomes a routine, and so does debugging a gradient that is
 silently wrong.
 

@@ -12,4 +12,4 @@ def solve(
     steps: int,
 ) -> list[float | list[float]]:
     """Return [losses, accuracy]."""
-    pass
+    raise NotImplementedError

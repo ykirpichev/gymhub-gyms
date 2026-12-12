@@ -8,4 +8,4 @@ def solve(
     k: int,
 ) -> tuple[NDArray[np.intp], NDArray[np.float64]]:
     """Return (indices, scores), each Q x min(k, N): top documents per query by cosine similarity, ties by lower index."""
-    pass
+    raise NotImplementedError

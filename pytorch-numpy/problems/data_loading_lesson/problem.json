@@ -1,7 +1,7 @@
 {
   "title": "The input pipeline",
   "difficulty": "easy",
-  "summary": "A lesson: Dataset and DataLoader, samplers, collate, workers and seeds, pinned memory, padding and bucketing, sharding.",
+  "summary": "Padding eats up your token budget. Which examples should travel together?",
   "kind": "lesson",
   "minutes": 13,
   "concepts": [

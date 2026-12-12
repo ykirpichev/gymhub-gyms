@@ -4,28 +4,37 @@ input and final output touch memory; everything in between stays in registers.
 
 #### A solution
 ```python
-def solve(n, nbytes, ops):
-    size, ek, eb = n, 0, 0
+def solve(n: int, nbytes: int, ops: list[str]) -> list[int]:
+    size = n
+    eager_kernels = eager_bytes = 0
     for op in ops:
         if op == "pointwise":
-            ek, eb = ek + 1, eb + 2 * size * nbytes
+            eager_kernels += 1
+            eager_bytes += 2 * size * nbytes
         elif op == "reduce":
-            ek, eb, size = ek + 1, eb + size * nbytes + nbytes, 1
-    groups, cur = [], []
-    for op in ops + ["break"]:
-        if op == "break":
-            if cur:
-                groups.append(cur)
-            cur = []
-        else:
-            cur.append(op)
-    size, fb = n, 0
-    for g in groups:
-        fb += size * nbytes
-        if "reduce" in g:
+            eager_kernels += 1
+            eager_bytes += size * nbytes + nbytes
             size = 1
-        fb += size * nbytes
-    return [ek, eb, len(groups), fb]
+    groups: list[list[str]] = []
+    current: list[str] = []
+    for op in ops:
+        if op == "break":
+            if current:
+                groups.append(current)
+            current = []
+        else:
+            current.append(op)
+    if current:
+        groups.append(current)
+    size = n
+    fused_bytes = 0
+    for group in groups:
+        fused_bytes += size * nbytes
+        for op in group:
+            if op == "reduce":
+                size = 1
+        fused_bytes += size * nbytes
+    return [eager_kernels, eager_bytes, len(groups), fused_bytes]
 ```
 
 #### What it means

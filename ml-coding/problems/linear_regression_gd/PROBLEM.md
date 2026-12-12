@@ -1,5 +1,7 @@
 # Linear regression with gradient descent
 
+Your first training run looks flat. Rebuild it from zero weights and record enough checkpoints to tell whether even the first update helped.
+
 Write `solve(X, y, lr, steps)` that fits `ŷ = X·w + b` by full-batch gradient descent on the mean squared error.
 
 - `X`: an `N × D` list of lists (or array) of floats. `N ≥ 1`, `D ≥ 1`.

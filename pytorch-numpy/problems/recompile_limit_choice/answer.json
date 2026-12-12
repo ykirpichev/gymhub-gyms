@@ -2,5 +2,5 @@
   "correct": [
     "b"
   ],
-  "explanation": "Each recompile names the guard that failed: dimension 1 of `input_ids`, the sequence length. The ninth time, Dynamo stops compiling that function and runs it eagerly, which matches \"fast at first, then eager speed\". Fixes: `torch._dynamo.mark_dynamic(input_ids, 1)` or `dynamic=True` so one symbolic graph covers every length, or pad batches to a few fixed lengths (buckets of 128, say), which also suits CUDA graphs. Raising the limit only delays the problem and fills the cache with nearly identical graphs. Normally automatic dynamic shapes would mark the length dynamic after the first mismatch; a log like this one usually means something else in the trace (a Python integer derived from the length, a `.item()` call) keeps specializing it."
+  "explanation": "The guard log identifies the sequence dimension. Check whether the code specializes on this length, then try dynamic shapes or a few padded lengths. Previously cached shapes may still hit. Compare recompiles and steady-state time after the change."
 }

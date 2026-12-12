@@ -10,4 +10,4 @@ def solve(
     u: float,
 ) -> tuple[NDArray[np.float64], int]:
     """Return (probs, token) after temperature, top-k, top-p, and an inverse-CDF draw."""
-    pass
+    raise NotImplementedError

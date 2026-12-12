@@ -1,7 +1,8 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(logits, labels):
+def solve(logits: list[list[float]], labels: list[int]) -> tuple[NDArray[np.float64], float]:
     x = np.asarray(logits, dtype=np.float64)
     y = np.asarray(labels, dtype=np.int64)
     n, c = x.shape

@@ -1,7 +1,7 @@
 {
-  "title": "Which runs need a GradScaler?",
+  "title": "Which run uses gradient scaling?",
   "difficulty": "easy",
-  "summary": "When loss scaling is needed and when it is not.",
+  "summary": "Choose the conventional CUDA AMP recipe for training with FP16 operations.",
   "kind": "choice",
   "minutes": 3,
   "concepts": [
@@ -13,24 +13,24 @@
   "choices": [
     {
       "id": "a",
-      "text": "Training with `autocast(dtype=torch.bfloat16)`."
+      "text": "Train FP32 parameters with BF16 autocast."
     },
     {
       "id": "b",
-      "text": "Training with `autocast(dtype=torch.float16)`."
+      "text": "Train FP32 parameters with FP16 autocast."
     },
     {
       "id": "c",
-      "text": "Inference with `autocast(dtype=torch.float16)`."
+      "text": "Run inference with FP16 autocast."
     },
     {
       "id": "d",
-      "text": "Training in plain FP32 with TF32 matmuls allowed."
+      "text": "Train in FP32 with TF32 matrix multiplication enabled."
     },
     {
       "id": "e",
-      "text": "Fine-tuning a model whose weights you cast to FP16 with `model.half()`."
+      "text": "Cast all parameters to FP16 with `model.half()` and pass their FP16 gradients straight to a standard scaled SGD step."
     }
   ],
-  "multiple": true
+  "multiple": false
 }

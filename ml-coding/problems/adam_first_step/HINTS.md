@@ -1,3 +1,7 @@
 ## Hint 1
 
-After one step, `m = 0.1 · g` and `v = 0.001 · g²`. Divide each by its bias correction.
+Initialize both moments at zero.
+
+## Hint 2
+
+After correction, compare the gradient with the square root of its square.

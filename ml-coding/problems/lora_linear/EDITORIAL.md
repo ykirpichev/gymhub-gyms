@@ -16,19 +16,27 @@ flowchart LR
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(x, W, b, A, B, alpha):
-    x, W, b, A, B = (np.asarray(v, dtype=np.float64) for v in (x, W, b, A, B))
-    if x.ndim != 2 or W.ndim != 2 or A.ndim != 2 or B.ndim != 2 or b.ndim != 1:
+def solve(
+    x: list[list[float]],
+    W: list[list[float]],
+    b: list[float],
+    A: list[list[float]],
+    B: list[list[float]],
+    alpha: float,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], int, int]:
+    inputs, base, bias, down, up = (np.asarray(v, dtype=np.float64) for v in (x, W, b, A, B))
+    if inputs.ndim != 2 or base.ndim != 2 or down.ndim != 2 or up.ndim != 2 or bias.ndim != 1:
         raise ValueError("x, W, A, B must be 2-D and b 1-D")
-    out_f, in_f = W.shape
-    r = A.shape[0]
-    if r < 1 or x.shape[1] != in_f or b.shape[0] != out_f or A.shape[1] != in_f or B.shape != (out_f, r):
+    out_f, in_f = base.shape
+    r = down.shape[0]
+    if r < 1 or inputs.shape[1] != in_f or bias.shape[0] != out_f or down.shape[1] != in_f or up.shape != (out_f, r):
         raise ValueError("inconsistent shapes")
     scale = alpha / r
-    y = x @ W.T + b + scale * ((x @ A.T) @ B.T)
-    W_merged = W + scale * (B @ A)
+    y = inputs @ base.T + bias + scale * ((inputs @ down.T) @ up.T)
+    W_merged = base + scale * (up @ down)
     return y, W_merged, r * (in_f + out_f), out_f * in_f
 ```
 

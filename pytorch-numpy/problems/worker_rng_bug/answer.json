@@ -2,5 +2,5 @@
   "correct": [
     "d"
   ],
-  "explanation": "The dataset object, including `self.rng`, is copied into each worker process, and the copies start in the same state. Each worker builds every fourth batch, so batch 0 (worker 0), batch 1 (worker 1) and so on all draw the same offsets in the same order. PyTorch reseeds the global `torch`, `random` and NumPy generators in each worker, but not a generator object your code owns. Create it in `worker_init_fn`, or lazily in `__getitem__`, from `torch.utils.data.get_worker_info().seed`, which differs per worker and per epoch."
+  "explanation": "Each worker receives a dataset copy with the same generator state. Seeding the global NumPy RNG leaves this private generator untouched. Initialize it inside each worker from `get_worker_info().seed`. If workers persist across epochs, account for their continuing RNG streams."
 }

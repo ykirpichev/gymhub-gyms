@@ -1,0 +1,13 @@
+{
+  "title": "Two winners at a thousand",
+  "difficulty": "easy",
+  "summary": "What probability does the first class receive in float64?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "softmax",
+    "overflow",
+    "numerical stability"
+  ],
+  "placeholder": "Enter a number"
+}

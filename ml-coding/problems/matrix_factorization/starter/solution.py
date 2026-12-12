@@ -11,4 +11,4 @@ def solve(
     epochs: int,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], float]:
     """Run SGD on the observed (user, item, rating) triples; return (P, Q, rmse)."""
-    pass
+    raise NotImplementedError

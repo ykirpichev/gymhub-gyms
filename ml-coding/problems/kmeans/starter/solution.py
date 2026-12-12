@@ -8,4 +8,4 @@ def solve(
     max_iter: int,
 ) -> tuple[NDArray[np.float64], NDArray[np.intp]]:
     """Run Lloyd's algorithm. Return (centroids, labels)."""
-    pass
+    raise NotImplementedError

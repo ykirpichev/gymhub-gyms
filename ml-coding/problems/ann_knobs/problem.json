@@ -1,7 +1,7 @@
 {
   "title": "Match each ANN knob to its effect",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Predict how an index setting changes candidate counts, storage and recall.",
   "kind": "match",
   "minutes": 4,
   "concepts": [
@@ -30,11 +30,11 @@
   "options": [
     {
       "id": "a",
-      "text": "Smaller cells: faster per query, lower recall"
+      "text": "Typically fewer items per probed cell, with a risk of missing neighbors in other cells"
     },
     {
       "id": "b",
-      "text": "Higher recall, more distance computations per query"
+      "text": "Visit more inverted lists and compute distances for more candidates"
     },
     {
       "id": "c",
@@ -42,11 +42,11 @@
     },
     {
       "id": "d",
-      "text": "Lower quantization error, more bytes per vector"
+      "text": "Longer codes per vector, often with lower reconstruction error"
     },
     {
       "id": "e",
-      "text": "A wider beam in the graph walk: higher recall, higher latency"
+      "text": "Widen the graph search, often improving recall at extra query cost"
     }
   ]
 }

@@ -9,4 +9,4 @@ def solve(
     k: int,
 ) -> NDArray[np.int64]:
     """Return an integer array with the majority label of the k nearest training points of each test point."""
-    pass
+    raise NotImplementedError

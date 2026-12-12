@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "d"
+  ],
+  "explanation": "An ascending tuple sort over `(-score, doc_id)` places higher scores first and smaller IDs first on ties. Stability alone preserves the arrival order. **Try a variation.** Reverse the input rows and compare the top result when two scores tie."
+}

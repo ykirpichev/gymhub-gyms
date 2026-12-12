@@ -1,15 +1,35 @@
+from typing import Callable, TypedDict
+
+
+class RunStatus(TypedDict):
+    ok: bool
+    attempts: int
+    delays: list[float]
+
+
+class RunResult(RunStatus, total=False):
+    value: object
+    error: str
+
+
 class IdempotentExecutor:
-    def __init__(self, sleep, base, cap, max_attempts):
+    def __init__(
+        self,
+        sleep: Callable[[float], None],
+        base: float,
+        cap: float,
+        max_attempts: int,
+    ) -> None:
         self.sleep = sleep
         self.base = base
         self.cap = cap
         self.max_attempts = max_attempts
-        self.stored = {}
+        self.stored: dict[str, RunResult] = {}
 
-    def run(self, key, fn, transient):
+    def run(self, key: str, fn: Callable[[], object], transient: type[Exception]) -> RunResult:
         if key in self.stored:
             return self.stored[key]
-        delays = []
+        delays: list[float] = []
         for attempt in range(self.max_attempts):
             try:
                 value = fn()
@@ -30,8 +50,10 @@ class IdempotentExecutor:
                 self.stored[key] = result
                 return result
 
+        raise ValueError("max_attempts must be positive")
+
     @staticmethod
-    def _failure(exc, attempts, delays):
+    def _failure(exc: Exception, attempts: int, delays: list[float]) -> RunResult:
         return {
             "ok": False,
             "error": f"{type(exc).__name__}: {exc}",

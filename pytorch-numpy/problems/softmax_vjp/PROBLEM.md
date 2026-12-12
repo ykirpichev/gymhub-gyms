@@ -1,5 +1,7 @@
 # Softmax backward by hand
 
+A classifier has 50,000 classes. A full Jacobian for one example would contain 2.5 billion numbers. Compute just the product the backward pass needs.
+
 For a row vector `x`, let `s = softmax(x)`. Given an upstream gradient `g = ∂L/∂s`, the gradient with respect to `x` is
 
 $$\frac{\partial L}{\partial x} = s \odot \big(g - (g \cdot s)\big).$$

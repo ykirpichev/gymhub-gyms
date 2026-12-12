@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def solve(values):
+def solve(values: list[float]) -> tuple[float, float]:
     naive = np.float32(0.0)
     total = np.float32(0.0)
     c = np.float32(0.0)

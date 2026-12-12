@@ -15,4 +15,4 @@ def solve(
     weight_decay: float,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     """Return (param, m, v) after one AdamW step."""
-    pass
+    raise NotImplementedError

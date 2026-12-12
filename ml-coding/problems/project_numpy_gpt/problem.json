@@ -1,7 +1,7 @@
 {
   "title": "Project: a GPT in NumPy, trained on your own autograd",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Build, overfit and evaluate a small language model using your own gradients.",
   "kind": "checklist",
   "minutes": 240,
   "concepts": [

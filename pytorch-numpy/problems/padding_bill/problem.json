@@ -1,0 +1,13 @@
+{
+  "title": "Paying for empty seats",
+  "difficulty": "medium",
+  "summary": "How many padding tokens are processed?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "padding",
+    "batching",
+    "sequence lengths"
+  ],
+  "placeholder": "Enter a number"
+}

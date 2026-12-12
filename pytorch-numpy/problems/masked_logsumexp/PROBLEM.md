@@ -1,5 +1,7 @@
 # Stable log-sum-exp with masks
 
+An attention row has no visible tokens. A naive maximum shift subtracts negative infinity from itself and produces NaN. Handle that row while keeping the others stable.
+
 Write `solve(x, mask)` for a 2-D array `x` and a boolean array `mask` of the same shape. Entries where `mask` is false are masked out: set them to `-inf` first, as an attention kernel does with a causal mask, then return the log-sum-exp of each row as a NumPy array, computed stably:
 
 $$\operatorname{lse}(x) = m + \log \sum_j e^{x_j - m}, \qquad m = \max_j x_j.$$

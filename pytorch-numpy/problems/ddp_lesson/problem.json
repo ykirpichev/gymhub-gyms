@@ -1,7 +1,7 @@
 {
   "title": "Data parallel training",
   "difficulty": "easy",
-  "summary": "A lesson: torchrun and ranks, collectives, ring all-reduce cost, DDP buckets and overlap, no_sync, pitfalls, ZeRO and FSDP.",
+  "summary": "Two workers report their mean losses. Can averaging those numbers give the wrong validation score?",
   "kind": "lesson",
   "minutes": 15,
   "concepts": [

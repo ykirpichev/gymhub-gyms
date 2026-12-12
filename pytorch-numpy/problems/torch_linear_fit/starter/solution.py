@@ -9,5 +9,5 @@ def solve(
     lr: float,
     steps: int,
 ) -> tuple[torch.Tensor, float, list[float]]:
-    """Return (w, b, losses) after `steps` steps of full-batch SGD on the MSE."""
-    pass
+    """X (N, D), y (N,). Return weights (D,), scalar bias and one pre-update loss per step."""
+    raise NotImplementedError

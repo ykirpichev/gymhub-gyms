@@ -15,14 +15,21 @@ flowchart LR
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from numpy.lib.stride_tricks import sliding_window_view
 
 
-def _is_int(value):
+def _is_int(value: object) -> bool:
     return isinstance(value, (int, np.integer)) and not isinstance(value, bool)
 
 
-def solve(x, weight, bias, stride, padding):
+def solve(
+    x: ArrayLike,
+    weight: ArrayLike,
+    bias: ArrayLike,
+    stride: int,
+    padding: int,
+) -> NDArray[np.float64]:
     image = np.asarray(x, dtype=np.float64)
     kernel = np.asarray(weight, dtype=np.float64)
     offset = np.asarray(bias, dtype=np.float64)

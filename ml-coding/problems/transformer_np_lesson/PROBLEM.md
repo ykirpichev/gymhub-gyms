@@ -1,5 +1,9 @@
 # Lesson: a decoder block, shape by shape
 
+**Interview warm-up**
+
+A developer packs two heads at each of three time steps. The tens digit marks the time step and the units digit marks the head. What is the order of the six values in memory?
+
 The language-model track had you write attention on its own. Interviews at labs and on applied-ML teams increasingly
 ask for the whole block ("implement a GPT forward pass"), and the bugs that matter are shape bugs that do not crash.
 This track builds the block a Llama- or Qwen-style model uses, one piece per exercise, then puts it together.

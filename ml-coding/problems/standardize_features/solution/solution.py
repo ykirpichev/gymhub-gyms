@@ -1,7 +1,16 @@
 import math
+from typing import TypedDict
 
 
-def solve(train, test):
+class Split(TypedDict):
+    train: list[list[float]]
+    test: list[list[float]]
+
+
+Matrix = list[list[float]]
+
+
+def solve(train: list[list[float]], test: list[list[float]]) -> Split:
     if len(train) == 0:
         raise ValueError("train must contain at least one row")
     width = len(train[0])
@@ -19,7 +28,7 @@ def solve(train, test):
         means.append(mean)
         stds.append(math.sqrt(variance))
 
-    def apply(rows):
+    def apply(rows: Matrix) -> Matrix:
         scaled = []
         for row in rows:
             out = []
@@ -34,7 +43,7 @@ def solve(train, test):
     return {"train": apply(train_m), "test": apply(test_m)}
 
 
-def _matrix(rows, width, name):
+def _matrix(rows: Matrix, width: int, name: str) -> Matrix:
     parsed = []
     for row in rows:
         if len(row) != width:

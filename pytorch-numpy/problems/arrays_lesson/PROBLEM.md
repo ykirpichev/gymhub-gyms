@@ -1,5 +1,7 @@
 # Arrays in memory
 
+**You darken a crop for a preview. Why did the original photo change too?**
+
 A NumPy array or a PyTorch tensor is four things: a flat **buffer** of bytes, a **dtype**, a **shape** and **strides**. The strides say how far to jump in the buffer to move one step along each axis. A C-ordered (row-major) `float32` array of shape `(3, 4)` has strides `(16, 4)` in bytes in NumPy, or `(4, 1)` in elements in PyTorch: one row is 4 floats = 16 bytes.
 
 ```python
@@ -65,11 +67,11 @@ a[::2].strides     # (32, 4): every other row
 </svg>
 <figcaption>Both arrays read the same six floats. Only the strides differ, so <code>a.T</code> costs nothing to make, and code that needs contiguous rows has to copy it first.</figcaption></figure>
 
-Operations that only change shape and strides return a **view** that shares the buffer: slicing with `start:stop:step`, transposes and `permute`, `reshape` *when possible*, `view`, `expand` and `broadcast_to`, `squeeze` and `unsqueeze`. Writing through a view changes the original.
+Operations that only change shape and strides return a **view** that shares the buffer: slicing with `start:stop:step`, transposes and `permute`, `reshape` *when possible*, `view`, `expand` and `broadcast_to`, `squeeze` and `unsqueeze`. Writes through a writable view affect the original. NumPy makes `broadcast_to` views read-only because different positions may refer to the same element.
 
 Operations that pick arbitrary elements make a **copy**: indexing with an integer array or a boolean mask (*advanced indexing*), `np.concatenate` and `torch.cat`, arithmetic, and `.copy()` or `.clone()`.
 
-An array is **contiguous** when its elements sit in the buffer in row-major order with no gaps. A transpose is not. Some operations need contiguity: PyTorch's `view` refuses a non-contiguous tensor (use `reshape`, which copies when it must, or `.contiguous().view(...)`), and GPU kernels written for row-major input read the wrong elements if you pass a non-contiguous tensor's data pointer.
+In a C-contiguous array the last axis varies fastest and the rows have no gaps. PyTorch's `view` needs strides compatible with the **requested shape**. Try `x = torch.arange(24).reshape(4, 6)`. The slice `x[:, ::2]` skips every other value, yet `.view(-1)` works because every step still advances two elements. Flattening `x.T` in row order needs different jumps at row boundaries. Use `reshape` when a copy is acceptable.
 
 > [!WARNING]
 > `reshape` returns a view *if it can* and a copy otherwise, so code that writes through the result of `reshape` works on one input and silently does nothing on another. If you mean to write into the original, use a view operation you know is a view, or write with indexing.

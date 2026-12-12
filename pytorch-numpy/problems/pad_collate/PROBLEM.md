@@ -1,5 +1,7 @@
 # Pad a batch of sequences
 
+Token zero can be a real word **and** the padding value. Your collator must preserve the distinction so the model can attend to every real word.
+
 Write `solve(seqs, pad)` for a list of integer sequences (token ids) of different lengths. Return `[batch, lengths, mask]`:
 
 - `batch`: each sequence right-padded with `pad` to the length of the longest one,

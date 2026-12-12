@@ -1,7 +1,8 @@
 {
   "answers": [
-    "65504",
-    "65,504"
+    "65504"
   ],
-  "explanation": "The largest exponent is $2^{15}$ and the largest mantissa is $1 + (2^{10} - 1)/2^{10} = 2 - 2^{-10}$, so the maximum is $2^{15} (2 - 2^{-10}) = 65504$. Anything larger becomes `inf`. Activations in large models (attention logits, the residual stream) can exceed that, which is one reason FP16 training needs care and BF16, whose range matches FP32, does not."
+  "explanation": "Binary16 has ten stored fraction bits and a maximum unbiased exponent of 15. Its largest finite value is `(2 − 2⁻¹⁰) × 2¹⁵ = 65504`. Values just beyond that can still round back to the maximum.",
+  "match": "number",
+  "tolerance": 0
 }

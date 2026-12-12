@@ -1,7 +1,7 @@
 #### The idea
 Softmax does not change when you add the same constant to every logit, because the constant cancels between the
 numerator and the denominator. Subtract the row maximum first: the largest shifted logit is 0, so `exp` stays in
-`(0, 1]` and never overflows, and the denominator is at least 1, so it never underflows to 0.
+`[0, 1]` and never overflows, and the denominator is at least 1, so it never underflows to 0.
 
 For the loss, never take `log` of a probability. Work in log space: `log softmax(x)_y = (x_y − m) − log Σ exp(x − m)`.
 That is the log-sum-exp trick, and it stays finite even when the right class's probability rounds to 0.
@@ -9,9 +9,10 @@ That is the log-sum-exp trick, and it stays finite even when the right class's p
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(logits, labels):
+def solve(logits: list[list[float]], labels: list[int]) -> tuple[NDArray[np.float64], float]:
     x = np.asarray(logits, dtype=np.float64)
     y = np.asarray(labels, dtype=np.int64)
     n, c = x.shape

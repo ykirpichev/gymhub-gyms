@@ -1,7 +1,7 @@
 {
   "title": "torch.compile from the inside",
   "difficulty": "easy",
-  "summary": "A lesson: Dynamo's graph capture and guards, graph breaks, recompiles and dynamic shapes, Inductor's fusion, modes and diagnostics.",
+  "summary": "A deployment hits its compile limit. Can it still serve a familiar shape from cache?",
   "kind": "lesson",
   "minutes": 15,
   "concepts": [

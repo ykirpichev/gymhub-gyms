@@ -8,4 +8,4 @@ def solve(
     max_len: int | None = None,
 ) -> tuple[NDArray[np.int64], NDArray[np.bool_], list[int]]:
     """Return (ids, mask, lengths): right-padded int64 ids, a boolean mask, and per-row lengths."""
-    pass
+    raise NotImplementedError

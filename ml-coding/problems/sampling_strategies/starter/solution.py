@@ -14,4 +14,4 @@ def solve(
     labels: list[int | str] | None,
 ) -> list[int]:
     """Draw k indices. mode is uniform with or without replacement, weighted, or stratified."""
-    pass
+    raise NotImplementedError

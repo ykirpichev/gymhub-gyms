@@ -2,5 +2,5 @@
   "correct": [
     "c"
   ],
-  "explanation": "Central differences assume the function is smooth over `[x − h, x + h]`. At ReLU's kink the numeric gradient is the\naverage of the two one-sided slopes (`0.5`), which matches neither `0` nor `1`. Errors of `1e-8` in float64 are what a\ncorrect gradient gives. Float32 makes the check *less* precise, and `h = 1e-12` makes round-off dominate: the\ndifference of two nearly equal numbers divided by a tiny `h` loses most of its digits."
+  "explanation": "The symmetric difference at zero is `(h − 0) / (2h) = 0.5`. It straddles two one-sided slopes. Reducing the step still crosses the kink. Test at points farther than `h` from zero, then check the specified convention at zero separately."
 }

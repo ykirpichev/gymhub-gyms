@@ -1,0 +1,13 @@
+{
+  "title": "Perfect predictions, broken score",
+  "difficulty": "easy",
+  "summary": "What loss does the dashboard show?",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "broadcasting",
+    "MSE",
+    "shapes"
+  ],
+  "placeholder": "Enter a number"
+}

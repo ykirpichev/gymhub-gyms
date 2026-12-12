@@ -22,8 +22,8 @@ class IdempotentExecutor:
         cap: float,
         max_attempts: int,
     ) -> None:
-        pass
+        raise NotImplementedError
 
     def run(self, key: str, fn: Callable[[], object], transient: type[Exception]) -> RunResult:
         """Run fn, or return the stored result when key was already completed."""
-        pass
+        raise NotImplementedError

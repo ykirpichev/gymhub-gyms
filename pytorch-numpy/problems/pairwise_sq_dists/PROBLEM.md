@@ -1,5 +1,7 @@
 # Pairwise squared distances
 
+A search service has room for the distance matrix but runs out of memory when it forms every pairwise difference. Can you remove the extra feature axis from the largest intermediate?
+
 Write `solve(X, Y)` that returns the `N × M` matrix of squared Euclidean distances between the rows of `X` (`N × D`) and the rows of `Y` (`M × D`), as a NumPy array.
 
 Use the expansion $\|x - y\|^2 = \|x\|^2 - 2\,x \cdot y + \|y\|^2$, which costs one matrix product instead of an `N × M × D` intermediate. Rounding can make a distance come out slightly negative; clamp the result at 0.

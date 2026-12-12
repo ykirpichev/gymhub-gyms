@@ -13,4 +13,4 @@ class Metrics(TypedDict):
 
 def solve(y_true: list[int], scores: list[float], threshold: float) -> Metrics:
     """Return {"precision", "recall", "f1", "accuracy", "auc"}; predict 1 when score >= threshold."""
-    pass
+    raise NotImplementedError

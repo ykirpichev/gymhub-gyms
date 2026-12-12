@@ -1,0 +1,106 @@
+{
+  "slug": "chunked_logsumexp",
+  "title": "Score a vocabulary in chunks",
+  "difficulty": "medium",
+  "summary": "Combine log-sum-exp across shards without overflow or a vocabulary-sized temporary.",
+  "params": [
+    "chunks"
+  ],
+  "cases": [
+    {
+      "name": "two peaks",
+      "args": {
+        "chunks": [
+          [
+            1000.0
+          ],
+          [],
+          [
+            1000.0,
+            -1000.0
+          ]
+        ]
+      },
+      "expected": 1000.6931471805599
+    },
+    {
+      "name": "one score",
+      "args": {
+        "chunks": [
+          [],
+          [
+            -9999.0
+          ],
+          []
+        ]
+      },
+      "expected": -9999.0
+    },
+    {
+      "name": "new maximum arrives last",
+      "args": {
+        "chunks": [
+          [
+            -1000.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            9000.0
+          ]
+        ]
+      },
+      "expected": 9000.0
+    },
+    {
+      "name": "all scores very negative",
+      "args": {
+        "chunks": [
+          [
+            -3000.0,
+            -3000.0
+          ],
+          [
+            -3000.0
+          ]
+        ]
+      },
+      "expected": -2998.901387711332
+    },
+    {
+      "name": "uneven partitions",
+      "args": {
+        "chunks": [
+          [
+            0.0
+          ],
+          [
+            0.6931471805599453,
+            1.0986122886681098
+          ],
+          [],
+          [
+            1.3862943611198906
+          ]
+        ]
+      },
+      "expected": 2.302585092994046
+    },
+    {
+      "name": "single chunk",
+      "args": {
+        "chunks": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "expected": 1.3862943611198906
+    }
+  ]
+}

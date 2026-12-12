@@ -1,0 +1,12 @@
+{
+  "title": "One bias, three examples",
+  "difficulty": "medium",
+  "summary": "One scalar bias is shared across three predictions. Their upstream gradients have different signs.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "autograd",
+    "broadcasting"
+  ],
+  "placeholder": "Enter a number"
+}

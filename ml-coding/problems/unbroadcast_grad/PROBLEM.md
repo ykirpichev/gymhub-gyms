@@ -1,5 +1,7 @@
 # Unbroadcast a gradient
 
+One bias was reused across a batch of examples. Reconstruct the gradient with the same shape as the original bias.
+
 In the forward pass a tensor of shape `shape` was broadcast to the shape of `grad`, the upstream gradient. Return the
 gradient for the original tensor: `grad` reduced back to `shape`.
 

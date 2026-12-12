@@ -1,7 +1,7 @@
 {
   "title": "LayerNorm backward",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Compute gradients for inputs, scale and bias in one vectorized pass.",
   "kind": "code",
   "minutes": 35,
   "concepts": [

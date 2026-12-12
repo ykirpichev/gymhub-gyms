@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "8"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The differences are `[[0, -4], [4, 0]]`. All four entries count, including both off-diagonal comparisons. The mean is 32 / 4 = 8. **Try one change.** Replace `pred` with `pred[:, 0]`. Check what happens with a batch of one as well."
+}

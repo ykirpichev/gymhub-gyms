@@ -1,0 +1,35 @@
+{
+  "title": "Run async tasks with a limit and clean up on Ctrl-C",
+  "difficulty": "hard",
+  "summary": "Terminal-Bench 2 \u00b7 software engineering \u00b7 an asyncio runner that caps concurrency and still runs every task's cleanup when interrupted. Adapted to run offline.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0,
+      "arch": "amd64"
+    },
+    "limits": {
+      "wall_sec": 900,
+      "verify_sec": 900
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-cancel-async-tasks:env-4098fd57f40acbfa@sha256:55b2f1209ae1aa3ac96adf60643bd7e5b54e9e7486d612b73207e02d61debca7",
+    "source": {
+      "name": "terminal-bench",
+      "release": "2.0",
+      "task": "cancel-async-tasks",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6/cancel-async-tasks",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "license": "Apache-2.0",
+      "equivalence": "adapted"
+    },
+    "harbor": {
+      "task": "terminal-bench/cancel-async-tasks",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 60
+}

@@ -47,9 +47,10 @@ access log in bash, and fix a rate limiter in a small Python repo. Add one with
 gyms/terminal/problems/<slug>` (Docker). CI runs the same check, and the **Task images** workflow builds each task's
 image for amd64 and arm64 and pins it by digest in `problem.json`.
 
-[`terminal-bench`](terminal-bench) holds three tasks adapted from [Terminal-Bench 2](https://github.com/laude-institute/terminal-bench-2)
+[`terminal-bench`](terminal-bench) holds seven tasks adapted from [Terminal-Bench 2](https://github.com/laude-institute/terminal-bench-2)
 (Apache-2.0, see that folder's `LICENSE` and `NOTICE`) by gymhub's Terminal-Bench importer: `tb_sqlite_db_truncate`,
-`tb_polyglot_c_py` and `tb_distribution_search`. Each was compared with the official Harbor harness on its
+`tb_polyglot_c_py`, `tb_distribution_search`, `tb_cancel_async_tasks`, `tb_constraints_scheduling`, `tb_extract_elf`
+and `tb_multi_source_data_merger`. Each was compared with the official Harbor harness on its
 starter, its reference and its wrong answers. Their upstream images are amd64 only, so `problem.json` sets
 `env.requires.arch` to `amd64` and the Task images workflow builds only that platform.
 

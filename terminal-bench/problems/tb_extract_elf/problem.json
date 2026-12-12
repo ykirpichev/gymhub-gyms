@@ -1,0 +1,35 @@
+{
+  "title": "Extract memory values from an ELF binary",
+  "difficulty": "medium",
+  "summary": "Terminal-Bench 2 \u00b7 file operations \u00b7 a Node.js script that reads a compiled binary's sections and prints its memory words as JSON. Adapted to run offline.",
+  "kind": "env",
+  "env": {
+    "requires": {
+      "cpus": 1,
+      "memory_mb": 2048,
+      "storage_mb": 10240,
+      "gpus": 0,
+      "arch": "amd64"
+    },
+    "limits": {
+      "wall_sec": 900,
+      "verify_sec": 900
+    },
+    "workdir": "/app",
+    "image": "ghcr.io/ykirpichev/gymhub-task-terminal-bench-tb-extract-elf:env-e92d4ea5613b5911@sha256:b28c03ac4a14a412d36fe7d70844a02bcef0870167490557c9425a25434ef5c4",
+    "source": {
+      "name": "terminal-bench",
+      "release": "2.0",
+      "task": "extract-elf",
+      "url": "https://github.com/laude-institute/terminal-bench-2/tree/2fd12b88aafdd04a52c298e3940bcb189f9766d6/extract-elf",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "license": "Apache-2.0",
+      "equivalence": "adapted"
+    },
+    "harbor": {
+      "task": "terminal-bench/extract-elf",
+      "schema": "1.4"
+    }
+  },
+  "minutes": 60
+}

@@ -25,7 +25,7 @@
     },
     {
       "id": "d",
-      "text": "Each worker gets a copy of the generator in the same state. Create it per worker, seeded from `get_worker_info().seed`."
+      "text": "Workers copy the same RNG state. Seed each generator with `get_worker_info().seed`."
     }
   ],
   "multiple": false

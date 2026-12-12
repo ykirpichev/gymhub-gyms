@@ -20,7 +20,7 @@
     },
     {
       "id": "c",
-      "text": "Compute `center = train.mean()` and subtract that center from both splits."
+      "text": "Subtract `train.mean()` from both splits."
     },
     {
       "id": "d",

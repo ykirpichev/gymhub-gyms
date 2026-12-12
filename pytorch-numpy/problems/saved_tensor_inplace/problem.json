@@ -20,7 +20,7 @@
     },
     {
       "id": "c",
-      "text": "Both run. ReLU and exp can compute their derivatives from their saved outputs, which the edit leaves intact."
+      "text": "Both run. ReLU and exp save their outputs, which the edit leaves intact."
     },
     {
       "id": "d",

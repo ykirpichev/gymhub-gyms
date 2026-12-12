@@ -10,4 +10,4 @@ def solve(
     beta: float,
 ) -> tuple[float, NDArray[np.float64], NDArray[np.float64], float]:
     """Return (loss, chosen_rewards, rejected_rewards, accuracy) for DPO; ValueError on bad shapes or beta."""
-    pass
+    raise NotImplementedError

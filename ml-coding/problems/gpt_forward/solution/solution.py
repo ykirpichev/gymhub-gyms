@@ -1,20 +1,51 @@
+from typing import TypedDict
+
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(tokens, w, n_heads):
-    a = lambda v: np.asarray(v, dtype=float)
+class Block(TypedDict):
+    ln1_g: list[float]
+    ln1_b: list[float]
+    wq: list[list[float]]
+    wk: list[list[float]]
+    wv: list[list[float]]
+    wo: list[list[float]]
+    ln2_g: list[float]
+    ln2_b: list[float]
+    w1: list[list[float]]
+    b1: list[float]
+    w2: list[list[float]]
+    b2: list[float]
+
+
+class Weights(TypedDict):
+    wte: list[list[float]]
+    wpe: list[list[float]]
+    lnf_g: list[float]
+    lnf_b: list[float]
+    blocks: list[Block]
+
+
+FloatArray = NDArray[np.float64]
+
+
+def solve(tokens: list[int], w: Weights, n_heads: int) -> NDArray[np.float64]:
+    def a(v: list[float] | list[list[float]]) -> FloatArray:
+        return np.asarray(v, dtype=np.float64)
+
     wte, wpe = a(w["wte"]), a(w["wpe"])
     t = len(tokens)
     x = wte[np.asarray(tokens)] + wpe[:t]
     dm = x.shape[1]
     d = dm // n_heads
 
-    def ln(z, g, b):
+    def ln(z: FloatArray, g: list[float], b: list[float]) -> FloatArray:
         mu = z.mean(axis=-1, keepdims=True)
         var = ((z - mu) ** 2).mean(axis=-1, keepdims=True)
         return (z - mu) / np.sqrt(var + 1e-5) * a(g) + a(b)
 
-    def split(z):
+    def split(z: FloatArray) -> FloatArray:
         return z.reshape(t, n_heads, d).transpose(1, 0, 2)
 
     mask = np.triu(np.ones((t, t), dtype=bool), 1)

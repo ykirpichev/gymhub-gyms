@@ -7,4 +7,4 @@ def solve(
     query: list[float],
 ) -> list[list[list[int]] | list[float]]:
     """Return [codes, distances]."""
-    pass
+    raise NotImplementedError

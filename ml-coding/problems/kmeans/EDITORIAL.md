@@ -16,9 +16,17 @@ uses a boolean mask per cluster, and a cluster with no members keeps its centroi
 #### A solution
 ```python
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, centroids, max_iter):
+FloatArray = NDArray[np.float64]
+
+
+def solve(
+    X: list[list[float]],
+    centroids: list[list[float]],
+    max_iter: int,
+) -> tuple[NDArray[np.float64], NDArray[np.intp]]:
     points = np.asarray(X, dtype=np.float64)
     centers = np.asarray(centroids, dtype=np.float64).copy()
     if points.ndim != 2 or centers.ndim != 2 or points.shape[1] != centers.shape[1]:
@@ -42,13 +50,13 @@ def solve(X, centroids, max_iter):
     return centers, _assign(points, centers)
 
 
-def _assign(points, centers):
+def _assign(points: FloatArray, centers: FloatArray) -> NDArray[np.intp]:
     # argmin keeps the lowest centroid index when squared distances tie.
     distance = ((points[:, None, :] - centers[None, :, :]) ** 2).sum(axis=2)
     return np.argmin(distance, axis=1)
 
 
-def _is_int(value):
+def _is_int(value: object) -> bool:
     return isinstance(value, (int, np.integer)) and not isinstance(value, bool)
 ```
 

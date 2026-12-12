@@ -4,30 +4,50 @@
       "answers": [
         "10x512",
         "10 x 512",
-        "(10, 512)"
+        "(10, 512)",
+        "10×512",
+        "10 × 512",
+        "(10,512)",
+        "10,512",
+        "10, 512"
       ]
     },
     "b2": {
       "answers": [
         "8x10x64",
         "8 x 10 x 64",
-        "(8, 10, 64)"
+        "(8, 10, 64)",
+        "8×10×64",
+        "8 × 10 × 64",
+        "(8,10,64)",
+        "8,10,64",
+        "8, 10, 64"
       ]
     },
     "b3": {
       "answers": [
         "8x10x10",
         "8 x 10 x 10",
-        "(8, 10, 10)"
+        "(8, 10, 10)",
+        "8×10×10",
+        "8 × 10 × 10",
+        "(8,10,10)",
+        "8,10,10",
+        "8, 10, 10"
       ]
     },
     "b4": {
       "answers": [
         "10x512",
         "10 x 512",
-        "(10, 512)"
+        "(10, 512)",
+        "10×512",
+        "10 × 512",
+        "(10,512)",
+        "10,512",
+        "10, 512"
       ]
     }
   },
-  "explanation": "`d = D / H = 64`. Heads move to the front so that one batched matrix multiply computes every head's `T × T` scores.\nThe merge is the exact inverse of the split: transpose back to `T × H × d`, then reshape to `T × D`. The score tensor\nis the only one that grows with `T²`, which is the reason for FlashAttention."
+  "explanation": "Each head gets 64 features. After splitting and transposing, the head axis comes first. Each head compares 10 queries with 10 keys. Transpose back before merging the head and feature axes."
 }

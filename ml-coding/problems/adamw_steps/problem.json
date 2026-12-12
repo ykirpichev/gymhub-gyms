@@ -1,7 +1,7 @@
 {
   "title": "AdamW, step by step",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Track two optimizer moments and apply decoupled decay across a gradient sequence.",
   "kind": "code",
   "minutes": 20,
   "concepts": [

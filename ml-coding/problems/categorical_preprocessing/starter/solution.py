@@ -11,4 +11,4 @@ class Split(TypedDict):
 
 def solve(train: Table, test: Table, kinds: list[Literal["numeric", "categorical"]]) -> Split:
     """Fit imputers and one-hot categories on train, then transform train and test."""
-    pass
+    raise NotImplementedError

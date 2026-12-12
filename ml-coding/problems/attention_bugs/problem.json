@@ -1,7 +1,7 @@
 {
   "title": "Silent attention bugs",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Find layout, normalization and masking bugs that survive shape checks.",
   "kind": "choice",
   "minutes": 5,
   "concepts": [
@@ -16,7 +16,7 @@
     },
     {
       "id": "b",
-      "text": "Multiplying `Q` by `K` instead of by `K.transpose(0, 2, 1)` when `T` and `d` differ"
+      "text": "Reshaping a projected `(T, H * d)` array to `(H, T + 1, d)` before attention."
     },
     {
       "id": "c",

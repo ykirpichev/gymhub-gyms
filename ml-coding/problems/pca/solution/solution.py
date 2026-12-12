@@ -1,7 +1,11 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(X, k):
+FloatArray = NDArray[np.float64]
+
+
+def solve(X: list[list[float]], k: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     data = np.asarray(X, dtype=np.float64)
     if data.ndim != 2:
         raise ValueError("X must be N x D")
@@ -20,7 +24,7 @@ def solve(X, k):
     return components, values[:k] / values.sum()
 
 
-def _orient(components):
+def _orient(components: FloatArray) -> FloatArray:
     oriented = np.array(components, dtype=np.float64, copy=True)
     for row in oriented:
         index = int(np.argmax(np.abs(row)))
@@ -29,5 +33,5 @@ def _orient(components):
     return oriented
 
 
-def _is_int(value):
+def _is_int(value: object) -> bool:
     return isinstance(value, (int, np.integer)) and not isinstance(value, bool)

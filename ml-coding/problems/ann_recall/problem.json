@@ -1,7 +1,7 @@
 {
   "title": "Recall of an approximate index",
   "difficulty": "easy",
-  "summary": "",
+  "summary": "Summarize how many exact neighbors an approximate index recovered.",
   "kind": "answer",
   "minutes": 3,
   "concepts": [

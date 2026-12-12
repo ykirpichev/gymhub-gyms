@@ -1,5 +1,9 @@
 # Lesson: building something bigger than one function
 
+**Interview warm-up**
+
+A training loop logs the weight before every update. A teammate uses the final log entry to reconstruct the exported model. At which instant does the loop record each value?
+
 A take-home or a "build a small GPT" round is judged less on cleverness than on whether the thing is *right* and
 whether you can show that it is. ML code fails silently: a transposed head, a missing shift or a leaked statistic still
 produces a falling loss curve. The habits below are how practitioners catch those bugs before they cost a training run.

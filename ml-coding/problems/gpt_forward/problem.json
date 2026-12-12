@@ -1,7 +1,7 @@
 {
   "title": "A GPT forward pass",
   "difficulty": "hard",
-  "summary": "",
+  "summary": "Implement a causal decoder with residual connections and tied token embeddings.",
   "kind": "code",
   "minutes": 60,
   "concepts": [

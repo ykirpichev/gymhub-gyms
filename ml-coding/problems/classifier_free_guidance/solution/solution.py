@@ -1,7 +1,8 @@
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-def solve(cond, uncond, w):
+def solve(cond: ArrayLike, uncond: ArrayLike | None, w: float) -> NDArray[np.float64]:
     scale = float(w)
     if uncond is None:
         batch = np.asarray(cond, dtype=np.float64)

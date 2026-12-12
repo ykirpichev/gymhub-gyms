@@ -19,7 +19,7 @@ class ToolRegistry:
     """Registry of callable tools with argument validation and an approval gate for side effects."""
 
     def __init__(self) -> None:
-        pass
+        raise NotImplementedError
 
     def register(
         self,
@@ -29,8 +29,8 @@ class ToolRegistry:
         side_effect: bool = False,
     ) -> None:
         """Add a tool; raise ValueError for a duplicate name or a schema that does not match fn."""
-        pass
+        raise NotImplementedError
 
     def call(self, name: str, args: dict[str, object], approved: bool = False) -> ToolResult:
         """Validate, check approval, run the tool, and return a structured result dict."""
-        pass
+        raise NotImplementedError

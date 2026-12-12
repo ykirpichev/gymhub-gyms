@@ -1,7 +1,7 @@
 {
   "title": "Search an IVF index",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Find the nearest vectors in a limited set of cells and resolve distance ties.",
   "kind": "code",
   "minutes": 25,
   "concepts": [

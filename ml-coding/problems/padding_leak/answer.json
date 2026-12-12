@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "2"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Both real keys survive because the final query can see every earlier position. Column filtering alone leaves its row active. **Try a variation.** Also apply `valid[:, None]`. Decide how your softmax should handle the resulting empty row."
+}

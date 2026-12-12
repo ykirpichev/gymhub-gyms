@@ -1,0 +1,31 @@
+{
+  "title": "The result that changes with shard order",
+  "difficulty": "medium",
+  "summary": "Two shards return documents with equal scores. The service concatenates whichever shard responds first, then uses a stable sort by score alone.",
+  "kind": "choice",
+  "minutes": 3,
+  "concepts": [
+    "retrieval",
+    "top-k",
+    "tie breaking"
+  ],
+  "multiple": false,
+  "choices": [
+    {
+      "id": "a",
+      "text": "`key=lambda row: -row[0]`"
+    },
+    {
+      "id": "b",
+      "text": "`key=lambda row: (row[0], row[1])`"
+    },
+    {
+      "id": "c",
+      "text": "`key=lambda row: (-row[0], -row[1])`"
+    },
+    {
+      "id": "d",
+      "text": "`key=lambda row: (-row[0], row[1])`"
+    }
+  ]
+}

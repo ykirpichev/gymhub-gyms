@@ -11,4 +11,4 @@ def solve(
     b2: list[float],
 ) -> tuple[float, NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
     """Return (loss, dW1, db1, dW2, db2) for a ReLU MLP with softmax cross-entropy."""
-    pass
+    raise NotImplementedError

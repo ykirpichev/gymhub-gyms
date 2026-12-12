@@ -8,4 +8,4 @@ def solve(
     epochs: int,
 ) -> tuple[NDArray[np.float64], float, int]:
     """Train an online perceptron; return (w, b, n_updates)."""
-    pass
+    raise NotImplementedError

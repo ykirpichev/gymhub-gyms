@@ -28,4 +28,5 @@ class Weights(TypedDict):
 
 
 def solve(tokens: list[int], w: Weights, n_heads: int) -> NDArray[np.float64]:
-    pass
+    """Implement a causal decoder with residual connections and tied token embeddings."""
+    raise NotImplementedError

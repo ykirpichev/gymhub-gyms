@@ -23,10 +23,15 @@ The mask is the AND of three conditions, and each is a broadcastable array:
 
 #### A solution
 ```python
+from typing import Literal
+
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(valid):
+def solve(
+    valid: list[list[bool]] | list[list[Literal[0, 1]]] | NDArray[np.bool_],
+) -> NDArray[np.bool_]:
     valid = np.asarray(valid, dtype=bool)
     if valid.ndim != 2:  # an empty batch [] arrives as shape (0,)
         valid = valid.reshape(len(valid), 0)

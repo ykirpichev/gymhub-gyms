@@ -9,4 +9,4 @@ def solve(
     alpha: float,
 ) -> tuple[list[str], list[list[float]]]:
     """Return (predictions, scores) from multinomial Naive Bayes with add-alpha smoothing."""
-    pass
+    raise NotImplementedError

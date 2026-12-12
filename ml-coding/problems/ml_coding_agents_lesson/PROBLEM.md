@@ -1,5 +1,9 @@
 # The control loop around an agent
 
+**Interview warm-up**
+
+A checkout tool records a purchase, then times out before returning. The caller has no cached result. The checkout service supports atomic deduplication by request key. Which component knows whether the purchase actually happened?
+
 An LLM agent is a loop: the model proposes an action (call a tool with arguments, or answer), the program executes it, and the result goes back into the context. The model is the least predictable part, so the code around it does the engineering: it validates, bounds and records everything. This track is that code.
 
 **Tools and validation.** Each tool has a name, a description and a JSON-schema-like signature. Before running a call, validate the arguments: required fields present, types right, values in range, no unknown fields. Return a structured error the model can read and fix, instead of raising. A **registry** maps names to tools and rejects duplicates and unknown names.

@@ -1,0 +1,12 @@
+{
+  "title": "The right label gets zero probability",
+  "difficulty": "easy",
+  "summary": "A classifier scores two labels 2,000 points apart. The target is the lower-scoring one.",
+  "kind": "answer",
+  "minutes": 3,
+  "concepts": [
+    "cross-entropy",
+    "log-sum-exp"
+  ],
+  "placeholder": "Enter a number"
+}

@@ -17,4 +17,5 @@ class Weights(TypedDict):
 
 
 def solve(x: list[list[float]], w: Weights, n_heads: int) -> NDArray[np.float64]:
-    pass
+    """Assemble a pre-normalized decoder with causal attention and a gated MLP."""
+    raise NotImplementedError

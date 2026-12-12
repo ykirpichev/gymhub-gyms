@@ -9,4 +9,5 @@ def solve(
     nprobe: int,
     k: int,
 ) -> list[int]:
-    pass
+    """Find the nearest vectors in a limited set of cells and resolve distance ties."""
+    raise NotImplementedError

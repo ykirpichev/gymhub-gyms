@@ -14,8 +14,8 @@ class SlidingWindowMemory:
         summarize: Callable[[list[Message]], Message],
         budget: int,
     ) -> None:
-        pass
+        raise NotImplementedError
 
     def build(self, messages: list[Message]) -> list[Message]:
         """Return pinned messages, an optional summary, and the newest messages that fit."""
-        pass
+        raise NotImplementedError

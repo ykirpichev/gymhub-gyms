@@ -1,0 +1,12 @@
+{
+  "title": "Score a vocabulary in chunks",
+  "difficulty": "medium",
+  "summary": "Combine log-sum-exp across shards without overflow or a vocabulary-sized temporary.",
+  "kind": "code",
+  "minutes": 18,
+  "concepts": [
+    "numerical stability",
+    "streaming",
+    "log-sum-exp"
+  ]
+}

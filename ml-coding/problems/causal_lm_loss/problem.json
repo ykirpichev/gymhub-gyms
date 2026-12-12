@@ -1,7 +1,7 @@
 {
   "title": "The next-token loss",
   "difficulty": "medium",
-  "summary": "",
+  "summary": "Align logits with the next token and exclude ignored targets from the denominator.",
   "kind": "code",
   "minutes": 15,
   "concepts": [

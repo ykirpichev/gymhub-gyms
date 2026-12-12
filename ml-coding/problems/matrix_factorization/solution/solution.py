@@ -1,17 +1,26 @@
 import numpy as np
+from numpy.typing import NDArray
 
 
-def solve(ratings, P, Q, lr, lam, epochs):
-    P = np.array(P, dtype=np.float64)
-    Q = np.array(Q, dtype=np.float64)
-    if P.shape[1] != Q.shape[1]:
+def solve(
+    ratings: list[list[float]],
+    P: list[list[float]],
+    Q: list[list[float]],
+    lr: float,
+    lam: float,
+    epochs: int,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], float]:
+    users = np.array(P, dtype=np.float64)
+    items = np.array(Q, dtype=np.float64)
+    if users.shape[1] != items.shape[1]:
         raise ValueError("P and Q must have the same rank")
+    observations = [(int(u), int(i), r) for u, i, r in ratings]
     for _ in range(epochs):
-        for u, i, r in ratings:
-            err = r - P[u] @ Q[i]
-            p_old = P[u].copy()
-            P[u] += lr * (err * Q[i] - lam * P[u])
-            Q[i] += lr * (err * p_old - lam * Q[i])
-    errors = [r - P[u] @ Q[i] for u, i, r in ratings]
+        for u, i, r in observations:
+            err = r - users[u] @ items[i]
+            p_old = users[u].copy()
+            users[u] += lr * (err * items[i] - lam * users[u])
+            items[i] += lr * (err * p_old - lam * items[i])
+    errors = [r - users[u] @ items[i] for u, i, r in observations]
     rmse = float(np.sqrt(np.mean(np.square(errors))))
-    return P, Q, rmse
+    return users, items, rmse

@@ -1,6 +1,6 @@
 # Retry with idempotency
 
-Write a class `IdempotentExecutor`. A call may fail transiently and be retried; the same idempotency key must never run the operation twice.
+Write a class `IdempotentExecutor`. A call may fail transiently and be retried. Once a run finishes, repeated calls with its key must return the stored outcome without starting another run. Assume sequential calls. A real external side effect also needs deduplication at the service performing it.
 
 | Method | Behavior |
 | --- | --- |

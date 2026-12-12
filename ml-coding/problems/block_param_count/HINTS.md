@@ -1,7 +1,7 @@
 ## Hint 1
 
-Attention: `Wq` and `Wo` are `D × D`; `Wk` and `Wv` are `D × (8 · 128)`.
+Count query and output separately from the smaller key and value projections.
 
 ## Hint 2
 
-The MLP has three `D × F` matrices.
+Write one product per weight matrix. Include the two normalization vectors before dividing by one million.

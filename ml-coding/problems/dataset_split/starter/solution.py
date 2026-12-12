@@ -10,4 +10,4 @@ class Split(TypedDict):
 
 def solve(n: int, fractions: list[float], labels: list[int | str] | None, seed: int) -> Split:
     """Return train, validation and test index lists. Raise ValueError when the sizes cannot add up."""
-    pass
+    raise NotImplementedError

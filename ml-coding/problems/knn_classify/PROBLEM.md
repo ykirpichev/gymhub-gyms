@@ -1,5 +1,7 @@
 # k-nearest neighbours classifier
 
+Two labels tie in a recommendation demo. Reproduce the result for any input that follows the specified tie rules.
+
 Write `solve(X_train, y_train, X_test, k)` that labels each test point by a majority vote of its `k` nearest training points.
 
 - `X_train`: an `N × D` list of lists (or array) of floats. `N ≥ 1`, `D ≥ 1`.

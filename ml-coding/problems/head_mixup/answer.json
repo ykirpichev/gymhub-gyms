@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The first row after reshaping is `[0, 1, 10]`. Head zero at step one receives 1 from the other head at step zero. Its correct value is 10. **Try a variation.** Use `packed.reshape(3, 2, 1).transpose(1, 0, 2)` and inspect the two sequences."
+}

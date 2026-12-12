@@ -5,5 +5,5 @@
     "d",
     "f"
   ],
-  "explanation": "With square shapes, the wrong reshape, the wrong softmax axis, the shifted mask and the wrong scale all run and give\nplausible numbers; that is why the statement made `T = H = d`. (The shifted mask even yields NaN in the first row,\nwhich has no allowed position, and is often \"fixed\" by an epsilon instead of by the mask.) Multiplying by an\nuntransposed `K` fails as soon as `T ≠ d`, and the merge in the fifth option is the correct one. The defence is a\nreference test: compare against a slow per-head loop, or against `torch.nn.functional.scaled_dot_product_attention`,\non non-square shapes."
+  "explanation": "The first reshape scrambles tokens and heads. Normalizing over queries changes the distribution. A strictly lower triangular mask leaves the first query without a key. Scaling by `1/d` changes the probabilities. The invalid reshape needs more elements than the array contains, while the transpose followed by a merge is correct. Test again with distinct head, time and feature dimensions."
 }

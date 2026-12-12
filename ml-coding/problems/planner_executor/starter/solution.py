@@ -25,4 +25,4 @@ def solve(
     max_steps: int,
 ) -> list[TraceEntry]:
     """Validate the plan (ValueError if invalid), run its steps in order, and return the trace list."""
-    pass
+    raise NotImplementedError

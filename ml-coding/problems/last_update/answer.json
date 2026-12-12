@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "1"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "The log stores 0, 4 and 6. The final update moves 6 to 7, so the gap is 1. Final accuracy should be measured on the exported parameters. **Try a variation.** Move logging after the update. Which value disappears from the history?"
+}

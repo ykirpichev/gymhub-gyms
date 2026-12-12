@@ -15,4 +15,4 @@ class Schema(TypedDict, total=False):
 
 def solve(schema: Schema, args: object) -> list[str]:
     """Return the sorted list of validation error strings for args against schema ([] when valid)."""
-    pass
+    raise NotImplementedError

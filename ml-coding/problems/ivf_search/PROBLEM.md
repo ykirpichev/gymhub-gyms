@@ -1,5 +1,7 @@
 # Search an IVF index
 
+A search query lands closest to an empty cell. Your implementation must still honor the probe budget and return only candidates it actually visited.
+
 Search an inverted-file index.
 
 - `centroids`: `nlist` vectors.

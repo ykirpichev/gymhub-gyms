@@ -11,15 +11,29 @@ Four samplers, one shared random generator:
 
 #### A solution
 ```python
+from collections import Counter, defaultdict
 import math
 import random
-from collections import Counter, defaultdict
+from typing import Literal
+
+
+SamplingMode = Literal["uniform_with_replacement", "uniform_without_replacement", "weighted", "stratified"]
+
+
+Label = int | str
 
 
 _MODES = ("uniform_with_replacement", "uniform_without_replacement", "weighted", "stratified")
 
 
-def solve(n, k, mode, seed, weights, labels):
+def solve(
+    n: int,
+    k: int,
+    mode: SamplingMode,
+    seed: int,
+    weights: list[float] | None,
+    labels: list[int | str] | None,
+) -> list[int]:
     if isinstance(n, bool) or not isinstance(n, int) or n < 0:
         raise ValueError("n must be a non-negative integer")
     if isinstance(k, bool) or not isinstance(k, int) or k < 0:
@@ -42,11 +56,13 @@ def solve(n, k, mode, seed, weights, labels):
     if mode == "uniform_without_replacement":
         return rng.sample(range(n), k)
     if mode == "weighted":
+        assert weights is not None
         return [_draw_weighted(rng, weights) for _ in range(k)]
+    assert labels is not None
     return _stratified(n, k, rng, labels)
 
 
-def _check_weights(n, k, weights):
+def _check_weights(n: int, k: int, weights: list[float] | None) -> None:
     if not isinstance(weights, (list, tuple)) or len(weights) != n:
         raise ValueError("weights must have one number per index")
     total = 0.0
@@ -58,7 +74,7 @@ def _check_weights(n, k, weights):
         raise ValueError("weights must sum to a positive number")
 
 
-def _draw_weighted(rng, weights):
+def _draw_weighted(rng: random.Random, weights: list[float]) -> int:
     total = math.fsum(float(weight) for weight in weights)
     ticket = rng.random() * total
     running = 0.0
@@ -73,7 +89,7 @@ def _draw_weighted(rng, weights):
     return last
 
 
-def _stratified(n, k, rng, labels):
+def _stratified(n: int, k: int, rng: random.Random, labels: list[Label]) -> list[int]:
     groups = defaultdict(list)
     for index, label in enumerate(labels):
         groups[label].append(index)
@@ -86,7 +102,7 @@ def _stratified(n, k, rng, labels):
     return picked
 
 
-def _quotas(labels, k):
+def _quotas(labels: list[Label], k: int) -> dict[Label, int]:
     n = len(labels)
     counts = Counter(labels)
     order = sorted(counts)

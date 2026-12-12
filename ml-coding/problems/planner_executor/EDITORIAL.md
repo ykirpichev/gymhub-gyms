@@ -24,11 +24,31 @@ inside a longer string stays a literal.
 #### A solution
 ```python
 import re
+from typing import Callable, Literal, TypedDict
+
+
+class Step(TypedDict):
+    id: str
+    tool: str
+    args: dict[str, object]
+
+
+class StepStatus(TypedDict):
+    id: str
+    tool: str
+    status: Literal["ok", "error", "skipped"]
+
+
+class TraceEntry(StepStatus, total=False):
+    output: object
+    error: str
+    blocked_by: list[str]
+
 
 REF = re.compile(r"\$([A-Za-z0-9_]+)\.output")
 
 
-def refs(value):
+def refs(value: object) -> list[str]:
     """Ids referenced anywhere inside value, in order of appearance."""
     if isinstance(value, str):
         match = REF.fullmatch(value)
@@ -40,7 +60,7 @@ def refs(value):
     return []
 
 
-def resolve(value, outputs):
+def resolve(value: object, outputs: dict[str, object]) -> object:
     if isinstance(value, str):
         match = REF.fullmatch(value)
         return outputs[match.group(1)] if match else value
@@ -51,7 +71,11 @@ def resolve(value, outputs):
     return value
 
 
-def solve(plan, tools, max_steps):
+def solve(
+    plan: list[Step],
+    tools: dict[str, Callable[..., object]],
+    max_steps: int,
+) -> list[TraceEntry]:
     if len(plan) > max_steps:
         raise ValueError(f"plan has {len(plan)} steps, the limit is {max_steps}")
     seen = set()
@@ -63,21 +87,24 @@ def solve(plan, tools, max_steps):
             raise ValueError(f"step {step['id']!r} references {missing[0]!r}, which is not an earlier step")
         seen.add(step["id"])
 
-    trace, status, outputs = [], {}, {}
+    trace: list[TraceEntry] = []
+    status: dict[str, str] = {}
+    outputs: dict[str, object] = {}
     for step in plan:
-        entry = {"id": step["id"], "tool": step["tool"]}
+        entry: TraceEntry = {"id": step["id"], "tool": step["tool"], "status": "error"}
         blocked = sorted({r for r in refs(step["args"]) if status[r] != "ok"})
         if blocked:
-            entry.update(status="skipped", blocked_by=blocked)
+            entry["status"], entry["blocked_by"] = "skipped", blocked
         elif step["tool"] not in tools:
-            entry.update(status="error", error=f"unknown tool: {step['tool']}")
+            entry["status"], entry["error"] = "error", f"unknown tool: {step['tool']}"
         else:
             try:
-                output = tools[step["tool"]](**resolve(step["args"], outputs))
-                entry.update(status="ok", output=output)
+                args = {k: resolve(v, outputs) for k, v in step["args"].items()}
+                output = tools[step["tool"]](**args)
+                entry["status"], entry["output"] = "ok", output
                 outputs[step["id"]] = output
             except Exception as exc:
-                entry.update(status="error", error=f"{type(exc).__name__}: {exc}")
+                entry["status"], entry["error"] = "error", f"{type(exc).__name__}: {exc}"
         status[step["id"]] = entry["status"]
         trace.append(entry)
     return trace

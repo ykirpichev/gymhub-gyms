@@ -1,5 +1,7 @@
 # Scaled dot-product attention
 
+A padded query has no valid keys. Build the attention weights and output so that one bad row cannot poison the rest of the batch.
+
 Write `solve(q, k, v, mask=None)`.
 
 - `q`: queries, shape `(..., Lq, d_k)`.

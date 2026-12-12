@@ -19,4 +19,4 @@ class Metrics(TypedDict):
 
 def solve(y_true: list[int], y_pred: list[int], num_classes: int) -> Metrics:
     """Return a dict: confusion (K x K), per-class precision/recall/f1, macro_* and micro_* averages."""
-    pass
+    raise NotImplementedError

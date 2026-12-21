@@ -56,7 +56,7 @@ def performance_case(seed: int = 0):
 def build() -> Problem:
     return Problem(
         slug="tsp_tour",
-        title="One trip through every data centre",
+        title="Minimum-cost tour with subset dynamic programming",
         difficulty="hard",
         summary="Travelling salesman with Held-Karp: dynamic programming over subsets, O(2^n · n^2) instead of n!.",
         params=["dist"],

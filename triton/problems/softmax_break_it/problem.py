@@ -58,9 +58,9 @@ def functional_cases():
 def build() -> Problem:
     return Problem(
         slug="softmax_break_it",
-        title="Break it: a teammate's softmax",
+        title="Find a counterexample for masked softmax",
         difficulty="medium",
-        summary="A softmax that passes every test in its PR. Find the input that breaks it.",
+        summary="Find an input that exposes a masking error in a row softmax kernel.",
         atol=1e-4,
         rtol=1e-4,
         params=[

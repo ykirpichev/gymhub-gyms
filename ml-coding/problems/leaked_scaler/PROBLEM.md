@@ -1,6 +1,6 @@
 # The test set moves the goalposts
 
-A model released on Friday changes its predictions when a new test batch arrives. No weights changed.
+A model predicts different values for the same inputs when the test batch changes, even though the weights are fixed.
 
 ```python
 import numpy as np

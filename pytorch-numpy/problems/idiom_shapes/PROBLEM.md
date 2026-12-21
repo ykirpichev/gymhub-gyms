@@ -1,6 +1,6 @@
 # Shapes, axes and views
 
-A sensor sends one trace per row. Center each trace, then apply one gain per sensor. Write the intended shapes first. A mean of shape `(B, 1)` varies across sensors and stays fixed across time.
+Center each row of a matrix, then apply one gain per row. Write the intended shapes first. A mean of shape `(B, 1)` varies across rows and stays fixed across columns.
 
 ```python
 x = np.array([[1., 3., 5.], [4., 4., 7.]])

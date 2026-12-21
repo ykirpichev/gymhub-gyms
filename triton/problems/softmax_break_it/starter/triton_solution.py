@@ -10,7 +10,7 @@ class SoftmaxCase(TypedDict):
     cols: int
 
 
-# Break it: return a case on which the teammate's softmax (in the statement) gives a wrong answer.
+# Break it: return a case on which the supplied softmax (in the statement) gives a wrong answer.
 # Submit passes when its output differs from the reference. This case does not break it yet.
 
 

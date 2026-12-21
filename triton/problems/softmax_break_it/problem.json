@@ -1,8 +1,8 @@
 {
-  "title": "Break it: a teammate's softmax",
+  "title": "Find a counterexample for masked softmax",
   "difficulty": "medium",
   "minutes": 10,
-  "summary": "A softmax that passes every test in its PR. Find the input that breaks it.",
+  "summary": "Find an input that exposes a masking error in a row softmax kernel.",
   "kind": "code",
   "concepts": ["masks", "other=", "numerics"]
 }

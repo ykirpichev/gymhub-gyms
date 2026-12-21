@@ -4,7 +4,7 @@
 
 ## Task
 
-Packages must leave a warehouse **in the given order**. Each day a truck takes the next packages in line, as many as fit within its capacity `C` (the sum of their weights is at most `C`); a package is never split. Return the smallest integer capacity `C` that ships every package within `days` days.
+Find the smallest integer capacity `C` that allows all weights to be processed in at most `days` batches. Preserve the input order. Each batch takes the longest prefix of remaining weights whose sum is at most `C`. Each weight must fit entirely in one batch.
 
 ## Arguments
 

@@ -1,11 +1,10 @@
-# One trip through every data centre
+# Minimum-cost tour with subset dynamic programming
 
 **Level:** hard   **Teaches:** dynamic programming over subsets (bitmasks), the travelling salesman problem, NP-hardness in practice
 
 ## Task
 
-An engineer must visit `n` data centres to swap hardware, starting and ending at centre `0` and visiting every other
-centre exactly once. `dist[i][j]` is the travel time from `i` to `j` (not necessarily equal to `dist[j][i]`). Return
+Find the shortest tour of `n` nodes. Start and end at node `0` and visit each other node exactly once. `dist[i][j]` is the travel time from `i` to `j` (not necessarily equal to `dist[j][i]`). Return
 the shortest total travel time of such a round trip.
 
 ## Arguments

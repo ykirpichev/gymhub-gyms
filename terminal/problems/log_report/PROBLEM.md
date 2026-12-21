@@ -1,6 +1,6 @@
 # Summarize an access log
 
-On-call wants a one-line command that tells them what a web server has been doing. Write
+Summarize a web server access log. Write
 `/app/report.sh` so that `bash /app/report.sh <logfile>` prints a short report.
 
 Each request in the log is one line in this shape:

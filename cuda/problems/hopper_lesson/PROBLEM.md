@@ -1,9 +1,6 @@
 # Lesson: how a Hopper kernel is put together
 
-The architecture track listed what Hopper and Blackwell added. This lesson shows how the pieces lock together in a
-real kernel, in enough detail that you can read the source of CUTLASS, FlashAttention-3 or a GEMM worklog and follow
-every line. The story has one theme: **the Tensor Cores became so fast that the kernel's job is to keep them fed**,
-and each feature removes one reason for them to wait.
+Trace how a Hopper kernel overlaps data movement with computation to limit Tensor Core stalls. Use this execution model to read CUTLASS, FlashAttention-3 and GEMM implementations.
 
 ### mbarrier: a barrier that counts bytes
 

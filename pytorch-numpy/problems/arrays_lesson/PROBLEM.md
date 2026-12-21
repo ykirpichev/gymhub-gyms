@@ -1,6 +1,6 @@
 # Arrays in memory
 
-**You darken a crop for a preview. Why did the original photo change too?**
+**Why can changing a slice of an array also change the original array?**
 
 A NumPy array or a PyTorch tensor is four things: a flat **buffer** of bytes, a **dtype**, a **shape** and **strides**. The strides say how far to jump in the buffer to move one step along each axis. A C-ordered (row-major) `float32` array of shape `(3, 4)` has strides `(16, 4)` in bytes in NumPy, or `(4, 1)` in elements in PyTorch: one row is 4 floats = 16 bytes.
 

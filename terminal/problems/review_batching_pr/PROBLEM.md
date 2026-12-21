@@ -1,10 +1,8 @@
 # Review the batching PR
 
-A teammate's PR to the model server's request batcher has just landed on your branch in `/app`
-(`batcher/batching.py`). It sorts requests by length so batches carry less padding. Its description
-says "tests pass", and they do: `python3 -m unittest -q` in `/app`.
+The request batcher in `/app/batcher/batching.py` sorts requests by length to reduce padding. The current tests pass when you run `python3 -m unittest -q` in `/app`.
 
-Before it ships, review it against the contract in `/app/README.md` and fix every way the code breaks
+Review the batcher against the contract in `/app/README.md` and fix every way the code breaks
 that contract. Keep the PR's idea (length-sorted, greedily packed batches) and the public function
 `batcher.run_batched` with its signature.
 

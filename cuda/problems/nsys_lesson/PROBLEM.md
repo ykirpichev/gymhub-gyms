@@ -113,7 +113,7 @@ app to see the timeline itself.
 | `cuda_gpu_mem_time_sum` / `cuda_gpu_mem_size_sum` | copy direction | time and bytes of host-device copies |
 | `cuda_api_sum` | CUDA API function | where the **CPU** waits: long `cudaStreamSynchronize`, `cudaMemcpy*` or `cudaDeviceSynchronize` calls |
 
-Two sums tell you most of the story. **GPU busy** is the kernel time plus copy time (counting overlapping work once).
+Calculate two totals from the timeline. **GPU busy** is the kernel time plus copy time (counting overlapping work once).
 **Step time** comes from your NVTX range. If GPU busy is far below step time, the GPU is waiting for the host, and no
 kernel optimization will help until you fix that.
 

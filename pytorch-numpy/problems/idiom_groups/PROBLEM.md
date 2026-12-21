@@ -1,6 +1,6 @@
 # Weights, sparse keys and segments
 
-A shop needs total revenue per customer. There are three purchases and two customers. Customer IDs are 8 and 900,000,000. A dense histogram indexed by the original ID would allocate almost a billion bins.
+Compute sums and means for three values grouped under two sparse IDs, 8 and 900,000,000. Indexing a dense histogram by the original ID would allocate almost a billion bins.
 
 ### Compress the keys and keep the dictionary
 
@@ -20,7 +20,7 @@ assert torch.equal(key[g], u)
 assert (s / count).tolist() == [7., 4.5]
 ```
 
-`group` is a dense ID per purchase. `keys` maps back to customers. To give every purchase its customer's mean, gather `(total / n)[group]`. For multi-column keys use `np.unique(pairs, axis=0, return_inverse=True)` or `torch.unique(pairs, dim=0, return_inverse=True)`. When equal IDs are already adjacent, `torch.unique_consecutive` can identify runs without sorting.
+`group` assigns a dense index to each input. `keys` maps the indices back to the original IDs. To assign the mean of each group to its inputs, gather `(total / n)[group]`. For multi-column keys use `np.unique(pairs, axis=0, return_inverse=True)` or `torch.unique(pairs, dim=0, return_inverse=True)`. When equal IDs are already adjacent, `torch.unique_consecutive` can identify runs without sorting.
 
 ### Accumulate whole feature vectors
 

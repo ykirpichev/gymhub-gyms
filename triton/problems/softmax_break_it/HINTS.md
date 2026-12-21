@@ -1,4 +1,4 @@
-# Hints for break it: a teammate's softmax
+# Hints for finding a masked softmax counterexample
 
 Each `## Hint` section is revealed one at a time.
 

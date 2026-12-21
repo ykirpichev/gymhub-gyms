@@ -1,7 +1,7 @@
 {
   "title": "Arrays in memory",
   "difficulty": "easy",
-  "summary": "You darken a crop for a preview. Why did the original photo change too?",
+  "summary": "Why can changing a slice of an array also change the original array?",
   "kind": "lesson",
   "minutes": 8,
   "concepts": [

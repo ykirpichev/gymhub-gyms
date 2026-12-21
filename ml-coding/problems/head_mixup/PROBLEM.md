@@ -1,6 +1,6 @@
 # A token in the wrong head
 
-A developer packs two heads at each of three time steps. The tens digit marks the time step and the units digit marks the head.
+A tensor stores two attention heads at each of three time steps. The tens digit marks the time step and the units digit marks the head.
 
 ```python
 import numpy as np

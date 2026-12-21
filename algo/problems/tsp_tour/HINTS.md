@@ -1,4 +1,4 @@
-# Hints for One trip through every data centre
+# Hints for Minimum-cost tour with subset dynamic programming
 
 ## Hint 1
 

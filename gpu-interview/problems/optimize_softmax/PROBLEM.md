@@ -1,3 +1,3 @@
 # Make this softmax kernel fast
 
-An interviewer shows you a CUDA softmax over the rows of a `rows × cols` FP32 matrix: one thread per row, looping over the row three times (max, sum of exponentials, write). It is slow for `rows = 4096, cols = 4096`. *"How would you make it fast? Go step by step."*
+A CUDA kernel computes softmax on a `rows × cols` FP32 matrix. Each thread processes one row in three passes to find the maximum, sum the exponentials and write the output. Explain how you would optimize the kernel for `rows = 4096, cols = 4096`, step by step.

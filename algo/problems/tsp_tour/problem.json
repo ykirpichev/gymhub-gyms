@@ -1,5 +1,5 @@
 {
-  "title": "One trip through every data centre",
+  "title": "Minimum-cost tour with subset dynamic programming",
   "difficulty": "hard",
   "minutes": 35,
   "summary": "Travelling salesman with Held-Karp: dynamic programming over subsets, O(2^n · n^2) instead of n!.",

@@ -2,8 +2,7 @@
 
 **Level:** hard   **Teaches:** looping over a long row in chunks, the online log-sum-exp
 
-**The boss of Row kernels.** Every idea in the track meets here: one program per row, a safe `other=`, a stable
-max-subtracted sum, and a row far too long for one block. Solve it and the whole track counts as done, so if you
+Compute cross-entropy for a row too long to fit in one block. Use one program per row, a safe `other=` value and a stable max-subtracted sum. Solve it and the whole track counts as done, so if you
 already know this material, start here. Medals compare your time with `torch.compile` on the same machine:
 🥉 bronze for passing, 🥈 silver at 0.67x its speed, 🥇 gold when you match or beat it.
 

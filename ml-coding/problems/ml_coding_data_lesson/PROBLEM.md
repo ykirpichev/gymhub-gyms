@@ -2,7 +2,7 @@
 
 **Interview warm-up**
 
-A model released on Friday changes its predictions when a new test batch arrives. No weights changed. Which values would be available when training finishes?
+A model predicts different values for the same inputs when the test batch changes, even though the weights are fixed. Which values would be available when training finishes?
 
 Half of real ML code is not the model: it is splitting, transforming and scoring data. Interviewers use these exercises to see whether you avoid the subtle bugs.
 

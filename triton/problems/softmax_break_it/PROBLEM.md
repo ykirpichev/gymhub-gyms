@@ -1,9 +1,8 @@
-# Break it: a teammate's softmax
+# Find a counterexample for masked softmax
 
 **Level:** medium   **Teaches:** what masked lanes do inside a reduction, and why "the tests pass" is not "it works"
 
-A teammate opens a PR with this row softmax. Every test in the PR passes (they are listed under **Tests** below),
-and the code looks like the lesson's. It has a bug. Your job is not to fix it: **find an input that breaks it.**
+The row softmax below passes all the listed tests. **Find an input that produces an incorrect result.** Leave the kernel unchanged.
 
 ```python
 @triton.jit
@@ -30,12 +29,12 @@ Instead of `solve`, your file defines `make_case()`, which returns one input as 
 | `rows` | int |  | size |
 | `cols` | int |  | size |
 
-**Submit** runs the teammate's kernel and the reference (`torch.softmax` in float64) on your case. You pass when
+**Submit** runs the supplied kernel and the reference (`torch.softmax` in float64) on your case. You pass when
 their outputs differ. A crash does not count, and neither does an input the reference rejects: the bug has to give a
 wrong answer on a valid input. **Run** shows both outputs side by side.
 
 ## Think first
 
-The author kept the padding out of the sum with `tl.where`, so the sum is right. The padding still takes part in
+The kernel excludes padding from the sum with `tl.where`, so the sum is right. The padding still takes part in
 `tl.max`. Softmax does not change when you shift a row by a constant, so a wrong max is often harmless: look at the
 test with every value negative, which passes. When is a wrong max *not* harmless?

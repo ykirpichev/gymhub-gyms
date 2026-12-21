@@ -1,7 +1,7 @@
 {
   "title": "Perfect predictions, broken score",
   "difficulty": "easy",
-  "summary": "What loss does the dashboard show?",
+  "summary": "What mean squared error does this expression produce?",
   "kind": "answer",
   "minutes": 3,
   "concepts": [

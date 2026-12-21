@@ -1,5 +1,5 @@
 # What FlashAttention changes
 
-Long-context training dies because each layer writes an N×N attention matrix into GPU memory. A colleague describes FlashAttention as "a faster approximate attention, like a local window."
+Materializing an N × N attention matrix for each layer can exhaust GPU memory.
 
-Which description is right?
+Which description of FlashAttention’s memory use and attention calculation is correct?

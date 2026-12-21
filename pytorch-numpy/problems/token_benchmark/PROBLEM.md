@@ -1,6 +1,6 @@
 # One-hot or gather?
 
-**Optional CPU lab.** The token classifier needs one score per token. A teammate multiplies the score table by a one-hot mask. Does it help when the vocabulary grows?
+**Optional CPU lab.** Compare two ways to select one score per token. Measure how one-hot multiplication and gather scale with vocabulary size.
 
 Start with the 20 valid targets from the [five sequences](#/gym/pytorch-numpy/token_project). Replicate them for timing. The first attempt below reduces the wrong axis. Predict the output length and repair the line before comparing times.
 

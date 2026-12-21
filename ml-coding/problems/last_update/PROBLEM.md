@@ -1,6 +1,6 @@
-# The dashboard is one update behind
+# Compare pre-update and post-update weights
 
-A training loop logs the weight before every update. A teammate uses the final log entry to reconstruct the exported model.
+Compare the weight logged before the last gradient update with the weight exported after that update.
 
 ```python
 weight = 0.0

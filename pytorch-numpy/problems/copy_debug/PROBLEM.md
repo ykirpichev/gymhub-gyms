@@ -1,6 +1,6 @@
 # A patch that disappears
 
-A sensor reports two bad readings. Predict the final vector before running this patch.
+Trace how advanced indexing affects assignment. Predict the final values in `x` before running the code.
 
 ```python
 import numpy as np

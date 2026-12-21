@@ -1,0 +1,15 @@
+{
+  "title": "Weights, sparse keys and segments",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "unique",
+    "add.at",
+    "index_add",
+    "scatter_reduce",
+    "weighted bincount",
+    "segment mean"
+  ]
+}

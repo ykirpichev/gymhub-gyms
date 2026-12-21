@@ -1,0 +1,14 @@
+{
+  "title": "Pairwise distances, attention and linear systems",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "broadcasting",
+    "einsum",
+    "matmul",
+    "cdist",
+    "solve"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Sum packed sequences in PyTorch",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 7,
+  "concepts": [
+    "PyTorch",
+    "cumsum",
+    "ragged batches"
+  ]
+}

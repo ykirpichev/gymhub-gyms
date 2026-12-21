@@ -1,0 +1,16 @@
+{
+  "title": "Batching, gradients and storage boundaries",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "vmap",
+    "grad",
+    "detach",
+    "clone",
+    "RNG",
+    "autograd",
+    "conversion"
+  ]
+}

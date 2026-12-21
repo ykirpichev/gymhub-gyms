@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "b"
+  ],
+  "explanation": "The value reaching the histogram is `2 * 5 - 1 = 9`. Dividing 9 by 5 gives quotient 1 and remainder 4. Filter padding before computing keys."
+}

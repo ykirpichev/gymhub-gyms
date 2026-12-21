@@ -1,0 +1,11 @@
+{
+  "pairs": {
+    "p1": "d",
+    "p2": "c",
+    "p3": "e",
+    "p4": "a",
+    "p5": "b",
+    "p6": "f"
+  },
+  "explanation": "First identify the output coordinates. A histogram assigns each vote a cell. Grouped means also need a count. Stable sorting retains a tie rule. Intervals reuse partial sums. Per-example gradients preserve a batch axis. Pairwise scores keep the two position axes and remove features."
+}

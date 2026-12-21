@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pytorch-numpy",
   "title": "PyTorch and NumPy",
-  "description": "Why can a perfect prediction give a nonzero loss? Why does an update disappear in half precision? Start each track with a short lesson, predict a result, then run a small experiment and change one line. Build from NumPy memory layouts to PyTorch training, compiler guards and distributed updates. The coding exercises use typed Python and run on CPU. PyTorch tasks use a GymHub runner.",
+  "description": "Why can a perfect prediction give a nonzero loss? Why does an update disappear in half precision? Start each track with a short lesson, predict a result, then run a small experiment and change one line. Build from NumPy memory layouts to PyTorch training, compiler guards and distributed updates. Learn how one histogram can count separate rows, then try the same techniques on sparse groups, rolling windows and attention. The coding exercises use typed Python and run on CPU. PyTorch tasks use a GymHub runner.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -124,6 +124,36 @@
       "title": "DistributedDataParallel.no_sync",
       "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html#torch.nn.parallel.DistributedDataParallel.no_sync",
       "note": "How to accumulate gradients over several forward and backward passes."
+    },
+    {
+      "title": "NumPy bincount",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.bincount.html",
+      "note": "Weighted counts and output size."
+    },
+    {
+      "title": "NumPy ufunc.at",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.ufunc.at.html",
+      "note": "Repeated destinations."
+    },
+    {
+      "title": "PyTorch scatter_add_",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.Tensor.scatter_add_.html",
+      "note": "Index shapes and gradients."
+    },
+    {
+      "title": "NumPy sliding_window_view",
+      "url": "https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html",
+      "note": "Overlapping views and cost."
+    },
+    {
+      "title": "PyTorch topk",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.topk.html",
+      "note": "Values, indices and ties."
+    },
+    {
+      "title": "PyTorch vmap",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.func.vmap.html",
+      "note": "Batch a function over selected inputs."
     }
   ],
   "langs": [
@@ -212,6 +242,25 @@
         "masked_logsumexp",
         "kahan_sum",
         "sliding_windows"
+      ]
+    },
+    {
+      "name": "NumPy and PyTorch idioms",
+      "summary": "Start with a histogram per row. Learn to recognize the same patterns in ranking, group statistics, rolling windows, attention and gradients.",
+      "exercises": [
+        "idioms_lesson",
+        "offset_leak",
+        "idiom_shapes",
+        "idiom_select",
+        "inverse_rank",
+        "idiom_groups",
+        "padded_votes",
+        "idiom_scans",
+        "packed_sums",
+        "idiom_products",
+        "idiom_masks",
+        "idiom_gradients",
+        "idiom_match"
       ]
     },
     {

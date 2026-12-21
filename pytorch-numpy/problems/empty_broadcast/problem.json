@@ -1,0 +1,26 @@
+{
+  "title": "The last batch is empty",
+  "summary": "Predict the result when a singleton axis meets a zero.",
+  "minutes": 1,
+  "concepts": [
+    "broadcasting",
+    "empty batches"
+  ],
+  "kind": "choice",
+  "difficulty": "easy",
+  "multiple": false,
+  "choices": [
+    {
+      "id": "a",
+      "text": "A `(1, 3)` matrix of biases"
+    },
+    {
+      "id": "b",
+      "text": "An empty `(0, 3)` matrix"
+    },
+    {
+      "id": "c",
+      "text": "A shape error"
+    }
+  ]
+}

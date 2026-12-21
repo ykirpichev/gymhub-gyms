@@ -13,6 +13,8 @@ Then write `solve(x, grad_y)`: make `x` a float64 tensor that requires grad, com
 solve([[0.0, 0.0]], [1.0])  ->  (tensor([0.6931], dtype=torch.float64), tensor([[0.5, 0.5]], dtype=torch.float64))
 ```
 
+The grader calls `LogSumExp.apply` directly as well as `solve`. It checks a nonuniform upstream gradient and runs `torch.autograd.gradcheck` on a double-precision input.
+
 #### What interviewers look for
 
 - `ctx.save_for_backward` with the right tensors (the input and the output, or the softmax), and no extra autograd graph inside `backward`.

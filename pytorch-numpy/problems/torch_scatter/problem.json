@@ -1,0 +1,12 @@
+{
+  "title": "Where did the second vote go?",
+  "summary": "Accumulate repeated destinations independently in each row.",
+  "minutes": 8,
+  "concepts": [
+    "scatter_add_",
+    "indexing",
+    "reductions"
+  ],
+  "kind": "code",
+  "difficulty": "medium"
+}

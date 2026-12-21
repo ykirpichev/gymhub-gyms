@@ -46,7 +46,7 @@ assert not snapshot.requires_grad
 | Match a tensor's device and dtype | `w.new_zeros((B, D))` | For indices use `torch.arange(B, device=w.device)`. |
 | Evaluate a model | `model.eval()` and `with torch.inference_mode():` | Evaluation behavior and gradient tracking are separate controls. |
 
-For training, clear gradients with `optimizer.zero_grad(set_to_none=True)` before an update's first backward pass. When accumulating microbatches of unequal sizes, weight each mean loss by its fraction of the total examples. For a token mean, use valid token counts. Log detached scalars sparingly because `.item()` can force a device synchronization.
+For training, clear gradients with `optimizer.zero_grad(set_to_none=True)` before an update's first backward pass. When accumulating microbatches of unequal sizes, weight each mean loss by its fraction of the total examples. For a token mean, use valid token counts. See [how batch boundaries can reverse an update](#/gym/pytorch-numpy/token_project). Log detached scalars sparingly because `.item()` can force a device synchronization.
 
 ### Shuffle features and targets together
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "pytorch-numpy",
   "title": "PyTorch and NumPy",
-  "description": "Why can a perfect prediction give a nonzero loss? Why does an update disappear in half precision? Start each track with a short lesson, predict a result, then run a small experiment and change one line. Build from NumPy memory layouts to PyTorch training, compiler guards and distributed updates. Learn how one histogram can count separate rows, then try the same techniques on sparse groups, rolling windows and attention. The coding exercises use typed Python and run on CPU. PyTorch tasks use a GymHub runner.",
+  "description": "Why can a perfect prediction give a nonzero loss? Why does an update disappear in half precision? Start each track with a short lesson, predict a result, then run a small experiment and change one line. Build from NumPy memory layouts to PyTorch training, compiler guards and distributed updates. Learn how one histogram can count separate rows, then try the same techniques on sparse groups, rolling windows and attention. Train a token classifier on uneven batches and reproduce its next update after a restart. The coding exercises use typed Python and run on CPU. PyTorch tasks use a GymHub runner.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -171,6 +171,7 @@
       "exercises": [
         "arrays_lesson",
         "crop_alias",
+        "copy_debug",
         "view_or_copy",
         "transpose_strides",
         "permute_strides",
@@ -184,6 +185,7 @@
         "broadcasting_lesson",
         "perfect_mse",
         "broadcast_shape_answer",
+        "empty_broadcast",
         "broadcast_bug",
         "einsum_match",
         "pairwise_sq_dists",
@@ -198,7 +200,9 @@
         "vote_collision",
         "repeated_index_add",
         "gather_logprobs",
+        "torch_pick",
         "segment_sum",
+        "torch_scatter",
         "moe_topk_route"
       ]
     },
@@ -259,6 +263,7 @@
         "packed_sums",
         "idiom_products",
         "idiom_masks",
+        "token_loss",
         "idiom_gradients",
         "idiom_match"
       ]
@@ -323,6 +328,16 @@
         "pad_collate",
         "distributed_sampler",
         "token_budget_batches"
+      ]
+    },
+    {
+      "name": "Project · Train a token classifier",
+      "summary": "Recover a reversed SGD update on five sequences, resume from a checkpoint and measure the cost of a one-hot mask.",
+      "exercises": [
+        "token_project",
+        "token_update",
+        "token_resume",
+        "token_benchmark"
       ]
     },
     {

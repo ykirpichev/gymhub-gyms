@@ -1,0 +1,12 @@
+{
+  "title": "Can batching reverse an update?",
+  "summary": "Train a one-parameter classifier on five sequences and resume it on CPU.",
+  "minutes": 6,
+  "concepts": [
+    "gradient accumulation",
+    "token budgets",
+    "training"
+  ],
+  "kind": "lesson",
+  "difficulty": "easy"
+}

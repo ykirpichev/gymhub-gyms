@@ -56,6 +56,8 @@ assert logp.tolist() == z.tolist() == [[0., -1000.]]
 assert torch.nn.functional.cross_entropy(t, torch.tensor([1])).item() == 1000.
 ```
 
+Try [repairing the training loss](#/gym/pytorch-numpy/token_loss) on a batch with padding.
+
 Taking a log after softmax can turn the second answer into negative infinity because the probability underflows to zero. Feed raw logits to PyTorch cross-entropy. When you only need the log normalizer, use `np.logaddexp.reduce` or `torch.logsumexp`.
 
 ### Decide whether you need one-hot labels

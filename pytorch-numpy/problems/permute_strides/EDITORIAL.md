@@ -22,10 +22,7 @@ def solve(shape: list[int], perm: list[int]) -> tuple[list[int], list[int], bool
 ```
 
 #### Why it matters
-`x.permute(0, 2, 1)` is free, but the next operation that needs contiguous memory (`.view`, many custom kernels,
-`torch.compile` graph breaks aside) either fails or calls `.contiguous()`, which copies. In attention code,
-`q.view(B, T, H, D).transpose(1, 2)` is the classic case: the result is `(B, H, T, D)` with strides of the original
-layout, so a later `.view(B * H, T, D)` raises and `.reshape` silently copies.
+A permute changes metadata. A subsequent view can merge adjacent axes when the stride of the outer axis equals the inner stride times the inner size, ignoring singleton axes. Splitting a single axis is also possible. For example, splitting the last axis of a noncontiguous `(3, 2, 4)` tensor into two axes of size two can share storage even when flattening would need a copy.
 
 #### Pitfalls
 - Permuting the shape and recomputing row-major strides for it: that describes a copy, not the view.

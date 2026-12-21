@@ -4,7 +4,7 @@
 
 An `nn.Module` holds **parameters** (tensors the optimizer updates, registered by assigning an `nn.Parameter` or a submodule as an attribute) and **buffers** (state that is saved but not trained, such as batch norm's running mean, registered with `register_buffer`). `model.parameters()` walks both the module and its submodules, which is why a layer kept in a plain Python list is invisible to the optimizer: use `nn.ModuleList`.
 
-One training step, in order:
+Here the scheduler is a `OneCycleLR` configured for one optimizer update per batch.
 
 ```python
 model.train()                          # dropout on, batch norm uses batch statistics
@@ -23,6 +23,8 @@ flowchart LR
 ```
 
 *One training step. Skipping zero_grad accumulates gradients across steps; calling step before backward updates with stale gradients.*
+
+Choose the scheduler clock deliberately. With gradient accumulation, advance `OneCycleLR` once per optimizer update. A `StepLR` configured in epochs belongs after the epoch loop body. Call `ReduceLROnPlateau.step(validation_loss)` after validation so it sees the metric.
 
 For evaluation, `model.eval()` disables standard dropout and tells batch norm to use running statistics when it tracks them. Use `torch.no_grad()` or `torch.inference_mode()` separately when you also want to skip gradient recording.
 

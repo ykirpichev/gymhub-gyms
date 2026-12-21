@@ -16,7 +16,22 @@ solve([2, 3, 4], [0, 2, 1])  ->  ([2, 4, 3], [12, 1, 4], False)
 #### What interviewers look for
 
 - Row-major strides as suffix products, computed right to left.
-- Knowing that permute moves no data, so `view` after it fails and `reshape` copies.
+- Knowing which axes can be split or merged without moving data. A permute rearranges strides. The **requested shape** determines whether a view works.
+
+Try this after solving the exercise. Predict which line needs new storage.
+
+```python
+import torch
+
+x = torch.arange(24).reshape(2, 3, 4).permute(1, 0, 2)
+assert x.stride() == (4, 12, 1)
+split = x.view(3, 2, 2, 2)
+flat = x.reshape(-1)
+assert split.data_ptr() == x.data_ptr()
+assert flat.data_ptr() != x.data_ptr()
+```
+
+Splitting the last axis preserves its order. Flattening would have to merge axes whose strides do not line up, so `x.view(-1)` raises and `reshape(-1)` copies here.
 
 #### Follow-ups
 

@@ -1,0 +1,6 @@
+{
+  "correct": [
+    "c"
+  ],
+  "explanation": "The original prints `[0 1 2 3 4]`. Integer-array indexing creates an independent array. The slice shares storage so the write reaches indices 1 and 3. Direct assignment `x[[1, 3]] = -1` also works."
+}

@@ -1,0 +1,12 @@
+{
+  "title": "The missing gradient",
+  "summary": "Repair a masked token mean and keep its backward path.",
+  "minutes": 10,
+  "concepts": [
+    "cross_entropy",
+    "masks",
+    "autograd"
+  ],
+  "kind": "code",
+  "difficulty": "medium"
+}

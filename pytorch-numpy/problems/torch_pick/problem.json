@@ -1,0 +1,12 @@
+{
+  "title": "Pick token scores in PyTorch",
+  "summary": "Gather the true class while preserving a singleton batch.",
+  "minutes": 8,
+  "concepts": [
+    "torch.gather",
+    "log_softmax",
+    "padding"
+  ],
+  "kind": "code",
+  "difficulty": "easy"
+}

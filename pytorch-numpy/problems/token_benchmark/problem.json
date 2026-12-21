@@ -1,0 +1,13 @@
+{
+  "title": "One-hot or gather?",
+  "summary": "Time two equivalent selections and account for the largest temporary.",
+  "minutes": 8,
+  "concepts": [
+    "benchmarking",
+    "one-hot",
+    "gather",
+    "memory"
+  ],
+  "kind": "lesson",
+  "difficulty": "easy"
+}

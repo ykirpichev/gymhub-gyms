@@ -1,0 +1,12 @@
+{
+  "title": "The third step after a restart",
+  "summary": "Restore momentum, weights and the next data draw on CPU.",
+  "minutes": 15,
+  "concepts": [
+    "checkpoint",
+    "momentum",
+    "reproducibility"
+  ],
+  "kind": "code",
+  "difficulty": "hard"
+}

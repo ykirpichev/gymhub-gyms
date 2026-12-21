@@ -15,13 +15,26 @@ flowchart LR
   p --> m["Main process<br/>x.to('cuda', non_blocking=True)"]
 ```
 
-*Who does what in a DataLoader. Every box except the main process runs ahead of the training loop.*
+*Who does what in a DataLoader. With multiple workers the main process dispatches indices while workers load and collate future batches. With zero workers the main process does this work itself.*
 
 - A **map-style `Dataset`** has `__len__` and `__getitem__(i)`. An **`IterableDataset`** has `__iter__` and yields samples, for streams and sharded files where random access is expensive.
 - The **sampler** decides the order of indices: `SequentialSampler`, `RandomSampler` (what `shuffle=True` uses), `DistributedSampler`, or your own. The **batch sampler** groups them, normally into fixed-size batches, but it can also build batches of different sizes, as the bucketing exercise below does.
 - **`collate_fn`** turns a list of samples into one batch. The default stacks tensors, which fails for sequences of different lengths: that is where padding goes.
 - **`num_workers`** worker processes each hold a copy of the dataset and build whole batches; each keeps `prefetch_factor` batches (2 by default) ready. `persistent_workers=True` keeps them alive between epochs instead of starting new processes each time.
-- **`pin_memory=True`** puts batches in page-locked host memory, which the GPU can copy from directly and asynchronously; then `x.to("cuda", non_blocking=True)` overlaps the copy with compute.
+- **`pin_memory=True`** puts batches in page-locked host memory, which the GPU can copy from directly and asynchronously; then `x.to("cuda", non_blocking=True)` can return control to Python while the transfer is pending.
+
+#### Does the transfer overlap?
+
+Read each line from left to right. A single stream executes in order. A separate copy stream can transfer the next batch while the current batch computes, provided the device supports concurrent copy and compute.
+
+```text
+One stream    [compute A][copy B   ][compute B]
+Two streams
+  compute     [compute A][compute B]
+  transfer    [copy B   ]
+```
+
+In the two-stream case, compute B can start as soon as both compute A and copy B finish. Record an event after the copy and make the compute stream wait for it before reading B. Keep the pinned source alive and unchanged until the transfer completes. A profiler timeline can confirm whether the operations actually overlap.
 
 #### Workers and random numbers
 
@@ -33,7 +46,9 @@ With an `IterableDataset`, every worker runs the same `__iter__` over the same d
 
 #### Distributed sampling
 
-`DistributedSampler(dataset, num_replicas, rank)` gives each rank a disjoint slice of the indices: it pads the index list by repeating its beginning until the length divides evenly (or drops the tail with `drop_last=True`), then rank `r` takes every `num_replicas`-th index starting at `r`. With shuffling, the permutation is seeded with `seed + epoch`, so **you must call `sampler.set_epoch(epoch)`** at the start of each epoch, or every epoch sees the same order.
+`DistributedSampler(dataset, num_replicas, rank)` assigns different **positions** to each rank. It pads the index list by repeating its beginning until the length divides evenly (or drops the tail with `drop_last=True`), then rank `r` takes every `num_replicas`-th index starting at `r`. For five items, two ranks and no shuffling, the ranks see `[0, 2, 4]` and `[1, 3, 0]`. Which sample counts twice in a validation metric? Sample 0 appears in two positions. For exact evaluation, exclude duplicated padding from both the metric sum and its count. Dropping the tail would omit a real sample.
+
+With shuffling, the permutation is seeded with `seed + epoch`, so **you must call `sampler.set_epoch(epoch)`** at the start of each epoch, or every epoch sees the same order.
 
 #### Variable-length data
 

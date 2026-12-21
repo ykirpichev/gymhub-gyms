@@ -1,0 +1,12 @@
+{
+  "title": "Fix the reversed training step",
+  "summary": "Accumulate gradients over unequal batches and step once.",
+  "minutes": 15,
+  "concepts": [
+    "SGD",
+    "gradient accumulation",
+    "cross_entropy"
+  ],
+  "kind": "code",
+  "difficulty": "hard"
+}

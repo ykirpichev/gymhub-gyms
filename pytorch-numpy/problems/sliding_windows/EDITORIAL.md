@@ -1,5 +1,5 @@
 #### The idea
-A window view is a 2-D array over the same buffer with strides `(step · itemsize, itemsize)`: moving one row
+A window view is a 2-D array over the same buffer with strides `(step * x.strides[0], x.strides[0])`: moving one row
 advances `step` elements, moving one column advances one. `sliding_window_view` builds the stride-1 version safely;
 slicing it with `[::step]` multiplies the row stride by `step`. Nothing is copied.
 
@@ -9,7 +9,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 
-def solve(x: list[float], window: int, step: int) -> tuple[NDArray[np.number], NDArray[np.float64]]:
+def solve(x: NDArray[np.float64], window: int, step: int) -> tuple[NDArray[np.number], NDArray[np.float64]]:
     if window < 1 or step < 1:
         raise ValueError("window and step must be >= 1")
     a = np.asarray(x)

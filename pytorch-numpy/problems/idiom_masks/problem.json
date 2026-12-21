@@ -1,0 +1,15 @@
+{
+  "title": "Masks, missing data and stable reductions",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "masking",
+    "softmax",
+    "logsumexp",
+    "padding",
+    "normalization",
+    "precision"
+  ]
+}

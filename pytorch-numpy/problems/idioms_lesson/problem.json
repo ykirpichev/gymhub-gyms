@@ -1,0 +1,13 @@
+{
+  "title": "The offset trick for batched counting",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "bincount",
+    "offset trick",
+    "batched histograms",
+    "scatter_add"
+  ]
+}

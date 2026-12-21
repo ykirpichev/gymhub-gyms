@@ -1,0 +1,14 @@
+{
+  "title": "Windows, intervals and prefix sums",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "sliding windows",
+    "unfold",
+    "cumsum",
+    "difference array",
+    "ragged batches"
+  ]
+}

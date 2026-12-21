@@ -1,0 +1,14 @@
+{
+  "title": "Shapes, axes and views",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "broadcasting",
+    "keepdims",
+    "strides",
+    "stack",
+    "reshape"
+  ]
+}

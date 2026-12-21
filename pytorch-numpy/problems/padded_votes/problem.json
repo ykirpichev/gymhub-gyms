@@ -1,0 +1,13 @@
+{
+  "title": "Weighted votes with padding",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 8,
+  "concepts": [
+    "NumPy",
+    "bincount",
+    "masking",
+    "repeated indices"
+  ]
+}

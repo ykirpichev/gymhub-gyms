@@ -1,0 +1,65 @@
+{
+  "title": "Choose the operation from the output",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "match",
+  "minutes": 3,
+  "concepts": [
+    "vectorization",
+    "memory",
+    "reduction",
+    "selection"
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "Count labels independently in every row with one flat histogram"
+    },
+    {
+      "id": "p2",
+      "text": "Average vectors for sparse customer IDs"
+    },
+    {
+      "id": "p3",
+      "text": "Select the first three winners with earlier columns winning ties"
+    },
+    {
+      "id": "p4",
+      "text": "Sum many intervals of the same signal"
+    },
+    {
+      "id": "p5",
+      "text": "Compute a gradient per training example with shared weights"
+    },
+    {
+      "id": "p6",
+      "text": "Compute one score for every pair of query and key positions"
+    }
+  ],
+  "options": [
+    {
+      "id": "a",
+      "text": "Padded prefix and endpoint differences"
+    },
+    {
+      "id": "b",
+      "text": "Map a single-example gradient with vmap"
+    },
+    {
+      "id": "c",
+      "text": "Compress IDs, accumulate vectors and divide by counts"
+    },
+    {
+      "id": "d",
+      "text": "Offset each row by the number of classes times its row index"
+    },
+    {
+      "id": "e",
+      "text": "Stable descending sort and slice"
+    },
+    {
+      "id": "f",
+      "text": "Contract over the feature axis"
+    }
+  ]
+}

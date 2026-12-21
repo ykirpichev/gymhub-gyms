@@ -1,0 +1,11 @@
+{
+  "title": "Recover a rank after sorting",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "answer",
+  "minutes": 2,
+  "concepts": [
+    "argsort",
+    "inverse permutation"
+  ]
+}

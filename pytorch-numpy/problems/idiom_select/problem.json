@@ -1,0 +1,15 @@
+{
+  "title": "Gather, sort and search",
+  "difficulty": "easy",
+  "summary": "",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "indexing",
+    "gather",
+    "topk",
+    "argpartition",
+    "searchsorted",
+    "ranks"
+  ]
+}

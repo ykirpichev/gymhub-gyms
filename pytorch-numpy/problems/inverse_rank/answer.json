@@ -1,0 +1,8 @@
+{
+  "answers": [
+    "3"
+  ],
+  "match": "number",
+  "tolerance": 0,
+  "explanation": "Read the position of ID 1. It occurs fourth, at index 3. The full inverse is `[1, 3, 4, 0, 2]`. Reading `order[1]` instead tells you who finished second."
+}

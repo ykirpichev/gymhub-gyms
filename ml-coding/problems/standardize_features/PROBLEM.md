@@ -1,6 +1,6 @@
 # Feature standardization with training statistics
 
-A new customer arrives far outside the training range. Transform that row without letting it change any feature statistics learned from training.
+Standardize both datasets using statistics computed on the training set. An extreme test value must leave those statistics unchanged.
 
 Write `solve(train, test)`.
 

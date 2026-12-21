@@ -1,8 +1,8 @@
-#### Why the dashboard lost a message
+#### Why a repeated index can lose an increment
 
 With advanced indexing, `counts[actual, predicted] += 1` can write the same increment twice to one cell. Counting flattened IDs lets duplicates contribute separately. `np.add.at` is another valid approach.
 
-The trace counts correct predictions and the whole matrix sums to the sample count. For `N` messages and `C` classes, this implementation uses `O(N + C²)` time and space, including the flattened IDs and the output.
+The trace counts correct predictions and the whole matrix sums to the sample count. For `N` examples and `C` classes, this implementation uses `O(N + C²)` time and space, including the flattened IDs and the output.
 
 #### Worked solution
 

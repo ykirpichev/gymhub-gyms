@@ -1,6 +1,6 @@
 # Retrieve across memory blocks
 
-A search service can score only one block of documents at a time. A reviewer notices the first result changes when the block size changes.
+Score one block of documents at a time. Changing the block size must leave the top results and their order unchanged.
 
 Implement `solve(query, docs, k, block_size)`. Score each document by its dot product with the query. Return the top `k` zero-based row IDs in descending score order. Break exact ties by smaller ID, even across blocks.
 

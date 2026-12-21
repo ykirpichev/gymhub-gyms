@@ -1,6 +1,6 @@
 # Symmetric contrastive loss
 
-An image search team wants both image-to-text and text-to-image results to improve. Compute the training objective in both directions.
+Compute a loss that measures how well each image matches its text and how well each text matches its image.
 
 Write `solve(img, txt, temperature)`: the symmetric InfoNCE loss used to train CLIP on a batch of `N` matching pairs.
 

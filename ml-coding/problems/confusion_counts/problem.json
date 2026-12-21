@@ -1,5 +1,5 @@
 {
-  "title": "Where did the returns go?",
+  "title": "Count repeated predictions in a confusion matrix",
   "difficulty": "easy",
   "summary": "Build a confusion matrix that counts repeated mistakes and keeps missing classes visible.",
   "kind": "code",

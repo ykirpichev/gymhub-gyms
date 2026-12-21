@@ -1,6 +1,6 @@
 # Stable softmax and cross-entropy
 
-A classifier marks an urgent ticket as routine with near certainty. The monitoring job logs infinity. Return probabilities for the dashboard and a finite loss for training.
+Compute class probabilities and mean cross-entropy from logits. Even when the probability of the correct class rounds to zero, the loss must remain finite.
 
 Write `solve(logits, labels)` for a batch of `N` examples and `C` classes.
 

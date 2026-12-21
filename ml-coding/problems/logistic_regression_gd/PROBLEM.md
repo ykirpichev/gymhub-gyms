@@ -1,6 +1,6 @@
 # Logistic regression with gradient descent
 
-A fraud model has to serve probabilities near zero and one. Check its loss and decisions separately so a threshold change cannot accidentally retrain it.
+Compute a stable loss even for probabilities near zero or one. Apply the decision threshold only when converting probabilities to class labels.
 
 Write `solve(X, y, lr, steps, l2=0.0, threshold=0.5)` that trains a binary logistic-regression model by full-batch gradient descent.
 

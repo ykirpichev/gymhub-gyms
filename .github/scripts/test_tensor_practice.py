@@ -4,7 +4,9 @@ import ast
 import itertools
 import json
 import re
+import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from gymhub import kinds
@@ -81,6 +83,9 @@ class TensorPractice(unittest.TestCase):
                 else:
                     self.fail(f"Add a response check for {kind}")
 
+    # CI runs from the gyms root. Its triton/ course would shadow the library
+    # that PyTorch probes when torch.func loads Dynamo.
+    @patch.object(sys, "path", [p for p in sys.path if Path(p).resolve() != COURSE.parent])
     def test_idiom_examples(self):
         import numpy as np
         import torch

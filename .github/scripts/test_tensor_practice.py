@@ -102,6 +102,40 @@ class TensorPractice(unittest.TestCase):
                 with self.subTest(slug=slug, example=i):
                     exec(compile(code, f"{slug} example {i}", "exec"), {"np": np, "torch": torch})
 
+    @patch.object(sys, "path", [p for p in sys.path if Path(p).resolve() != COURSE.parent])
+    def test_grading_contracts(self):
+        from types import SimpleNamespace
+
+        import numpy as np
+        import torch
+        from gymkit.gym import load_gym
+
+        gym = load_gym(COURSE)
+        windows = gym.load("sliding_windows")
+
+        def copied(x, window, step):
+            rows = np.lib.stride_tricks.sliding_window_view(x, window)[::step].copy()
+            return rows, rows.mean(1)
+
+        with self.assertRaisesRegex(AssertionError, "share storage"):
+            windows.call(SimpleNamespace(solve=copied), [[1, 2, 3], 2, 1])
+        custom = gym.load("logsumexp_function")
+        with self.assertRaisesRegex(AssertionError, "LogSumExp"):
+            custom.call(SimpleNamespace(solve=torch.logsumexp), [[[1., 2.]], [1.]])
+        packed = gym.load("packed_sums")
+        for output in ([3], torch.tensor([3.]), torch.tensor([[3]])):
+            with self.subTest(output=output), self.assertRaises(AssertionError):
+                packed.call(SimpleNamespace(solve=lambda *_: output), [[1, 2], [2]])
+
+    def test_lesson_examples(self):
+        for slug in ("indexing_lesson", "permute_strides", "token_project"):
+            statement = (PROBLEMS / slug / "PROBLEM.md").read_text()
+            blocks = re.findall(r"```python\n(.*?)\n```", statement, re.S)
+            self.assertTrue(blocks, slug)
+            for block in blocks:
+                with self.subTest(slug=slug):
+                    exec(compile(block, slug, "exec"), {})
+
     def test_track_predictions(self):
         # These values are independently worked out, separate from the private keys.
         predictions = {

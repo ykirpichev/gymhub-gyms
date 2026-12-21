@@ -44,7 +44,7 @@ def call(module, args):
     run = trainer(*args)
     step(*run)
     step(*run)
-    snapshot = module.save(*run)
+    snapshot = module.solve(*run)
     assert isinstance(snapshot, dict), "Return a checkpoint dictionary."
     expected = step(*run)
     restarted = trainer(9999, 0.5)

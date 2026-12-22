@@ -8,5 +8,22 @@
     "online softmax",
     "numerics",
     "float4 loads"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.2,
+      "text": "Two loops over the row: the maximum `m`, then the sum of `expf(x - m)`. The loss is `m + logf(sum)` minus the target's logit.\n\nThe benchmark has only 1024 rows. **Before you go on:** how many threads does that keep busy?"
+    },
+    {
+      "title": "One block per row, two passes",
+      "target": 0.9,
+      "text": "Split each row between 256 threads. Combine the maximum across the block, then the sum, as in `row_softmax`.\n\nNow almost all of the time goes into reading the logits, and you read them twice."
+    },
+    {
+      "title": "One pass",
+      "target": 2,
+      "text": "Keep a pair in every thread: the largest value so far, and the sum of `exp(x - m)` so far. The statement shows how to add a value and how to combine two pairs. Load four logits at a time when `V` allows it."
+    }
   ]
 }

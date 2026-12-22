@@ -7,5 +7,27 @@
   "concepts": [
     "reduction",
     "fusion"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.3,
+      "text": "One loop adds up the squares, a second one writes the output. Use `rsqrtf` for the scale."
+    },
+    {
+      "title": "One warp per row",
+      "target": 2.6,
+      "text": "Let 32 lanes share a row, so that their loads are neighbours. Add their sums with shuffles. Every lane needs the total, because every lane writes outputs."
+    },
+    {
+      "title": "One block per row",
+      "target": 3.1,
+      "text": "Use 256 threads per row. Each warp adds up its lanes with shuffles, and shared memory combines the eight warps."
+    },
+    {
+      "title": "Read the input once",
+      "target": 3.8,
+      "text": "Your kernel reads `X` for the sum and again for the output. Keep the values in registers in between: with `float4` loads, a thread holds only four of them for a row of 4096.\n\nA register array needs a fixed size, so keep the other version for wider rows."
+    }
   ]
 }

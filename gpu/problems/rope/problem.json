@@ -7,5 +7,17 @@
   "concepts": [
     "indexing",
     "caches"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per pair",
+      "target": 0.8,
+      "text": "A thread reads both values of a pair and writes both outputs, so nothing is read twice. Any numbering of the pairs gives the right result.\n\n**Before you go on:** which index changes from one lane to the next in your kernel? How far apart are the addresses?"
+    },
+    {
+      "title": "Neighbouring lanes, neighbouring pairs",
+      "target": 3.4,
+      "text": "Number the threads so that `i` changes fastest, then the head, then the token. A warp now reads three runs of 32 neighbouring floats. The heads of a token follow each other, so they find its row of the tables in the cache."
+    }
   ]
 }

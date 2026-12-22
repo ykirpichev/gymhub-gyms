@@ -12,5 +12,17 @@
   "medals": {
     "silver": 2.0,
     "gold": 4.0
-  }
+  },
+  "ladder": [
+    {
+      "title": "One value per thread",
+      "target": 2,
+      "text": "Get the rounding right first. The tests contain every halfway point, so use integer arithmetic on the bits rather than a division."
+    },
+    {
+      "title": "Four values per load",
+      "target": 4,
+      "text": "The conversion is cheap. Most of the time goes into many small loads and stores. Read a `float4` and write a `uchar4`, which is one store for four results."
+    }
+  ]
 }

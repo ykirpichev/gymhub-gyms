@@ -8,6 +8,11 @@ def reference(W, scale, x, y, N, K):
     y.copy_(((W.double() @ x.double()) * scale.double()).float())
 
 
+def baseline(W, scale, x, y, N, K):
+    """What the benchmark times a solution against: PyTorch has no int8 x FP16 matvec, so convert, then multiply."""
+    y.copy_(torch.mv(W.float(), x.float()).mul_(scale))
+
+
 def _case(n, k, seed, name):
     return {
         "_name": name,
@@ -60,6 +65,8 @@ def build() -> Problem:
             Param("K", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="PyTorch (weights to FP32, then torch.mv)",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

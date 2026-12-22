@@ -3,5 +3,10 @@
   "difficulty": "hard",
   "minutes": 55,
   "summary": "Keep the positive elements of an array, in order, and report how many there are.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "scan",
+    "ballot",
+    "stream compaction"
+  ]
 }

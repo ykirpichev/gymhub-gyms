@@ -52,3 +52,9 @@ thousands the kernel is compute-bound when tiled and memory-bound in this simple
 - Mixing up the head offset: row `i` of head `h` is at `(h * L + i) * d`.
 - Masking with a large negative number and then subtracting the max: fine; masking *before* scaling with `-1e9` in
   FP16 overflows. Skipping masked keys avoids the question.
+
+#### Follow-up answers
+
+- **Which key blocks can a query block skip, and how much work does that save?** Every key tile that starts after the query tile's last row. Over the whole sequence that is close to half of all tiles, so nearly half of the FLOPs and of the key and value loads.
+- **How do you mask inside the diagonal tile, and what must a fully masked row produce?** Set scores with `j > i` to `-inf` before the max and the exponential, so they contribute exactly 0. In causal attention each row sees at least itself. If padding can mask a whole row, its sum is 0 and `acc / l` is NaN, so define the output for that case, usually zeros.
+- **How does decoding with a KV cache change the shape of this problem?** One new query attends to all cached keys, so there is no triangle, no mask and no tile of queries to share the keys: the work is two matrix-vector products over the cache. The kernel becomes memory-bound, and its cost is the size of the cache.

@@ -3,5 +3,13 @@
   "difficulty": "hard",
   "minutes": 70,
   "summary": "Single-head scaled dot-product attention, softmax(Q K^T / sqrt(d)) V.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "online softmax",
+    "tiling"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.67
+  }
 }

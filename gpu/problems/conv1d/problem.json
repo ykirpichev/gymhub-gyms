@@ -1,7 +1,12 @@
 {
   "title": "1D convolution",
   "difficulty": "easy",
-  "minutes": 10,
+  "minutes": 25,
   "summary": "Valid 1D convolution of a signal with a short kernel.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "halo",
+    "shared memory",
+    "barriers"
+  ]
 }

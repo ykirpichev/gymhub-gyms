@@ -45,7 +45,7 @@ Bitonic is the simpler one to get right. Radix sort reads and writes the array a
 
 A classic parallel algorithm question: bitonic sort or radix sort, and their costs.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Bitonic sort does O(n log² n) comparisons. Why use it on a GPU anyway?
 - Explain one pass of a radix sort: a histogram, a scan, a scatter.

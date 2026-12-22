@@ -48,7 +48,7 @@ It is also slow when many threads hit the same few bins, because the adds to one
 
 Tests atomics and contention: what happens when many threads add to the same bin.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why is a histogram of mostly-equal values much slower than one of uniform values?
 - Privatize the histogram per block in shared memory. When does it stop fitting?

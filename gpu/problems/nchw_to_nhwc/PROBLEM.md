@@ -53,14 +53,14 @@ Think about the tile shape before you code. A 32 × 32 tile is fine when both `C
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct on every case |
-| Silver | At least 40% of the copy peak on the benchmark shape (`32 × 256 × 56 × 56`) |
-| Gold | At least 70% of the copy peak, and faster than the PyTorch reference |
+| Silver | At most 1.5 times the time of the PyTorch reference on the benchmark shape (`32 × 256 × 56 × 56`) |
+| Gold | As fast as the PyTorch reference, or faster. Then aim for 70% of the copy peak |
 
 ## In an interview
 
 Layout conversion is a favourite "simple kernel, where is the time going?" question.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why is the naive kernel slow on the read side but not on the write side? What if you index threads by input element instead?
 - How does the best tile shape change between `C = 3` and `C = 1024`?

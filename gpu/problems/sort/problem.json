@@ -1,7 +1,16 @@
 {
   "title": "Sort",
   "difficulty": "hard",
-  "minutes": 40,
+  "minutes": 50,
   "summary": "Sort a large array of floats in ascending order.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "bitonic sort",
+    "shared memory",
+    "radix sort"
+  ],
+  "medals": {
+    "silver": 0.2,
+    "gold": 0.5
+  }
 }

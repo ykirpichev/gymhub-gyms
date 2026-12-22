@@ -68,3 +68,9 @@ total as soon as it knows it, and the next block waits only for its predecessor'
 - `__shfl_up_sync` returns the lane's own value when `lane < o`; the `if (lane >= o)` guard is what makes it right.
 - Hillis–Steele in shared memory without double buffering reads values that were updated in the same step.
 - `cudaMalloc` inside the timed call costs time; allocate once if you optimize further.
+
+#### Follow-up answers
+
+- **Explain the up-sweep and down-sweep, and why the work-efficient scan does O(n) additions.** The up-sweep builds a tree of partial sums, `n - 1` additions. The down-sweep pushes each node's prefix to its children, about `n` more. The total is `O(n)`, while the simple Hillis–Steele scan adds at every one of `log n` steps, `O(n log n)`. Inside a warp, that simple form is still faster, because all 32 lanes run anyway.
+- **How do you scan an array larger than one block? (Scan blocks, scan the block sums, add back.)** Scan each block on its own, scan the array of block totals, then add to each block the total of everything before it. If the totals do not fit in one block, apply the same method to them.
+- **Name two algorithms built on scan. (Stream compaction, radix sort, top-p sampling.)** Stream compaction uses a scan of the keep flags as output positions. Radix sort scans digit counts to find where each bucket starts. Top-p sampling scans the sorted probabilities to find where the running total passes `p`.

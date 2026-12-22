@@ -3,5 +3,9 @@
   "difficulty": "easy",
   "minutes": 10,
   "summary": "C = alpha * A + B.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "elementwise",
+    "scalar arguments"
+  ]
 }

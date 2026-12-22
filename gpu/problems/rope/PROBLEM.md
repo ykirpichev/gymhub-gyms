@@ -56,7 +56,7 @@ The tables are small next to `X`: `T × D/2` entries against `T × H × D`. All 
 
 Checks indexing on pairs of dimensions and whether you precompute or recompute the angles.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Interleaved pairs `(2i, 2i+1)` or split halves `(i, i + d/2)`? How do you know which a model uses?
 - Compute `sin` and `cos` in the kernel or read them from a table? What does each cost?

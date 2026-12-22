@@ -72,7 +72,7 @@ To see how far the hardware goes, time `torch.relu(X @ W.T + b)` on FP16 tensors
 
 "How would you fuse the bias and activation into the matmul?" is a standard question about inference kernels.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What does fusing the epilogue save, in bytes per output element?
 - Why accumulate in FP32 when both the inputs and the output are FP16?

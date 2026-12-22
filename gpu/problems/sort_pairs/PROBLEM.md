@@ -61,14 +61,14 @@ Ping-pong between two buffers for keys and two for values. Four passes that each
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct and stable on every case |
-| Silver | At least 3% of the copy peak on the benchmark (2²⁴ pairs) |
-| Gold | At least 8% of the copy peak, and within a factor of two of the PyTorch reference |
+| Silver | At most 2.5 times the time of the PyTorch reference on the benchmark (2²⁴ pairs) |
+| Gold | As fast as the PyTorch reference, or faster |
 
 ## In an interview
 
 Radix sort on a GPU tests whether you can compose histogram, scan and scatter, and whether you understand stability.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why must each pass be stable? What breaks if the scatter uses racing `atomicAdd`s on the cursors?
 - How many times does your sort read and write the data, and how would you reduce that?

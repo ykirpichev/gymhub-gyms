@@ -39,7 +39,7 @@ Check the memory pattern. Neighbouring threads in a warp write neighbouring addr
 
 A small indexing puzzle that hides a memory-access question: reading forward and writing backward, are both coalesced?
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Do it in place with half the threads. What must each thread do, and is there a race?
 - Reverse within blocks through shared memory. When does that beat the direct version?

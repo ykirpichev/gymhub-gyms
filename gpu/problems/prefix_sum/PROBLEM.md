@@ -45,7 +45,7 @@ The trick is that addition is associative, so you can group the sums in any orde
 
 Scan is a favourite because it has a naive O(n log n) version and a work-efficient one, and it must work across blocks.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Explain the up-sweep and down-sweep, and why the work-efficient scan does O(n) additions.
 - How do you scan an array larger than one block? (Scan blocks, scan the block sums, add back.)

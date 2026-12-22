@@ -43,8 +43,9 @@ def build() -> Problem:
         title="Sum reduction",
         difficulty="medium",
         summary="out[0] is the sum of A.",
-        atol=1e-1,
-        rtol=1e-2,
+        # Tight enough to catch one dropped element in the 100,003-element case, loose enough for any summation order.
+        atol=1e-2,
+        rtol=1e-4,
         params=[
             Param("A", "tensor"),
             Param("out", "tensor", output=True),

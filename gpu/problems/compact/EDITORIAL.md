@@ -83,3 +83,9 @@ elements, and finally merge the count and scatter passes with decoupled look-bac
 - Forgetting the tail: `Y` is poisoned with NaN before your code runs, so unwritten elements fail the check.
 - `count` is a device pointer. Write it from a kernel (as above) or with `cudaMemcpy`, not with `count[0] = ...` on
   the host.
+
+#### Follow-up answers
+
+- **Why does an exclusive scan of the flags give the output index?** It counts the kept elements strictly before position `i`, which is exactly the index where element `i` belongs. Two kept elements never get the same count, so the writes cannot collide.
+- **What does the `atomicAdd` version give up, and when is that acceptable?** It gives up order: elements land in the order threads reach the counter, which changes between runs. That is fine when the result is treated as a set, such as a worklist of active items. A counter shared by all threads can also become a bottleneck.
+- **How would you compact key–value pairs, or keep by a mask that is already computed?** Compute the positions once from the keys and scatter both arrays with them. With a ready-made mask, count and scan the mask instead of testing `X`, which also cuts the first pass to one byte per element.

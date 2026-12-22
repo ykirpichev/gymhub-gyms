@@ -30,7 +30,7 @@ def functional_cases():
 
 
 def performance_case(seed: int = 123):
-    return _case(1 << 22, seed, "perf")
+    return _case(1 << 24, seed, "perf")
 
 
 def traffic(case):

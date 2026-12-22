@@ -37,3 +37,9 @@ decoding speed is set by how fast the weights stream from memory.
 - One thread per row: correct and several times slower, because the loads are strided.
 - Very short rows (`K < 32`) leave lanes idle; then several rows per warp is better.
 - `float4` loads help further, but need `K % 4 == 0` and 16-byte alignment; handle the tail separately.
+
+#### Follow-up answers
+
+- **One thread per row or one warp per row? Which loads coalesce in a row-major matrix?** One warp per row. Its lanes read 32 consecutive elements, which coalesce. With one thread per row, neighbouring lanes read addresses a whole row apart, and each load fetches 32 sectors to use 4 bytes of each.
+- **Why is LLM decoding at batch size 1 essentially a sequence of matvecs, and what bounds its speed?** One new token means one vector through every weight matrix, so each weight is read once and used once. The speed limit is `model bytes / memory bandwidth`: a 14 GB model on a 3 TB/s GPU cannot pass about 210 tokens per second.
+- **How would the kernel change for a column-major matrix?** The roles flip. One thread per output row now coalesces: 32 lanes read 32 consecutive rows of column `k`, then move to column `k + 1` and each adds `A[r, k] * x[k]` to its own sum. No reduction is needed.

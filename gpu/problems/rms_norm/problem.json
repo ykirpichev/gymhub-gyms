@@ -1,7 +1,11 @@
 {
   "title": "RMSNorm",
   "difficulty": "medium",
-  "minutes": 25,
+  "minutes": 20,
   "summary": "Divide each row by its root mean square, then scale by a weight.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "reduction",
+    "fusion"
+  ]
 }

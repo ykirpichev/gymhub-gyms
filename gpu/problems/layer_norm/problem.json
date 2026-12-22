@@ -3,5 +3,9 @@
   "difficulty": "medium",
   "minutes": 25,
   "summary": "Normalize each row to mean 0 and variance 1, then scale and shift.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "reduction",
+    "numerics"
+  ]
 }

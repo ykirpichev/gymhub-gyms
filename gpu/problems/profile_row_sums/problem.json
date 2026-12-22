@@ -3,5 +3,10 @@
   "difficulty": "medium",
   "minutes": 35,
   "summary": "A correct but slow row-sum kernel: profile it, read what Nsight Compute flags, and make it fast enough.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "profiling",
+    "coalescing",
+    "occupancy"
+  ]
 }

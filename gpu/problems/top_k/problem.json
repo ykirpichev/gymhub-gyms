@@ -1,7 +1,15 @@
 {
   "title": "Top-k per row",
   "difficulty": "hard",
-  "minutes": 40,
+  "minutes": 45,
   "summary": "The k largest values of each row, largest first, as used when sampling from a language model.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "selection",
+    "shared memory"
+  ],
+  "medals": {
+    "silver": 0.3,
+    "gold": 0.7
+  }
 }

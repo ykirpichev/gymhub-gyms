@@ -8,7 +8,7 @@ Get a correct version first. Give one thread one row (a 1D grid over `rows`, wit
 
 ## Hint 2
 
-One thread per row leaves most of the GPU idle: the benchmark has 128 rows, so only 128 threads do any work. Launch **one block per row** instead (`grid = rows`, `block = 256`, `row = blockIdx.x`). Each thread walks the row with a stride: `for (int c = threadIdx.x; c < cols; c += blockDim.x)`.
+One thread per row leaves most of the GPU idle: each thread walks a 4096-wide row alone, one uncoalesced load at a time, and a GPU can keep far more threads busy than there are rows. Launch **one block per row** instead (`grid = rows`, `block = 256`, `row = blockIdx.x`). Each thread walks the row with a stride: `for (int c = threadIdx.x; c < cols; c += blockDim.x)`.
 
 ## Hint 3
 

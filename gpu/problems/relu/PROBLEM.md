@@ -41,7 +41,7 @@ The check is exact (`atol=0`). `max` returns one of its inputs unchanged, so the
 
 Asked as a warm-up, usually followed by fusion: where would this ReLU live in a real model?
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Fuse ReLU into the matmul or bias add before it. What does that save, in bytes per element?
 - Write the backward. What does it need from the forward pass?

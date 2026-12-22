@@ -3,5 +3,14 @@
   "difficulty": "hard",
   "minutes": 55,
   "summary": "Multi-head causal attention without storing the score matrix, skipping the masked tiles.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "online softmax",
+    "masking",
+    "tiling"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.67
+  }
 }

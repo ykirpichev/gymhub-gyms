@@ -52,7 +52,7 @@ The same gather appears inside mixture-of-experts layers, where tokens are group
 
 A gather: each output row copies one table row. The question is about coalescing and the backward pass.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Map threads so a warp copies one row with coalesced loads. What if the row is 4096 floats?
 - Write the backward. Why does it need atomics or a sort when token ids repeat?

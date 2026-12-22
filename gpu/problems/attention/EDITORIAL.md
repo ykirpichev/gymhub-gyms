@@ -31,7 +31,11 @@ __global__ void attn_kernel(const float* Q, const float* K, const float* V, floa
     }
     for (int t = 0, c = lane; c < d; ++t, c += 32) O[(size_t)row * d + c] = acc[t] / l;
 }
-// launch: 4 warps per block, (N + 3) / 4 blocks
+
+extern "C" void solve(const float* Q, const float* K, const float* V, float* O, int N, int M, int d) {
+    attn_kernel<<<(N + 3) / 4, 128>>>(Q, K, V, O, N, M, d);                      // 4 warps, so 4 queries, per block
+    cudaDeviceSynchronize();
+}
 ```
 
 #### What it costs
@@ -45,3 +49,9 @@ it, with the two products done as small matmuls on Tensor Cores.
 - Starting `m` at 0 instead of `-INFINITY`: fine on random tests, but when every score is very negative,
   `exp(s - 0)` underflows to 0 and the row ends as `0 / 0`.
 - TF32 Tensor Core matmuls: about 1e-3 off; the tolerance is 1e-4. Keep the products in FP32 FMAs.
+
+#### Follow-up answers
+
+- **What does the naive version write to HBM, and how large is it at 8K tokens?** The score matrix `S`, then the probabilities `P`, each `N × M` floats. At 8K tokens that is 256 MiB apiece, per head, while `Q`, `K`, `V` and `O` with `d = 64` are 2 MiB each.
+- **Explain the running max, sum and output rescale.** For each query row, `m` is the largest score so far, `l` the sum of `exp(s - m)` and `acc` the sum of `exp(s - m) · v`. When a new score raises `m`, both sums were computed against the old max, so both are multiplied by `exp(m_old - m_new)`. The answer at the end is `acc / l`.
+- **Which loop is parallel across blocks and which is sequential within one?** Query tiles are independent, so each block takes one and they run in parallel. Inside a block, the walk over key tiles is sequential, because each step updates the same `m`, `l` and accumulator.

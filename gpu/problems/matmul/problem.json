@@ -1,7 +1,16 @@
 {
   "title": "Matrix multiply",
   "difficulty": "medium",
-  "minutes": 40,
+  "minutes": 45,
   "summary": "C = A @ B for row-major float32 matrices.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "tiling",
+    "register tiles",
+    "compute-bound"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.67
+  }
 }

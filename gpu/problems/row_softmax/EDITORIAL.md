@@ -73,3 +73,9 @@ running max `m` and sum `l`, and when a new value raises the max, rescale `l` by
 - Skipping the max subtraction: `exp` overflows to `inf` above about 88 and the row becomes NaN.
 - Dividing inside the loop instead of multiplying by one reciprocal: slower, same answer.
 - Very short rows (say 32 columns) waste a 256-thread block; one warp per row is better there.
+
+#### Follow-up answers
+
+- **Why subtract the row max? What breaks without it for logits around 100?** `exp(100)` is about 2.7e43, above the float32 limit of 3.4e38, so it becomes `inf`, the sum is `inf`, and `inf / inf` is NaN. After the subtraction the largest exponent is 0, so every term is at most 1.
+- **How many times does your kernel read the row from memory, and can you get it to one?** The simple version reads it three times: max, sum, output. The online softmax merges the first two. If the row fits in the block's registers (4096 columns over 256 threads is 16 floats each), you load it once and do all three steps from registers.
+- **What is the online softmax, and how does flash attention use it?** It keeps a running max `m` and a running sum, and multiplies the sum by `exp(m_old - m_new)` when the max grows. Flash attention does the same per query row while it walks over key tiles, and rescales its output accumulator by the same factor, so the score matrix is never stored.

@@ -4,7 +4,7 @@ Each `## Hint` section is revealed one at a time by `gpu-gym hint sort`.
 
 ## Hint 1
 
-Start with a bitonic sort in global memory. Copy `A` into a scratch buffer of size `n = next power of two >= N` and fill the tail with `INFINITY`. Then on the host: `for (int size = 2; size <= n; size *= 2) for (int stride = size / 2; stride > 0; stride /= 2) step<<<n / 512, 256>>>(buf, size, stride);` where `step` gives each thread one pair. Copy the first `N` values to `B`.
+Start with a bitonic sort in global memory. Copy `A` into a scratch buffer of size `n = next power of two >= N` and fill the tail with `INFINITY`. Then on the host: `for (int size = 2; size <= n; size *= 2) for (int stride = size / 2; stride > 0; stride /= 2) step<<<(n / 2 + 255) / 256, 256>>>(buf, size, stride);` where `step` gives each thread one of the `n / 2` pairs and returns when its index is past the last one (small inputs do not fill a block). Copy the first `N` values to `B`.
 
 ## Hint 2
 

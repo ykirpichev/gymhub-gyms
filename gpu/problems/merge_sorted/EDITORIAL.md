@@ -56,3 +56,9 @@ the merge loop with conditional selects instead of branches.
 - `NA + NB` and `t * CHUNK` overflow `int` for large inputs: compute diagonals in 64 bits.
 - Splitting `A` evenly and binary-searching into `B` looks similar but is not balanced: with all of `B` between two
   elements of `A`, one thread gets all of `B`.
+
+#### Follow-up answers
+
+- **Why does the diagonal search need only `O(log(min(NA, NB)))` steps?** On a diagonal, the number of elements taken from `A` lies between `max(0, d - NB)` and `min(d, NA)`. That range has at most `min(NA, NB) + 1` values, and each comparison halves it.
+- **How does the tie rule make the result stable, and where would the wrong rule show up?** On ties, `A`'s elements go first, in the search and in the merge loop alike. If the two disagree, a tie that falls on a chunk boundary is written twice or lost. With bare keys a consistent but reversed rule goes unnoticed; with payloads it breaks stability.
+- **How would you use this merge to build a full sort? To balance a CSR SpMV with a few huge rows?** Sort chunks inside blocks, then merge neighbouring runs, doubling the run length each round; merge path keeps every thread's share equal. For CSR, merge the list of row ends with the numbers `0 .. nnz - 1`: equal pieces of that path hold equal amounts of rows plus nonzeros, so a huge row is simply cut into pieces.

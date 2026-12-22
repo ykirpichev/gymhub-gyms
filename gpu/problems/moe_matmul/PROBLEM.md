@@ -59,7 +59,7 @@ You may launch several kernels from `solve` and allocate scratch memory with `cu
 
 Grouped GEMM for a mixture-of-experts layer: tokens of each expert, of different counts, multiplied by that expert's weights.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - How do you group tokens by expert: sort, or a histogram and a scan for offsets?
 - What happens to efficiency when one expert gets most of the tokens?

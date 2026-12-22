@@ -73,3 +73,10 @@ partial wave leaves SMs idle.
 #### Complexity
 Each element is read once: `rows * cols * 4` bytes, 128 MiB here. The time cannot be lower than that divided by the
 copy bandwidth the bench prints: about 0.045 ms at 3 TB/s (an H100), 0.67 ms at 200 GB/s (a Jetson Orin).
+
+#### Follow-up answers
+
+- **The starter launches 4 blocks of 256 threads for this input. What fraction of an H100's 132 SMs does any work?** 4 of 132 SMs, about 3%.
+- **In the starter, how many bytes apart are the addresses that neighbouring threads of a warp read? How many 32-byte sectors does one warp-wide load touch, and how many of those bytes are used in that instruction?** One full row: `32768 × 4 = 131,072` bytes. The load touches 32 different sectors, one per lane, so 1,024 bytes are fetched and 128 are used, 12.5%.
+- **Why can L1 hide part of that waste for a small grid and not for a large one?** The next 7 columns of each row are in the sector that was just fetched. With 256 threads per SM those sectors fit in L1, so 7 of 8 loads hit. With many more rows per SM, the sectors are evicted before their thread returns to them, and each load goes to memory again.
+- **Your fixed kernel reads 128 MiB. At your GPU's copy bandwidth, what is the fastest it could possibly run?** 134 MB divided by the copy bandwidth the bench prints: about 0.045 ms at 3 TB/s, or 0.67 ms at 200 GB/s. The kernel only reads, so it can come close to that.

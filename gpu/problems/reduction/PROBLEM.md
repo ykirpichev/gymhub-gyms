@@ -24,7 +24,7 @@ Add up every element of `A` and write the total to `out[0]`.
 out[0] = A[0] + A[1] + ... + A[N - 1]
 ```
 
-Float32 addition is not associative, so a parallel sum can differ slightly from a sequential one. The checker allows `atol = 1e-1` and `rtol = 1e-2`. That still rejects a result that drops part of the vector.
+Float32 addition is not associative, so a parallel sum can differ slightly from a sequential one. The checker allows `atol = 1e-2` and `rtol = 1e-4`: enough for any order of additions, and tight enough to notice a single dropped element.
 
 ## Example
 
@@ -100,7 +100,7 @@ The naive version has every thread do `atomicAdd(out, A[i])`. It is correct, but
 
 Probably the most-asked kernel. Interviewers walk you through the optimization ladder and want the reasons for each step.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Name the steps from the naive tree reduction to a near-peak one, and the bottleneck each fixes.
 - Why must `__syncthreads()` be outside any branch that not all threads take?

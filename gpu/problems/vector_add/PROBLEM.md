@@ -43,7 +43,7 @@ There is almost no arithmetic: one add per 12 bytes moved. The speed limit is me
 
 The opener of many kernel rounds: write it on paper with the index, the bounds check and the launch configuration, then say why it can't beat memory bandwidth.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What is the arithmetic intensity, and the lowest time for 2^28 floats at 3 TB/s?
 - How would you size the grid: one thread per element, or a grid-stride loop with a few blocks per SM?

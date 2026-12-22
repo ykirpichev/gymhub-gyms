@@ -49,7 +49,7 @@ The fix is to stage a small square tile in shared memory. Read it from `A` along
 
 The standard question for coalescing and shared memory. Expect to draw the tile and explain the 33.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why is the naive version slow even though it reads every element once?
 - Why `[32][33]` and not `[32][32]`? Which accesses conflict without the padding?

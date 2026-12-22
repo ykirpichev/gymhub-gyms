@@ -3,5 +3,9 @@
   "difficulty": "easy",
   "minutes": 10,
   "summary": "C[i] = max(A[i], 0).",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "elementwise",
+    "memory-bound"
+  ]
 }

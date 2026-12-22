@@ -62,14 +62,14 @@ One shortcut does **not** work here: claiming output space with `atomicAdd(&curs
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct on every case, including "nothing kept" and "everything kept" |
-| Silver | At least 25% of the copy peak on the benchmark (33.5 million elements, half kept) |
-| Gold | At least 50% of the copy peak, and faster than the PyTorch reference |
+| Silver | At most 1.5 times the time of the PyTorch reference on the benchmark (33.5 million elements, half kept) |
+| Gold | As fast as the PyTorch reference, or faster |
 
 ## In an interview
 
 Compaction is the standard example of "a scan turns a data-dependent problem into a map".
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why does an exclusive scan of the flags give the output index?
 - What does the `atomicAdd` version give up, and when is that acceptable?

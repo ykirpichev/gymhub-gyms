@@ -52,7 +52,7 @@ Every thread reads the same filter value at the same time. Constant memory is bu
 
 A tiling question in two dimensions; often turned into 'how would you do this with a matmul' (im2col).
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Sketch the shared-memory tile with its halo for a 3×3 filter and a 16×16 block.
 - What is im2col, and what does it cost in memory? When do libraries use implicit GEMM instead?

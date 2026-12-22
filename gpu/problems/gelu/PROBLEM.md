@@ -44,7 +44,7 @@ The math is a few multiplies and one `tanh`. That is cheap next to reading and w
 
 Tests whether you know elementwise kernels are memory-bound even with `tanhf` or `erff` in them, and about fast math.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - The exact GELU uses `erf`, the approximation `tanh`. Which would you ship, and how do you check the error?
 - What does `--use_fast_math` change, and when is it unsafe?

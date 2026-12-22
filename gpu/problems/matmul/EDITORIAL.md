@@ -41,10 +41,17 @@ the ridge point. A matmul *should* be compute-bound, and the ladder is about get
 | double buffering (load tile `k+1` while computing `k`) | waiting on memory between tiles |
 | Tensor Cores (TF32/BF16, see `gemm_fp16`) | the FP32 FMA ceiling itself |
 
-The tiled kernel above reaches roughly 15 to 25 percent of cuBLAS FP32; register tiling gets to 60 to 80.
+Time each step against `torch.matmul`, which is cuBLAS in FP32. The tiled kernel above is still a few times slower; closing
+most of the rest takes the register tiles and wide loads in the table.
 
 #### Pitfalls
 - Missing bounds on the tile loads: sizes that are not multiples of `T` read garbage, and the zero padding matters
   because padded products are summed.
 - One `__syncthreads()` instead of two: the next iteration overwrites the tile while slow threads still read it.
 - TF32 Tensor Cores (`torch.backends.cuda.matmul.allow_tf32`) are about 1e-3 off and fail the FP32 tolerance.
+
+#### Follow-up answers
+
+- **What are the arithmetic intensity and the roofline time of your size? Is it compute-bound?** At 2048³ it is 17.2 GFLOP over 50 MB, about 340 FLOP per byte. On a GPU with 60 TFLOP/s in FP32 and 3 TB/s, the arithmetic takes 0.29 ms and the compulsory traffic 0.02 ms, so it is firmly compute-bound.
+- **Walk through: coalescing, shared-memory tiles, register tiles, vectorized loads, double buffering, Tensor Cores.** Coalescing gives full-width loads. Shared tiles cut global traffic by the tile size. Register tiles make one shared load feed many multiply-adds. Vector loads cut the instruction count. Double buffering hides the memory latency. Tensor Cores raise the ceiling itself.
+- **How do you pick BM, BN and BK? What limits them?** Global traffic per FLOP falls as `1/BM + 1/BN`, so make both large. The limits are registers, since each thread holds `BM · BN / threads` accumulators, and shared memory, since `(BM + BN) · BK` elements per buffer must fit. `BK` sets how much work is done per barrier.

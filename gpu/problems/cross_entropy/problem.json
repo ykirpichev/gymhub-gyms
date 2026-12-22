@@ -1,7 +1,12 @@
 {
   "title": "Cross-entropy",
   "difficulty": "medium",
-  "minutes": 30,
+  "minutes": 35,
   "summary": "Per-row loss of a softmax over a large vocabulary, in one pass with an online log-sum-exp.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "online softmax",
+    "numerics",
+    "float4 loads"
+  ]
 }

@@ -57,7 +57,7 @@ Watch the precision. `var = E[x^2] - mean^2` needs only one pass, but it subtrac
 
 Asked as a fused, memory-bound kernel: one block per row, mean and variance, then normalize.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Compute mean and variance in one pass. Which formula is numerically safe? (Welford, or a two-pass in registers.)
 - What does the backward need from the forward pass, to avoid recomputing?

@@ -3,5 +3,14 @@
   "difficulty": "hard",
   "minutes": 65,
   "summary": "A stable radix sort of integer keys that carries a payload along.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "radix sort",
+    "histogram",
+    "scan"
+  ],
+  "medals": {
+    "silver": 0.4,
+    "gold": 1.0
+  }
 }

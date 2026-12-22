@@ -51,7 +51,7 @@ The benchmark uses `K = 7` and `N` around one million, which is little arithmeti
 
 Asked to see whether you reuse neighbouring loads through shared memory instead of reading each input K times.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - How big is the halo for a kernel of width K, and who loads it?
 - Put the filter in constant memory. Why does that help when every thread reads the same weight?

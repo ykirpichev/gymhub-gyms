@@ -1,7 +1,15 @@
 {
   "title": "Prefix sum",
   "difficulty": "medium",
-  "minutes": 20,
+  "minutes": 35,
   "summary": "Inclusive scan: B[i] = A[0] + A[1] + ... + A[i].",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "scan",
+    "warp shuffles"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.8
+  }
 }

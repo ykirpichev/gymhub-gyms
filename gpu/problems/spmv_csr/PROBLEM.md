@@ -52,7 +52,7 @@ There is little arithmetic: two loads and one multiply-add per nonzero, plus a l
 
 Irregular work: rows of very different lengths. The question is load balance.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - One thread per row, or one warp per row? Which is better for short rows, and for long ones?
 - How would you handle a matrix with a few rows of a million entries?

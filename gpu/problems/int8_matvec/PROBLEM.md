@@ -46,7 +46,7 @@ Start from `matvec`: one warp (or block) per row, lanes striding along `K` so lo
 
 Weight-only quantization questions test whether you know decoding is memory-bound and what the dequantization costs.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why does int8 storage speed up batch-1 decoding, but not a large-batch prefill?
 - How would you change the kernel for int4 weights packed two per byte, with a scale per group of 128?

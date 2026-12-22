@@ -33,6 +33,6 @@ C = [5, 7, 9]
 
 ## How to think about it
 
-Run `gpu-gym test playground`. If it passes, the setup works. Then read `solutions/playground/solution.cu`: it shows the `solve` signature, the launch, and the bounds check. `vector_add` is the same task with the kernel body left empty.
+Run the tests (**Test** on the board, or `gpu-gym test playground` in a terminal). If it passes, the setup works. Then read the solution in the editor: it shows the `solve` signature, the launch, and the bounds check. `vector_add` is the same task with the kernel body left empty.
 
 `solve` receives GPU pointers and writes into `C`. It does not return anything.

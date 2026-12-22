@@ -54,13 +54,13 @@ The roofline: `4096³` takes `2 × 4096³ = 137` GFLOP. Compare your TFLOP/s wit
 | Silver | Within 4 times the time of cuBLAS on the benchmark (`4096 × 4096 × 4096`) |
 | Gold | Within 2 times the time of cuBLAS |
 
-A WMMA kernel with one warp per output tile, straight from global memory, is bronze. Shared-memory tiles reused by several warps reach silver; gold takes register tiles per warp, double buffering and wide loads.
+A WMMA kernel with one warp per output tile, straight from global memory, is bronze. Silver takes shared-memory tiles reused by several warps, a few output tiles per warp, wide loads and prefetching. Gold takes the same design tuned to your GPU: larger tiles and fewer barriers.
 
 ## In an interview
 
 Tensor Core questions check that you know the precision contract (FP16 or BF16 in, FP32 accumulate) and the data movement around the instruction.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why are the products exact in FP32, and where does the error come from?
 - What would change for BF16 inputs, and for FP8 with per-tensor scales?

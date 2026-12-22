@@ -46,7 +46,7 @@ C = [[19, 22],
 
 Every element of `C` is independent, so one thread per output is a correct start. Each one does `K` multiply-adds.
 
-The inputs are heavily shared. Every element of `A` is used by all `N` outputs in its row of `C`, and every element of `B` by all `M` outputs in its column. The naive kernel ignores this and loads two values from global memory for every multiply-add. For the 512 × 512 benchmark that is about 1 GB of loads, while the matrices themselves are 3 MB.
+The inputs are heavily shared. Every element of `A` is used by all `N` outputs in its row of `C`, and every element of `B` by all `M` outputs in its column. The naive kernel ignores this and loads two values from global memory for every multiply-add. For the 2048 × 2048 benchmark that is about 69 GB of loads, while the matrices themselves are 50 MB.
 
 Fast kernels turn that reuse into on-chip reuse. A block loads a tile of `A` and a tile of `B` into shared memory once and every thread in the block reads them many times. Each thread then computes a small patch of `C` from values in registers. Done well, the kernel is limited by arithmetic, not memory. The benchmark reports TFLOP/s, counting `2 * M * N * K` operations.
 
@@ -131,7 +131,7 @@ Fast kernels turn that reuse into on-chip reuse. A block loads a tile of `A` and
 
 The central kernel. Expect the optimization ladder, tile sizes and the roofline numbers.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What are the arithmetic intensity and the roofline time of your size? Is it compute-bound?
 - Walk through: coalescing, shared-memory tiles, register tiles, vectorized loads, double buffering, Tensor Cores.

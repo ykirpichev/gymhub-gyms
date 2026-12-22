@@ -62,14 +62,14 @@ The ranking version does `N log N` work and scatters its writes; merge path does
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct on every case, including ties and one array entirely below the other |
-| Silver | Faster than the PyTorch reference on the benchmark (2²⁴ + 2²⁴ elements) |
-| Gold | At least 20% of the copy peak |
+| Silver | As fast as the PyTorch reference on the benchmark (2²⁴ + 2²⁴ elements) |
+| Gold | At least 2 times faster than the PyTorch reference |
 
 ## In an interview
 
 Merge path is a favourite because the whole idea fits on a whiteboard grid.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why does the diagonal search need only `O(log(min(NA, NB)))` steps?
 - How does the tie rule make the result stable, and where would the wrong rule show up?

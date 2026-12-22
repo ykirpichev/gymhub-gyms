@@ -1,7 +1,11 @@
 {
   "title": "Embedding lookup",
   "difficulty": "easy",
-  "minutes": 10,
+  "minutes": 15,
   "summary": "Gather one row of a table for each token id.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "gather",
+    "coalescing"
+  ]
 }

@@ -6,12 +6,20 @@ from gpu_gym.spec import Param, Problem
 
 
 def reference(logits, targets, loss, rows, V):
-    loss.copy_(F.cross_entropy(logits.double(), targets.long(), reduction="none").float())
+    # Not F.cross_entropy in float64: on the Jetson build of PyTorch that is wrong for some shapes (4 x 777).
+    x = logits.double()
+    picked = x.gather(1, targets.long().unsqueeze(1)).squeeze(1)
+    loss.copy_((torch.logsumexp(x, dim=1) - picked).float())
 
 
 def _targets(rows, vocab, seed):
     values = cuda_rand(rows, seed=seed, low=0.0, high=float(vocab)).floor_()
     return values.clamp_(0.0, float(vocab - 1)).contiguous()
+
+
+def baseline(logits, targets, loss, rows, V):
+    """What the benchmark times a solution against: the FP32 loss, not the float64 reference."""
+    loss.copy_(F.cross_entropy(logits, targets.long(), reduction="none"))
 
 
 def _case(rows, vocab, seed, name, low=-8.0, high=8.0):
@@ -70,6 +78,8 @@ def build() -> Problem:
             Param("V", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="F.cross_entropy in FP32",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

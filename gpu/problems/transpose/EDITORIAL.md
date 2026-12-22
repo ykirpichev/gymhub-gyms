@@ -37,3 +37,9 @@ to a half of it; the tiled one gets within 10 to 20 percent.
 - Swapping the block indices for the write but not the thread indices (or the reverse). Check on a non-square case:
   `M != N` catches most index mistakes.
 - `[32][32]`: correct, but every column read of the tile is a 32-way bank conflict.
+
+#### Follow-up answers
+
+- **Why is the naive version slow even though it reads every element once?** Either its reads or its writes jump by a whole row from lane to lane, so one warp instruction touches 32 sectors and uses 4 bytes of each 32. The elements are read once, but most of the moved bytes are wasted.
+- **Why `[32][33]` and not `[32][32]`? Which accesses conflict without the padding?** Shared memory has 32 banks, assigned by address in 4-byte steps. In a `[32][32]` tile, all elements of a column share a bank, so the 32 lanes that read a column are served one at a time. The extra column shifts each row by one bank.
+- **How would you handle a matrix whose sides are not multiples of 32?** Round the grid up in both directions and guard each access: load only if the source row and column exist, store only if the destination exists. Keep `__syncthreads()` outside the guards. The guards use `M` and `N` in swapped roles on the two sides.

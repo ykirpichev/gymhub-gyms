@@ -15,6 +15,11 @@ def reference(Q, K, V, O, H, L, d):
     O.copy_(torch.matmul(torch.softmax(scores, dim=-1), v).float())
 
 
+def baseline(Q, K, V, O, H, L, d):
+    """What the benchmark times a solution against: PyTorch's fused attention in FP32, not the float64 reference."""
+    O.copy_(torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True))
+
+
 def _case(h, length, d, seed, name):
     return {
         "_name": name,
@@ -79,6 +84,8 @@ def build() -> Problem:
             Param("d", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="PyTorch SDPA in FP32",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

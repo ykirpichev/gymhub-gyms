@@ -67,3 +67,9 @@ percent of it. Each step of the ladder fixes one bottleneck:
   contiguous (`tid < s`), as in the diagram above.
 - Atomics make the float result depend on the order blocks finish, so two runs can differ in the last bits. If the
   interviewer asks for determinism, write per-block partials and reduce them in a second launch.
+
+#### Follow-up answers
+
+- **Name the steps from the naive tree reduction to a near-peak one, and the bottleneck each fixes.** An atomic per element is limited by contention on one address. A shared-memory tree fixes that but spends its time in barriers. A grid-stride loop makes most of the work plain loads. Warp shuffles remove most barriers. `float4` loads cut the instruction count, and what remains is memory bandwidth.
+- **Why must `__syncthreads()` be outside any branch that not all threads take?** It waits for every thread of the block. If some threads skip the branch, the others wait for an arrival that never comes, and the behaviour is undefined: usually a hang.
+- **How would you finish across blocks: a second launch, atomics, or a last-block-done pattern? Which is deterministic?** A second launch over per-block partial sums is deterministic, because the order of additions is fixed. Atomics are the simplest, but floats are added in the order blocks finish, so the last bits can change. A last-block-done counter avoids the second launch and stays deterministic if that block sums the partials in index order.

@@ -26,7 +26,7 @@ def functional_cases():
         "M": 2,
         "N": 3,
     }
-    shapes = [(1, 1), (1, 17), (17, 1), (32, 64), (63, 65)]
+    shapes = [(1, 1), (1, 17), (17, 1), (32, 64), (63, 65), (257, 1000), (1024, 1537)]
     random_cases = [_case(m, n, index + 1, f"{m}x{n}") for index, (m, n) in enumerate(shapes)]
     return [known] + random_cases
 

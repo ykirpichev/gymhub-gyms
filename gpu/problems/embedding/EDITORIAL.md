@@ -25,3 +25,9 @@ instruction count by four. Repeated ids hit L2, so the real read traffic can be 
 - Indexing `table` with the float directly: convert with `(int)ids[i]` first.
 - `int` overflow in `ids[i] * D` for large tables; do the multiply in `size_t`.
 - One thread per token copying a whole row in a loop: each warp then reads 32 different rows at once, uncoalesced.
+
+#### Follow-up answers
+
+- **Map threads so a warp copies one row with coalesced loads. What if the row is 4096 floats?** One block per token: thread `t` copies columns `t`, `t + 256`, and so on, so each warp moves 32 consecutive floats. A 4096-float row is then 16 rounds per thread, or 4 with `float4`. If there are few tokens and very long rows, split each row over several blocks.
+- **Write the backward. Why does it need atomics or a sort when token ids repeat?** The backward adds each output row's gradient to its table row. Two tokens with the same id update the same row at the same time, so a plain `+=` loses updates. Use `atomicAdd`, or sort the tokens by id and sum each run of equal ids, which is also deterministic.
+- **How is a vocabulary of 150K tokens split across GPUs in tensor parallelism?** Each GPU stores a contiguous range of rows. It looks up the ids in its range, writes zeros for the others, and an all-reduce sums the partial outputs. At the output layer each GPU computes the logits of its own slice of the vocabulary.

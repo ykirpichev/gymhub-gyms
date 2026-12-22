@@ -98,3 +98,9 @@ why wider digits (fewer passes) stop paying beyond 8 bits.
 - Losing track of the ping-pong: with an even number of passes that start from the inputs, the last pass must write
   the outputs. If you skip a pass, the parity changes.
 - Threads past `N` in the last block must not vote in the rank loop: give them a digit of −1.
+
+#### Follow-up answers
+
+- **Why must each pass be stable? What breaks if the scatter uses racing `atomicAdd`s on the cursors?** The pass on digit 2 must keep the order that the pass on digit 1 produced among equal digits, otherwise the earlier work is lost. Racing atomics hand out slots in arrival order, so equal digits get shuffled, and the final array is not sorted at all once keys have more than one digit.
+- **How many times does your sort read and write the data, and how would you reduce that?** In this version each of four passes reads the keys twice and the values once, and writes both. You can compute all four histograms in one initial sweep, skip a pass in which every key has the same digit, and use the one-sweep scatter, in which blocks pass offsets along instead of running a separate count and scan.
+- **When would you sort `(key, index)` pairs and gather a large payload at the end instead of moving it every pass?** When the payload is larger than a few words. Moving `P` bytes in each of four passes costs `8P` of traffic per element, while sorting 4-byte indices and gathering once costs a fixed amount plus `2P`. The gather is random access, so for payloads of 4 to 8 bytes moving them along is usually better.

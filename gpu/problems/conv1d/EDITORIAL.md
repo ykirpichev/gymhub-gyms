@@ -40,3 +40,9 @@ catch many of the re-reads anyway. For large `K` the kernel becomes compute-boun
 - `__syncthreads()` inside `if (i < N - K + 1)`: threads of the last block skip it and the block hangs or races.
   Load and sync first, then branch.
 - Flipping `W`. This is cross-correlation, as in deep learning libraries.
+
+#### Follow-up answers
+
+- **How big is the halo for a kernel of width K, and who loads it?** `K - 1` extra inputs per block. Each block loads its own halo, so neighbouring blocks read those few values twice. With 256 outputs per block and `K = 7` that is about 2% extra traffic.
+- **Put the filter in constant memory. Why does that help when every thread reads the same weight?** Constant memory has its own cache in every SM, and a read of the same address by the whole warp is served once and broadcast. The weights then cost no global or L1 bandwidth. The limit is 64 KB and read-only access from the kernel.
+- **How does the arithmetic intensity change as K grows?** It grows linearly: `2K` FLOPs per 8 bytes, so `K / 4` FLOP per byte. At `K = 7` the kernel is memory-bound. On a GPU with 20 FLOP per byte in FP32, it becomes compute-bound near `K = 80`.

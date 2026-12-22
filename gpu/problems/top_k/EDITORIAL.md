@@ -39,7 +39,11 @@ __global__ void topk_kernel(const float* X, float* Y, int cols, int k) {
         }
     for (int i = threadIdx.x; i < k; i += THREADS) Y[(size_t)blockIdx.x * k + i] = cand[i];
 }
-// launch: rows blocks of THREADS threads
+
+extern "C" void solve(const float* X, float* Y, int rows, int cols, int k) {
+    topk_kernel<<<rows, THREADS>>>(X, Y, cols, k);
+    cudaDeviceSynchronize();
+}
 ```
 
 #### What it costs
@@ -52,3 +56,9 @@ holds the `k`-th largest, keep that bucket, repeat on the next bits.
 - Dropping duplicates. "The top 3 of [5, 5, 5, 1]" is [5, 5, 5].
 - Sorting the whole row: correct, and tens of times more work than the task needs.
 - A bitonic sort needs a power-of-two length; pad with `-INFINITY`.
+
+#### Follow-up answers
+
+- **What would you do for k = 1, for k = 50 of a 150K vocabulary, and for k = n / 2?** For `k = 1`, a max reduction. For `k = 50`, keep a small list per thread and reject almost every value with one comparison against the current `k`-th best. For `k = n / 2`, small lists no longer fit: use radix select to find the threshold, or simply sort.
+- **How does top-p sampling relate, and why does it need a sort or a scan?** Top-p keeps the smallest set of tokens whose probabilities add up to `p`. The size of that set is not known in advance, so you need the values in descending order and a running sum over them. In practice a top-k with a generous `k` runs first, and only those survivors are sorted and scanned.
+- **How do you break ties deterministically?** Carry the index with the value and compare the pair: larger value first, and for equal values the smaller index. Every comparison then has one answer, whatever order the threads run in.

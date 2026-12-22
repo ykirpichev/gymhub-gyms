@@ -48,7 +48,7 @@ Use one thread per output element. The only trap is `exp(-g)` for very negative 
 
 Tests fusion: gate and up projections, SiLU and a product, done in one memory pass instead of three.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Count the bytes per element fused versus unfused.
 - Why do LLM MLPs use gated units with a hidden size of about 8/3 of the model width?

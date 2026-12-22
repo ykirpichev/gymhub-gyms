@@ -45,7 +45,7 @@ The kernel is memory-bound: 12 bytes per element for one fused multiply-add. The
 
 The classic bandwidth test. Interviewers expect you to count bytes: two reads and one write per element.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Your SAXPY reaches 60% of the copy bandwidth. What would you check first?
 - Why does an in-place write to `y` still cost a full read and a full write?

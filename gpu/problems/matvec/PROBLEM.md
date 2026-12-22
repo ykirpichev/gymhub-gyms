@@ -48,7 +48,7 @@ One thread per row is correct, but it reads memory badly: neighbouring threads r
 
 Matrix-vector product is memory-bound: the matrix is read once. Asked to see whether you map warps to rows for coalescing.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - One thread per row or one warp per row? Which loads coalesce in a row-major matrix?
 - Why is LLM decoding at batch size 1 essentially a sequence of matvecs, and what bounds its speed?

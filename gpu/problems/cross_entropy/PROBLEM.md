@@ -50,7 +50,7 @@ An online version keeps a running maximum `m` and a running sum `s` of `exp(x - 
 
 A row-wise log-sum-exp plus a gather; often asked together with its backward and with very large vocabularies.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why compute the loss from logits with log-sum-exp instead of from softmax probabilities?
 - What is the gradient with respect to the logits, and can you produce it in the same kernel?

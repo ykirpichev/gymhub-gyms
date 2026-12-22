@@ -64,7 +64,7 @@ Profiling needs access to the GPU's performance counters. If the summary says it
 
 "Here is a slow kernel and its profile. What is wrong?" is a common GPU interview question. The answer they want has a number in it: how many warps per SM, how many sectors per request, what fraction of peak bandwidth.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - The starter launches 4 blocks of 256 threads for this input. What fraction of an H100's 132 SMs does any work?
 - In the starter, how many bytes apart are the addresses that neighbouring threads of a warp read? How many 32-byte sectors does one warp-wide load touch, and how many of those bytes are used in that instruction?

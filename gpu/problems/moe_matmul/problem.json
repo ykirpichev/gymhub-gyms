@@ -1,7 +1,16 @@
 {
   "title": "MoE grouped matmul",
   "difficulty": "hard",
-  "minutes": 50,
+  "minutes": 60,
   "summary": "Multiply each token by the weight matrix of the expert it was routed to.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "grouped GEMM",
+    "counting sort",
+    "load imbalance"
+  ],
+  "medals": {
+    "silver": 0.4,
+    "gold": 0.9
+  }
 }

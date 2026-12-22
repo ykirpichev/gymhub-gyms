@@ -1,3 +1,5 @@
+import warnings
+
 import torch
 
 from gpu_gym.inputs import cuda_empty, cuda_tensor
@@ -38,6 +40,21 @@ def _csr(rows, cols, mean_len, seed, power_law=False):
     x = torch.empty(cols, dtype=torch.float32).uniform_(-1.0, 1.0, generator=generator)
     as_cuda = lambda t: t.to(device="cuda", dtype=torch.float32).contiguous()
     return as_cuda(ptr), as_cuda(col), as_cuda(values), as_cuda(x), nnz
+
+
+_CSR: dict = {}
+
+
+def baseline(row_ptr, col_idx, values, x, y, rows, cols, nnz):
+    """What the benchmark times a solution against: cuSPARSE through torch, in FP32. The matrix is built once and
+    kept, because a real program does not rebuild it for every product."""
+    key = (row_ptr.data_ptr(), col_idx.data_ptr(), values.data_ptr(), rows, cols, nnz)
+    if key not in _CSR:
+        _CSR.clear()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # "Sparse CSR tensor support is in beta state"
+            _CSR[key] = torch.sparse_csr_tensor(row_ptr.int(), col_idx.int(), values, (rows, cols))
+    y.copy_(torch.mv(_CSR[key], x))
 
 
 def _case(rows, cols, mean_len, seed, name, power_law=False):
@@ -113,6 +130,8 @@ def build() -> Problem:
             Param("nnz", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="cuSPARSE (torch.mv on a CSR tensor)",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

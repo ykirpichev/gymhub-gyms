@@ -48,7 +48,7 @@ Another way is radix select: look at the bits of the values from the top, count 
 
 Selection on a GPU: sorting everything is wasteful when k is small.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What would you do for k = 1, for k = 50 of a 150K vocabulary, and for k = n / 2?
 - How does top-p sampling relate, and why does it need a sort or a scan?

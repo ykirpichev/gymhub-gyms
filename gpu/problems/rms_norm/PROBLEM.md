@@ -51,7 +51,7 @@ If you did `layer_norm` already, start from it and delete what you do not need.
 
 A memory-bound row reduction that appears in every LLM layer; interviewers look for one read of `X`.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What is the lower bound on time for an 8192 × 4096 FP32 input at 3 TB/s?
 - How would you keep the row in registers between the reduction and the scale?

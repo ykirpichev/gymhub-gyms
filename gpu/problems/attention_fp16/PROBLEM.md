@@ -87,7 +87,7 @@ The editorial's baseline, one warp per 16 query rows with only the scores on Ten
 
 "Which parts of attention can run in half precision?" has a precise answer, and this kernel is it.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why may `P` be rounded to FP16 while `l` may not?
 - How many bytes of global memory does the flash version read per query tile, compared with materializing `S`?

@@ -48,7 +48,7 @@ That suggests giving each row to a group of threads that cooperate: they split t
 
 The bridge from reductions to model kernels: two reductions and an elementwise pass per row, with numerical stability.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Why subtract the row max? What breaks without it for logits around 100?
 - How many times does your kernel read the row from memory, and can you get it to one?

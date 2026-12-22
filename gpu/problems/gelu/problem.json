@@ -3,5 +3,10 @@
   "difficulty": "easy",
   "minutes": 10,
   "summary": "Y = GELU(X) with the tanh approximation, elementwise.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "elementwise",
+    "float literals",
+    "numerics"
+  ]
 }

@@ -3,5 +3,10 @@
   "difficulty": "easy",
   "minutes": 10,
   "summary": "C = A + B for two float32 vectors.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "kernel launch",
+    "bounds check",
+    "memory-bound"
+  ]
 }

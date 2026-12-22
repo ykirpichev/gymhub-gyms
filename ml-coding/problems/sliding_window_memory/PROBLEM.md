@@ -42,9 +42,7 @@ build(messages) -> [
 
 Each `build` depends only on its argument. An empty `messages` returns `[]` when the pinned cost is 0.
 
-**Interview focus:** pinned instructions stay, the oldest unpinned messages are the ones evicted, and the summary that replaces them spends tokens from the same budget.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you decide what goes into the summary?
 - When is retrieval over past messages better than a summary?

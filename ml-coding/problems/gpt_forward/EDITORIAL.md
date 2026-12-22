@@ -15,8 +15,6 @@ then two heads, then a stack. The one-token test exercises the mask's edge (a si
 - Using exact GELU (`erf`) when the model was trained with the `tanh` approximation, or the reverse: differences of
   about `1e-3`, enough to fail a reference comparison and to look like a different bug.
 
-**Interview focus:** the full data flow, the tied unembedding, and a testing plan.
-
 **Follow-ups:** How would you generate text with it? (Greedy or sampled decoding over the last row of logits, with a
 KV cache so each step only processes the new token.) Count its parameters as a function of `V`, `D`, `F` and the
 number of blocks.

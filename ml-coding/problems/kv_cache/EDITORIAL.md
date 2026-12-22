@@ -94,3 +94,9 @@ That is why serving systems page the cache (vLLM), share prefixes, quantise it t
 - Forgetting the factor 2 (keys **and** values) in the memory formula.
 - Returning views into the buffer from `get()`, so a later append changes what the caller holds.
 - Softmax without subtracting the max: scores of `1e6` overflow.
+
+#### Follow-up answers
+
+- **How many bytes per token does the cache take for your model's shapes, and how does grouped-query attention change that?** `2 · layers · kv_heads · head_dim · itemsize`. For 32 layers, 8 key/value heads, width 128 and 2-byte values this is 128 KiB per token. With 32 key/value heads it would be four times as much.
+- **How does a paged cache avoid reserving memory for the maximum length?** It allocates fixed-size blocks as the sequence grows and keeps a table from positions to blocks. At most the last block of each sequence is partly empty.
+- **Two requests share a long system prompt. How could they share cache?** Point both block tables at the same blocks for the shared prefix and count the references. A block is copied only when one request has to write into it.

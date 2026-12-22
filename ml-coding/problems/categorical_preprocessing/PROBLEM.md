@@ -29,10 +29,8 @@ solve(
 
 Column 0 median is 2 and column 2 median is 6. Categories sort as `"a"`, `"b"`, then unknown; the missing category becomes `"b"`.
 
-**Interview focus:** Training-only state, unknown bucket, all-missing columns.
+**Follow-ups** (answered in the worked solution)
 
-**Follow-ups** to answer out loud once your solution passes:
-
-- A category has a million distinct values. What do you do instead of one-hot? (Hashing, embeddings, target encoding.)
+- A category has a million distinct values. What do you do instead of one-hot?
 - How does target encoding leak, and how do you prevent it?
 - Which models need one-hot encoding and which don't?

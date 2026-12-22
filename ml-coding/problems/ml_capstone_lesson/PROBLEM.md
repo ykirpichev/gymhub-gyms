@@ -1,39 +1,62 @@
 # Lesson: building something bigger than one function
 
-**Interview warm-up**
+ML code fails quietly: a transposed head or a missing shift still gives a falling loss curve. In a take-home, showing that your code is right counts as much as the code. This program runs three checks that need no reference implementation.
 
-A training loop logs its weight before each update and exports it after the last update. Which two values should you compare to measure the effect of the final step?
+```python
+import numpy as np
 
-A take-home or a "build a small GPT" round is judged less on cleverness than on whether the thing is *right* and
-whether you can show that it is. ML code fails silently: a transposed head, a missing shift or a leaked statistic still
-produces a falling loss curve. The habits below are how practitioners catch those bugs before they cost a training run.
+rng = np.random.default_rng(0)
+N, D, C = 8, 16, 10
+X, y = rng.normal(size=(N, D)), rng.integers(0, C, N)
+W = np.zeros((D, C))
 
-##### Build from verified pieces
+def loss_and_grad(W):
+    z = X @ W
+    z = z - z.max(axis=1, keepdims=True)
+    log_p = z - np.log(np.exp(z).sum(axis=1, keepdims=True))
+    p = np.exp(log_p)
+    p[np.arange(N), y] -= 1
+    return -log_p[np.arange(N), y].mean(), X.T @ p / N
 
-Write each component as a pure function with a test of its own (the earlier tracks are exactly that list): attention,
-norms, the MLP, the loss, the optimizer step. Then assemble. When the assembled model is wrong, the pieces are not
-suspects any more.
+loss, grad = loss_and_grad(W)
+print("untrained:", round(loss, 4), " ln C:", round(np.log(C), 4))
 
-##### Test with cases you can compute by hand
+r = rng.normal(size=W.shape)
+h = 1e-5
+numeric = (loss_and_grad(W + h * r)[0] - loss_and_grad(W - h * r)[0]) / (2 * h)
+print("directional check:", np.isclose(numeric, (grad * r).sum()))
 
-- **Zero branches.** With an output projection of zeros a residual block is the identity.
-- **One token.** Causal attention over one position returns its own value vector.
-- **Symmetry.** Permuting the batch permutes the output; shifting a LayerNorm input row changes nothing.
-- **Known losses.** An untrained classifier over `C` classes starts near `ln C`; a model that copies its input (a
-  missing shift) reaches zero loss too fast.
-- **Overfit one batch.** A correct model and optimizer drive the loss on 8 examples to nearly zero in a few hundred
-  steps. If not, something between the loss and the parameters is broken.
+for step in range(500):
+    W -= 0.5 * loss_and_grad(W)[1]
+print("8 examples memorized:", loss_and_grad(W)[0] < 0.02)
+```
 
-##### Compare with a reference
+The program prints:
 
-Load the same weights into a reference implementation (PyTorch, a Hugging Face model, or a slow loop you trust) and
-compare outputs to `1e-5` in float64. For gradients, compare with central differences. Most porting bugs (RoPE pairing,
-`[out, in]` versus `[in, out]` weight layouts, LayerNorm's `eps`) show up immediately.
+```text
+untrained: 2.3026  ln C: 2.3026
+directional check: True
+8 examples memorized: True
+```
+
+1. **Known start.** With no information, the loss over `C` classes is `ln C`. A different number means the loss or the initialization is wrong.
+2. **One gradient check for all parameters.** Move every weight along a random direction and compare with the gradient's projection on it.
+3. **Overfit one batch.** If 8 examples cannot be memorized, something between the loss and the weights is broken. More data will not help.
+
+Note where a value is recorded. A loss logged before the update belongs to the old weights, so the last logged loss does not describe the weights you export.
+
+##### Build from verified parts
+
+Give each component its own test before you assemble them, so a wrong result points at the wiring. Cases you can work out by hand:
+
+- An output projection of zeros turns a residual block into the identity.
+- Causal attention over one token returns that token's value.
+- Permuting the batch permutes the output and changes nothing else.
+
+Then load identical weights into an implementation you trust and compare layer by layer in float64. The first layer that differs is where the bug is.
 
 ##### Report like an engineer
 
-State the setup (data, sizes, seeds), what you verified and how, the results with the numbers, and what you would do
-next. A short honest report with a test list beats a long one with a single loss plot.
+State the setup with sizes and seeds, what you verified and how, the results, and what you would do next. One page with a list of checks says more than a loss plot.
 
-The two coding exercises below are graded here. The three projects after them are larger and self-checked: each has
-a checklist, and you tick items as you finish them.
+The exercises below are graded here. The three projects at the end are larger, and you check them yourself against a list.

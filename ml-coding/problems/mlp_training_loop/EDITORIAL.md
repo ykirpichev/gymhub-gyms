@@ -14,8 +14,6 @@ with the mean's `1/N` folded in. `tanh'` is `1 − A²`, reusing the saved activ
 A gradient check on one step (perturb one weight, recompute the loss) confirms the four gradient formulas in a few
 lines and is worth doing before you trust any curve.
 
-**Interview focus:** the order of the loop, the gradient of softmax cross-entropy, and the sanity checks.
-
 #### Worked solution
 
 ```python

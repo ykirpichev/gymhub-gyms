@@ -42,3 +42,9 @@ product quantisation to shrink vectors 10 to 30 times. Those trade a little reca
 - Default `np.argsort` (quicksort) for the order, which does not keep lower indices first on ties.
 - Normalising inside a Python loop over documents.
 - Returning `k` columns when `k > N`.
+
+#### Follow-up answers
+
+- **How would you chunk the documents, and what overlap would you use?** Split on structure such as headings and paragraphs, up to a few hundred tokens, and keep the title with each chunk. An overlap of 10 to 20% protects sentences at a boundary. Then tune both on a question set.
+- **When does hybrid search (keyword plus vector) beat vector search alone?** When queries contain exact strings: names, error codes, part numbers. Embeddings blur those, while keyword search misses paraphrases.
+- **How would you measure retrieval quality without labels?** Have a model write questions for sampled chunks and measure how often the source chunk returns. Check a sample by hand, because such questions are easier than real ones. Online, watch clicks and rephrased queries.

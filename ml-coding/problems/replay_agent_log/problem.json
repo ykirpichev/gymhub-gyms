@@ -1,0 +1,13 @@
+{
+  "title": "Resume an agent after a crash",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Rebuild an agent run from its event log without repeating a payment or a model call.",
+  "kind": "code",
+  "concepts": [
+    "durable execution",
+    "event log",
+    "idempotency",
+    "crash recovery"
+  ]
+}

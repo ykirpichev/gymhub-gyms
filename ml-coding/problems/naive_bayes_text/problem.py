@@ -100,6 +100,8 @@ def functional_cases():
          "test_docs": [["b"], []], "alpha": 1.0},
         {"_name": "long document must not underflow", "train_docs": spam, "train_labels": spam_labels,
          "test_docs": [["win"] * 1500 + ["today"] * 1400, ["meeting", "now"] * 800], "alpha": 1.0},
+        {"_name": "a negative alpha is invalid", "train_docs": [["a", "b"], ["b", "a"]],
+         "train_labels": ["p", "q"], "test_docs": [["a"]], "alpha": -0.5},
         {"_name": "alpha 0 is invalid", "train_docs": spam, "train_labels": spam_labels,
          "test_docs": [["win"]], "alpha": 0.0},
         _random(1, 30, 10, 12, "random 30 docs"),

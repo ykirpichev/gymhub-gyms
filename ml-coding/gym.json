@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "ml-coding",
   "title": "ML coding",
-  "description": "Practice an ML interview from both sides of the table. Predict what a short program will do, diagnose a failure, then implement a typed Python solution and test it on edge cases. Nine tracks take you from the first classifier to a GPT, a search engine and a model server. All coding tasks run on CPU with NumPy.",
+  "description": "Write ML code the way an interview or a small team asks for it: models, metrics, tokenizers, agent loops, a transformer and a vector index, in Python and NumPy. Each track opens with one lesson built around a short program. Labs range from a ten-line loss to a GPT training step written by hand, and tests check edge cases as well as results. Everything runs on CPU.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -88,6 +88,16 @@
       "title": "Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations (Yi et al.)",
       "url": "https://research.google/pubs/sampling-bias-corrected-neural-modeling-for-large-corpus-item-recommendations/",
       "note": "In-batch negatives and the logQ correction."
+    },
+    {
+      "title": "Efficient and robust approximate nearest neighbor search using HNSW graphs (Malkov and Yashunin)",
+      "url": "https://arxiv.org/abs/1603.09320",
+      "note": "The layered graph index."
+    },
+    {
+      "title": "XGBoost: A Scalable Tree Boosting System (Chen and Guestrin)",
+      "url": "https://arxiv.org/abs/1603.02754",
+      "note": "Second-order gains and leaf values."
     }
   ],
   "langs": [
@@ -101,10 +111,9 @@
   "tracks": [
     {
       "name": "Classic ML: models",
-      "summary": "Keep a classifier stable when its most confident prediction is wrong. Then fit models and check each update.",
+      "summary": "Write the standard models in NumPy, from linear regression to a complete gradient-boosting library, and keep every loss finite.",
       "exercises": [
         "ml_coding_round_lesson",
-        "loss_overflow",
         "softmax_cross_entropy",
         "linear_regression_gd",
         "logistic_regression_gd",
@@ -116,17 +125,18 @@
         "perceptron",
         "linear_svm",
         "mlp_backprop",
+        "conv2d_backward",
         "naive_bayes_text",
         "matrix_factorization",
-        "gradient_boosting_step"
+        "gradient_boosting_step",
+        "gbdt_fit_predict"
       ]
     },
     {
       "name": "Classic ML: data and evaluation",
-      "summary": "Find data leakage, count repeated classification errors and evaluate models on held-out examples.",
+      "summary": "Split data without leaks, including near-duplicate texts. Compute metrics from counts and repair an evaluation report that hides four bugs.",
       "exercises": [
         "ml_coding_data_lesson",
-        "leaked_scaler",
         "binary_metrics_roc_auc",
         "confusion_counts",
         "multiclass_metrics",
@@ -135,65 +145,68 @@
         "standardize_features",
         "categorical_preprocessing",
         "sampling_strategies",
-        "streaming_weighted_mean"
+        "streaming_weighted_mean",
+        "near_duplicate_split",
+        "fix_eval_report"
       ]
     },
     {
       "name": "Language models",
-      "summary": "Debug causal masks, normalize huge vocabularies in chunks and cache the tokens needed for decoding.",
+      "summary": "Tokenizers, masks, sampling and the KV cache. Then decode a byte stream safely and pack sequences the way training pipelines do.",
       "exercises": [
         "ml_coding_lm_lesson",
-        "padding_leak",
         "tfidf",
         "scaled_dot_product_attention",
         "chunked_logsumexp",
         "byte_pair_encoding",
+        "streaming_detokenizer",
         "causal_attention_mask",
         "sinusoidal_position_encoding",
         "top_k_top_p_sampling",
         "kv_cache",
-        "pad_batches"
+        "pad_batches",
+        "pack_sequences"
       ]
     },
     {
       "name": "Generative AI",
-      "summary": "Estimate adaptation costs, merge low-rank updates and compare embeddings and preference scores.",
+      "summary": "LoRA, contrastive and DPO losses, guidance, retrieval and decoding that can only produce valid output.",
       "exercises": [
         "ml_coding_genai_lesson",
-        "adapter_budget",
         "lora_linear",
         "contrastive_loss",
         "rag_retrieval",
         "dpo_loss",
-        "classifier_free_guidance"
+        "classifier_free_guidance",
+        "constrained_decode"
       ]
     },
     {
       "name": "Agentic AI",
-      "summary": "Trace retries and duplicate requests, then build an agent loop with explicit budgets and tool permissions.",
+      "summary": "Validate tool calls, run them in parallel, retry without paying twice and resume a run from its log after a crash.",
       "exercises": [
         "ml_coding_agents_lesson",
-        "retry_trace",
         "tool_argument_validation",
         "tool_registry",
         "planner_executor",
+        "parallel_tool_calls",
         "retry_with_idempotency",
         "sliding_window_memory",
-        "bounded_agent_loop"
+        "bounded_agent_loop",
+        "replay_agent_log"
       ]
     },
     {
       "name": "Deep dive: autograd and optimizers",
-      "summary": "Trace how gradients from repeated uses combine. Implement reverse mode and audit a complete optimizer step.",
+      "summary": "Build reverse mode twice: on scalars, then on tensors with broadcasting. Then the optimizers and their schedules.",
       "exercises": [
         "autograd_lesson",
-        "bias_gradient",
         "backward_order",
         "unbroadcast_grad",
         "scalar_autograd",
+        "tensor_autograd",
         "adam_first_step",
         "adamw_steps",
-        "optimizer_truths",
         "warmup_cosine",
         "clip_global_norm",
         "layernorm_backward",
@@ -202,44 +215,43 @@
     },
     {
       "name": "Deep dive: a transformer from scratch in NumPy",
-      "summary": "Catch an axis swap with tagged vectors before coding grouped attention, rotary positions and a full decoder block.",
+      "summary": "Grouped attention with its backward pass, rotary positions and a full block. Then load a Hugging Face checkpoint and find the bugs in a cached decoder.",
       "exercises": [
         "transformer_np_lesson",
-        "head_mixup",
         "mha_shapes",
         "rope_apply",
-        "rope_property",
         "gqa_attention",
-        "block_param_count",
+        "attention_backward",
         "decoder_block_np",
         "causal_lm_loss",
-        "attention_bugs"
+        "attention_bugs",
+        "port_checkpoint",
+        "fix_cached_decoder"
       ]
     },
     {
       "name": "Deep dive: retrieval, ranking and recommendation",
-      "summary": "Build a repeatable ranking, blend lexical and vector results and measure what approximate search misses.",
+      "summary": "BM25, fusion and diversity, then the three common vector indexes: IVF, product quantization and HNSW.",
       "exercises": [
         "retrieval_lesson",
-        "ranking_tie",
         "bm25_scores",
         "rank_fusion",
         "block_topk",
         "mmr_select",
         "ivf_search",
         "pq_distances",
+        "hnsw_search",
         "in_batch_softmax",
-        "ann_knobs",
         "ann_recall"
       ]
     },
     {
       "name": "Capstone projects: a GPT, a training loop, a search engine",
-      "summary": "Reconcile a training log with the model it describes, then test full models and take-home projects.",
+      "summary": "Run a GPT forward, write its full training step, and take on three larger projects.",
       "exercises": [
         "ml_capstone_lesson",
-        "last_update",
         "gpt_forward",
+        "gpt_train_step",
         "mlp_training_loop",
         "project_numpy_gpt",
         "project_hybrid_search",

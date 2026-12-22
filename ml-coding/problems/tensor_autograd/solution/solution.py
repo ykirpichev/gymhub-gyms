@@ -1,0 +1,115 @@
+from __future__ import annotations
+
+from collections.abc import Callable
+
+import numpy as np
+from numpy.typing import ArrayLike, NDArray
+
+
+Floats = NDArray[np.float64]
+
+
+def unbroadcast(grad: Floats, shape: tuple[int, ...]) -> Floats:
+    grad = grad.sum(axis=tuple(range(grad.ndim - len(shape))))
+    stretched = tuple(i for i, n in enumerate(shape) if n == 1 and grad.shape[i] != 1)
+    return grad.sum(axis=stretched, keepdims=True)
+
+
+class Tensor:
+    data: Floats
+    grad: Floats
+
+    def __init__(
+        self,
+        data: ArrayLike,
+        parents: tuple[Tensor, ...] = (),
+        pull: Callable[[Floats], tuple[Floats, ...]] | None = None,
+    ) -> None:
+        self.data = np.asarray(data, dtype=np.float64)
+        self.grad = np.zeros_like(self.data)
+        self.parents = parents
+        self.pull = pull  # gradient of the output -> one gradient per parent
+
+    @staticmethod
+    def wrap(value: Tensor | float) -> Tensor:
+        return value if isinstance(value, Tensor) else Tensor(value)
+
+    def __add__(self, other: Tensor | float) -> Tensor:
+        a, b = self, Tensor.wrap(other)
+        return Tensor(a.data + b.data, (a, b), lambda g: (unbroadcast(g, a.data.shape), unbroadcast(g, b.data.shape)))
+
+    def __mul__(self, other: Tensor | float) -> Tensor:
+        a, b = self, Tensor.wrap(other)
+        return Tensor(
+            a.data * b.data,
+            (a, b),
+            lambda g: (unbroadcast(g * b.data, a.data.shape), unbroadcast(g * a.data, b.data.shape)),
+        )
+
+    __radd__, __rmul__ = __add__, __mul__
+
+    def __sub__(self, other: Tensor | float) -> Tensor:
+        return self + Tensor.wrap(other) * -1.0
+
+    def __rsub__(self, other: float) -> Tensor:
+        return self * -1.0 + other
+
+    def __matmul__(self, other: Tensor) -> Tensor:
+        a, b = self, other
+        return Tensor(
+            a.data @ b.data,
+            (a, b),
+            lambda g: (
+                unbroadcast(g @ b.data.swapaxes(-1, -2), a.data.shape),
+                unbroadcast(a.data.swapaxes(-1, -2) @ g, b.data.shape),
+            ),
+        )
+
+    def sum(self, axis: int | tuple[int, ...] | None = None, keepdims: bool = False) -> Tensor:
+        shape = self.data.shape
+
+        def pull(g: Floats) -> tuple[Floats]:
+            if axis is not None and not keepdims:
+                g = np.expand_dims(g, axis)
+            return (np.broadcast_to(g, shape),)
+
+        return Tensor(self.data.sum(axis=axis, keepdims=keepdims), (self,), pull)
+
+    def reshape(self, shape: tuple[int, ...]) -> Tensor:
+        return Tensor(self.data.reshape(shape), (self,), lambda g: (g.reshape(self.data.shape),))
+
+    def transpose(self, axes: tuple[int, ...]) -> Tensor:
+        return Tensor(self.data.transpose(axes), (self,), lambda g: (g.transpose(np.argsort(axes)),))
+
+    def exp(self) -> Tensor:
+        value = np.exp(self.data)
+        return Tensor(value, (self,), lambda g: (g * value,))
+
+    def log(self) -> Tensor:
+        return Tensor(np.log(self.data), (self,), lambda g: (g / self.data,))
+
+    def tanh(self) -> Tensor:
+        value = np.tanh(self.data)
+        return Tensor(value, (self,), lambda g: (g * (1 - value**2),))
+
+    def relu(self) -> Tensor:
+        return Tensor(np.maximum(self.data, 0), (self,), lambda g: (g * (self.data > 0),))
+
+    def backward(self) -> None:
+        order: list[Tensor] = []
+        seen: set[int] = set()
+        stack = [(self, False)]
+        while stack:
+            node, children_done = stack.pop()
+            if children_done:
+                order.append(node)
+            elif id(node) not in seen:
+                seen.add(id(node))
+                stack.append((node, True))
+                stack.extend((parent, False) for parent in node.parents)
+
+        self.grad = self.grad + np.ones_like(self.data)
+        for node in reversed(order):
+            if node.pull is not None:
+                for parent, grad in zip(node.parents, node.pull(node.grad)):
+                    parent.grad = parent.grad + grad

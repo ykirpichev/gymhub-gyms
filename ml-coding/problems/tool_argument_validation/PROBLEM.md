@@ -37,9 +37,7 @@ solve(schema, {"days": True, "units": "K", "lang": "en"})
     'units: "K" is not one of ["C", "F"]']
 ```
 
-**Interview focus:** required fields, JSON types versus Python types (`bool` is an `int` subclass), enums, rejecting unexpected arguments, and deterministic error output.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you return errors so the model can correct its call?
 - How do you validate nested objects and arrays?

@@ -10,8 +10,6 @@ same and returns the pre-clip norm, which is the number to log: spikes in it are
 - Clipping before gradient accumulation is finished, or before unscaling in mixed precision: clip the true,
   complete gradient.
 
-**Interview focus:** global versus per-tensor clipping; what you log.
-
 #### Worked solution
 
 ```python

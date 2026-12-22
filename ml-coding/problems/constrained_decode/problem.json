@@ -1,0 +1,13 @@
+{
+  "title": "Decode under a grammar",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Mask logits with a character automaton so that greedy decoding always ends in a valid output.",
+  "kind": "code",
+  "concepts": [
+    "constrained decoding",
+    "structured output",
+    "finite automata",
+    "breadth-first search"
+  ]
+}

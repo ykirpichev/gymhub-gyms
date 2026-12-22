@@ -25,9 +25,7 @@ solve([["the", "cat", "sat"], ["the", "dog"], ["cat", "cat"]])
 
 Here `N = 3`, `idf(cat) = idf(the) = ln(4/3) + 1 ≈ 1.2877` and `idf(dog) = idf(sat) = ln(2) + 1 ≈ 1.6931`.
 
-**Interview focus:** token counts versus document frequency, IDF smoothing, a deterministic vocabulary order, and normalizing rows without dividing by zero.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why does IDF use a log?
 - How would you compute TF-IDF over a corpus that does not fit in memory?

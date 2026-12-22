@@ -1,0 +1,13 @@
+{
+  "title": "Backpropagate through causal attention",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Derive the gradients of multi-head causal attention for its input and all four projections.",
+  "kind": "code",
+  "concepts": [
+    "attention",
+    "backpropagation",
+    "softmax",
+    "causal mask"
+  ]
+}

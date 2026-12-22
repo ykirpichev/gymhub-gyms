@@ -1,7 +1,5 @@
 # Feature standardization with training statistics
 
-Standardize both datasets using statistics computed on the training set. An extreme test value must leave those statistics unchanged.
-
 Write `solve(train, test)`.
 
 - `train`: `N × D` list of lists of numbers, `N >= 1`, `D >= 1`.
@@ -22,10 +20,8 @@ solve([[1.0, 2.0], [3.0, 2.0]], [[5.0, 9.0]])
 
 Column 0 has mean 2 and population std 1. Column 1 is constant, so the test value 9 becomes 0.
 
-**Interview focus:** Fit/transform separation, constant features, shape validation.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why fit the scaler on training data only?
 - Which models need standardized features, and which don't care?
-- How would you standardize a feature with heavy outliers? (Robust scaling with the median and IQR.)
+- How would you standardize a feature with heavy outliers?

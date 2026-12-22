@@ -39,9 +39,7 @@ The columns are `["ham", "spam"]`, and `|V| = 7`. For example, `P(win | spam) = 
 
 Test documents can have thousands of tokens.
 
-**Interview focus:** working in log space so long documents do not underflow, Laplace smoothing over the training vocabulary, ignoring unseen tokens, the independence assumption behind the sum, and deterministic tie-breaking.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why does naive Bayes classify well even though the independence assumption is false?
 - How would you handle a word never seen in training?

@@ -126,3 +126,9 @@ sampling is `O(n)` to group and shuffle.
   sum.
 - Rounding each class quota with `round()`, so the total is `k ± 1`.
 - Reaching for the module-level `random` functions, so the seed does not control the result.
+
+#### Follow-up answers
+
+- **When does over-sampling the minority class hurt?** Repeated copies let the model memorize a few minority rows, and the predicted probabilities become too high. If you copy before splitting, the same row lands in training and test.
+- **How do you correct predicted probabilities after training on a resampled dataset?** If only a fraction `r` of the negatives was kept, the odds were multiplied by `1 / r`. Undo it with `p = r·p' / (1 - p' + r·p')`.
+- **How would you sample a fixed fraction of a stream with stratification?** Hash a stable key and keep the row when the hash falls below the fraction, with a separate fraction for each stratum. This needs no state and gives the same answer on every run.

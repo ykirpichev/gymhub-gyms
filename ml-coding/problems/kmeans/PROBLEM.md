@@ -28,9 +28,7 @@ solve([[0, 0], [1, 0], [8, 0], [9, 0]], [[0, 0], [9, 0]], 10)
 
 The first two points fall into cluster 0 and the last two into cluster 1. One update reaches the means, and the assignment does not change.
 
-**Interview focus:** initialization (passed in), the assignment and update steps, and empty clusters.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you choose k?
 - Explain k-means++ initialization and why it helps.

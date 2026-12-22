@@ -1,7 +1,5 @@
 # Linear regression with gradient descent
 
-Your first training run looks flat. Rebuild it from zero weights and record enough checkpoints to tell whether even the first update helped.
-
 Write `solve(X, y, lr, steps)` that fits `ŷ = X·w + b` by full-batch gradient descent on the mean squared error.
 
 - `X`: an `N × D` list of lists (or array) of floats. `N ≥ 1`, `D ≥ 1`.
@@ -28,9 +26,7 @@ solve([[1.0], [2.0], [3.0]], [2.0, 4.0, 6.0], 0.1, 2)
 -> (array([1.6711]), 0.6933, [18.6667, 0.2963, 0.0734])
 ```
 
-**Interview focus:** the MSE gradient (including the factor 2 and the 1/N), updating the bias, vectorising over the batch, and how feature scale and the learning rate decide convergence.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - When would you use the closed-form solution instead, and when can't you?
 - What happens with two perfectly correlated features?

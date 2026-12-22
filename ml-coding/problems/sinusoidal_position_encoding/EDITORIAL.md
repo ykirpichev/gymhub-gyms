@@ -35,3 +35,9 @@ inside attention, so the score depends on the relative position directly.
   codebases, but not this formula).
 - Crashing on odd `d_model` with a shape mismatch.
 - Integer division producing an integer exponent array.
+
+#### Follow-up answers
+
+- **Why can a fixed offset be expressed as a linear function of the encoding?** Each sine and cosine pair is a point on a circle, and moving by `k` positions rotates it by the fixed angle `k · ω`. That rotation matrix does not depend on the position.
+- **How do RoPE and ALiBi differ from adding an encoding?** RoPE rotates queries and keys, so scores depend on relative distance and values stay clean. ALiBi adds a penalty to each score that grows linearly with distance.
+- **How do models extend to contexts longer than they were trained on?** Rescale the positions or frequencies so that new positions fall in the trained range, as in position interpolation and YaRN, and fine-tune briefly on long texts. Test with tasks that need distant tokens, since loss alone hides failures.

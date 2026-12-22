@@ -34,9 +34,7 @@ solve([[[1, 2, 3], [4, 5, 6], [7, 8, 9]]], [[[[1, 2], [3, 4]]]], [0.5], 1, 0)
 
 The top-left value is `0.5 + 1·1 + 2·2 + 4·3 + 5·4 = 37.5`. The filter rotated 180° would produce 23.5 there.
 
-**Interview focus:** the output-shape formula, stride and padding, and cross-correlation versus a flipped convolution.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How many multiply-adds does a 3×3 convolution with 64 input and 128 output channels do on a 56×56 image?
 - How would you write it as a matrix product (im2col), and what does that cost in memory?

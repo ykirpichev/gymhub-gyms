@@ -18,9 +18,7 @@ solve(4, 6, "weighted", 0, [1, 0, 3, 0], None)
 
 The grader checks each sample's validity and, over many fixed seeds, the draw rates. It never expects one particular random stream.
 
-**Interview focus:** Replacement, normalized weights, per-class guarantees.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - When does over-sampling the minority class hurt?
 - How do you correct predicted probabilities after training on a resampled dataset?

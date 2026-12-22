@@ -70,3 +70,9 @@ and is more accurate, since forming `XcᵀXc` squares the condition number. For 
 - Forgetting that `eigh` sorts ascending, and returning the smallest-variance directions.
 - Dividing by the sum of the top `k` eigenvalues, so the ratios always sum to 1.
 - Returning eigenvectors as columns (`D × k`) instead of rows (`k × D`), or skipping the sign rule.
+
+#### Follow-up answers
+
+- **Why compute PCA with an SVD of the centered data instead of the covariance matrix?** Forming the covariance squares the condition number, so small components lose precision. For wide data the SVD also avoids a `D × D` matrix.
+- **How do you choose the number of components?** Keep enough to explain a share of the variance, such as 95%, or look for a gap in the spectrum. If a model follows, choose by its validation score.
+- **When is PCA a bad idea?** When the structure is curved, when features have different units and are not scaled, or when the signal has low variance. PCA never sees the labels, so it can discard exactly the direction that separates them.

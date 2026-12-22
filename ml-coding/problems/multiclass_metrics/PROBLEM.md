@@ -22,9 +22,7 @@ solve([0, 0, 1, 1, 2, 2], [0, 1, 1, 1, 0, 2], 4)
    micro_precision = micro_recall = micro_f1 = 0.6667
 ```
 
-**Interview focus:** per-class counts from the confusion matrix, macro versus micro averaging, and absent classes.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - When would you report macro averages instead of micro?
 - Your dataset has 1,000 classes and a long tail. Which metrics do you show?

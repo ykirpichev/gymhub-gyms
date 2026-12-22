@@ -11,8 +11,6 @@ A rotation by `mθ` followed by a dot product with a vector rotated by `nθ` is 
 pairs slowly (long range). Context extension methods (position interpolation, NTK scaling, YaRN) all work by changing
 `base` or rescaling `m` so that the slow pairs do not see angles they never saw in training.
 
-**Interview focus:** interleaved versus half-split pairing; applying RoPE to `q` and `k` only.
-
 #### Worked solution
 
 ```python

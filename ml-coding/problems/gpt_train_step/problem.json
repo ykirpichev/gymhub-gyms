@@ -1,0 +1,13 @@
+{
+  "title": "Every gradient of a small GPT",
+  "difficulty": "hard",
+  "minutes": 90,
+  "summary": "Compute the next-token loss of a GPT and the gradient of every parameter by hand.",
+  "kind": "code",
+  "concepts": [
+    "GPT",
+    "backpropagation",
+    "layer normalization",
+    "weight tying"
+  ]
+}

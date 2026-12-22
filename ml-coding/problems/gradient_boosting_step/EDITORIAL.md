@@ -61,3 +61,9 @@ This scan recomputes both sides for every threshold: `O(D·N²)`. Sorting each f
 - Forgetting the learning rate on the update; shrinkage is what makes boosting generalise.
 - Leaf values that are means of `y` instead of means of the residuals.
 - No fallback when every feature is constant.
+
+#### Follow-up answers
+
+- **How does the next step change for logistic loss instead of squared loss?** The tree fits `y - p` with `p = sigmoid(F)`, the negative gradient of the log loss. Leaf values use a Newton step: the sum of residuals divided by the sum of `p(1 - p)`.
+- **What do the learning rate and the number of trees trade off?** A smaller learning rate needs more trees and usually generalizes better. In practice, fix a small rate and choose the number of trees by early stopping on validation data.
+- **Why do XGBoost and LightGBM use second-order (Hessian) information and histogram-based splits?** The second derivative gives the best leaf value and the gain of a split for any smooth loss in closed form. Histograms replace sorted values with about 255 bins, so finding a split scans bins instead of rows.

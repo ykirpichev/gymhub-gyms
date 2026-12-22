@@ -1,8 +1,0 @@
-{
-  "answers": [
-    "218.112"
-  ],
-  "match": "number",
-  "tolerance": 0.015,
-  "explanation": "Query and output each have 4096² weights. Keys and values each use 4096 × 1024. The three MLP projections add 176,160,768 and the two norms add 8,192. This gives 218,112,000 parameters, or 218.112 million."
-}

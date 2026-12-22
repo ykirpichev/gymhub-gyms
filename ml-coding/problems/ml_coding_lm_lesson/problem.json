@@ -1,9 +1,9 @@
 {
   "title": "Language-model mechanics in NumPy",
   "difficulty": "easy",
-  "summary": "A lesson: TF-IDF, attention with masks, tokenization, positional encodings, sampling filters, KV caches and padding.",
+  "summary": "A lesson: cached attention checked against the full pass, then masks, tokenizers, sampling and batches.",
   "kind": "lesson",
-  "minutes": 9,
+  "minutes": 8,
   "concepts": [
     "TF-IDF",
     "attention",

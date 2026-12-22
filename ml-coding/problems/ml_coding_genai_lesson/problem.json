@@ -1,9 +1,9 @@
 {
   "title": "Generative-AI building blocks",
   "difficulty": "easy",
-  "summary": "A lesson: LoRA layers, contrastive losses, retrieval for RAG, the DPO loss, and classifier-free guidance, as formulas you can code.",
+  "summary": "A lesson: LoRA, DPO and guidance in one runnable program, with the formula and the usual mistake for each.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
     "LoRA",
     "InfoNCE",

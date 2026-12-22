@@ -42,3 +42,9 @@ people use the averaged perceptron or move to a hinge loss (the SVM in the next 
 - Stopping early when an epoch is clean; the statement asks for every epoch (the result is the same, but the habit of
   reading the spec matters in an interview).
 - Forgetting the bias update.
+
+#### Follow-up answers
+
+- **What does the perceptron convergence theorem say, and what does it need?** If the data is separable with margin `γ` and every `‖x‖ ≤ R`, the rule makes at most `(R / γ)²` mistakes in total. Without separability it never settles.
+- **How is the perceptron different from logistic regression trained with SGD?** The perceptron updates only on mistakes, by a fixed amount. Logistic regression updates on every example in proportion to its error, so it keeps improving correct but uncertain points and gives probabilities.
+- **How would you get a margin out of it?** Update whenever `y · score` is below a positive margin, or average the weights over all steps. The averaged version depends less on the last few examples and generalizes better.

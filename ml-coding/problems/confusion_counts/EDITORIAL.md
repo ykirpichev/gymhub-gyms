@@ -18,3 +18,7 @@ def solve(actual: list[int], predicted: list[int], classes: int) -> NDArray[np.i
     counts = np.bincount(rows * classes + cols, minlength=classes * classes)
     return counts.reshape(classes, classes).astype(np.int64, copy=False)
 ```
+
+#### Follow-up answers
+
+- **How could you verify the total number of examples and the number classified correctly without inspecting every cell?** The sum of the matrix is the number of examples, and its trace is the number classified correctly. Row sums give the examples per true class, column sums the predictions per class.

@@ -21,13 +21,9 @@ solve([[1.0, 2.0, 3.0]], [2])
 -> (array([[0.0900, 0.2447, 0.6652]]), 0.4076)
 ```
 
-**Interview focus:** subtracting the row max, computing the loss with log-sum-exp instead of `log(softmax)`, shapes, and validating class indices.
+The LLM gym's [`cross_entropy`](#/gym/llm/cross_entropy) adds padding targets and label smoothing on a GPU.
 
-## This version and the other one
-
-This is the CPU interview version in NumPy: it returns the probabilities as well as the loss, and its point is the overflow-safe softmax. The LLM gym's `cross_entropy` is the GPU version: CUDA logits over a large vocabulary, padding targets, label smoothing, and a benchmark.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Derive the gradient with respect to the logits.
 - Add label smoothing. What does it change in the loss and the gradient?

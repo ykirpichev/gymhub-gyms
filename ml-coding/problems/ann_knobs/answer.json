@@ -1,9 +1,0 @@
-{
-  "pairs": {
-    "p1": "b",
-    "p2": "d",
-    "p3": "e",
-    "p4": "a"
-  },
-  "explanation": "Probing more IVF cells expands the candidate set. More cells at fixed probe count usually means fewer vectors scanned, though choosing centroids also takes work. A wider HNSW search explores more graph candidates. Splitting a PQ code into more parts uses more bits and can improve reconstruction."
-}

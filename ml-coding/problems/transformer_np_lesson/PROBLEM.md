@@ -1,19 +1,46 @@
 # Lesson: a decoder block, shape by shape
 
-**Interview warm-up**
+The bugs that matter in a transformer do not crash. This program splits 3 tokens into 2 heads, twice. Tens are the token, units the head.
 
-A tensor stores two attention heads at each of three time steps. The tens digit marks the time step and the units digit marks the head. What is the order of the six values in memory?
+```python
+import numpy as np
 
-The language-model track had you write attention on its own. Interviews at labs and on applied-ML teams increasingly
-ask for the whole block ("implement a GPT forward pass"), and the bugs that matter are shape bugs that do not crash.
-This track builds the block a Llama- or Qwen-style model uses, one piece per exercise, then puts it together.
+packed = np.array([[0, 1], [10, 11], [20, 21]])  # T = 3, H = 2, d = 1
+wrong = packed.reshape(2, 3, 1)
+right = packed.reshape(3, 2, 1).transpose(1, 0, 2)
+print("wrong head 0:", wrong[0, :, 0], " right head 0:", right[0, :, 0])
+
+def rope(x, m, base=10000.0):
+    a = m * base ** (-np.arange(0, len(x), 2) / len(x))
+    out = np.empty_like(x)
+    out[0::2] = x[0::2] * np.cos(a) - x[1::2] * np.sin(a)
+    out[1::2] = x[0::2] * np.sin(a) + x[1::2] * np.cos(a)
+    return out
+
+q, k = np.random.default_rng(0).normal(size=(2, 8))
+same = [rope(q, m) @ rope(k, n) for m, n in ((5, 2), (105, 102))]
+print("same distance, same score:", np.isclose(*same))
+
+D, G, d, F = 4096, 8, 128, 14336   # width, key/value heads, head width, MLP width
+print("millions per block:", (2 * D * D + 2 * D * G * d + 3 * D * F + 2 * D) / 1e6)
+```
+
+The program prints:
+
+```text
+wrong head 0: [ 0  1 10]  right head 0: [ 0 10 20]
+same distance, same score: True
+millions per block: 218.112
+```
+
+Both arrays have shape `H × T × d`. Only the values show that the first one mixed tokens and heads. Test with `T`, `H` and `d` all different, and with values you can recognize.
 
 ##### The block
 
 ```mermaid
 flowchart TB
   x["x: T × D (residual stream)"] --> n1["RMSNorm"]
-  n1 --> att["causal self-attention (H query heads, G key/value heads)"]
+  n1 --> att["causal self-attention"]
   att --> a1(("add"))
   x --> a1
   a1 --> n2["RMSNorm"]
@@ -23,71 +50,35 @@ flowchart TB
   a2 --> out["T × D, to the next block"]
 ```
 
-Everything reads from the residual stream and **adds** back to it. The norms sit *before* each sublayer (pre-norm),
-so the stream itself is never normalized until the very end, which is what lets deep stacks train without warmup
-tricks.
+Each sublayer reads a normalized copy of the stream and adds its output back.
 
-##### Heads: split, attend, merge
-
-With model width `D`, `H` heads and head width `d = D / H`:
-
-| step | operation | shape |
+| Step | Operation | Shape |
 |---|---|---|
-| project | `Q = x @ Wq` | `T × D` |
-| split heads | `Q.reshape(T, H, d)` | `T × H × d` |
-| heads first | `.transpose(1, 0, 2)` | `H × T × d` |
+| split heads | `Q.reshape(T, H, d).transpose(1, 0, 2)` | `H × T × d` |
 | scores | `Q @ K.transpose(0, 2, 1) / sqrt(d)` | `H × T × T` |
-| mask + softmax | over the last axis | `H × T × T` |
-| mix values | `P @ V` | `H × T × d` |
-| merge | `.transpose(1, 0, 2).reshape(T, D)` | `T × D` |
+| mask, softmax over the last axis | row = query, column = key | `H × T × T` |
+| mix and merge | `(P @ V).transpose(1, 0, 2).reshape(T, H * d)` | `T × H·d` |
 | output | `@ Wo` | `T × D` |
-
-The classic silent bug is `Q.reshape(H, T, d)` instead of reshape-then-transpose: the shapes are right, and the heads
-are made of the wrong numbers.
 
 ##### Grouped-query attention
 
-Keys and values dominate inference memory (the KV cache), so modern models keep fewer of them: `G` key/value heads
-shared by `H` query heads, `H / G` query heads per group. Query head `h` uses key/value head `h // (H / G)`.
-`G = H` is ordinary multi-head attention, `G = 1` is multi-query attention. `Wk` and `Wv` shrink to `D × G·d`, and so
-does the cache.
+Keys and values fill the cache, so models keep fewer of them: `G` key/value heads for `H` query heads. Query head `h` uses group `h // (H / G)`. `G = H` is standard attention and `G = 1` is multi-query attention. `Wk` and `Wv` shrink to `D × G·d`, and the cache shrinks with them.
 
-##### Rotary position embeddings
+##### Rotary positions
 
-RoPE encodes position by **rotating** each pair of coordinates of `q` and `k` by an angle proportional to the position.
-For pair `i` (coordinates `2i` and `2i + 1`) of a head of width `d`, the frequency is
-$\theta_i = \text{base}^{-2i/d}$ with base 10000, and at position `m`:
+RoPE rotates each pair of coordinates of `q` and `k` by `position · base^(-2i/d)`. A dot product of two rotated vectors depends only on the difference of their angles, so a score depends on relative position. Values are not rotated.
 
-$$\begin{pmatrix} x'_{2i} \\ x'_{2i+1} \end{pmatrix} = \begin{pmatrix} \cos m\theta_i & -\sin m\theta_i \\ \sin m\theta_i & \cos m\theta_i \end{pmatrix}\begin{pmatrix} x_{2i} \\ x_{2i+1} \end{pmatrix}$$
-
-Rotations preserve dot products up to the difference of their angles, so $q_m \cdot k_n$ depends only on $m - n$: the
-attention score sees **relative** position, without any learned position table. RoPE is applied to `q` and `k` after
-the head split and never to `v`. (Hugging Face's Llama code pairs coordinate `j` with `j + d/2` instead of `2i` with
-`2i + 1`; it is the same rotation on a permuted layout, and loading weights with the wrong convention is a classic
-porting bug.)
+Our code pairs coordinates `2i` and `2i + 1`. Hugging Face pairs `j` with `j + d/2`. Weights must be permuted when moving between the two.
 
 ##### RMSNorm and SwiGLU
 
-$$\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\operatorname{mean}(x^2) + \epsilon}} \odot g \qquad \operatorname{SwiGLU}(x) = \big(\operatorname{silu}(x W_{\text{gate}}) \odot x W_{\text{up}}\big) W_{\text{down}}$$
+$$\operatorname{RMSNorm}(x) = \frac{x}{\sqrt{\operatorname{mean}(x^2) + \epsilon}} \odot g \qquad \operatorname{SwiGLU}(x) = \big(\operatorname{silu}(x W_\text{gate}) \odot x W_\text{up}\big) W_\text{down}$$
 
-RMSNorm drops LayerNorm's mean and bias: cheaper, and as good in practice. SwiGLU has three matrices instead of two,
-so `F` is usually about `8D/3` (rounded to a multiple of 256) to keep the parameter count of a `4D` GELU MLP.
-`silu(z) = z · sigmoid(z)`.
+##### The loss is shifted
 
-##### Parameters, per block
-
-With no biases: attention `D·D` for `Wq` and `Wo`, `D·G·d` for `Wk` and `Wv`; MLP `3·D·F`; two norm vectors of `D`.
-A model adds the embedding (`V·D`), a final norm, and the unembedding (another `V·D`, unless it is **tied** to the
-embedding).
-
-##### The loss and its shift
-
-The logits at position `t` predict token `t + 1`. So the loss pairs `logits[:, :-1]` with `tokens[:, 1:]`, and padding
-or prompt tokens that should not be learned are marked in the targets with an ignore value (PyTorch: `-100`) and left
-out of the **mean**. Forgetting the shift trains the model to copy its input, and the loss falls beautifully to zero.
+Logits at position `t` predict token `t + 1`: pair `logits[:, :-1]` with `tokens[:, 1:]`. Leave ignored targets out of both the sum and the count. Without the shift, the model learns to copy its input and the loss falls to 0.
 
 ##### Where to go next
-- The [LLM gym](#/gym/llm/llm_blocks_lesson) has GPU versions of RMSNorm, SwiGLU, RoPE and causal attention with benchmarks.
-- What a server does with this block between two tokens (paged KV cache, prefix caching, continuous batching, speculative decoding) is the [inference engine track](#/gym/llm-fundamentals/inference_code_lesson) in the LLM and GenAI fundamentals course.
-- *RoFormer* (Su et al.) for RoPE, *GQA* (Ainslie et al.) for grouped queries, *GLU Variants Improve Transformer*
-  (Shazeer) for SwiGLU.
+- The [LLM gym](#/gym/llm/llm_blocks_lesson) has GPU versions of these pieces with benchmarks.
+- The [inference engine track](#/gym/llm-fundamentals/inference_code_lesson) covers paged caches, prefix caching and continuous batching.
+- *RoFormer* (Su et al.), *GQA* (Ainslie et al.), *GLU Variants Improve Transformer* (Shazeer).

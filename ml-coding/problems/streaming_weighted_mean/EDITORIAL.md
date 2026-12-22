@@ -49,3 +49,9 @@ a third statistic (Welford's algorithm, or Chan's formula to merge).
 - Updating the totals while validating, so a failed update leaves half a batch behind.
 - `result()` dividing by zero instead of returning `None`.
 - Counting only non-zero weights in `count`.
+
+#### Follow-up answers
+
+- **Extend it to a streaming variance.** Keep `W`, the mean and `S`. For `(x, w)`: `W += w`, `d = x - mean`, `mean += w · d / W`, `S += w · d · (x - mean)` with the new mean. The variance is `S / W`. This is Welford's method, and it avoids subtracting two large sums.
+- **How would you merge states computed on different machines?** Add the total weights and add the weighted totals, then divide. For the variance, also add `d² · W_a · W_b / (W_a + W_b)`, where `d` is the difference of the two means.
+- **How would you make recent values count more?** Multiply both the stored total and the stored weight by a factor such as 0.99 before each update. That is an exponential moving average, and dividing by the decayed weight corrects its start.

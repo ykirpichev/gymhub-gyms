@@ -92,3 +92,9 @@ partial selection first, or (as in FlashInfer) do rejection sampling against a t
   kept.
 - `argsort` of `-probs` without a stable tie-break.
 - Forgetting to renormalise after a filter.
+
+#### Follow-up answers
+
+- **Apply temperature before or after the filters? Does the order matter?** Top-k keeps the same tokens either way, because temperature does not change the order. Top-p does change: a flatter distribution needs more tokens to reach `p`. Here temperature comes first.
+- **What does min-p sampling do differently?** It keeps tokens with probability at least `min_p` times the largest one. The cut adapts: few tokens survive when the model is sure, many when it is not.
+- **How would you sample a whole batch at once on a GPU?** Set filtered logits to `-inf` row by row, add Gumbel noise and take the argmax. This draws from the softmax of every row in one operation, without a loop.

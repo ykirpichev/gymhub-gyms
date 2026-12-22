@@ -102,3 +102,9 @@ with a TTL, written in the same transaction as the side effect.
 - `except transient` written as `type(exc) == transient`, which does not retry subclasses.
 - Storing only successful results, so a permanently failed key runs again.
 - Off-by-one in the backoff exponent (the first delay is `base`, not `2·base`).
+
+#### Follow-up answers
+
+- **Why add random jitter to the backoff?** Clients that failed together would otherwise retry together and overload the service again. Randomness spreads them out.
+- **Where should the idempotency keys be stored, and for how long?** In durable storage shared by all callers, written in the same transaction as the effect. Keep them longer than the longest possible retry, including a queue that is replayed; 24 hours is a common choice.
+- **Which HTTP errors would you retry, and which never?** Retry 408, 429, 502, 503 and 504, and respect `Retry-After`. Retry a 500 only if the call is idempotent. Never retry 400, 401, 403, 404 or 422 unchanged: the answer will be the same.

@@ -1,9 +1,9 @@
 {
   "title": "Data handling and metrics in code",
   "difficulty": "easy",
-  "summary": "A lesson: computing metrics from counts, sampling in one pass, splits without leakage, and preprocessing that is fit once.",
+  "summary": "A lesson: a leaky scaler caught in the act, splits by the unit that repeats, metrics as counts, and sampling a stream.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
     "metrics",
     "ROC AUC",

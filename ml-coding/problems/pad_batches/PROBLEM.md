@@ -31,9 +31,7 @@ solve([[1, 2, 3], [4], [5, 6]])
     [3, 1, 2])
 ```
 
-**Interview focus:** Padding ID, validity mask, empty sequences, batch shape.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why pad on the right for training and on the left for batched generation?
 - How do bucketing by length or sequence packing reduce wasted compute?

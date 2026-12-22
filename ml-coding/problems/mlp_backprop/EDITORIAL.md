@@ -66,3 +66,9 @@ checkpointing trades for recomputation in big models.
 - Computing softmax without subtracting the max: logits in the thousands overflow.
 - Shape bugs: `db1` must be `(H,)`, so sum `dz1` over the batch axis, not the hidden one.
 - Checking the result only by eye. A finite-difference check on a few entries catches sign and transpose errors fast.
+
+#### Follow-up answers
+
+- **How would you check your gradients numerically?** Compare with `(L(w + h) - L(w - h)) / 2h` in float64 with `h` near `1e-5`. For many parameters, check the derivative along a random direction. Avoid points where a ReLU input is near 0.
+- **What changes with a sigmoid hidden layer instead of ReLU, and why do deep sigmoid networks train slowly?** The hidden derivative becomes `a(1 - a)`, at most 0.25. Each layer multiplies the gradient by it, so early layers in a deep network receive almost nothing.
+- **How does the memory for activations scale with batch size and depth?** Linearly in both, because the backward pass needs the activations of every layer. Checkpointing stores only some layers and recomputes the others.

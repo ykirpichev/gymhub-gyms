@@ -17,8 +17,6 @@ correction is what makes the batch softmax a consistent estimate of the full sof
   around 0.05 are common for normalized embeddings.
 - Duplicate items in a batch become false negatives; mask them.
 
-**Interview focus:** where the negatives come from, temperature, and popularity bias.
-
 #### Worked solution
 
 ```python

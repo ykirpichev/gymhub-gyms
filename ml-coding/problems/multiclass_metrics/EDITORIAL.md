@@ -73,3 +73,9 @@ fashion by summing per-shard matrices.
 - Rows and columns swapped, so precision and recall swap.
 - Macro F1 computed as the F1 of macro precision and macro recall.
 - Including classes absent from both lists in the macro mean, which drags it toward 0.
+
+#### Follow-up answers
+
+- **When would you report macro averages instead of micro?** When every class matters equally, however rare. Micro averages count examples, so large classes dominate. With one label per example, micro F1 equals accuracy.
+- **Your dataset has 1,000 classes and a long tail. Which metrics do you show?** Accuracy and macro F1 together, then recall for groups of classes by frequency, and the largest off-diagonal cells of the confusion matrix. Top-5 accuracy helps when classes overlap.
+- **How would you evaluate a multi-label problem?** Treat each label as a binary problem. Report micro and macro F1 or average precision, with a threshold per label chosen on validation data. An exact match of the whole label set is a harsh extra metric.

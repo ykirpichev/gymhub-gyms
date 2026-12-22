@@ -53,3 +53,9 @@ matrix plus the log prior.
 - Counting each token once per document (that is Bernoulli Naive Bayes, a different model).
 - Letting out-of-vocabulary tokens raise a `KeyError` or add a smoothed term.
 - Breaking ties by dictionary order instead of sorted class order.
+
+#### Follow-up answers
+
+- **Why does naive Bayes classify well even though the independence assumption is false?** Classification needs only the right class to score highest. Dependent words are counted several times, which makes the probabilities too extreme but often keeps their order.
+- **How would you handle a word never seen in training?** Skip it, as here, or map rare training words to an unknown token and count that. Smoothing solves a different case: a known word that one class never used.
+- **Multinomial or Bernoulli naive Bayes: what is the difference?** Multinomial counts occurrences. Bernoulli models whether each vocabulary word is present, so absent words also contribute. Bernoulli can suit short texts, multinomial longer ones.

@@ -1,0 +1,13 @@
+{
+  "title": "Keep near-duplicates out of the test set",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Group near-duplicate documents by shingle overlap and split without separating a group.",
+  "kind": "code",
+  "concepts": [
+    "data leakage",
+    "Jaccard similarity",
+    "inverted index",
+    "connected components"
+  ]
+}

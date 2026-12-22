@@ -1,20 +1,60 @@
 # The control loop around an agent
 
-**Interview warm-up**
+An agent is a loop: the model proposes a tool call, your program runs it, and the result goes back to the model. The model may propose anything, tools fail, and machines restart. This program times out after the money has moved.
 
-A checkout tool records a purchase, then times out before returning. The caller has no cached result. The checkout service supports atomic deduplication by request key. Which component knows whether the purchase actually happened?
+```python
+class Shop:
+    def __init__(self):
+        self.charges, self.done = [], {}
 
-An LLM agent is a loop: the model proposes an action (call a tool with arguments, or answer), the program executes it, and the result goes back into the context. The model is the least predictable part, so the code around it does the engineering: it validates, bounds and records everything. This track is that code.
+    def pay(self, amount, key=None):
+        if key in self.done:
+            return self.done[key]          # seen before: same answer, no second charge
+        self.charges.append(amount)
+        receipt = f"receipt {len(self.charges)}"
+        if key is not None:
+            self.done[key] = receipt
+        if len(self.charges) == 1:
+            raise TimeoutError("no reply")  # the charge happened, the reply was lost
+        return receipt
 
-**Tools and validation.** Each tool has a name, a description and a JSON-schema-like signature. Before running a call, validate the arguments: required fields present, types right, values in range, no unknown fields. Return a structured error the model can read and fix, instead of raising. A **registry** maps names to tools and rejects duplicates and unknown names.
+def retry(call, attempts=3):
+    for n in range(attempts):
+        try:
+            return call()
+        except TimeoutError:
+            if n == attempts - 1:
+                raise
 
-**Plans.** A **planner-executor** splits the work: the planner produces steps with dependencies, the executor runs them in an order that respects the dependencies (a topological order), passes outputs along, and stops or re-plans on failure. Detect cycles before running anything.
+for key in (None, "order-17"):
+    shop = Shop()
+    if key:
+        print(retry(lambda: shop.pay(5, key=key)), shop.charges)
+    else:
+        print(retry(lambda: shop.pay(5)), shop.charges)
+```
 
-**Retries and idempotency.** Networks and tools fail. Retry transient errors with exponential backoff and a cap, but never retry a non-idempotent action (sending an email, charging a card) without an **idempotency key**: the tool remembers which keys it has already executed and returns the stored result for a repeat, so a retry can't do the action twice.
+The program prints:
 
-**Memory.** The context window is finite. A **sliding window** keeps the most recent messages that fit a token budget, always keeping the system prompt and, often, a running summary of what was dropped.
+```text
+receipt 2 [5, 5]
+receipt 1 [5]
+```
 
-**Budgets.** Every loop needs limits: a maximum number of steps, of tool calls, of tokens or of wall time, and a clear final state when one is hit. An agent that cannot stop is a bug, not a feature.
+A timeout does not say whether the action happened. Without a key, the retry charged twice. With a key, the service recognized the request. Only the service can do that: the caller never saw the first answer.
 
-> [!NOTE]
-> These exercises are deterministic: the "model" is a scripted list of actions, so you can test the loop's behaviour exactly. That is also how production agent loops are unit-tested.
+#### Before a call
+
+Validate the arguments against the tool's schema: required fields, types, unknown names. Send problems back to the model as data it can correct. Ask for approval before a side effect. In Python, `True` is an `int`, so check booleans first.
+
+#### During a run
+
+- **Order.** Steps with dependencies run in topological order. Find cycles before the first step. Independent steps can run at the same time.
+- **Limits.** Cap the steps, the time per tool and the number of concurrent calls. Stop when the same call keeps repeating.
+- **Memory.** Keep pinned messages and the newest ones that fit the token budget. A summary of the rest uses the same budget.
+
+#### After a crash
+
+Write each model response to a log before acting on it, and mark a tool as started before it runs. On restart the log shows which calls finished, which never began, and which may have acted.
+
+In the exercises the model is a fixed script, so a run is reproducible. Production agent loops are tested the same way.

@@ -1,0 +1,13 @@
+{
+  "title": "Run tool calls concurrently",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Schedule dependent async tool calls with a concurrency limit, timeouts and clean cancellation.",
+  "kind": "code",
+  "concepts": [
+    "asyncio",
+    "concurrency limit",
+    "timeouts",
+    "cancellation"
+  ]
+}

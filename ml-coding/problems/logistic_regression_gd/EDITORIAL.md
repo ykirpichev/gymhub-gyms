@@ -59,3 +59,9 @@ keeps the solution finite.
   is why the solution computes `exp(-|z|)` first.
 - Regularising the bias, or adding `λw` to the gradient but `λ‖w‖²` (without the ½) to the loss.
 - Accepting ±1 labels silently. The loss formula assumes 0/1, so validate them.
+
+#### Follow-up answers
+
+- **The classes are perfectly separable. What happens to the weights without regularization?** They grow without limit. Scaling a separating `w` up always lowers the loss, so the loss approaches 0 and never reaches it. L2 or early stopping gives finite weights.
+- **How do you extend this to many classes?** Use a weight vector per class with softmax and cross-entropy. For labels that can occur together, use one sigmoid per class instead.
+- **How would you calibrate the output probabilities?** Fit Platt scaling (a logistic regression on the score) or isotonic regression on held-out data. Check with a reliability diagram or the expected calibration error.

@@ -1,7 +1,5 @@
 # Logistic regression with gradient descent
 
-Compute a stable loss even for probabilities near zero or one. Apply the decision threshold only when converting probabilities to class labels.
-
 Write `solve(X, y, lr, steps, l2=0.0, threshold=0.5)` that trains a binary logistic-regression model by full-batch gradient descent.
 
 - `X`: an `N × D` list of lists (or array) of floats. `N ≥ 1`, `D ≥ 1`.
@@ -31,9 +29,7 @@ solve([[1.0], [2.0], [-1.0], [-2.0]], [1, 1, 0, 0], 0.5, 1)
 -> (array([0.375]), 0.0, 0.4550, array([1, 1, 0, 0]))
 ```
 
-**Interview focus:** a sigmoid that never overflows, cross-entropy computed from `z` (log-sum-exp form) instead of `log(σ(z))`, the gradient `Xᵀ(p − y)/N + λw`, validating 0/1 targets, and the decision threshold.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - The classes are perfectly separable. What happens to the weights without regularization?
 - How do you extend this to many classes?

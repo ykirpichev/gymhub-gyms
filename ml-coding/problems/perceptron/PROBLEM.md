@@ -21,10 +21,8 @@ solve([[2, 1], [-1, -2], [1, -1]], [1, -1, -1], 3)
 
 The first sample is a mistake because `w` and `b` start at zero (margin 0). The third sample is misclassified next. After that, every sample has a positive margin, so nothing more changes.
 
-**Interview focus:** the update condition (only on mistakes, with `<= 0`), the online order of updates, convergence on separable data and endless updates on non-separable data, and the decision boundary `w · x + b = 0`.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - What does the perceptron convergence theorem say, and what does it need?
 - How is the perceptron different from logistic regression trained with SGD?
-- How would you get a margin out of it? (The averaged or voted perceptron.)
+- How would you get a margin out of it?

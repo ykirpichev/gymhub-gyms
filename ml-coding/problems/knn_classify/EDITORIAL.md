@@ -46,3 +46,9 @@ neighbour indexes (HNSW, IVF) and process test points in chunks to bound memory.
 - `np.argsort` without `kind="stable"`: the default quicksort may reorder equal distances.
 - Breaking a vote tie by the nearest neighbour's label (a common convention, but not this one).
 - A Python double loop over test and training points: fine for 10 points, a timeout for thousands.
+
+#### Follow-up answers
+
+- **N is ten million. How do you make queries fast?** In low dimensions, up to about 20, a KD-tree or ball tree finds exact neighbours quickly. In high dimensions use an approximate index such as HNSW or IVF, and measure its recall.
+- **Why does k-NN degrade in high dimensions?** Distances concentrate: the nearest and the farthest point become almost equally far, so the ranking is mostly noise. Learned embeddings help because the data varies in fewer directions than there are columns.
+- **How would you weight neighbours by distance?** Give each neighbour the vote `1 / (distance + eps)` or `exp(-distance² / h)`. An exact match then dominates, and the choice of `k` matters less.

@@ -15,9 +15,7 @@ solve(iter(["a", "b", "c", "d", "e"]), 2, 7)
 -> 2 distinct items, for example ["e", "b"]; each letter is included with probability 2/5
 ```
 
-**Interview focus:** unknown stream length, uniform inclusion probability (and why), O(k) memory.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Prove that each item ends up in the sample with probability k/N.
 - How would you sample with weights in one pass?

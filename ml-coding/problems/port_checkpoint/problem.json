@@ -1,0 +1,13 @@
+{
+  "title": "Port a checkpoint to your own model",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "Convert published weights: transposes, fused matrices, tied embeddings and a different rotary layout.",
+  "kind": "code",
+  "concepts": [
+    "checkpoint conversion",
+    "RoPE layout",
+    "grouped-query attention",
+    "weight tying"
+  ]
+}

@@ -26,14 +26,10 @@ solve(["low", "low", "lower", "newest", "newest", "widest"], 4, ["lowest", "new"
 
 In the first round six pairs tie with count 3, among them `(l, o)`, `(w, e)` and `(e, s)`; `("e", "s")` is the smallest.
 
-**Interview focus:** frequency-weighted pair counts, deterministic tie-breaking, non-overlapping merges, and encoding unseen words by replaying merges in order.
+The algo gym's [`bpe_train`](#/gym/algo/bpe_train) learns merges on a corpus of 300,000 words under a time limit. It has no end-of-word marker.
 
-## This version and the other one
-
-This is the interview version: a small corpus, the `</w>` end-of-word symbol, and encoding new words with the merges. The algo gym's `bpe_train` is the algorithms version: no end-of-word marker, a corpus of 300,000 words, and a time limit that needs incremental counts and a heap, so the two produce different merge lists on the same text.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why do production tokenizers work on bytes rather than characters?
-- How would you make training fast on a large corpus? (Update only the pair counts a merge touches.)
+- How would you make training fast on a large corpus?
 - What does a larger vocabulary cost the model?

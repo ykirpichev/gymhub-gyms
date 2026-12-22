@@ -65,3 +65,9 @@ into ~256 bins once, so a split search is a histogram scan of 256 entries, not a
 - Using every value as a threshold instead of midpoints between **distinct** values, which creates empty sides.
 - Returning a split that does not improve on the parent. Real trees stop there (or use a minimum gain).
 - Comparing floats for ties with `==`: rounding differences between features change the winner.
+
+#### Follow-up answers
+
+- **How would you find the best threshold in O(N log N) per feature instead of O(N²)?** Sort the rows by the feature and sweep once, moving one row at a time from the right class counts to the left. Each move updates one count per side, and only boundaries between different values are candidates.
+- **How do trees handle missing values in practice?** XGBoost and LightGBM try sending the missing rows left and right and keep the better side as the default direction. Classic CART uses surrogate splits on correlated features.
+- **Why do single trees overfit, and how do random forests and boosting each fix it?** A deep tree fits the noise of its sample. A forest averages many trees grown on resampled rows and random feature subsets, which reduces variance. Boosting adds shallow trees that each correct the remaining error, which reduces bias.

@@ -16,8 +16,6 @@ output), and `dx` is orthogonal to `xhat` (scaling a row does not either). The f
 Perturb one `x[i][j]` by `±1e-5`, compute `sum(dy · y)` both times, and compare the central difference with `dx[i][j]`.
 Relative errors near `1e-8` in float64 mean the formula is right.
 
-**Interview focus:** the three paths through `mu` and `var`, and a gradient check.
-
 **Follow-ups:** What changes for RMSNorm? (No mean path: `dx = rstd · (g − xhat · mean(g · xhat))`.) Why do fused
 kernels recompute `xhat` in the backward pass instead of saving it? (It is cheaper to recompute from `mu` and `rstd`
 than to store an `N × D` tensor.)

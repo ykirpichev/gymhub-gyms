@@ -1,0 +1,13 @@
+{
+  "title": "A tensor autograd engine",
+  "difficulty": "hard",
+  "minutes": 60,
+  "summary": "Extend reverse mode to arrays: broadcasting, matrix products, reductions and very deep graphs.",
+  "kind": "code",
+  "concepts": [
+    "autograd",
+    "broadcasting",
+    "vector-Jacobian products",
+    "topological order"
+  ]
+}

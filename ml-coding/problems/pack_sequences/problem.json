@@ -1,0 +1,13 @@
+{
+  "title": "Pack documents into training rows",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Pack token sequences into fixed rows with labels, positions and a mask that keeps documents apart.",
+  "kind": "code",
+  "concepts": [
+    "sequence packing",
+    "attention mask",
+    "label shift",
+    "padding"
+  ]
+}

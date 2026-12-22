@@ -105,3 +105,9 @@ reason to stop.
 - Resetting the streak on an unknown tool.
 - Letting a tool exception escape the loop.
 - Comparing args with `is` or by JSON string, so key order matters.
+
+#### Follow-up answers
+
+- **How would you budget by tokens or wall time instead of steps?** Keep a running total and check it before each model call, reserving room for the longest reply you allow. Wall time also needs a timeout on every tool, because a check between steps cannot stop a call that hangs.
+- **The model calls the same tool with slightly different arguments forever. How do you detect it?** Exact comparison misses it. Count calls per tool, or compare the results: several calls in a row that return nothing new mean no progress. Report that to the model once, then stop.
+- **What would you log so a failed run can be replayed and debugged?** Every model response, every tool call with its arguments, result, error and duration, and the versions of the model, prompt and tools. Replaying the recorded responses then reproduces the run without the model.

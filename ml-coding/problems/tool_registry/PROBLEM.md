@@ -40,9 +40,7 @@ reg.call("send_email", {"to": "ann@example.com", "subject": "hi"}, approved=True
 reg.call("rm", {})                              -> {"ok": False, "error": "unknown_tool"}
 ```
 
-**Interview focus:** introspecting the signature at registration, validating before binding, the approval boundary for side effects (checked before anything runs), and turning every failure into a structured result instead of an exception.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you version tools when their signatures change?
 - Which tools should need human approval, and how do you enforce it?

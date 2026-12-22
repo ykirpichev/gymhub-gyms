@@ -28,9 +28,7 @@ solve([[1, 2], [2, 1], [3, 2], [4, 1]], [0, 0, 1, 1])
 
 Feature 0 at 2.5 separates the two classes. The parent Gini is 0.5; the split's weighted Gini is 0, which is what you return.
 
-**Interview focus:** candidate thresholds, weighted impurity, and stopping when no split improves.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you find the best threshold in O(N log N) per feature instead of O(N²)?
 - How do trees handle missing values in practice?

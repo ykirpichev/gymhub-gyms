@@ -28,13 +28,9 @@ solve([1.0, 2.0, 3.0], 2.0, 2, 0.8, 0.0)
 
 Dividing by 2 gives `[0.5, 1.0, 1.5]`, whose softmax is about `[0.1863, 0.3072, 0.5065]`. Top-2 drops index 0. Renormalizing the other two is `softmax([1.0, 1.5])`, about `[0.3775, 0.6225]`. The larger mass is `0.6225 < 0.8`, so top-p keeps both. `u = 0` selects index 1, the first token that survived.
 
-**Interview focus:** Filtering order, renormalization, deterministic tests.
+The LLM gym's [`sampling_filter`](#/gym/llm/sampling_filter) filters a whole batch on a GPU.
 
-## This version and the other one
-
-This is the CPU interview version for one row: temperature, both filters, and the draw itself, so it returns `(probs, token)`. The LLM gym's `sampling_filter` is the GPU version: it filters a whole batch of logit rows on CUDA and returns filtered logits, leaving the draw to the caller.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Apply temperature before or after the filters? Does the order matter?
 - What does min-p sampling do differently?

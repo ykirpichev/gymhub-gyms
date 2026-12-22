@@ -57,3 +57,9 @@ independent sigmoid per pair, which removes the need for the full row normalisat
 - Computing only one direction.
 - `np.log(softmax)` with temperature `1e-4`: logits of `1e4` overflow `exp`.
 - Treating the temperature as a multiplier instead of a divisor (CLIP learns `log(1/T)` and clips it at 100).
+
+#### Follow-up answers
+
+- **Why does a larger batch usually help this loss?** Each pair is compared with `N - 1` negatives at no extra encoding cost. More negatives make the task harder and more likely to contain informative ones.
+- **What does the temperature do, and why is it sometimes learned?** It scales the logits. A small temperature concentrates the gradient on the hardest negatives; a large one treats them alike. The best value depends on the data, so CLIP learns its logarithm and caps the scale.
+- **How do hard negatives change training, and what is the risk of false negatives?** They carry most of the gradient, so training goes faster. A mined hard negative may in fact be a correct match without a label, and the loss then pushes a true pair apart.

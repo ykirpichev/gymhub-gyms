@@ -1,9 +1,9 @@
 {
   "title": "The control loop around an agent",
   "difficulty": "easy",
-  "summary": "A lesson: tool schemas and validation, plans, retries with idempotency, memory windows, and loops with budgets.",
+  "summary": "A lesson: a retry that charges twice and the key that prevents it, then validation, limits and recovery after a crash.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
     "tool use",
     "validation",

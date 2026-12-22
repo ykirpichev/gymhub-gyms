@@ -1,9 +1,9 @@
 {
   "title": "How an ML coding round works",
   "difficulty": "easy",
-  "summary": "A lesson: what the round tests, a routine for writing a model from its math in NumPy, and the habits that earn points.",
+  "summary": "A lesson: two failures that look like working code, and a routine for writing a model from its formula under time pressure.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
     "ML coding interview",
     "NumPy",

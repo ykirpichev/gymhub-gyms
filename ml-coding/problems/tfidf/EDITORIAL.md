@@ -43,3 +43,9 @@ document-length normalisation.
 - Normalising columns instead of rows.
 - Dividing an empty document by a zero norm, producing `nan`.
 - Building the vocabulary in first-seen order instead of sorted order.
+
+#### Follow-up answers
+
+- **Why does IDF use a log?** It damps the range: a word in 10 of a million documents should not count 1,000 times more than one in 10,000. It also makes the weights of independent words add up like log probabilities.
+- **How would you compute TF-IDF over a corpus that does not fit in memory?** Two passes: count document frequencies with one partial count per shard and merge them, then compute each row as it streams by. Hashing the tokens fixes the width without a shared vocabulary.
+- **When does BM25 beat plain TF-IDF?** Usually for search, since it limits the effect of repeated words and normalizes by length. TF-IDF vectors remain convenient as features for a linear classifier.

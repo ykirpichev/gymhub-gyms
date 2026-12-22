@@ -25,9 +25,7 @@ solve([[1.0, 2.0], [3.0, 4.0], [0.0, 1.0], [1.0, 0.0]], None, 2.0)
 
 The stacked call splits into `[[1, 2], [3, 4]]` and `[[0, 1], [1, 0]]`.
 
-**Interview focus:** Conditional/unconditional predictions, guidance scale trade-off.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - What happens to diversity and image quality as the guidance scale grows?
 - How is the model trained so one network gives both predictions?

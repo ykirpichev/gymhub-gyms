@@ -1,0 +1,13 @@
+{
+  "title": "What did we know at that moment?",
+  "difficulty": "easy",
+  "summary": "Use sorted times and prefix sums to compute a feature as of a past moment.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "point-in-time join",
+    "bisect",
+    "prefix sums",
+    "ingestion delay"
+  ]
+}

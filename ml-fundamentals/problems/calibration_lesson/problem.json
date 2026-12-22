@@ -1,0 +1,13 @@
+{
+  "title": "Does 0.9 mean 90%?",
+  "difficulty": "easy",
+  "summary": "Compare confidence with accuracy, and soften overconfident logits with one number.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "calibration",
+    "reliability diagram",
+    "ECE",
+    "temperature scaling"
+  ]
+}

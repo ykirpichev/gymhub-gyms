@@ -1,0 +1,13 @@
+{
+  "title": "Exact zeros with L1",
+  "difficulty": "easy",
+  "summary": "Soft-thresholding is why the lasso drops features and ridge doesn't.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "lasso",
+    "soft threshold",
+    "sparsity",
+    "coordinate descent"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Twenty metrics, one of them significant",
+  "difficulty": "easy",
+  "summary": "Count false discoveries under three rules.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "multiple comparisons",
+    "Bonferroni",
+    "false discovery rate"
+  ]
+}

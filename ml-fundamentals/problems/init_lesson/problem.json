@@ -1,0 +1,12 @@
+{
+  "title": "Keep the signal alive",
+  "difficulty": "easy",
+  "summary": "Push a batch through 30 ReLU layers with three weight scales.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "He initialization",
+    "Xavier initialization",
+    "vanishing signals"
+  ]
+}

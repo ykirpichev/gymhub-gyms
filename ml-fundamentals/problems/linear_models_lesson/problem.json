@@ -1,7 +1,7 @@
 {
-  "title": "Linear models and their losses",
+  "title": "A score, and a loss that judges it",
   "difficulty": "easy",
-  "summary": "A lesson: least squares, logistic regression, the hinge loss, and how to pick a loss for a task.",
+  "summary": "Fit least squares in closed form, turn a score into a probability, and match a loss to a task.",
   "kind": "lesson",
   "minutes": 8,
   "concepts": [

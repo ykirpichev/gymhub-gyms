@@ -1,0 +1,13 @@
+{
+  "title": "Trace the lasso path",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "lasso",
+    "coordinate descent",
+    "warm starts",
+    "feature selection"
+  ]
+}

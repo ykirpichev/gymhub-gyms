@@ -1,0 +1,14 @@
+{
+  "title": "When a few targets are garbage",
+  "difficulty": "easy",
+  "summary": "Compare the mean, the median and a reweighted mean on data with one broken reading.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "outliers",
+    "squared error",
+    "absolute error",
+    "Huber loss",
+    "reweighting"
+  ]
+}

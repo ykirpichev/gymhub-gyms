@@ -1,9 +1,9 @@
 {
   "title": "What least squares minimizes",
   "difficulty": "easy",
-  "minutes": 3,
   "summary": "Residuals, squared error, and a second feature that is still linear.",
   "kind": "choice",
+  "minutes": 3,
   "choices": [
     {
       "id": "a",
@@ -21,5 +21,6 @@
       "id": "d",
       "text": "It minimizes the sum of squared residuals on the training rows. A residual is y minus the model's prediction."
     }
-  ]
+  ],
+  "multiple": false
 }

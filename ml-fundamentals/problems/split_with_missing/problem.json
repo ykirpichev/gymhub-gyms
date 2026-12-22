@@ -1,0 +1,13 @@
+{
+  "title": "Split a table with holes",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "XGBoost",
+    "sparsity-aware split",
+    "min child weight",
+    "missing values"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "From raw scores to a recommendation",
+  "difficulty": "easy",
+  "summary": "Order the steps so that each one uses rows it is allowed to use.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "Platt scaling",
+    "cost-based threshold",
+    "baseline",
+    "bootstrap"
+  ]
+}

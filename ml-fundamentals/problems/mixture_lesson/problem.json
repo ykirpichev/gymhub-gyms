@@ -1,0 +1,13 @@
+{
+  "title": "Soft clusters and log-space arithmetic",
+  "difficulty": "easy",
+  "summary": "Fit a two-component mixture with EM and avoid dividing zero by zero.",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "Gaussian mixture",
+    "EM algorithm",
+    "responsibilities",
+    "logsumexp"
+  ]
+}

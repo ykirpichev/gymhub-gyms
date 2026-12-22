@@ -1,0 +1,13 @@
+{
+  "title": "Tune ridge with leave-one-out",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "ridge regression",
+    "SVD",
+    "leverage",
+    "leave-one-out"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Implement BatchNorm in both modes",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "batch normalization",
+    "running statistics",
+    "train and eval mode"
+  ]
+}

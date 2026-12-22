@@ -1,15 +1,13 @@
 {
-  "title": "Learning without labels",
+  "title": "k-means, and when it is the wrong tool",
   "difficulty": "easy",
-  "summary": "A lesson: clustering families, dimensionality reduction with PCA, and what each assumes.",
+  "summary": "Run k-means on two features with different units, then on standardized ones.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
     "k-means",
-    "hierarchical clustering",
-    "DBSCAN",
-    "Gaussian mixtures",
+    "feature scaling",
     "PCA",
-    "t-SNE"
+    "clustering"
   ]
 }

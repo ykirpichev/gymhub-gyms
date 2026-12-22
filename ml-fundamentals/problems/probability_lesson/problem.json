@@ -1,16 +1,13 @@
 {
-  "title": "Lesson: losses are likelihoods",
+  "title": "Every loss assumes a noise model",
   "difficulty": "easy",
-  "summary": "A lesson: losses as negative log-likelihoods, priors as regularizers, entropy, cross-entropy and KL in both directions, conjugate posteriors, and calibration with ECE and temperature scaling.",
+  "summary": "Derive losses from likelihoods, and split cross-entropy into entropy and KL divergence.",
   "kind": "lesson",
-  "minutes": 30,
+  "minutes": 7,
   "concepts": [
-    "maximum likelihood",
-    "MAP",
+    "negative log-likelihood",
     "entropy",
-    "KL divergence",
-    "conjugate prior",
-    "calibration",
-    "temperature scaling"
+    "cross-entropy",
+    "KL divergence"
   ]
 }

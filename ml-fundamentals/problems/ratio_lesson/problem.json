@@ -1,0 +1,13 @@
+{
+  "title": "Clicks per view is not a proportion",
+  "difficulty": "easy",
+  "summary": "Treat views as independent and get an error bar three times too small.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "ratio metrics",
+    "delta method",
+    "unit of randomization",
+    "clustered data"
+  ]
+}

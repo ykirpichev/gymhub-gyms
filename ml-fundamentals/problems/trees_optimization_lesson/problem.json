@@ -1,16 +1,13 @@
 {
-  "title": "Trees, ensembles and gradient descent",
+  "title": "One split at a time",
   "difficulty": "easy",
-  "summary": "A lesson: how a tree picks a split, why bagging and boosting help, and the update rules of common optimizers.",
+  "summary": "Score every split of a node by impurity and see what depth does to variance.",
   "kind": "lesson",
-  "minutes": 9,
+  "minutes": 7,
   "concepts": [
-    "decision trees",
+    "decision tree",
     "Gini impurity",
-    "bagging",
-    "boosting",
-    "gradient descent",
-    "momentum",
-    "Adam"
+    "greedy splitting",
+    "pruning"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "title": "From a score to an action",
+  "difficulty": "easy",
+  "summary": "Sweep every possible threshold in one sorted pass and keep the cheapest.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "decision threshold",
+    "expected cost",
+    "cumulative sums",
+    "ties"
+  ]
+}

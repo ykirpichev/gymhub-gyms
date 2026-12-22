@@ -1,0 +1,13 @@
+{
+  "title": "Decode a day of GPS",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "Viterbi",
+    "dynamic programming",
+    "log probabilities",
+    "backpointers"
+  ]
+}

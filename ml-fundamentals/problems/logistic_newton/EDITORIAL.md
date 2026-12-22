@@ -1,0 +1,3 @@
+Newton's step solves `H·step = g`, and `H = AᵀWA + penalty` rescales every feature for you: multiplying a column by 900 divides its weight by 900 and changes nothing else about the iterations (apart from the penalty). Gradient descent has to use a learning rate small enough for the largest column, which leaves the smallest one almost untouched.
+
+The separable case has a finite answer only because of `l2`; as `l2` goes to 0 its weight goes to infinity. If your answer there is much too small, your loop stopped early. If the weights explode in the case with a few huge values, the full Newton step overshot: halve it until the loss goes down.

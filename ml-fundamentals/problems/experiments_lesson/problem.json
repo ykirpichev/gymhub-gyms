@@ -1,16 +1,13 @@
 {
-  "title": "Lesson: is the improvement real?",
+  "title": "A metric is an estimate",
   "difficulty": "easy",
-  "summary": "A lesson: the noise in a metric, confidence intervals and the paired bootstrap, sizing an A/B test, multiple comparisons, leakage, distribution shift and Simpson's paradox.",
+  "summary": "Resample one test set to see how far apart two models have to be.",
   "kind": "lesson",
-  "minutes": 30,
+  "minutes": 7,
   "concepts": [
+    "standard error",
     "confidence interval",
     "bootstrap",
-    "A/B testing",
-    "power",
-    "multiple comparisons",
-    "leakage",
-    "distribution shift"
+    "paired comparison"
   ]
 }

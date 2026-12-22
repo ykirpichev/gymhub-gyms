@@ -1,0 +1,13 @@
+{
+  "title": "Encode merchants without leaking",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "target encoding",
+    "out-of-fold",
+    "smoothing",
+    "unseen categories"
+  ]
+}

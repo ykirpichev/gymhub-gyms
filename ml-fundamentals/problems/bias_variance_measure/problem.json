@@ -1,9 +1,9 @@
 {
   "title": "Bias and variance, measured",
-  "difficulty": "hard",
+  "difficulty": "medium",
   "summary": "",
   "kind": "code",
-  "minutes": 25,
+  "minutes": 15,
   "concepts": [
     "bias-variance decomposition",
     "ensembles"

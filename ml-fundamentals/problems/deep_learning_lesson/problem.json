@@ -1,16 +1,13 @@
 {
-  "title": "Neural networks from the bottom up",
+  "title": "Backpropagation in fifteen lines",
   "difficulty": "easy",
-  "summary": "A lesson: layers and parameter counts, backpropagation, activations, and the architectures that came before transformers.",
+  "summary": "Train a two-layer network on XOR, which no linear model can fit.",
   "kind": "lesson",
-  "minutes": 9,
+  "minutes": 8,
   "concepts": [
     "neural networks",
     "backpropagation",
     "activations",
-    "CNN",
-    "RNN",
-    "LSTM",
-    "transfer learning"
+    "parameter count"
   ]
 }

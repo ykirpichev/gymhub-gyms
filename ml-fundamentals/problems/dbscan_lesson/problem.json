@@ -1,0 +1,13 @@
+{
+  "title": "Density instead of centers",
+  "difficulty": "easy",
+  "summary": "Core points, border points and noise on a line of numbers.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "DBSCAN",
+    "density",
+    "core point",
+    "noise"
+  ]
+}

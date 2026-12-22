@@ -1,9 +1,9 @@
 {
   "title": "Explain the bias-variance trade-off",
   "difficulty": "medium",
-  "minutes": 10,
   "summary": "The classic opener, answered the way an interviewer wants to hear it.",
   "kind": "essay",
+  "minutes": 10,
   "min_words": 60,
   "max_words": 300
 }

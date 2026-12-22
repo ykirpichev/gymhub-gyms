@@ -1,0 +1,13 @@
+{
+  "title": "Fit through broken sensors",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "Huber loss",
+    "IRLS",
+    "weighted least squares",
+    "robust regression"
+  ]
+}

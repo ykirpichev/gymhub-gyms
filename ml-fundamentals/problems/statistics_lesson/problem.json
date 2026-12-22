@@ -1,16 +1,14 @@
 {
-  "title": "The statistics ML interviews assume",
+  "title": "Bayes with counts",
   "difficulty": "easy",
-  "summary": "A lesson: Bayes' rule, MLE and MAP, R², p-values, and which distance to use.",
+  "summary": "Rank items with few votes by a posterior mean instead of a raw average.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 6,
   "concepts": [
     "Bayes rule",
+    "Beta prior",
     "MLE",
     "MAP",
-    "R-squared",
-    "p-value",
-    "cosine similarity",
-    "distances"
+    "conjugate prior"
   ]
 }

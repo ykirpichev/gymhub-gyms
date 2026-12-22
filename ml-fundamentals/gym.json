@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "ml-fundamentals",
   "title": "ML fundamentals",
-  "description": "The breadth interview: learning paradigms, linear models, trees and ensembles, optimization, evaluation, unsupervised learning, regularization, data handling, deep learning and statistics. Quick questions, small calculations and short written answers, then deep dives on training dynamics, probability and calibration, experiments and significance, boosting and interpretability, and why deep networks work, with small Python exercises and a capstone breadth round.",
+  "description": "Train, evaluate and compare models, and know how far to trust the result. Every lab follows a short lesson with a program you can run: regularized and robust regression, leakage-proof features, alert thresholds, trees, clustering, calibration, A/B tests, training loops and networks, all in Python and NumPy. The last two chapters are a project that takes a classifier from raw scores to a costed decision, and an interview round.",
   "runtime": "gymkit",
   "requires": {
     "gpu": false
@@ -111,193 +111,176 @@
   ],
   "tracks": [
     {
-      "name": "Learning paradigms",
-      "summary": "What learning from data means, which kinds of problems it solves, and the workflow every project follows.",
+      "name": "1 · Fit, compare, test once",
+      "summary": "Fit models to examples, choose between them with validation data, and tell bias from variance by measuring both.",
       "exercises": [
         "what_learning_means",
-        "paradigm_examples",
-        "task_types",
-        "model_families",
-        "ml_vs_programming",
-        "ml_workflow_order"
+        "ml_workflow_order",
+        "kfold_lesson",
+        "kfold_practice",
+        "kfold_one_se",
+        "generalization_lesson",
+        "bias_variance_symptoms",
+        "bias_variance_measure"
       ]
     },
     {
-      "name": "Linear models and losses",
-      "summary": "Least squares, the logistic model, the margin, and which loss fits which task.",
+      "name": "2 · Linear models and their losses",
+      "summary": "Least squares, ridge, robust, logistic and sparse regression, each solved with the method real libraries use.",
       "exercises": [
         "linear_models_lesson",
         "ols_objective",
-        "sse_calc",
         "sigmoid_calc",
         "bce_calc",
-        "explain_logistic",
-        "svm_and_kernel",
-        "loss_for_task"
+        "ridge_lesson",
+        "ridge_leave_one_out",
+        "robust_lesson",
+        "huber_fit",
+        "newton_lesson",
+        "logistic_newton",
+        "lasso_lesson",
+        "lasso_path"
       ]
     },
     {
-      "name": "Trees, ensembles, and optimization",
-      "summary": "How trees split, how ensembles combine them, and how gradient methods take a step.",
-      "exercises": [
-        "trees_optimization_lesson",
-        "tree_lifecycle",
-        "gini_calc",
-        "ensemble_zoo",
-        "gd_step",
-        "optimizer_zoo",
-        "gd_step_fill"
-      ]
-    },
-    {
-      "name": "Evaluation and model selection",
-      "summary": "Turning a confusion matrix into the right metric, and choosing a model without touching the test set.",
+      "name": "3 · Metrics and decisions",
+      "summary": "Read a confusion matrix, choose a metric that reacts to the mistakes you care about, and turn scores into actions with a cost.",
       "exercises": [
         "evaluation_lesson",
-        "specificity_calc",
         "precision_recall_calc",
         "imbalance_metrics",
-        "roc_multiclass",
-        "kfold_practice",
-        "confusion_fill"
+        "threshold_lesson",
+        "cost_threshold",
+        "alert_threshold"
       ]
     },
     {
-      "name": "Unsupervised learning",
-      "summary": "Clustering, topics and projections: structure found without labels.",
+      "name": "4 · Data you can trust",
+      "summary": "Find leakage before it reaches production: features from the future, target statistics, repeated users and a class mix that has changed.",
+      "exercises": [
+        "leakage_lesson",
+        "spot_leakage",
+        "asof_lesson",
+        "asof_features",
+        "encoding_lesson",
+        "out_of_fold_encoding",
+        "shift_lesson",
+        "shift_types",
+        "label_shift_em"
+      ]
+    },
+    {
+      "name": "5 · Trees, forests and boosting",
+      "summary": "Split on impurity, average trees to remove variance, add trees to remove bias, and explain a prediction honestly.",
+      "exercises": [
+        "trees_optimization_lesson",
+        "gini_calc",
+        "bagging_lesson",
+        "oob_error",
+        "boosting_lesson",
+        "xgb_split_gain",
+        "missing_lesson",
+        "split_with_missing",
+        "attribution_lesson",
+        "shapley_exact"
+      ]
+    },
+    {
+      "name": "6 · Structure without labels",
+      "summary": "Cluster, model a mixture, decode a hidden sequence and find dense regions, with algorithms that survive real scales.",
       "exercises": [
         "unsupervised_lesson",
-        "knn_vs_kmeans",
-        "clustering_families",
-        "topics_and_hmm",
-        "projection_trio"
+        "mixture_lesson",
+        "gmm_em",
+        "hmm_lesson",
+        "viterbi_decode",
+        "dbscan_lesson",
+        "dbscan_labels"
       ]
     },
     {
-      "name": "Generalization and data",
-      "summary": "Bias, variance and regularization, and the data problems a training loss does not show.",
-      "exercises": [
-        "generalization_lesson",
-        "bias_variance_symptoms",
-        "explain_bias_variance",
-        "explain_regularization",
-        "sampling_methods",
-        "data_issues"
-      ]
-    },
-    {
-      "name": "Deep learning",
-      "summary": "Parameter counts, backpropagation, recurrent cells, dropout and attention.",
-      "exercises": [
-        "deep_learning_lesson",
-        "ff_param_count",
-        "explain_nn_backprop",
-        "multilabel_activation",
-        "rnn_lstm",
-        "dropout_lstm",
-        "attention_stack",
-        "explain_cnn_transfer"
-      ]
-    },
-    {
-      "name": "Statistics and distances",
-      "summary": "Bayes, likelihood, R², p-values, and which distance suits which data.",
+      "name": "7 · Probabilities you can act on",
+      "summary": "Bayes' rule, the likelihood behind each loss, and how to check and repair a model's confidence.",
       "exercises": [
         "statistics_lesson",
-        "nb_posterior",
-        "map_vs_mle",
-        "r_squared_calc",
-        "pvalue_meaning",
-        "distance_when",
-        "cosine_calc"
-      ]
-    },
-    {
-      "name": "Deep dive: optimization and training dynamics",
-      "summary": "Why training converges, stalls or blows up: curvature and the largest stable step, momentum, initialization that keeps signals alive, batch size and noise, and reading a loss curve like a diagnosis.",
-      "exercises": [
-        "dynamics_lesson",
-        "max_stable_lr",
-        "gd_steps_quadratic",
-        "he_init_std",
-        "loss_curve_causes",
-        "linear_scaling",
-        "dynamics_truths",
-        "explain_warmup"
-      ]
-    },
-    {
-      "name": "Deep dive: probability, information and calibration",
-      "summary": "The probabilistic view behind every loss: likelihoods and the losses they imply, priors as regularizers, entropy and KL divergence in both directions, conjugate updates, and whether a model's probabilities can be trusted.",
-      "exercises": [
         "probability_lesson",
-        "likelihood_losses",
-        "prior_penalty",
-        "kl_calc",
-        "entropy_bits",
-        "forward_reverse_kl",
-        "beta_posterior",
+        "calibration_lesson",
         "ece_score",
         "temperature_fit",
-        "explain_calibration"
+        "isotonic_lesson",
+        "isotonic_fit"
       ]
     },
     {
-      "name": "Deep dive: experiments and statistical evaluation",
-      "summary": "Is the improvement real? Confidence intervals for metrics, paired comparisons and the bootstrap, A/B test sizing, many comparisons at once, leakage, distribution shift and Simpson's paradox.",
+      "name": "8 · Is the improvement real?",
+      "summary": "Put an error bar on every comparison: paired tests, A/B tests, ratio metrics, variance reduction and many hypotheses at once.",
       "exercises": [
         "experiments_lesson",
         "accuracy_interval",
         "paired_bootstrap",
-        "ab_sample_size",
-        "benjamini_hochberg",
-        "spot_leakage",
-        "shift_types",
         "simpson_models",
-        "offline_online_gap"
+        "abtest_lesson",
+        "ab_sample_size",
+        "ratio_lesson",
+        "ratio_metric_se",
+        "cuped_lesson",
+        "cuped_estimate",
+        "multiple_lesson",
+        "benjamini_hochberg"
       ]
     },
     {
-      "name": "Deep dive: boosting, forests and interpretability",
-      "summary": "Tabular data's best models from the inside: boosting as gradient descent on functions, XGBoost's split gain, why averaging trees cuts variance, and explaining predictions honestly.",
+      "name": "9 · Training that converges",
+      "summary": "Choose a stable step, keep signals alive through depth, read the noise in a gradient and repair a training loop.",
       "exercises": [
-        "boosting_lesson",
-        "xgb_leaf_weight",
-        "xgb_split_gain",
-        "forest_variance",
-        "bagging_vs_boosting",
-        "shapley_exact",
-        "importance_truths",
-        "tabular_model_choice"
+        "dynamics_lesson",
+        "gd_step",
+        "gd_steps_quadratic",
+        "loss_curve_causes",
+        "training_checks_lesson",
+        "repair_training_loop",
+        "noise_lesson",
+        "gradient_noise_scale",
+        "init_lesson",
+        "lsuv_init"
       ]
     },
     {
-      "name": "Deep dive: why deep networks work",
-      "summary": "The questions behind the architectures: inductive biases, receptive fields, why residual connections and normalization make depth trainable, double descent, and what self-supervised objectives teach a model.",
+      "name": "10 · Why deep networks work",
+      "summary": "Backpropagation, normalization, receptive fields and models with more parameters than data.",
       "exercises": [
+        "deep_learning_lesson",
+        "ff_param_count",
+        "norm_lesson",
+        "batchnorm_modes",
         "deep_theory_lesson",
         "receptive_field",
-        "conv_output_size",
-        "conv_params",
-        "norm_choice",
-        "residual_gradient",
-        "double_descent",
-        "ssl_objectives",
-        "explain_inductive_bias"
+        "interpolation_lesson",
+        "interpolation_curve"
       ]
     },
     {
-      "name": "Capstone: the breadth round, end to end",
-      "summary": "Answer like a senior candidate: a method for open questions, decisions with costs, a bias-variance decomposition you compute yourself, mixed rapid-fire questions, and two projects that turn the theory into evidence.",
+      "name": "11 · Project: a decision you can defend",
+      "summary": "Take raw scores to a costed decision with an uncertainty interval, first as a graded lab and then on a public dataset.",
+      "exercises": [
+        "decision_report_lesson",
+        "decision_report",
+        "project_defensible_classifier"
+      ]
+    },
+    {
+      "name": "12 · Interview round",
+      "summary": "Answer breadth questions out loud: a crisp definition, the mechanism, the trade-off, and what you would check.",
       "exercises": [
         "breadth_round_lesson",
-        "cost_threshold",
-        "bias_variance_measure",
-        "rare_event_metric",
+        "interview_numbers",
         "rapid_fire",
+        "explain_bias_variance",
+        "tabular_model_choice",
+        "explain_calibration",
+        "offline_online_gap",
         "debug_overfitting",
-        "project_double_descent",
-        "project_defensible_classifier"
+        "explain_inductive_bias"
       ]
     }
   ]

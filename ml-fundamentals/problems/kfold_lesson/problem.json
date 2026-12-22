@@ -1,0 +1,12 @@
+{
+  "title": "Cross-validation has an error bar",
+  "difficulty": "easy",
+  "summary": "Average the error over folds, keep whole groups together and measure how much the folds disagree.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "k-fold cross-validation",
+    "standard error",
+    "grouped folds"
+  ]
+}

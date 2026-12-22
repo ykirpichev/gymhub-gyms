@@ -1,0 +1,13 @@
+{
+  "title": "Initialize from data",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 25,
+  "concepts": [
+    "initialization",
+    "activation statistics",
+    "ReLU",
+    "residual connections"
+  ]
+}

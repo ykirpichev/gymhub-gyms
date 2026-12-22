@@ -1,0 +1,12 @@
+{
+  "title": "Normalization has two modes",
+  "difficulty": "easy",
+  "summary": "Normalize over the batch or over the features, and see what breaks at inference.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "batch normalization",
+    "layer normalization",
+    "running statistics"
+  ]
+}

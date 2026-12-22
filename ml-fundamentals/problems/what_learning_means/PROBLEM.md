@@ -1,21 +1,48 @@
-# What learning from data means
+# Fit three models, trust one number
 
-A program written by hand turns rules into answers. A learned model turns **examples** into rules: you show it pairs $(x_i, y_i)$ and it finds a function $f$ that maps one to the other.
+```python
+import numpy as np
 
-Three things define the learning problem:
+rng = np.random.default_rng(3)
 
-1. **A model family**, such as linear functions $f(x) = w^\top x + b$ or trees of a given depth. Learning picks one member.
-2. **A loss** $\ell(f(x), y)$: how wrong one prediction is. Squared error for numbers, cross-entropy for classes.
-3. **Data**: the $n$ examples you learn from.
 
-Training chooses the member with the smallest average loss on the training examples, the *empirical risk*:
+def sample(n):
+    x = rng.uniform(-1, 1, n)
+    return x, np.sin(3 * x) + rng.normal(0, 0.2, n)
 
-$$\hat{R}(f) = \frac{1}{n} \sum_{i=1}^{n} \ell\big(f(x_i), y_i\big)$$
 
-> [!WARNING]
-> A low training loss is not the goal. The goal is a low loss on examples the model has **not** seen. A model can memorize the training set and still fail on the next example. That gap is what *generalization* measures.
+def mse(coef, data):
+    x, y = data
+    return float(np.mean((np.polyval(coef, x) - y) ** 2))
 
-This is why data is split. The model learns from the **training** set, you compare models and settings on the **validation** set, and the **test** set is scored once at the end, to estimate how the chosen model will do in use.
 
-> [!TIP]
-> The questions in this course come back to these pieces: which model family, which loss, and whether a result says anything about unseen data.
+train, val, test = sample(20), sample(200), sample(200)
+fits = {d: np.polyfit(*train, d) for d in (1, 3, 9)}
+for d, coef in fits.items():
+    print(f"degree {d}: train {mse(coef, train):.3f}  val {mse(coef, val):.3f}")
+
+best = min(fits, key=lambda d: mse(fits[d], val))
+print(f"chosen degree {best}, test {mse(fits[best], test):.3f}")
+```
+
+The program prints:
+
+```text
+degree 1: train 0.188  val 0.186
+degree 3: train 0.047  val 0.045
+degree 9: train 0.028  val 2.937
+chosen degree 3, test 0.053
+```
+
+Learning here means choosing the coefficients with the smallest average **loss** on the training rows. The noise has variance 0.04, so no model can expect a test error below 0.04. Degree 9 gets below that on its own training rows: it has fitted the noise.
+
+Three sets, three jobs: training rows fit the parameters, validation rows choose between models, and test rows estimate the error of the final choice. Once a score has influenced a choice, it is no longer an unbiased estimate, which is why the test set is used once.
+
+| Labels | Name | Example |
+|---|---|---|
+| a number for every row | regression | delivery time |
+| a category for every row | classification | fraud or not |
+| none | clustering, density or projection | customer segments |
+| for a few rows only | semi-supervised | 5,000 coded charts, 45,000 uncoded |
+
+Change the training size from 20 to 200 and run it again: degree 9 stops being a problem. Overfitting is a relation between the model and the amount of data, not a property of the model.

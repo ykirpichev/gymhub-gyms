@@ -1,0 +1,12 @@
+{
+  "title": "Choose a degree you can defend",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "grouped folds",
+    "cross-validation",
+    "one-standard-error rule"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "A category that remembers its label",
+  "difficulty": "easy",
+  "summary": "Target-encode an ID column and watch a useless feature look perfect.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "target encoding",
+    "high cardinality",
+    "out-of-fold",
+    "smoothing"
+  ]
+}

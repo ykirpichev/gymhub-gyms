@@ -11,6 +11,23 @@
   ],
   "medals": {
     "silver": 0.2,
-    "gold": 0.5
-  }
+    "gold": 0.45
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.1,
+      "text": "Build the network from the figure. One kernel does one step: each thread turns its number into a pair `(i, i + stride)`, works out the direction, and swaps if needed. The host launches it once per step.\n\nCopy `A` into a buffer whose length is a power of two, and fill the rest with `INFINITY`.\n\nFor 16 million values that is 300 launches, and each one reads and writes the whole array."
+    },
+    {
+      "title": "Short strides in shared memory",
+      "target": 0.19,
+      "text": "Most of the 300 steps have a short stride. A stride below 2,048 never leaves an aligned chunk of 2,048 values.\n\nLet one block load such a chunk into shared memory, do all its short strides there with a barrier after each, and write it back once. Only the long strides still need a pass over global memory: 105 passes in all.\n\nTake the direction from the position in the **whole** array, not in the chunk."
+    },
+    {
+      "title": "Radix sort",
+      "target": 0.4,
+      "text": "The bitonic sort needs more passes when the array grows. A radix sort needs four, whatever the size. You write the passes in `sort_pairs`; here there are only keys, but they are floats.\n\n1. Turn each float into an unsigned integer with the same order: flip all bits of a negative number, and only the sign bit of a positive one.\n2. Four stable passes, 8 bits each: count, offsets, scatter.\n3. In the last pass, turn the integers back into floats.\n\n`B` can be one of the two buffers. Start with the keys in `B`, and the fourth pass ends in `B`.\n\nThe last step of `sort_pairs` has ideas for going further."
+    }
+  ]
 }

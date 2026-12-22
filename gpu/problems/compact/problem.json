@@ -8,5 +8,27 @@
     "scan",
     "ballot",
     "stream compaction"
+  ],
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.4,
+      "text": "Three steps, with one value per thread and 256 threads per block:\n\n1. **Count.** Each block counts its kept values with `__ballot_sync` and `__popc`.\n2. **Scan the counts.** One thread is enough for now. This gives each block its start in `Y`, and the last total is `count`.\n3. **Scatter.** Each kept value goes to: start of the block + kept values in earlier warps + kept lanes below this one.\n\nThen fill the rest of `Y` with 0."
+    },
+    {
+      "title": "Scan the counts in parallel",
+      "target": 0.7,
+      "text": "The benchmark has 131,072 blocks, and one thread walks through all their counts, one after the other. While it does that, the rest of the GPU waits.\n\nUse one block of 256 threads instead. Each thread adds up its share of the counts. A scan over the 256 sums gives every thread its start, and then it writes the running totals of its share. This is `prefix_sum` in small."
+    },
+    {
+      "title": "Bigger chunks, dense writes",
+      "target": 1.1,
+      "text": "Give each thread 16 neighbouring values, so that a block owns 4,096. There are 16 times fewer counts to scan.\n\nThe writes can improve too. Each thread now has several kept values, and they go to different places in `Y`. So pack first:\n\n1. Load the chunk into shared memory.\n2. Each thread counts what it keeps in its 16 values. A block scan of these counts gives its position.\n3. Each thread copies its kept values into a second shared array, without gaps.\n4. All threads copy that array to `Y`, one value each, as one dense run."
+    },
+    {
+      "title": "One pass",
+      "target": 1.5,
+      "text": "Your kernels still read `X` twice, once to count and once to pack. Use the look-back from the last step of `prefix_sum`: each block publishes its count in a 64-bit word, adds up the words of the blocks before it, and then knows where to write.\n\nThe count, the scan and the packing become one kernel. The last block knows the total, so it can write `count`.\n\nThis gains less than the step before. On a Jetson Orin it went from about 21 ms to 18 ms. On your GPU, bet before you bench."
+    }
   ]
 }

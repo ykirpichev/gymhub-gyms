@@ -130,7 +130,7 @@ i = lo, j = d - lo
 
 Give every thread a chunk of, say, 32 or 64 outputs. It finds the split for the start of its chunk, then runs the ordinary sequential merge for exactly that many outputs. Every thread does the same amount of work whatever the data looks like, reads two short contiguous runs, and writes one contiguous run of `C`.
 
-The ranking version does `N log N` work and scatters its writes; merge path does `N` work plus one search per chunk and writes sequentially. On the benchmark the difference is large.
+Ranking does `N log N` work, and merge path does `N` work plus one search per chunk. Less work is not always less time, though. Neighbouring threads of the ranking version write close together, while neighbouring threads with 64 outputs each write far apart. Bench both, and think about how a whole block could share one chunk.
 
 ## Targets
 
@@ -140,7 +140,7 @@ The ranking version does `N log N` work and scatters its writes; merge path does
 | ---- | ------ |
 | Bronze | Correct on every case, including ties and one array entirely below the other |
 | Silver | As fast as the PyTorch reference on the benchmark (2²⁴ + 2²⁴ elements) |
-| Gold | At least 2 times faster than the PyTorch reference |
+| Gold | At least 3 times faster than the PyTorch reference |
 
 ## In an interview
 

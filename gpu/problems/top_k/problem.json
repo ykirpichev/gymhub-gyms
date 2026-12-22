@@ -10,6 +10,18 @@
   ],
   "medals": {
     "silver": 0.3,
-    "gold": 0.7
-  }
+    "gold": 1.0
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.2,
+      "text": "One thread per row. Keep a sorted list of the best `k` values in a local array, filled with `-INFINITY`. A new value first meets the smallest one in the list. If it is not larger, go on. If it is, move the smaller entries down and insert it.\n\nThis is better than it looks. With random values, most stop at that one comparison."
+    },
+    {
+      "title": "One row, one block",
+      "target": 1.0,
+      "text": "With one thread per row, the benchmark has only 512 threads, and each one waits for one load at a time. Let a block of 256 threads work on a row, and load 256 neighbouring values at once.\n\nIf every thread kept its own list, you would have 256 lists with `k` values each to merge. Share one set of candidates instead:\n\n1. A shared array with room for 1,024 values, a shared counter, and a limit that starts at `-INFINITY`.\n2. In each step, every thread loads one value. If it is above the limit, the thread takes a place with `atomicAdd` on the shared counter and stores the value.\n3. Before a step that might not fit, sort the array, keep the best `k`, and set the limit to the `k`-th value.\n\nAll threads must agree on whether it is time to sort. Read the counter between two barriers, and let everyone use that copy."
+    }
+  ]
 }

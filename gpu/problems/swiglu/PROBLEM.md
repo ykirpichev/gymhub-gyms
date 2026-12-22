@@ -6,7 +6,25 @@
 
 ## Task
 
-The feed-forward block of Llama-style models computes a gate and an "up" projection with one matrix multiply, so they arrive packed side by side in one matrix. Each row of `X` holds `cols` gate values followed by `cols` up values. Write `silu(gate) * up` to `Y`.
+The feed-forward block of a Llama-style model computes two things for every output: a value ("up") and a gate that decides how much of the value gets through. Multiply them: `Y = silu(gate) * up`.
+
+Both arrive in one matrix, side by side. Each row of `X` holds `cols` gate values, followed by `cols` up values. So the two inputs of one output sit in the same row, `cols` places apart.
+
+## Example
+
+```
+rows = 2, cols = 2
+           gate   |  up
+X = [[  0,  1,    2,  3],
+     [ -1,  2,  0.5,  4]]
+
+silu(gate) = [[ 0,       0.7311],
+              [-0.2689,  1.7616]]
+Y          = [[ 0,       2.1932],
+              [-0.1345,  7.0464]]
+```
+
+Output `(0, 1)` uses gate `X[0, 1] = 1` and up `X[0, 3] = 3`: `silu(1) = 1 / (1 + exp(-1)) = 0.7311`, times 3 is 2.1932.
 
 ## Arguments
 
@@ -24,18 +42,6 @@ Row-major: the gate for `(r, c)` is `X[r * 2 * cols + c]` and the up value is `X
 ```
 silu(g) = g / (1 + exp(-g))
 Y[r, c] = silu(X[r, c]) * X[r, cols + c]
-```
-
-## Example
-
-```
-X = [[ 0, 1,   2, 3],          gate = [[ 0, 1],    up = [[2, 3],
-     [-1, 2, 0.5, 4]]                  [-1, 2]]          [0.5, 4]]
-
-silu(gate) = [[ 0,       0.7311],
-              [-0.2689,  1.7616]]
-Y          = [[ 0,       2.1932],
-              [-0.1345,  7.0464]]
 ```
 
 ## How to think about it

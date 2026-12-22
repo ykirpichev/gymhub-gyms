@@ -6,7 +6,23 @@
 
 ## Task
 
-`X` holds a batch of images in **NCHW** order: batch, channel, row, column. Write the same values to `Y` in **NHWC** order, where the channels of one pixel sit next to each other. This is `X.permute(0, 2, 3, 1).contiguous()`, the conversion every convolution library does when a model switches to the `channels_last` memory format.
+A colour image can be stored in two ways. **NCHW** keeps each channel as its own plane: all the red values, then all the green, then all the blue. **NHWC** keeps each pixel together: red, green, blue of pixel 0, then of pixel 1, and so on.
+
+`X` is a batch of `N` images in NCHW order. Write the same values to `Y` in NHWC order. No number changes, only its place. PyTorch does this when a model switches to the `channels_last` format: `X.permute(0, 2, 3, 1).contiguous()`.
+
+## Example
+
+```
+N = 1, C = 3, H = 2, W = 2     one image, 3 channels, 4 pixels
+
+three planes of four pixels:
+X = [ 1 2 3 4 | 5 6 7 8 | 9 10 11 12 ]
+
+four pixels of three channels:
+Y = [ 1 5 9 | 2 6 10 | 3 7 11 | 4 8 12 ]
+```
+
+Follow the 6. It is channel 1, row 0, column 1. In `X` it is the second value of the second plane, `X[5]`. In `Y` it is the middle value of the second pixel, `Y[4]`.
 
 ## Arguments
 
@@ -27,22 +43,13 @@ Both are flat, row-major arrays. `C` ranges from 1 to 1024, and `H × W` from 1 
 Y[((n * H + h) * W + w) * C + c] = X[((n * C + c) * H + h) * W + w]
 ```
 
-## Example
-
-```
-N = 1, C = 3, H = 2, W = 2
-
-X = [ 1  2  3  4 |  5  6  7  8 |  9 10 11 12 ]      three channel planes
-Y = [ 1  5  9 |  2  6 10 |  3  7 11 |  4  8 12 ]    four pixels
-```
-
 ## How to think about it
 
-Fix one image. With `P = H × W` pixels, the input is a `C × P` matrix (one row per channel) and the output is the `P × C` matrix: **this is a transpose of a rectangular matrix**, once per image. Everything you learned in `transpose` applies, with one new difficulty: the two sides can be extremely unequal. An RGB image has `C = 3` and `P = 50,176`; the last stage of a ResNet has `C = 1024` and `P = 49`.
+Fix one image. With `P = H × W` pixels, the input is a `C × P` matrix (one row per channel) and the output is the `P × C` matrix: **this is a transpose of a rectangular matrix**, once per image. The `transpose` exercise in the next track is the square version of the same idea. Here there is one extra difficulty: the two sides can be extremely unequal. An RGB image has `C = 3` and `P = 50,176`; the last stage of a ResNet has `C = 1024` and `P = 49`.
 
 One thread per output element is correct and slow. Consecutive threads write consecutive addresses of `Y` (coalesced), but they read addresses of `X` that are `P` floats apart: every lane of a warp touches its own 32-byte sector, so the kernel moves 8 times the bytes it needs on the read side.
 
-The fix is the same as for the transpose: let a block read a tile of the `C × P` matrix **along its rows** into shared memory, and write it out **along the rows of the transposed tile**. Now both global accesses are coalesced, and the strided access happens in shared memory, where it only costs if it causes bank conflicts.
+The fix is to let a block read a tile of the `C × P` matrix **along its rows** into shared memory, and write it out **along the rows of the output**. Now both global accesses are coalesced, and the strided access happens in shared memory, where it only costs if it causes bank conflicts.
 
 Think about the tile shape before you code. A 32 × 32 tile is fine when both `C` and `P` are large. When `C` is 3 or 4, a tile of `C × 256` pixels fills the block's warps better. When `C` is small you can even skip shared memory: a thread that owns one pixel reads its `C` values (each load of the warp is coalesced, because neighbouring threads own neighbouring pixels) and writes them next to each other.
 

@@ -6,9 +6,26 @@
 
 ## Task
 
-`A` holds `N` whole numbers stored as floats, each in `[0, bins)`. Count how many times each value appears. Write the count for value `b` to `counts[b]`.
+Count how often each value appears. `A` holds `N` whole numbers between 0 and `bins - 1`, stored as floats. For every value `b`, write to `counts[b]` how many elements of `A` are equal to `b`.
 
-`counts` starts out filled with NaN, not zeros. Set it to zero yourself before you start adding, for example with `cudaMemset(counts, 0, bins * sizeof(float))` or a small kernel that writes `0.0f`.
+The difficulty is that many threads want to add 1 to the same counter at the same moment.
+
+> [!WARNING]
+> `counts` starts out filled with NaN, not zeros. Set it to zero before you count, for example with `cudaMemset(counts, 0, bins * sizeof(float))`.
+
+## Example
+
+```
+A      = [0, 1, 1,   3, 1, 0]        bins = 4
+counts = [2, 3, 0, 1]
+
+two blocks of 3 threads, each with a private histogram:
+block 0 sees 0, 1, 1:    [1, 2, 0, 0]
+block 1 sees 3, 1, 0:    [1, 1, 0, 1]
+added together:          [2, 3, 0, 1]
+```
+
+Value 2 never appears, so `counts[2]` is 0. It must still be written.
 
 ## Arguments
 
@@ -28,15 +45,6 @@ counts[b] = number of i in [0, N) with A[i] == b
 ```
 
 Read the bin with `int b = (int)A[i];`.
-
-## Example
-
-```
-A    = [0, 1, 1, 3, 1, 0]    bins = 4
-counts = [2, 3, 0, 1]
-```
-
-Value 2 never appears, so `counts[2]` is 0. It must still be written.
 
 ## How to think about it
 

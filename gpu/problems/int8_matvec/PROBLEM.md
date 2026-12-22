@@ -6,7 +6,23 @@
 
 ## Task
 
-Multiply a weight matrix stored as **int8**, with one FP32 scale per row, by an FP16 vector, and write the FP32 result. This is the inner loop of a weight-quantized LLM decoding one token at a time: the weights are read once per token, so storing them in 8 bits instead of 16 cuts the time almost in half.
+Multiply a matrix by a vector, with the matrix stored in a quarter of the space FP32 would take. Every weight is a small whole number from -127 to 127 in one byte (**int8**), and every row has one `scale` that turns those numbers back into real weights: real weight = `scale[n] * W[n, k]`.
+
+Language models are often run this way. To generate one token, the GPU reads all the weights once, so time goes into reading, and half the bytes of FP16 means about half the time. `x` is FP16, and the result `y` is FP32.
+
+## Example
+
+```
+W     = [[  1, -2,    3],        scale = [0.5, 0.01]
+         [127,  0, -127]]        x     = [1, 0.5, -1]
+
+row 0:   1*1   + (-2)*0.5 + 3*(-1)      = -3       times 0.5   = -1.5
+row 1:   127*1 + 0*0.5    + (-127)*(-1) = 254      times 0.01  = 2.54
+
+y = [-1.5, 2.54]
+```
+
+The scale is applied once per row, to the finished sum.
 
 ## Arguments
 
@@ -19,19 +35,12 @@ Multiply a weight matrix stored as **int8**, with one FP32 scale per row, by an 
 | `N`     | `int`           |         | size   |
 | `K`     | `int`           |         | size   |
 
-`W` is row-major: row `n` holds the weights of output `n`, as in `nn.Linear`. `W` is `const int8_t*`, `x` is `const half*`, and `scale` and `y` are `float`.
+`W` is row-major: row `n` holds the weights of output `n`, as in `nn.Linear`.
 
 ## Formula
 
 ```
 y[n] = scale[n] * sum over k of float(W[n, k]) * float(x[k])     accumulated in FP32
-```
-
-## Example
-
-```
-W = [[1, -2, 3], [127, 0, -127]]   scale = [0.5, 0.01]   x = [1, 0.5, -1]
-y = [0.5 * (1 - 1 - 3), 0.01 * (127 + 127)] = [-1.5, 2.54]
 ```
 
 ## How to think about it

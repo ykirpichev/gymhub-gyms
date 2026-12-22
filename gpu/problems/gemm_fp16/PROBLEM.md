@@ -6,7 +6,26 @@
 
 ## Task
 
-Multiply two FP16 matrices and write the product in FP32: `C = A @ B`. This is the core of every transformer layer in training and inference. On NVIDIA GPUs since Volta, **Tensor Cores** do a small matrix multiply-accumulate (for example 16 × 16 × 16) in one instruction for a whole warp, an order of magnitude faster than the FP32 CUDA cores of the `matmul` exercise.
+Multiply two matrices again, `C = A @ B`, but now the inputs are 16-bit floats and you use the GPU's special hardware for this job. A **Tensor Core** multiplies two small tiles (for example 16 × 16) and adds the result to a third in a single instruction for a whole warp. It is about ten times faster than the ordinary cores you used in `matmul`, and it does the heavy work in every transformer.
+
+The inputs are FP16 and the output is FP32. Add up in FP32 as well: a sum kept in FP16 loses too many digits and fails the larger tests.
+
+## Example
+
+```
+A = [[1, 2],       B = [[0.5, 0   ],        both FP16
+     [3, 4]]            [0,   0.25]]
+
+C[0, 0] = 1*0.5 + 2*0    = 0.5
+C[0, 1] = 1*0   + 2*0.25 = 0.5
+C[1, 0] = 3*0.5 + 4*0    = 1.5
+C[1, 1] = 3*0   + 4*0.25 = 1.0
+
+C = [[0.5, 0.5],
+     [1.5, 1.0]]                            FP32
+```
+
+The tests use multiples of 16. For a 32 × 32 output, four warps can each own one 16 × 16 tile of `C`.
 
 ## Arguments
 
@@ -19,22 +38,13 @@ Multiply two FP16 matrices and write the product in FP32: `C = A @ B`. This is t
 | `N`  | `int`           |         | size   |
 | `K`  | `int`           |         | size   |
 
-All matrices are row-major. In every test, `M`, `N` and `K` are multiples of 16. `A` and `B` are `const half*` and `C` is `float*`.
+All matrices are row-major. In every test, `M`, `N` and `K` are multiples of 16.
 
 ## Formula
 
 ```
 C[m, n] = sum over k of float(A[m, k]) * float(B[k, n])     accumulated in FP32
 ```
-
-## Example
-
-```
-A = [[1, 2], [3, 4]]  (FP16)     B = [[0.5, 0], [0, 0.25]]  (FP16)
-C = [[0.5, 0.5], [1.5, 1.0]]     (FP32)
-```
-
-(The tests use multiples of 16; the example is small to read.)
 
 ## How to think about it
 

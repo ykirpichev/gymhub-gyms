@@ -4,10 +4,17 @@
 // out[i, d] = table[ids[i], d].
 __global__ void embedding_kernel(const float* ids, const float* table, float* out, int N, int V,
                                  int D) {
-    // Your code: which element(s) this thread owns, the bounds check, and the work.
+    // Your code:
+    // 1. Decide which output numbers (i, d) this thread copies. Neighbouring threads
+    //    should read neighbouring addresses.
+    // 2. Read the token's id and convert it to an int.
+    // 3. Copy from that row of table to row i of out.
 }
 
 extern "C" void solve(const float* ids, const float* table, float* out, int N, int V, int D) {
-    // Your code: choose the block size and a grid that covers the whole problem, launch the kernel(s)
-    // with <<<grid, block>>>, then wait for them with cudaDeviceSynchronize().
+    // Your code:
+    // 1. Pick a grid that matches your choice in the kernel: blocks and threads must
+    //    cover all N * D output numbers.
+    // 2. Launch the kernel with <<<blocks, threads>>>.
+    // 3. Call cudaDeviceSynchronize(), so the result is complete when solve() returns.
 }

@@ -6,7 +6,28 @@
 
 ## Task
 
-Rotary position embeddings tell attention where each token sits by rotating its query and key vectors. Feature `i` of a head is paired with feature `i + D/2`, and each pair is rotated by an angle that depends on the token's position `t` and on `i`. The angles are precomputed: you get their cosines and sines as tables. Apply the rotation to every head of every token.
+Attention by itself does not know the order of the tokens. Rotary position embeddings (RoPE) add it by *rotating* the numbers of each token by an angle that grows with the token's position. Llama and most recent models do this to every query and key.
+
+A rotation needs two numbers, so the `D` features of a head are split into pairs: feature `i` goes with feature `i + D/2`. Every pair is a point in the plane, and you turn it by the angle for its position `t` and pair `i`. The angles are ready for you as tables of cosines and sines. Apply them to every head of every token.
+
+## Example
+
+```
+T = 2, H = 1, D = 4      two tokens, one head, two pairs of features:
+                         pair 0 is (0, 2), pair 1 is (1, 3)
+
+X   = [[[1, 2, 3, 4]],     cos = [[1,     1],    sin = [[0,     0],
+       [[1, 2, 3, 4]]]            [0.540, 1]]           [0.841, 0]]
+
+token 0: both angles are 0, nothing turns
+         Y = [1, 2, 3, 4]
+
+token 1: pair 0 is the point (1, 3), with cos 0.540 and sin 0.841
+           1 * 0.540 - 3 * 0.841 = -1.984    goes to feature 0
+           3 * 0.540 + 1 * 0.841 =  2.462    goes to feature 2
+         pair 1 is the point (2, 4), angle 0, nothing turns
+         Y = [-1.984, 2, 2.462, 4]
+```
 
 ## Arguments
 
@@ -32,19 +53,6 @@ Y[t, h, i + D/2] = b * c + a * s
 ```
 
 This is the "rotate half" layout used by Llama and Hugging Face models. Some implementations pair neighbours `(2i, 2i + 1)` instead; this one does not.
-
-## Example
-
-```
-T = 2, H = 1, D = 4
-X   = [[[1, 2, 3, 4]],          cos = [[1,    1],     sin = [[0,    0],
-       [[1, 2, 3, 4]]]                 [0.540, 1]]           [0.841, 0]]
-
-token 0: no rotation           Y = [1, 2, 3, 4]
-token 1, pair (1, 3):          1 * 0.540 - 3 * 0.841 = -1.984     3 * 0.540 + 1 * 0.841 = 2.462
-token 1, pair (2, 4):          angle 0, unchanged
-                               Y = [-1.984, 2, 2.462, 4]
-```
 
 ## How to think about it
 

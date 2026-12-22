@@ -1,14 +1,34 @@
 # Causal flash attention
 
-**Level:** hard   **Teaches:** FlashAttention with a causal mask, skipping work, one program per (head, query tile)
+**Level:** hard   **Teaches:** FlashAttention with a causal mask, skipping work, one block per (head, query tile)
 
 **Course:** read [Capstone projects: softmax, LayerNorm, FlashAttention](#/gym/cuda/projects_lesson) in the CUDA course first; this exercise is in the lab track beside it.
 
 ## Task
 
-Compute self-attention for `H` heads where each token may only attend to itself and earlier tokens. This is what a decoder-only language model runs in every layer during training and prefill. It is `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on float32.
+Compute the attention of a language model that reads from left to right: every token may look at itself and at earlier tokens, never at later ones. There are `H` heads, and each is a separate problem of the same shape.
 
-Do `attention` first. This exercise adds heads and a causal mask, and the benchmark rewards a kernel that never touches the masked half.
+This is what a model like GPT or Llama runs in every layer during training, and when it reads a prompt. It is `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on float32.
+
+Do `attention` first. Two things are new: the heads, and the rule about later tokens. That rule hides half of the scores, so a good kernel does half of the work.
+
+## Example
+
+```
+H = 1, L = 2, d = 2
+Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],
+     [0, 2]]          [0, 1]]          [3, 4]]
+
+who may look at whom:     key 0   key 1
+               token 0     yes     no
+               token 1     yes     yes
+
+token 0 sees only itself:
+    O[0] = V[0] = [1, 2]
+token 1 sees both:
+    scores [0, 1.4142], weights [0.1956, 0.8044]
+    O[1] = 0.1956 * [1, 2] + 0.8044 * [3, 4] = [2.6089, 3.6089]
+```
 
 ## Arguments
 
@@ -37,21 +57,9 @@ O[i, k] = sum over j of P[i, j] * V[j, k]
 
 Row 0 attends only to itself, so `O[0] = V[0]`.
 
-## Example
-
-```
-H = 1, L = 2, d = 2
-Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],
-     [0, 2]]          [0, 1]]          [3, 4]]
-
-row 0 sees key 0 only:         O[0] = V[0] = [1, 2]
-row 1 sees keys 0 and 1:       S = [0, 1.4142]    P = [0.1956, 0.8044]
-                               O[1] = 0.1956 * [1, 2] + 0.8044 * [3, 4] = [2.6089, 3.6089]
-```
-
 ## How to think about it
 
-Start from your `attention` kernel. Each program (or block) owns one head and one tile of `BLOCK_N` query rows, and walks over the keys in tiles of `BLOCK_M`, keeping a running max, a running sum and an output accumulator per query row.
+Start from your `attention` kernel. Each block owns one head and one tile of `BLOCK_N` query rows, and walks over the keys in tiles of `BLOCK_M`, keeping a running max, a running sum and an output accumulator per query row.
 
 The mask changes two things. Inside a tile that straddles the diagonal, scores with `j > i` must become `-inf` before the softmax update. And every key tile that lies entirely after the query tile contributes nothing, so do not load it at all: the loop over key tiles for query tile `q` can stop at the diagonal. That halves the work, and the benchmark counts only the unmasked half, so a kernel that computes everything and masks it scores half the TFLOP/s.
 
@@ -134,7 +142,7 @@ The mask changes two things. Inside a tile that straddles the diagonal, scores w
 </svg>
 <figcaption>Causal flash attention over a 6 × 6 grid of score tiles. One query block (highlighted) visits key blocks left to right, keeping only a running max, a running sum and an output accumulator per row.</figcaption></figure>
 
-Query tiles near the end of the sequence do more work than tiles near the start. With many heads there are enough programs to keep the GPU busy anyway, but think about which order they are launched in.
+Query tiles near the end of the sequence do more work than tiles near the start. With many heads there are enough blocks to keep the GPU busy anyway, but think about which order they are launched in.
 
 ## In an interview
 

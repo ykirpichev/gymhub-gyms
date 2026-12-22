@@ -6,7 +6,22 @@
 
 ## Task
 
-Copy the elements of `X` that are greater than zero to the front of `Y`, **keeping their order**, and write how many there are to `count[0]`. Fill the rest of `Y` with zeros. This is `X[X > 0]`: the operation behind dropping masked tokens, filtering candidates and building sparse formats.
+Filter an array. Keep the elements of `X` that are greater than zero, pack them together at the front of `Y` **in their original order**, and write how many there are to `count[0]`. Fill the rest of `Y` with zeros. In PyTorch this is `X[X > 0]`.
+
+Deciding what to keep is easy. The hard part is knowing *where to put it*: the place of an element depends on how many elements before it were kept, and those belong to other threads. The same problem appears when you drop masked tokens, filter candidates or build a sparse matrix.
+
+## Example
+
+```
+X     = [3, -1, 0, 2.5, -7, 4]
+Y     = [3, 2.5, 4, 0, 0, 0]
+count = [3]
+
+two blocks of 3 elements:     [3, -1, 0]     [2.5, -7, 4]
+how many does it keep?         1              2
+where does it start?           0              1
+so it writes:                  Y[0] = 3       Y[1] = 2.5, Y[2] = 4
+```
 
 ## Arguments
 
@@ -25,14 +40,6 @@ Copy the elements of `X` that are greater than zero to the front of `Y`, **keepi
 kept     = [X[i] for i in 0..N-1 if X[i] > 0]         in input order
 Y[j]     = kept[j] for j < len(kept), else 0
 count[0] = len(kept)
-```
-
-## Example
-
-```
-X     = [3, -1, 0, 2.5, -7, 4]
-Y     = [3, 2.5, 4, 0, 0, 0]
-count = [3]
 ```
 
 ## How to think about it

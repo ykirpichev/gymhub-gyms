@@ -10,6 +10,14 @@ The starter already computes the right answer: `out[r]` is the sum of row `r` of
 
 Unlike the other exercises, `test` here checks speed as well as correctness. It times your kernel and `torch.sum` on the benchmark input in the same run (medians of 7 runs each, L2 flushed before each) and passes only when your time is at most twice PyTorch's. Because both run on your GPU, the target means the same thing on a laptop card, a Jetson or an H100.
 
+## Example
+
+```
+X = [[1, 2, 3],
+     [-1, 0.5, 4]]
+out = [6, 3.5]
+```
+
 ## Arguments
 
 | Name   | Type           | Shape          | Role   |
@@ -28,14 +36,6 @@ out[r] = X[r][0] + X[r][1] + ... + X[r][cols - 1]
 ```
 
 The checker allows `atol = 1e-2`, `rtol = 1e-4`, so you may add in any order.
-
-## Example
-
-```
-X = [[1, 2, 3],
-     [-1, 0.5, 4]]
-out = [6, 3.5]
-```
 
 ## The workflow
 

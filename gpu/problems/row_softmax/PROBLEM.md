@@ -6,7 +6,22 @@
 
 ## Task
 
-Turn each row of `X` into probabilities: take `exp` of every value, then divide by the row's total. Write the result to `Y`. Every row of `Y` sums to 1.
+Turn each row of scores into probabilities. Take `exp` of every value, so everything becomes positive, then divide by the row's total, so the row sums to 1. A language model does this to its scores before it picks the next word.
+
+Every row is separate, but inside a row no output can be written until the whole row has been read: each one needs the row's total.
+
+## Example
+
+```
+X = [[1, 2, 3]]
+
+1. largest value       m = 3
+2. exp(X - m)          [0.1353, 0.3679, 1.0000]
+3. their sum           1.5032
+4. divide              Y = [[0.0900, 0.2447, 0.6652]]
+```
+
+Without step 1, a row such as `[100, 101, 102]` would compute `exp(102)`, which is `inf` in float32. Subtracting the largest value first gives the same answer without the overflow.
 
 ## Arguments
 
@@ -28,15 +43,6 @@ Y[r, c] = exp(X[r, c] - m) / sum over k of exp(X[r, k] - m)
 ```
 
 Subtracting `m` does not change the answer (it cancels between the top and the bottom), but it keeps `exp` from overflowing. `exp(100)` is `inf` in float32, and `exp(100 - 100)` is 1.
-
-## Example
-
-```
-X = [[1, 2, 3]]
-m = 3
-exp(X - m) = [0.1353, 0.3679, 1.0000]    sum = 1.5032
-Y = [[0.0900, 0.2447, 0.6652]]
-```
 
 ## How to think about it
 

@@ -6,7 +6,31 @@
 
 ## Task
 
-Multiply a sparse matrix `A` by a dense vector `x`. `A` is stored in compressed sparse row (CSR) format: only its nonzero entries are kept, row by row. Write `y = A x`.
+Multiply a matrix that is almost entirely zeros by a vector: `y = A x`. Storing and multiplying all those zeros would be a waste, so only the other entries are kept, in the **CSR** format (compressed sparse row). It is three lists:
+
+- `values`: the nonzero numbers, row after row,
+- `col_idx`: the column of each one,
+- `row_ptr`: where each row starts in the other two lists.
+
+Graphs, physics simulations and recommendation data look like this. Some rows have no entries and some have thousands, and that is what makes it hard for a GPU.
+
+## Example
+
+```
+A = [[1, 0, 0, 2],      row_ptr = [0, 2, 2, 5]
+     [0, 0, 0, 0],      col_idx = [0, 3,  1, 2, 3]
+     [0, 3, 4, 5]]      values  = [1, 2,  3, 4, 5]
+
+x = [1, 10, 100, 1000]
+
+row 0: positions 0 and 1        1*x[0] + 2*x[3]
+                                = 1 + 2000 = 2001
+row 1: from 2 up to 2, empty    0
+row 2: positions 2, 3 and 4     3*x[1] + 4*x[2] + 5*x[3]
+                                = 30 + 400 + 5000 = 5430
+
+y = [2001, 0, 5430]
+```
 
 ## Arguments
 
@@ -27,17 +51,6 @@ The nonzeros of row `r` are positions `p` from `row_ptr[r]` to `row_ptr[r + 1] -
 
 ```
 y[r] = sum over p in [row_ptr[r], row_ptr[r + 1]) of values[p] * x[col_idx[p]]
-```
-
-## Example
-
-```
-A = [[1, 0, 0, 2],       row_ptr = [0, 2, 2, 5]
-     [0, 0, 0, 0],       col_idx = [0, 3,  1, 2, 3]
-     [0, 3, 4, 5]]       values  = [1, 2,  3, 4, 5]
-
-x = [1, 10, 100, 1000]
-y = [1 + 2000, 0, 30 + 400 + 5000] = [2001, 0, 5430]
 ```
 
 ## How to think about it

@@ -6,7 +6,26 @@
 
 ## Task
 
-Slide a small `KH × KW` filter `F` over an `H × W` image `A`. At each position where the filter fits entirely inside the image, multiply the overlapping values and add them up. Write the sums to `C`. This is a "valid" convolution with no padding and stride 1, the same as PyTorch's `conv2d` (which does not flip the filter).
+Slide a small filter over an image. At every position, multiply each filter value with the pixel under it, and add up the products. Blurs, edge detectors and the layers of a convolutional network all work this way.
+
+`A` is the `H × W` image and `F` the `KH × KW` filter. Use only positions where the filter lies fully inside the image (no padding, stride 1), so `C` is a little smaller than `A`. The filter is not flipped, the same as in PyTorch's `conv2d`.
+
+## Example
+
+```
+A = [[1, 2, 3],        F = [[1, 2],
+     [4, 5, 6],             [3, 4]]
+     [7, 8, 9]]
+
+filter at the top left:      1*1 + 2*2 + 4*3 + 5*4 = 37      C[0, 0]
+one step to the right:       2*1 + 3*2 + 5*3 + 6*4 = 47      C[0, 1]
+one step down:               4*1 + 5*2 + 7*3 + 8*4 = 67      C[1, 0]
+
+C = [[37, 47],
+     [67, 77]]
+```
+
+The 5 in the middle is used at all four positions.
 
 ## Arguments
 
@@ -26,18 +45,6 @@ All three are row-major. `A[i, j]` is at `A[i * W + j]`. `C` has `OW = W - KW + 
 
 ```
 C[i, j] = sum over u in [0, KH), v in [0, KW) of A[i + u, j + v] * F[u, v]
-```
-
-## Example
-
-```
-A = [[1, 2, 3],        F = [[1, 2],
-     [4, 5, 6],             [3, 4]]
-     [7, 8, 9]]
-
-C[0, 0] = 1*1 + 2*2 + 4*3 + 5*4 = 37
-C = [[37, 47],
-     [67, 77]]
 ```
 
 ## How to think about it

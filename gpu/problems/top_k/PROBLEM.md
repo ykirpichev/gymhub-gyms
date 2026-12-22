@@ -6,7 +6,24 @@
 
 ## Task
 
-Top-k sampling keeps only the `k` most likely tokens before drawing one. For each row of `X`, write its `k` largest values to the same row of `Y`, largest first. Values only, no indices. This is `torch.topk(X, k, dim=-1).values`.
+Find the `k` largest numbers of every row, and write them in order, largest first. A language model does this before it picks the next word: it keeps only the `k` best candidates out of a vocabulary of about 50,000.
+
+You need the values only, not their positions. This is `torch.topk(X, k, dim=-1).values`. Sorting the whole row would work, but it orders 50,000 numbers to use 50 of them.
+
+## Example
+
+```
+X = [[3, 1, 4, 1, 5],      k = 2
+     [9, 2, 6, 5, 3]]
+
+Y = [[5, 4],
+     [9, 6]]
+
+row 0, split between two threads:
+thread 0 reads 3, 1, 4  and keeps its best two:   [4, 3]
+thread 1 reads 1, 5     and keeps its best two:   [5, 1]
+merge the two lists, keep the best two:           [5, 4]
+```
 
 ## Arguments
 
@@ -24,16 +41,6 @@ Top-k sampling keeps only the `k` most likely tokens before drawing one. For eac
 
 ```
 Y[r, :] = the k largest entries of X[r, :], in decreasing order
-```
-
-## Example
-
-```
-X = [[3, 1, 4, 1, 5],      k = 2
-     [9, 2, 6, 5, 3]]
-
-Y = [[5, 4],
-     [9, 6]]
 ```
 
 ## How to think about it

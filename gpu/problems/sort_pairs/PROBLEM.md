@@ -6,7 +6,31 @@
 
 ## Task
 
-Sort the pairs `(keys[i], values[i])` by key in ascending order and write them to `keys_out` and `values_out`. The sort must be **stable**: pairs with equal keys keep their input order. This is `torch.sort(keys, stable=True)` followed by a gather of the values, the operation behind grouping tokens by expert, building sparse matrices and bucketing rays or particles by cell.
+Sort a list of keys, and move a value along with every key, like sorting a table by one column. Write the sorted keys to `keys_out` and their values to `values_out`.
+
+The sort must be **stable**: when two keys are equal, their pairs stay in the order they came in. This is `torch.sort(keys, stable=True)` followed by a gather of the values. It is how a GPU groups tokens by expert, builds sparse matrices, and puts particles into cells.
+
+## Example
+
+```
+keys       = [ 5,  2,  7,  2,  0,  5]
+values     = [10, 11, 12, 13, 14, 15]
+
+keys_out   = [ 0,  2,  2,  5,  5,  7]
+values_out = [14, 11, 13, 10, 15, 12]
+```
+
+The two pairs with key 2 keep their order (11 before 13), and so do the two with key 5.
+
+A radix sort works digit by digit, starting with the *last* one. With decimal digits:
+
+```
+keys                     21  12  11  22
+sorted by last digit     21  11  12  22
+sorted by first digit    11  12  21  22
+```
+
+After the first pass, 21 still comes before 11, because both end in 1. The second pass keeps the order of equal first digits, and that is why the result is sorted.
 
 ## Arguments
 
@@ -27,18 +51,6 @@ order      = the stable ascending order of keys
 keys_out   = keys[order]
 values_out = values[order]
 ```
-
-## Example
-
-```
-keys       = [ 5,  2,  7,  2,  0,  5]
-values     = [10, 11, 12, 13, 14, 15]
-
-keys_out   = [ 0,  2,  2,  5,  5,  7]
-values_out = [14, 11, 13, 10, 15, 12]
-```
-
-The two pairs with key 2 keep their order (11 before 13), and so do the two with key 5.
 
 ## How to think about it
 

@@ -6,7 +6,18 @@
 
 ## Task
 
-Replace every negative value of `A` with 0 and write the result to `C`. Non-negative values pass through unchanged.
+Copy `A` to `C`, but replace every negative number with 0. Neural networks apply this after almost every linear layer: it lets positive signals through and switches negative ones off.
+
+The structure is the same as in `vector_add`, with one input instead of two. What is new is a decision per element, and the question whether that decision costs anything on a GPU.
+
+## Example
+
+```
+A = [-1, 0, 2]
+C = [ 0, 0, 2]
+```
+
+`-1` is negative, so it becomes 0. `0` and `2` are copied as they are.
 
 ## Arguments
 
@@ -20,13 +31,6 @@ Replace every negative value of `A` with 0 and write the result to `C`. Non-nega
 
 ```
 C[i] = max(A[i], 0)    for i in [0, N)
-```
-
-## Example
-
-```
-A = [-1, 0, 2]
-C = [ 0, 0, 2]
 ```
 
 ## How to think about it

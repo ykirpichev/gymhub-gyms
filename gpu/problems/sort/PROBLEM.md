@@ -6,7 +6,25 @@
 
 ## Task
 
-Write the values of `A` to `B` in ascending order. This is `torch.sort(A).values`.
+Write the values of `A` to `B` from smallest to largest. This is `torch.sort(A).values`.
+
+The sorting algorithms you know from a CPU decide what to do next by looking at the data, which is hard to split between thousands of threads. GPUs use methods where the steps are fixed in advance. You will write one of them, and the text below explains the two most common.
+
+## Example
+
+```
+A = [3, -1, 2.5, 0, -7, 2.5]
+B = [-7, -1, 0, 2.5, 2.5, 3]
+```
+
+A bitonic sort of the first four values. Every step compares fixed pairs of positions, whatever the data is:
+
+| Step | Pairs of positions | Result |
+| ---- | ------------------ | ------ |
+| start |  | `[3, -1, 2.5, 0]` |
+| 1 | (0, 1) small first, (2, 3) large first | `[-1, 3, 2.5, 0]` |
+| 2 | (0, 2) and (1, 3), small first | `[-1, 0, 2.5, 3]` |
+| 3 | (0, 1) and (2, 3), small first | `[-1, 0, 2.5, 3]` |
 
 ## Arguments
 
@@ -22,13 +40,6 @@ Write the values of `A` to `B` in ascending order. This is `torch.sort(A).values
 
 ```
 B = A sorted so that B[0] <= B[1] <= ... <= B[N - 1]
-```
-
-## Example
-
-```
-A = [3, -1, 2.5, 0, -7, 2.5]
-B = [-7, -1, 0, 2.5, 2.5, 3]
 ```
 
 ## How to think about it

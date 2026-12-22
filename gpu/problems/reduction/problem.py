@@ -20,9 +20,9 @@ def _case(n, seed, name, low=0.0, high=1.0):
 def functional_cases():
     known = {
         "_name": "example",
-        "A": cuda_tensor([1.0, 2.0, 3.0, 4.0]),
+        "A": cuda_tensor([3.0, 1.0, 4.0, 1.0, 5.0, 9.0, 2.0, 6.0]),
         "out": cuda_empty(1),
-        "N": 4,
+        "N": 8,
     }
     sizes = [1, 17, 256, 1024, 100_003]
     random_cases = [_case(n, index + 1, f"n={n}", low=-1.0, high=1.0) for index, n in enumerate(sizes)]

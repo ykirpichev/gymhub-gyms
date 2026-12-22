@@ -6,7 +6,20 @@
 
 ## Task
 
-Take a positive whole number `n`. If it is even, halve it. If it is odd, replace it with `3n + 1`. Repeat until it is 1. For every value of `A`, count the steps and write the count to `S`.
+Take a positive whole number `n`. If it is even, halve it. If it is odd, replace it with `3n + 1`. Repeat until it is 1, and count the steps. Do this for every value of `A`, and write the counts to `S`.
+
+Some numbers take 5 steps and some take 500, and nobody knows in advance which. That makes this small puzzle a good test of how a GPU copes when threads that run together have different amounts of work.
+
+## Example
+
+```
+A = [1, 2, 3, 6,  7,  27]
+S = [0, 1, 7, 8, 16, 111]
+
+3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1      7 steps
+```
+
+If these six values ran in one warp, the warp would loop 111 times. The lane with `A = 2` works in one of those rounds and waits in the other 110.
 
 ## Arguments
 
@@ -25,15 +38,6 @@ steps(1) = 0
 steps(n) = 1 + steps(n / 2)       if n is even
 steps(n) = 1 + steps(3n + 1)      if n is odd
 S[i] = steps(A[i])
-```
-
-## Example
-
-```
-A = [1, 2, 3, 6, 7, 27]
-S = [0, 1, 7, 8, 16, 111]
-
-3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1      7 steps
 ```
 
 ## How to think about it

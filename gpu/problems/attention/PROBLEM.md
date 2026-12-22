@@ -6,7 +6,36 @@
 
 ## Task
 
-Compute single-head attention: `O = softmax(Q K^T / sqrt(d)) V`. Each of the `N` query rows of `Q` is scored against all `M` key rows of `K`. The scores become weights through a row softmax, and the output row is the weighted average of the rows of `V`. There is no mask.
+Attention lets every token collect information from other tokens. Each token asks a question (a row of `Q`), and every token offers a label (a row of `K`) and some content (a row of `V`). For one query, compare it with all keys to get scores, turn the scores into weights that add up to 1, and take the weighted average of the contents.
+
+Compute that for one head: `O = softmax(Q K^T / sqrt(d)) V`, with `N` queries and `M` keys. There is no mask, so every query sees every key.
+
+## Example
+
+```
+Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],     d = 2
+     [0, 2]]          [0, 1]]          [3, 4]]
+
+scores   S = [[0.7071, 0     ],    weights   P = [[0.6698, 0.3302],
+              [0,      1.4142]]                   [0.1956, 0.8044]]
+
+O[0] = 0.6698 * [1, 2] + 0.3302 * [3, 4] = [1.6605, 2.6605]
+O[1] = 0.1956 * [1, 2] + 0.8044 * [3, 4] = [2.6089, 3.6089]
+```
+
+Query 1 again, one key at a time and without storing `S`. `m` is the largest score so far, `l` the sum of the weights so far, `acc` the weighted sum of the contents:
+
+```
+key 0, score 0:
+    m = 0,  l = 1,  acc = [1, 2]
+key 1, score 1.4142: the maximum grew, so shrink what we have
+    by exp(0 - 1.4142) = 0.2431
+    m   = 1.4142
+    l   = 0.2431 * 1 + 1 = 1.2431
+    acc = 0.2431 * [1, 2] + 1 * [3, 4] = [3.2431, 4.4862]
+end:
+    O[1] = acc / l = [2.6089, 3.6089]
+```
 
 ## Arguments
 
@@ -32,26 +61,11 @@ P[i, j] = exp(S[i, j] - max_j S[i, j]) / sum over j of exp(S[i, j] - max_j S[i, 
 O[i, k] = sum over j of P[i, j] * V[j, k]
 ```
 
-## Example
-
-```
-Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],     d = 2
-     [0, 2]]          [0, 1]]          [3, 4]]
-
-S = [[0.7071, 0     ],        P = [[0.6698, 0.3302],
-     [0,      1.4142]]             [0.1956, 0.8044]]
-
-O = [[1.6605, 2.6605],
-     [2.6089, 3.6089]]
-```
-
-Row 0 of `O` is `0.6698 * [1, 2] + 0.3302 * [3, 4]`.
-
 ## How to think about it
 
 The plain version is three steps: a matmul for the `N × M` score matrix `S`, a row softmax on `S`, and a second matmul `P V`. You have done each of these before. It is correct, but `S` can be much larger than the inputs: with `N = M = 4096` it is 64 MiB, written once and read twice.
 
-The fast version never stores `S`. Give each block a tile of query rows and walk over `K` and `V` in tiles of key rows. For each key tile, compute the scores, update a running max and a running sum for each query row, and add the weighted `V` rows into an output accumulator. When the running max grows, rescale what you have so far by `exp(old_max - new_max)`. At the end, divide by the sum. This is the online softmax from row softmax, applied to a matmul. It is how FlashAttention works.
+The fast version never stores `S`. Give each block a tile of query rows and walk over `K` and `V` in tiles of key rows. For each key tile, compute the scores, update a running max and a running sum for each query row, and add the weighted `V` rows into an output accumulator. When the running max grows, rescale what you have so far by `exp(old_max - new_max)`. At the end, divide by the sum. This is the one-pass softmax from `cross_entropy`, applied to a matmul. It is how FlashAttention works.
 
 <figure class="diagram"><svg viewBox="0 0 680 240" width="680" role="img" aria-label="Flash attention: one query block streams over key blocks with an online softmax">
 <text x="210.0" y="16" class="d-text" text-anchor="middle">Kᵀ blocks (keys and values)</text>

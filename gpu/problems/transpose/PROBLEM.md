@@ -6,7 +6,25 @@
 
 ## Task
 
-Write the transpose of `A` into `C`. Row `i` of `A` becomes column `i` of `C`.
+Flip a matrix over its diagonal: row `i` of `A` becomes column `i` of `C`. No number changes, only its place.
+
+It is easy to get right and surprisingly hard to make fast. In memory a row is contiguous and a column is scattered, so if you read along a row, you write down a column. This exercise is about avoiding that.
+
+## Example
+
+```
+A = [[1, 2, 3],
+     [4, 5, 6]]     M = 2, N = 3
+
+C = [[1, 4],
+     [2, 5],
+     [3, 6]]
+
+in memory:   A = 1 2 3 4 5 6
+             C = 1 4 2 5 3 6
+```
+
+Reading `1 2 3` takes three neighbouring addresses of `A`. Writing them touches `C[0]`, `C[2]` and `C[4]`, which are `M = 2` apart. In the benchmark they are thousands of floats apart.
 
 ## Arguments
 
@@ -24,17 +42,6 @@ Both matrices are row-major. Element `(i, j)` of `A` is at `A[i * N + j]`. Eleme
 ```
 C[j, i] = A[i, j]
 C[j * M + i] = A[i * N + j]    (flat memory)
-```
-
-## Example
-
-```
-A = [[1, 2, 3],
-     [4, 5, 6]]     M = 2, N = 3
-
-C = [[1, 4],
-     [2, 5],
-     [3, 6]]
 ```
 
 ## How to think about it

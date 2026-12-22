@@ -6,7 +6,23 @@
 
 ## Task
 
-Multiply the matrix `A` by the vector `x` and write the result to `y`. Each output is the dot product of one row of `A` with `x`.
+Multiply a matrix by a vector: `y = A x`. Each output is one row of `A` multiplied element by element with `x` and added up. A language model that generates one token at a time spends most of its time in this operation.
+
+There is one output per row, but each row can hold thousands of numbers. So the question is how several threads share one row.
+
+## Example
+
+```
+A = [[1, 2, 3],
+     [4, 5, 6]]     M = 2, K = 3
+x = [1, 0, -1]
+
+y[0] = 1*1 + 2*0 + 3*(-1) = -2
+y[1] = 4*1 + 5*0 + 6*(-1) = -2
+y = [-2, -2]
+```
+
+If three threads share row 0, they compute the products `1`, `0` and `-3` side by side, reading three neighbouring numbers of `A`. Then they add their products to get `-2`.
 
 ## Arguments
 
@@ -24,18 +40,6 @@ Multiply the matrix `A` by the vector `x` and write the result to `y`. Each outp
 
 ```
 y[r] = sum over k of A[r, k] * x[k]    for r = 0 .. M-1
-```
-
-## Example
-
-```
-A = [[1, 2, 3],
-     [4, 5, 6]]     M = 2, K = 3
-x = [1, 0, -1]
-
-y[0] = 1*1 + 2*0 + 3*(-1) = -2
-y[1] = 4*1 + 5*0 + 6*(-1) = -2
-y = [-2, -2]
 ```
 
 ## How to think about it

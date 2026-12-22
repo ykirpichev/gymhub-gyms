@@ -10,6 +10,14 @@ A colleague wrote a kernel for the dot product of `A` and `B`. It compiles, it f
 
 A file that is identical to the starter counts as "not started", so make your first fix before you run the tests.
 
+## Example
+
+```
+A = [1, 2, 3]
+B = [4, 5, 6]
+out = [32]
+```
+
 ## Arguments
 
 | Name  | Type           | Shape | Role   |
@@ -26,14 +34,6 @@ out[0] = sum over i in [0, N) of A[i] * B[i]
 ```
 
 The check allows `atol = 1e-3` and `rtol = 1e-5`, so any order of additions passes.
-
-## Example
-
-```
-A = [1, 2, 3]
-B = [4, 5, 6]
-out = [32]
-```
 
 ## How to think about it
 

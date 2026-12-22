@@ -6,7 +6,26 @@
 
 ## Task
 
-`A` and `B` are each sorted in ascending order. Write all their values to `C` in ascending order. This is the step a merge sort repeats, and the core of set operations (union, intersection) and of balanced sparse matrix kernels.
+You have two lists that are already sorted. Combine them into one sorted list, like two sorted piles of cards.
+
+By hand you would compare the two top cards again and again and take the smaller one. That is one long chain of decisions, and a GPU needs thousands of independent ones. So each thread has to find out *where in the two piles its own part of the result begins*, without merging everything before it.
+
+Merge sort repeats this step, and set operations (union, intersection) and balanced sparse kernels are built on it.
+
+## Example
+
+```
+A = [1, 3, 5, 7]
+B = [2, 2.5, 6]
+C = [1, 2, 2.5, 3, 5, 6, 7]
+
+three threads, each writes 3 values of C:
+thread 0 starts at C[0]: 0 taken from A, 0 from B, writes 1, 2, 2.5
+thread 1 starts at C[3]: 1 taken from A, 2 from B, writes 3, 5, 6
+thread 2 starts at C[6]: 3 taken from A, 3 from B, writes 7
+```
+
+Once a thread knows its two starting points, it merges its few values in the ordinary way.
 
 ## Arguments
 
@@ -24,14 +43,6 @@ Both inputs have at least one element; together they have up to about 33 million
 
 ```
 C = sorted(A followed by B)
-```
-
-## Example
-
-```
-A = [1, 3, 5, 7]
-B = [2, 2.5, 6]
-C = [1, 2, 2.5, 3, 5, 6, 7]
 ```
 
 ## How to think about it

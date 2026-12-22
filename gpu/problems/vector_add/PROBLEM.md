@@ -6,7 +6,26 @@
 
 ## Task
 
-Add two vectors element by element and write the result to `C`.
+Add two arrays of `N` numbers, element by element. It is the "hello world" of GPU programming: on a CPU you would write one loop, and here you write the *body* of that loop and start one thread for every element.
+
+You write two things. The kernel is what a single thread does: work out which element is yours, check that it exists, add. `solve` starts enough threads and waits for them.
+
+## Example
+
+```
+A = [1, 2, 3]
+B = [4, 5, 6]
+C = [5, 7, 9]
+```
+
+Suppose blocks had only 2 threads. Three elements need 2 blocks, which is 4 threads:
+
+| Block | Thread | Element `i` | What it does |
+| ----- | ------ | ----------- | ------------ |
+| 0     | 0      | 0           | `C[0] = 1 + 4` |
+| 0     | 1      | 1           | `C[1] = 2 + 5` |
+| 1     | 0      | 2           | `C[2] = 3 + 6` |
+| 1     | 1      | 3           | nothing: there is no element 3 |
 
 ## Arguments
 
@@ -21,14 +40,6 @@ Add two vectors element by element and write the result to `C`.
 
 ```
 C[i] = A[i] + B[i]    for i in [0, N)
-```
-
-## Example
-
-```
-A = [1, 2, 3]
-B = [4, 5, 6]
-C = [5, 7, 9]
 ```
 
 ## How to think about it

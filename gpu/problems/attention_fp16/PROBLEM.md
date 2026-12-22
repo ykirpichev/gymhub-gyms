@@ -6,9 +6,27 @@
 
 ## Task
 
-Compute causal self-attention for `G` independent groups (batch × heads, already flattened) with FP16 inputs and an FP16 output. This is the attention kernel an inference engine actually runs: `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on `torch.float16` tensors.
+Write the attention kernel that an inference engine really runs. The task is the one from `causal_attention`: every token looks at itself and at earlier tokens. Now the inputs and the output are FP16, and the two matrix products inside it, the scores `Q Kᵀ` and the output `P V`, should run on Tensor Cores. The softmax between them must stay in FP32.
 
-Do `causal_attention` and `gemm_fp16` first. This exercise joins them: the scores `Q Kᵀ` and the output `P V` are both matrix products that belong on Tensor Cores, and the softmax between them must stay in FP32.
+There are `G` separate groups (batch × heads, already flattened). It is `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=True)` on `torch.float16` tensors.
+
+Do `causal_attention` and `gemm_fp16` first. This exercise joins them.
+
+## Example
+
+```
+G = 1, T = 2, d = 2
+Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],        all FP16
+     [0, 2]]          [0, 1]]          [3, 4]]
+
+token 0 sees only itself:
+    O[0] = V[0] = [1, 2]
+token 1 sees both:
+    scores [0, 1.4142], weights [0.1956, 0.8044]     in FP32
+    O[1] = [2.609, 3.609]                            rounded to FP16
+```
+
+The tests use multiples of 16; the example is small to read.
 
 ## Arguments
 
@@ -22,7 +40,7 @@ Do `causal_attention` and `gemm_fp16` first. This exercise joins them: the score
 | `T`  | `int`           |             | size   |
 | `d`  | `int`           |             | size   |
 
-Row `i` of group `g` starts at `Q[(g * T + i) * d]`, and the same for `K`, `V` and `O`. In every test `T` and `d` are multiples of 16 and `d` is at most 128. All four are `const half*` (`O` is `half*`).
+Row `i` of group `g` starts at `Q[(g * T + i) * d]`, and the same for `K`, `V` and `O`. In every test `T` and `d` are multiples of 16 and `d` is at most 128.
 
 Results must match within `2e-3` (absolute plus relative): room for one FP16 rounding of the output, not for FP16 scores or an FP16 running sum.
 
@@ -38,20 +56,6 @@ O[i, k] = half(sum over j of P[i, j] * float(V[j, k]))
 ```
 
 Row 0 attends only to itself, so `O[0] = V[0]` exactly.
-
-## Example
-
-```
-G = 1, T = 2, d = 2
-Q = [[1, 0],     K = [[1, 0],     V = [[1, 2],
-     [0, 2]]          [0, 1]]          [3, 4]]
-
-row 0 sees key 0 only:         O[0] = V[0] = [1, 2]
-row 1 sees keys 0 and 1:       S = [0, 1.4142]    P = [0.1956, 0.8044]
-                               O[1] = [2.609, 3.609]   (rounded to FP16)
-```
-
-(The tests use multiples of 16; the example is small to read.)
 
 ## How to think about it
 

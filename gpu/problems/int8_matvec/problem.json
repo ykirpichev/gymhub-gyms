@@ -8,5 +8,21 @@
     "quantization",
     "wide loads",
     "warp shuffles"
+  ],
+  "medals": {
+    "silver": 5,
+    "gold": 9
+  },
+  "ladder": [
+    {
+      "title": "One weight per load",
+      "target": 5,
+      "text": "Take your `matvec` kernel, one warp per row. Convert each weight to `float` and each input with `__half2float`, and multiply by `scale[n]` once at the end."
+    },
+    {
+      "title": "Several weights per load",
+      "target": 9,
+      "text": "A lane that loads one byte uses a whole load instruction for it. Load 4 weights as one 32-bit word and unpack them in registers, with the 4 inputs that belong to them.\n\nThen try 8 or 16 weights per load. On a Jetson Orin the step from 1 to 4 matters, and the rest changes almost nothing. Can you see why in the share of the copy peak?"
+    }
   ]
 }

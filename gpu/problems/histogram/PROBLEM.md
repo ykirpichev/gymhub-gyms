@@ -27,6 +27,72 @@ added together:          [2, 3, 0, 1]
 
 Value 2 never appears, so `counts[2]` is 0. It must still be written.
 
+<figure class="diagram"><svg viewBox="0 0 680 236" width="680" role="img" aria-label="Two blocks count privately and then merge">
+<text x="40" y="18" class="d-text" text-anchor="start">block 0 reads</text>
+<rect x="40" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="58.0" y="45.0" class="d-text" text-anchor="middle">0</text>
+<rect x="76" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="94.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="112" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="130.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="148" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="166.0" y="45.0" class="d-text" text-anchor="middle">1</text>
+<rect x="184" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="202.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="220" y="28" width="36" height="26" rx="0" class="d-a"/>
+<text x="238.0" y="45.0" class="d-text" text-anchor="middle">0</text>
+<path d="M148,58 L148,86" class="d-line" marker-end="url(#d-arrow)"/>
+<text x="158" y="77" class="d-muted" text-anchor="start">atomics in shared memory</text>
+<rect x="40" y="92" width="54" height="26" rx="0" class="d-a"/>
+<text x="67.0" y="109.0" class="d-text" text-anchor="middle">2</text>
+<rect x="94" y="92" width="54" height="26" rx="0" class="d-a"/>
+<text x="121.0" y="109.0" class="d-text" text-anchor="middle">1</text>
+<rect x="148" y="92" width="54" height="26" rx="0" class="d-a"/>
+<text x="175.0" y="109.0" class="d-text" text-anchor="middle">3</text>
+<rect x="202" y="92" width="54" height="26" rx="0" class="d-a"/>
+<text x="229.0" y="109.0" class="d-text" text-anchor="middle">0</text>
+<path d="M148,122 L250,168" class="d-line" marker-end="url(#d-arrow)"/>
+<text x="380" y="18" class="d-text" text-anchor="start">block 1 reads</text>
+<rect x="380" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="398.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="416" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="434.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="452" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="470.0" y="45.0" class="d-text" text-anchor="middle">3</text>
+<rect x="488" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="506.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<rect x="524" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="542.0" y="45.0" class="d-text" text-anchor="middle">1</text>
+<rect x="560" y="28" width="36" height="26" rx="0" class="d-b"/>
+<text x="578.0" y="45.0" class="d-text" text-anchor="middle">2</text>
+<path d="M488,58 L488,86" class="d-line" marker-end="url(#d-arrow)"/>
+<text x="498" y="77" class="d-muted" text-anchor="start">atomics in shared memory</text>
+<rect x="380" y="92" width="54" height="26" rx="0" class="d-b"/>
+<text x="407.0" y="109.0" class="d-text" text-anchor="middle">0</text>
+<rect x="434" y="92" width="54" height="26" rx="0" class="d-b"/>
+<text x="461.0" y="109.0" class="d-text" text-anchor="middle">1</text>
+<rect x="488" y="92" width="54" height="26" rx="0" class="d-b"/>
+<text x="515.0" y="109.0" class="d-text" text-anchor="middle">4</text>
+<rect x="542" y="92" width="54" height="26" rx="0" class="d-b"/>
+<text x="569.0" y="109.0" class="d-text" text-anchor="middle">1</text>
+<path d="M488,122 L430,168" class="d-line" marker-end="url(#d-arrow)"/>
+<text x="340" y="152" class="d-muted" text-anchor="middle">one global atomic per bin</text>
+<text x="224" y="193" class="d-text" text-anchor="end">counts</text>
+<rect x="232" y="174" width="54" height="26" rx="0" class="d-box"/>
+<text x="259.0" y="191.0" class="d-text" text-anchor="middle">2</text>
+<text x="259" y="218" class="d-muted" text-anchor="middle">bin 0</text>
+<rect x="286" y="174" width="54" height="26" rx="0" class="d-box"/>
+<text x="313.0" y="191.0" class="d-text" text-anchor="middle">2</text>
+<text x="313" y="218" class="d-muted" text-anchor="middle">bin 1</text>
+<rect x="340" y="174" width="54" height="26" rx="0" class="d-box"/>
+<text x="367.0" y="191.0" class="d-text" text-anchor="middle">7</text>
+<text x="367" y="218" class="d-muted" text-anchor="middle">bin 2</text>
+<rect x="394" y="174" width="54" height="26" rx="0" class="d-box"/>
+<text x="421.0" y="191.0" class="d-text" text-anchor="middle">1</text>
+<text x="421" y="218" class="d-muted" text-anchor="middle">bin 3</text>
+</svg>
+<figcaption>Twelve values, and bin 2 is popular. Counting straight into counts would queue seven atomic adds on that one address. Here it gets two.</figcaption></figure>
+
 ## Arguments
 
 | Name     | Type           | Shape  | Role   |

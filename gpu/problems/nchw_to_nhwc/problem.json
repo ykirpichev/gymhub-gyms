@@ -8,5 +8,21 @@
     "layout change",
     "shared memory",
     "coalescing"
+  ],
+  "medals": {
+    "silver": 1,
+    "gold": 2.2
+  },
+  "ladder": [
+    {
+      "title": "One element per thread",
+      "target": 1,
+      "text": "Give each thread one output element and work out where it comes from in `X`.\n\n**Before you bench:** which addresses of `X` do the 32 lanes of a warp read at the same moment?"
+    },
+    {
+      "title": "Turn tiles in shared memory",
+      "target": 2.2,
+      "text": "Read a 32 × 32 tile along the rows of the input, wait, and write it along the rows of the output. Pad the tile, or its columns hit one bank 32 times.\n\nThen look at the block size. With 1024 threads for 1024 elements, each thread does one load and waits at the barrier. With 256 threads that move four elements each, the same kernel is almost twice as fast on a Jetson Orin."
+    }
   ]
 }

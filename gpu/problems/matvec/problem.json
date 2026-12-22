@@ -7,5 +7,17 @@
   "concepts": [
     "warp shuffles",
     "coalescing"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.25,
+      "text": "A plain loop over the row.\n\n**Before you bench:** write down the addresses that lanes 0, 1 and 2 of a warp read in their first step. How far apart are they?"
+    },
+    {
+      "title": "One warp per row",
+      "target": 0.9,
+      "text": "Let the 32 lanes walk along one row together. Each step reads 32 neighbouring floats. At the end, add the lanes with shuffles and let lane 0 write `y[row]`.\n\nThe benchmark needs 128 MiB from memory. Compare your share of the copy peak before and after."
+    }
   ]
 }

@@ -10,7 +10,19 @@
     "barriers"
   ],
   "medals": {
-    "silver": 3,
+    "silver": 4,
     "gold": 9
-  }
+  },
+  "ladder": [
+    {
+      "title": "One output per thread",
+      "target": 4,
+      "text": "Read `A` and `W` straight from global memory and add up `K` products.\n\nThis is already far ahead of PyTorch. **Before you go on:** count the loads that one output needs."
+    },
+    {
+      "title": "Use every input more than once",
+      "target": 9,
+      "text": "Neighbouring outputs share `K - 1` inputs. Find a version in which a thread loads fewer values for each output.\n\nA shared-memory tile is one idea. Bench it: it moves the loads to another place, but it does not remove any."
+    }
+  ]
 }

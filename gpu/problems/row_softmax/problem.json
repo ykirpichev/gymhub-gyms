@@ -7,5 +7,22 @@
   "concepts": [
     "reduction",
     "numerics"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.12,
+      "text": "Three loops: the maximum, the sum of the exponentials, the output. Subtract the maximum before `expf`, or large inputs overflow."
+    },
+    {
+      "title": "One warp per row",
+      "target": 0.75,
+      "text": "Split the columns between the 32 lanes of a warp, so that their loads are neighbours. The lanes combine their maximum and their sum with shuffles. Every lane needs both results, not only lane 0."
+    },
+    {
+      "title": "One block per row",
+      "target": 1.2,
+      "text": "With 256 threads per row, more loads are in flight at the same time. The warps now have to combine their results too: write one value per warp to shared memory, wait at a barrier, and reduce those few values."
+    }
   ]
 }

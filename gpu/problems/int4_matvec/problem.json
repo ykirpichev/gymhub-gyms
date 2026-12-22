@@ -1,0 +1,16 @@
+{
+  "title": "Int4 weights: matrix-vector product",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "One token through a layer whose weights are packed two per byte, with a scale per group of 32.",
+  "kind": "code",
+  "concepts": [
+    "quantization",
+    "bit unpacking",
+    "wide loads"
+  ],
+  "medals": {
+    "silver": 3.0,
+    "gold": 9.0
+  }
+}

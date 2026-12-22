@@ -1,0 +1,33 @@
+{
+  "title": "Final project: a Llama block",
+  "difficulty": "hard",
+  "minutes": 120,
+  "summary": "One whole transformer layer from your own kernels: RMSNorm, RoPE, causal attention and SwiGLU.",
+  "kind": "code",
+  "concepts": [
+    "transformer layer",
+    "composing kernels",
+    "buffers"
+  ],
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.05,
+      "text": "Write the seven small functions and chain them. Keep every kernel simple, and take the ones you already have:\n\n| Step | Your exercise |\n|---|---|\n| RMSNorm | `rms_norm`, with `eps = 1e-5` |\n| the seven products with a weight matrix | `matmul` |\n| rotate `q` and `k` | `rope` |\n| attention | `causal_attention`, with another layout |\n| `silu(g) * u` | `swiglu`, with `g` and `u` in two arrays |\n| the two additions | `vector_add` |\n\nThe smallest test has one token, one head and `D = 4`. When a test fails, copy an intermediate array into `y` and compare it with a few lines of PyTorch."
+    },
+    {
+      "title": "Use your best matmul and attention",
+      "target": 0.35,
+      "text": "Nearly all the arithmetic is in the seven matrix products and the attention. Before you change anything, estimate: for `T = 1024`, `D = 768`, `F = 2048`, how many multiply-adds are in each of them?\n\nThen swap in the register-tiled matmul from the third step of `matmul`, and the tiled attention from `attention`. In the attention, skip the key tiles that lie completely after the query tile."
+    },
+    {
+      "title": "Remove what is left",
+      "target": 0.7,
+      "text": "The course's solution is a little above this step on a Jetson Orin. Look at the whole layer now, not at one kernel:\n\n- Allocate one buffer once and cut it into pieces, and reuse a piece when its content is no longer needed.\n- Synchronize once, at the end. Kernels launched on one stream already run in order.\n- Load the input once for `Wq`, `Wk` and `Wv`: three products with the same left matrix can be one product with a wider right one.\n- Fuse small steps into their neighbours, for example `silu(g) * u` and the additions."
+    }
+  ],
+  "medals": {
+    "silver": 0.4,
+    "gold": 0.8
+  }
+}

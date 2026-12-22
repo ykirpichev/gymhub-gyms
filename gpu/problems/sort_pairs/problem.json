@@ -12,5 +12,27 @@
   "medals": {
     "silver": 0.4,
     "gold": 1.0
-  }
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.05,
+      "text": "Build one stable pass, then run it four times with `shift` = 0, 8, 16, 24. A pass has three kernels:\n\n1. **Count.** Each block counts how many of its 256 keys have each digit value.\n2. **Offsets.** For digit `d` in block `b`: all keys with a smaller digit, plus the keys with digit `d` in earlier blocks.\n3. **Scatter.** A key goes to its offset plus its rank: how many earlier threads of the same block have the same digit.\n\nTest one pass first. If the example with 6 pairs comes out unstable, look at the rank."
+    },
+    {
+      "title": "Check the ping-pong",
+      "target": 0.2,
+      "text": "Two buffers are enough: the inputs go to a temporary buffer, then to the outputs, then back, and the fourth pass ends in the outputs. No copy is needed, and `keys` and `values` stay unchanged.\n\nAt this step also check that nothing runs on the host between the passes: no `cudaDeviceSynchronize()` per pass, and one `cudaMalloc` for each buffer, not one per pass."
+    },
+    {
+      "title": "Bigger blocks",
+      "target": 0.45,
+      "text": "The table of counts has 256 numbers for every block of 256 keys. It is as large as the data, and the offsets kernel walks through all of it.\n\nGive each thread 16 keys, so that a block covers 4,096. The table shrinks 16 times. The rank now needs a better method than comparing with every earlier thread:\n\n- `__match_any_sync` tells each lane which lanes of its warp hold the same digit. The lanes below it in that mask, counted with `__popc`, are its rank inside the warp.\n- Each warp keeps its own 256 counters in shared memory. The rank is the counter's value plus the rank in the warp; then one lane per digit increases the counter.\n- After all keys are ranked, a scan over the warps' counters gives each warp its start.\n\nA warp must own **neighbouring** keys, 512 in a row, or the sort is not stable."
+    },
+    {
+      "title": "Fewer sweeps over the data",
+      "target": 0.8,
+      "text": "This step is open-ended. The course's kernel stops before it, at about 0.55x on a Jetson Orin.\n\nEach pass reads the keys twice, once to count and once to scatter. Ideas:\n\n- Count all four digits in one first sweep. The totals per digit do not change between passes, only the counts per block do.\n- Skip a pass when all keys have the same digit. Then the number of passes can be odd, so check where the result ends.\n- The \"onesweep\" method, which `cub::DeviceRadixSort` uses, lets each block wait for its predecessor's running counts, so counting and scattering are one sweep."
+    }
+  ]
 }

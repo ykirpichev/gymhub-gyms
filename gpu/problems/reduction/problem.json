@@ -8,5 +8,27 @@
     "reduction",
     "warp shuffles",
     "atomics"
+  ],
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.02,
+      "text": "Give every thread one element and let it call `atomicAdd(out, A[i])`. Zero `out` before the launch, and check `i < N`.\n\nThis passes the tests and is very slow: 16 million threads queue up for one address. Bench it anyway. The number is your starting point, and the next steps show where the time went."
+    },
+    {
+      "title": "Reduce inside the block",
+      "target": 0.3,
+      "text": "A block can add its own 256 values without touching global memory, so only one atomic per block is left.\n\n1. Each thread loads one value.\n2. A warp adds its 32 values with five `__shfl_down_sync` steps. Lane 0 then has the warp's sum.\n3. Lane 0 of each warp writes its sum to shared memory, everyone waits at `__syncthreads()`, and warp 0 adds those sums the same way.\n4. Thread 0 does the single `atomicAdd`.\n\n**Before you bench:** how many atomics are left for 16 million elements?"
+    },
+    {
+      "title": "Give each thread more work",
+      "target": 0.55,
+      "text": "With one element per thread you launch 65,536 blocks, and each one runs a whole reduction for only 256 loads.\n\nLaunch only enough blocks to fill the GPU, for example 8 per SM (`cudaDevAttrMultiProcessorCount`), and let each thread walk the array: start at its global index and step by `gridDim.x * blockDim.x`. The reduction now runs once for thousands of loads."
+    },
+    {
+      "title": "Load four floats at a time",
+      "target": 0.9,
+      "text": "The kernel is now mostly loads, and each one brings 4 bytes. A `float4` load brings 16 bytes with one instruction.\n\nRead `A` as `const float4*`, walk over `N / 4` of them, and add the four parts. Do not forget the last `N % 4` elements: the tests have sizes that are not multiples of 4.\n\nWhat remains is memory bandwidth. The bench prints your share of this GPU's copy peak."
+    }
   ]
 }

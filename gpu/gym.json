@@ -148,7 +148,9 @@
         "rms_norm",
         "cross_entropy",
         "profile_row_sums",
-        "debug_dot"
+        "debug_dot",
+        "debug_tiles",
+        "profile_tiles"
       ],
       "boss": "cross_entropy"
     },
@@ -158,6 +160,8 @@
       "exercises": [
         "gemm_fp16",
         "int8_matvec",
+        "int4_matvec",
+        "fp8_quantize",
         "linear_fp16"
       ],
       "boss": "linear_fp16"
@@ -195,9 +199,11 @@
       "exercises": [
         "attention",
         "causal_attention",
-        "attention_fp16"
+        "decode_attention",
+        "attention_fp16",
+        "llama_block"
       ],
-      "boss": "attention_fp16"
+      "boss": "llama_block"
     }
   ],
   "warmup": [

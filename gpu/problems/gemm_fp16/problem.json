@@ -12,5 +12,27 @@
   "medals": {
     "silver": 0.25,
     "gold": 0.5
-  }
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.03,
+      "text": "Reuse your tiled kernel from `matmul`. Convert to FP32 with `__half2float` when you load the tiles, and add up in FP32.\n\nThis uses the ordinary FP32 units, so it shows what the Tensor Cores have to beat."
+    },
+    {
+      "title": "One warp, one Tensor Core tile",
+      "target": 0.17,
+      "text": "A warp works as a team on a 16 × 16 tile of `C`:\n\n1. `load_matrix_sync` reads a 16 × 16 tile of `A` and one of `B` into fragments.\n2. `mma_sync` multiplies them and adds to an accumulator fragment in **FP32**.\n3. Move 16 along `K` and repeat. `store_matrix_sync` writes the tile at the end.\n\nLoad straight from global memory at this step. All sizes are multiples of 16, so no tile is ragged."
+    },
+    {
+      "title": "Feed the Tensor Cores",
+      "target": 0.33,
+      "text": "The Tensor Cores now wait for data. Three changes, and the course's kernel at the end of them reaches about 0.4x on a Jetson Orin:\n\n- **Shared tiles.** Let a block of 16 warps compute 128 × 128 of `C`, and load each tile into shared memory once for all of them.\n- **Several outputs per warp.** With 2 × 2 accumulator fragments, 2 + 2 fragment loads feed 4 `mma_sync` calls.\n- **Prefetch.** Issue the load of the next tile before you multiply the current one."
+    },
+    {
+      "title": "Towards cuBLAS",
+      "target": 0.5,
+      "text": "This step is open-ended. Try a larger step along `K` per barrier, a larger block tile if your GPU has the shared memory for it, and padding on the rows of the shared tiles against bank conflicts. Profile after each change to see whether you wait for global memory or for shared memory."
+    }
+  ]
 }

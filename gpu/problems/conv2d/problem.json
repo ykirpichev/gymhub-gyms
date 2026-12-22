@@ -12,5 +12,22 @@
   "medals": {
     "silver": 1,
     "gold": 1.8
-  }
+  },
+  "ladder": [
+    {
+      "title": "One output per thread",
+      "target": 0.9,
+      "text": "Add up the `KH * KW` products straight from global memory. Check the output's shape: `C` is smaller than `A`."
+    },
+    {
+      "title": "Slide along the row",
+      "target": 1.8,
+      "text": "Let a thread write several neighbouring outputs. For each filter row it walks over the inputs once and uses each input for all of its outputs."
+    },
+    {
+      "title": "Share the filter",
+      "target": 2.2,
+      "text": "All threads read the same filter value at the same moment. Constant memory is made for that: one read serves the whole warp."
+    }
+  ]
 }

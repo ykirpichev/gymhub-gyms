@@ -32,6 +32,15 @@ extern "C" void solve(const float* row_ptr, const float* col_idx, const float* v
 About 12 bytes per nonzero (value, column index, a gathered `x`) for 2 FLOPs: firmly memory-bound. The gather of `x`
 is irregular; it is fast when the column indices of nearby rows overlap (L1/L2 hits) and slow when they are random.
 
+Times on a Jetson Orin:
+
+| Version | Time | Against PyTorch |
+| --- | --- | --- |
+| One thread per row | 23.7 ms | 0.70x |
+| One warp per row | 15.2 ms | 1.13x |
+
+Both stay below 10% of the copy bandwidth. The scattered reads of `x` and the lanes that short rows leave idle are what is left.
+
 #### Pitfalls
 - Empty rows must still write `y[r] = 0`; `y` is not zeroed for you.
 - A few very long rows (power-law graphs) leave one warp working while others idle. Fixes: split long rows across

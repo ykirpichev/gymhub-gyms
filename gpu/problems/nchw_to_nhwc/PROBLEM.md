@@ -60,8 +60,8 @@ Think about the tile shape before you code. A 32 × 32 tile is fine when both `C
 | Tier | Target |
 | ---- | ------ |
 | Bronze | Correct on every case |
-| Silver | At most 1.5 times the time of the PyTorch reference on the benchmark shape (`32 × 256 × 56 × 56`) |
-| Gold | As fast as the PyTorch reference, or faster. Then aim for 70% of the copy peak |
+| Silver | As fast as the PyTorch reference on the benchmark shape (`32 × 256 × 56 × 56`) |
+| Gold | 2.2 times as fast as the PyTorch reference. Then aim for 70% of the copy peak |
 
 ## In an interview
 

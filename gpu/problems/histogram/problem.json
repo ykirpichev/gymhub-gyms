@@ -7,5 +7,21 @@
   "concepts": [
     "atomics",
     "shared memory"
+  ],
+  "medals": {
+    "silver": 1.5,
+    "gold": 5
+  },
+  "ladder": [
+    {
+      "title": "Count correctly",
+      "target": 0.6,
+      "text": "One thread per element, and one atomic add into `counts`. Do not use `+=`: two threads can read the same old count, and one update is lost.\n\n**Before you bench:** the benchmark has 16.8 million elements and 256 bins. How many threads want the same bin?"
+    },
+    {
+      "title": "A private histogram per block",
+      "target": 5,
+      "text": "Let each block count in shared memory first. Only at the end does it add its bins to `counts`.\n\n- That end costs one global atomic per bin and block, so do not launch one block per 256 elements. Launch a few blocks per SM and let every thread take many elements.\n- Two barriers: one after the private bins are set to zero, one before they are added to `counts`."
+    }
   ]
 }

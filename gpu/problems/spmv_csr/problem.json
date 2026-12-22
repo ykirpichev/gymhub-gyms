@@ -8,5 +8,17 @@
     "sparse",
     "load imbalance",
     "warp shuffles"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.5,
+      "text": "Follow `row_ptr` to find the row's part of `values`, and add up. An empty row still writes 0.\n\n**Before you go on:** the longest rows have more than ten thousand entries. What do the other 31 threads of that warp do in the meantime?"
+    },
+    {
+      "title": "One warp per row",
+      "target": 0.95,
+      "text": "The 32 lanes read neighbouring entries of one row and add their sums with shuffles. Long rows get 32 times the threads.\n\nShort rows now waste most of their lanes. If you want to go on, choose the number of lanes per row from its average length, or split the work by nonzeros instead of rows."
+    }
   ]
 }

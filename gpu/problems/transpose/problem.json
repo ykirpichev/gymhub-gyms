@@ -8,5 +8,21 @@
     "shared memory",
     "tiling",
     "bank conflicts"
+  ],
+  "medals": {
+    "silver": 1.5,
+    "gold": 3.5
+  },
+  "ladder": [
+    {
+      "title": "One element per thread",
+      "target": 0.6,
+      "text": "One line of work: read `A[i, j]`, write `C[j, i]`. Then swap the roles of the two thread indices and bench again. One version scatters the writes, the other the reads. Neither is fast."
+    },
+    {
+      "title": "Turn tiles in shared memory",
+      "target": 3.5,
+      "text": "Read a tile along the rows of `A`, wait at a barrier, and write it along the rows of `C`. Both global accesses are now contiguous.\n\nPad the tile by one column. Without it, all 32 lanes that read a column hit the same memory bank."
+    }
   ]
 }

@@ -7,5 +7,22 @@
   "concepts": [
     "reduction",
     "numerics"
+  ],
+  "ladder": [
+    {
+      "title": "One thread per row",
+      "target": 0.15,
+      "text": "Three loops: the mean, the variance, the output. Compute the mean first and then add up `(x - mean)^2`. The formula with `E[x^2]` loses digits when the mean is large."
+    },
+    {
+      "title": "One warp per row",
+      "target": 0.9,
+      "text": "Split the columns between the 32 lanes, so that their loads are neighbours. Combine the partial sums with shuffles, once for the mean and once for the variance. Every lane needs both."
+    },
+    {
+      "title": "One block per row",
+      "target": 1.5,
+      "text": "Use 256 threads per row. Each warp reduces with shuffles and writes one value to shared memory. After a barrier, one warp reduces those values, and after another one, all threads read the result."
+    }
   ]
 }

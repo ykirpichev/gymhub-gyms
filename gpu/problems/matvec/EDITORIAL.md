@@ -33,6 +33,15 @@ The matrix dominates: `4MK` bytes for `2MK` FLOPs, intensity 1/2. Memory-bound, 
 `x` is re-read by every row but stays in L1/L2. This is exactly the shape of batch-1 LLM decoding, which is why
 decoding speed is set by how fast the weights stream from memory.
 
+Times on a Jetson Orin:
+
+| Version | Time | Against PyTorch |
+| --- | --- | --- |
+| One thread per row | 14.6 ms | 0.36x |
+| One warp per row | 4.7 ms | 1.07x |
+
+Both kernels read the same bytes. Only the second one reads neighbouring addresses at the same time.
+
 #### Pitfalls
 - One thread per row: correct and several times slower, because the loads are strided.
 - Very short rows (`K < 32`) leave lanes idle; then several rows per warp is better.

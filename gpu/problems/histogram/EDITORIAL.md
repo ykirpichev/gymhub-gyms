@@ -30,6 +30,9 @@ extern "C" void solve(const float* A, float* counts, int N, int bins) {
 `blocks × bins`. Skewed data (everything in one bin) is the stress test: shared atomics still collide within a block,
 and a further trick is one histogram per warp.
 
+On a Jetson Orin, one global atomic per element takes about 29 ms, no faster than PyTorch. With a private histogram per block it
+is 4.0 ms.
+
 #### Pitfalls
 - Forgetting to zero `counts` (it starts as NaN) or the shared histogram (shared memory is not initialized).
 - Counting in `float` in shared memory works, but integer counters are exact by construction and faster.

@@ -15,7 +15,7 @@ def run_agent(
     append: Callable[[Event], None],
     model: Callable[[list[Event]], dict[str, Any]],
     tools: dict[str, Tool],
-) -> Any:
+) -> object:
     history = [event for event in log if event["kind"] != "started"]
     interrupted = bool(log) and log[-1]["kind"] == "started"
 

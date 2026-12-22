@@ -56,24 +56,15 @@ class MLCoding(unittest.TestCase):
         # Answer the original prompts separately from reading the keys. Include common mistakes.
         expected = {
             "adam_first_step": (0.001 * 50 / (50 + 1e-8), 0.00316),
-            "block_param_count": ((2*4096**2 + 2*4096*1024 + 3*4096*14336 + 8192) / 1e6, 218.2),
             "ann_recall": ((10+9+7+6)/40, 0.75),
-            "adapter_budget": (12*2 + 2*8, 12*8),
-            "padding_leak": (2, 0),
-            "loss_overflow": (2000, "inf"),
-            "bias_gradient": (3-2+5, 2),
-            "head_mixup": (1, 10),
-            "last_update": (7-6, 7),
             "backward_order": (list("dabecf"), list("daebcf")),
-            "ann_knobs": (dict(p1="b", p2="d", p3="e", p4="a"), dict(p1="e", p2="d", p3="b", p4="a")),
             "mha_shapes": (
                 dict(b1="10x512", b2="(8,10,64)", b3="8×10×10", b4="10 x 512"),
                 dict(b1="10x512", b2="10x8x64", b3="8x10x10", b4="10x512"),
             ),
         }
         choices = {
-            "attention_bugs": "acdf", "optimizer_truths": "bdf", "gradcheck_read": "c",
-            "rope_property": "b", "ranking_tie": "d", "retry_trace": "b", "leaked_scaler": "c",
+            "attention_bugs": "acdf", "gradcheck_read": "c",
         }
         self.assertEqual(set(expected) | set(choices), {p.parent.name for p in PROBLEMS.glob("*/answer.json")})
         for slug in [*expected, *choices]:

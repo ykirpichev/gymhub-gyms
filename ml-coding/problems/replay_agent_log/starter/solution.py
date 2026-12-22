@@ -15,6 +15,6 @@ def run_agent(
     append: Callable[[Event], None],
     model: Callable[[list[Event]], dict[str, Any]],
     tools: dict[str, Tool],
-) -> Any:
+) -> object:
     """Start or resume a run and return the final answer."""
     raise NotImplementedError

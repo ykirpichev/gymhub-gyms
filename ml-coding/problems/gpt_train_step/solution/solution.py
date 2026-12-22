@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import TypedDict
 
 import numpy as np
@@ -5,6 +6,7 @@ from numpy.typing import NDArray
 
 
 Floats = NDArray[np.float64]
+Backward = Callable[[Floats], tuple]  # output gradient -> input gradient, then parameter gradients
 
 
 class Block(TypedDict):
@@ -30,12 +32,12 @@ class Weights(TypedDict):
     blocks: list[Block]
 
 
-def layernorm(z, g, b):
+def layernorm(z: Floats, g: Floats, b: Floats) -> tuple[Floats, Backward]:
     centered = z - z.mean(axis=-1, keepdims=True)
     std = np.sqrt((centered**2).mean(axis=-1, keepdims=True) + 1e-5)
     unit = centered / std
 
-    def back(d):
+    def back(d: Floats) -> tuple[Floats, Floats, Floats]:
         up = d * g
         d_z = (up - up.mean(axis=-1, keepdims=True) - unit * (up * unit).mean(axis=-1, keepdims=True)) / std
         return d_z, (d * unit).sum(axis=(0, 1)), d.sum(axis=(0, 1))
@@ -43,14 +45,14 @@ def layernorm(z, g, b):
     return unit * g + b, back
 
 
-def attention(z, p, n_heads):
+def attention(z: Floats, p: dict[str, Floats], n_heads: int) -> tuple[Floats, Backward]:
     B, T, D = z.shape
     d = D // n_heads
 
-    def split(m):
+    def split(m: Floats) -> Floats:
         return m.reshape(B, T, n_heads, d).swapaxes(1, 2)
 
-    def merge(m):
+    def merge(m: Floats) -> Floats:
         return m.swapaxes(1, 2).reshape(B, T, D)
 
     q, k, v = split(z @ p["wq"]), split(z @ p["wk"]), split(z @ p["wv"])
@@ -59,7 +61,7 @@ def attention(z, p, n_heads):
     a /= a.sum(axis=-1, keepdims=True)
     heads = merge(a @ v)
 
-    def back(d_out):
+    def back(d_out: Floats) -> tuple[Floats, dict[str, Floats]]:
         up = split(d_out @ p["wo"].T)
         d_a = up @ v.swapaxes(-1, -2)
         d_s = a * (d_a - (d_a * a).sum(axis=-1, keepdims=True)) / np.sqrt(d)
@@ -71,13 +73,13 @@ def attention(z, p, n_heads):
     return heads @ p["wo"], back
 
 
-def mlp(z, p):
+def mlp(z: Floats, p: dict[str, Floats]) -> tuple[Floats, Backward]:
     u = z @ p["w1"] + p["b1"]
     c = np.sqrt(2 / np.pi)
     t = np.tanh(c * (u + 0.044715 * u**3))
     act = 0.5 * u * (1 + t)
 
-    def back(d_out):
+    def back(d_out: Floats) -> tuple[Floats, dict[str, Floats]]:
         slope = 0.5 * (1 + t) + 0.5 * u * (1 - t**2) * c * (1 + 3 * 0.044715 * u**2)
         d_u = (d_out @ p["w2"].T) * slope
         grads = {

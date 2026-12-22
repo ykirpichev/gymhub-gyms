@@ -19,16 +19,18 @@ class Tensor:
     data: Floats
     grad: Floats
 
-    def __init__(
-        self,
-        data: ArrayLike,
-        parents: tuple[Tensor, ...] = (),
-        pull: Callable[[Floats], tuple[Floats, ...]] | None = None,
-    ) -> None:
+    def __init__(self, data: ArrayLike) -> None:
         self.data = np.asarray(data, dtype=np.float64)
         self.grad = np.zeros_like(self.data)
-        self.parents = parents
-        self.pull = pull  # gradient of the output -> one gradient per parent
+        self.parents: tuple[Tensor, ...] = ()
+        self.pull: Callable[[Floats], tuple[Floats, ...]] | None = None
+
+    @staticmethod
+    def record(data: Floats, parents: tuple[Tensor, ...], pull: Callable[[Floats], tuple[Floats, ...]]) -> Tensor:
+        """Wrap a result. `pull` maps its gradient to one gradient per parent."""
+        out = Tensor(data)
+        out.parents, out.pull = parents, pull
+        return out
 
     @staticmethod
     def wrap(value: Tensor | float) -> Tensor:
@@ -36,11 +38,11 @@ class Tensor:
 
     def __add__(self, other: Tensor | float) -> Tensor:
         a, b = self, Tensor.wrap(other)
-        return Tensor(a.data + b.data, (a, b), lambda g: (unbroadcast(g, a.data.shape), unbroadcast(g, b.data.shape)))
+        return Tensor.record(a.data + b.data, (a, b), lambda g: (unbroadcast(g, a.data.shape), unbroadcast(g, b.data.shape)))
 
     def __mul__(self, other: Tensor | float) -> Tensor:
         a, b = self, Tensor.wrap(other)
-        return Tensor(
+        return Tensor.record(
             a.data * b.data,
             (a, b),
             lambda g: (unbroadcast(g * b.data, a.data.shape), unbroadcast(g * a.data, b.data.shape)),
@@ -56,7 +58,7 @@ class Tensor:
 
     def __matmul__(self, other: Tensor) -> Tensor:
         a, b = self, other
-        return Tensor(
+        return Tensor.record(
             a.data @ b.data,
             (a, b),
             lambda g: (
@@ -73,27 +75,27 @@ class Tensor:
                 g = np.expand_dims(g, axis)
             return (np.broadcast_to(g, shape),)
 
-        return Tensor(self.data.sum(axis=axis, keepdims=keepdims), (self,), pull)
+        return Tensor.record(self.data.sum(axis=axis, keepdims=keepdims), (self,), pull)
 
     def reshape(self, shape: tuple[int, ...]) -> Tensor:
-        return Tensor(self.data.reshape(shape), (self,), lambda g: (g.reshape(self.data.shape),))
+        return Tensor.record(self.data.reshape(shape), (self,), lambda g: (g.reshape(self.data.shape),))
 
     def transpose(self, axes: tuple[int, ...]) -> Tensor:
-        return Tensor(self.data.transpose(axes), (self,), lambda g: (g.transpose(np.argsort(axes)),))
+        return Tensor.record(self.data.transpose(axes), (self,), lambda g: (g.transpose(np.argsort(axes)),))
 
     def exp(self) -> Tensor:
         value = np.exp(self.data)
-        return Tensor(value, (self,), lambda g: (g * value,))
+        return Tensor.record(value, (self,), lambda g: (g * value,))
 
     def log(self) -> Tensor:
-        return Tensor(np.log(self.data), (self,), lambda g: (g / self.data,))
+        return Tensor.record(np.log(self.data), (self,), lambda g: (g / self.data,))
 
     def tanh(self) -> Tensor:
         value = np.tanh(self.data)
-        return Tensor(value, (self,), lambda g: (g * (1 - value**2),))
+        return Tensor.record(value, (self,), lambda g: (g * (1 - value**2),))
 
     def relu(self) -> Tensor:
-        return Tensor(np.maximum(self.data, 0), (self,), lambda g: (g * (self.data > 0),))
+        return Tensor.record(np.maximum(self.data, 0), (self,), lambda g: (g * (self.data > 0),))
 
     def backward(self) -> None:
         order: list[Tensor] = []

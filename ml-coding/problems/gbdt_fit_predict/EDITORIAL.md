@@ -14,6 +14,7 @@ from numpy.typing import NDArray
 
 
 Floats = NDArray[np.float64]
+Ints = NDArray[np.int64]
 
 
 def sigmoid(z: Floats) -> Floats:
@@ -21,7 +22,9 @@ def sigmoid(z: Floats) -> Floats:
     return np.where(z >= 0, 1.0 / (1.0 + e), e / (1.0 + e))
 
 
-def best_split(codes, g, h, edges, lam, min_child):
+def best_split(
+    codes: Ints, g: Floats, h: Floats, edges: list[Floats], lam: float, min_child: float
+) -> tuple[int, int] | None:
     """Return (feature, edge) for the rows given, or None."""
     G, H = g.sum(), h.sum()
     gains = []
@@ -58,17 +61,17 @@ def solve(
     q = np.asarray(X_test, float).reshape(-1, x.shape[1])
     edges = [np.unique(np.quantile(col, np.arange(1, bins) / bins)) for col in x.T]
 
-    def encode(rows):
+    def encode(rows: Floats) -> Ints:
         return np.stack([np.searchsorted(e, col, side="left") for e, col in zip(edges, rows.T)], axis=1)
 
     codes, test_codes = encode(x), encode(q)
     base = np.log(t.mean() / (1 - t.mean()))
     F, F_test = np.full(len(x), base), np.full(len(q), base)
 
-    def loss():
+    def loss() -> float:
         return float(np.mean(np.logaddexp(0.0, F) - t * F))
 
-    def grow(rows, test_rows, level):
+    def grow(rows: Ints, test_rows: Ints, level: int) -> None:
         split = None
         if level < depth:
             split = best_split(codes[rows], g[rows], h[rows], edges, lam, min_child)

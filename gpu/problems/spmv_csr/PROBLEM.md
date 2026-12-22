@@ -32,6 +32,48 @@ row 2: positions 2, 3 and 4     3*x[1] + 4*x[2] + 5*x[3]
 y = [2001, 0, 5430]
 ```
 
+<figure class="diagram"><svg viewBox="0 0 680 236" width="680" role="img" aria-label="CSR: row_ptr points into values and col_idx">
+<text x="108" y="35" class="d-text" text-anchor="end">row_ptr</text>
+<rect x="140" y="18" width="60" height="26" rx="0" class="d-box"/>
+<text x="170.0" y="35.0" class="d-text" text-anchor="middle">0</text>
+<rect x="250" y="18" width="60" height="26" rx="0" class="d-box"/>
+<text x="280.0" y="35.0" class="d-text" text-anchor="middle">2</text>
+<rect x="360" y="18" width="60" height="26" rx="0" class="d-box"/>
+<text x="390.0" y="35.0" class="d-text" text-anchor="middle">2</text>
+<rect x="470" y="18" width="60" height="26" rx="0" class="d-box"/>
+<text x="500.0" y="35.0" class="d-text" text-anchor="middle">5</text>
+<text x="108" y="121" class="d-text" text-anchor="end">values</text>
+<text x="108" y="151" class="d-text" text-anchor="end">col_idx</text>
+<rect x="150" y="104" width="70" height="26" rx="0" class="d-a"/>
+<text x="185.0" y="121.0" class="d-text" text-anchor="middle">1</text>
+<rect x="150" y="134" width="70" height="26" rx="0" class="d-a"/>
+<text x="185.0" y="151.0" class="d-text" text-anchor="middle">0</text>
+<rect x="220" y="104" width="70" height="26" rx="0" class="d-a"/>
+<text x="255.0" y="121.0" class="d-text" text-anchor="middle">2</text>
+<rect x="220" y="134" width="70" height="26" rx="0" class="d-a"/>
+<text x="255.0" y="151.0" class="d-text" text-anchor="middle">3</text>
+<rect x="290" y="104" width="70" height="26" rx="0" class="d-b"/>
+<text x="325.0" y="121.0" class="d-text" text-anchor="middle">3</text>
+<rect x="290" y="134" width="70" height="26" rx="0" class="d-b"/>
+<text x="325.0" y="151.0" class="d-text" text-anchor="middle">1</text>
+<rect x="360" y="104" width="70" height="26" rx="0" class="d-b"/>
+<text x="395.0" y="121.0" class="d-text" text-anchor="middle">4</text>
+<rect x="360" y="134" width="70" height="26" rx="0" class="d-b"/>
+<text x="395.0" y="151.0" class="d-text" text-anchor="middle">2</text>
+<rect x="430" y="104" width="70" height="26" rx="0" class="d-b"/>
+<text x="465.0" y="121.0" class="d-text" text-anchor="middle">5</text>
+<rect x="430" y="134" width="70" height="26" rx="0" class="d-b"/>
+<text x="465.0" y="151.0" class="d-text" text-anchor="middle">3</text>
+<path d="M170,46 L150,100" class="d-line" marker-end="url(#d-arrow)"/>
+<path d="M280,46 L284,100" class="d-line" marker-end="url(#d-arrow)"/>
+<path d="M390,46 L290,100" class="d-line" marker-end="url(#d-arrow)"/>
+<path d="M500,46 L500,100" class="d-line" marker-end="url(#d-arrow)"/>
+<text x="220.0" y="182" class="d-text" text-anchor="middle">row 0</text>
+<text x="395.0" y="182" class="d-text" text-anchor="middle">row 2</text>
+<text x="120" y="214" class="d-muted" text-anchor="start">Row 1 goes from 2 up to 2, so it is empty. It still needs its y[1] = 0.</text>
+</svg>
+<figcaption>The matrix from the example. Two neighbouring values of row_ptr mark where a row begins and where it ends.</figcaption></figure>
+
 ## Arguments
 
 | Name      | Type           | Shape      | Role   |

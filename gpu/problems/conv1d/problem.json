@@ -8,5 +8,9 @@
     "halo",
     "shared memory",
     "barriers"
-  ]
+  ],
+  "medals": {
+    "silver": 3,
+    "gold": 9
+  }
 }

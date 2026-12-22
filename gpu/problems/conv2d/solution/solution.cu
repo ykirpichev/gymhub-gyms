@@ -1,33 +1,33 @@
 #include <cuda_runtime.h>
-#define TO 16                                   // output tile
-#define MAXK 15
 
-__global__ void conv2d_kernel(const float* A, const float* F, float* C, int H, int W, int KH, int KW) {
-    __shared__ float in[TO + MAXK - 1][TO + MAXK - 1];
-    __shared__ float f[MAXK * MAXK];
+__constant__ float filt[15 * 15];                   // one read serves the whole warp
+
+__global__ void conv2d_kernel(const float* A, float* C, int H, int W, int KH, int KW) {
     int OH = H - KH + 1, OW = W - KW + 1;
-    int r0 = blockIdx.y * TO, c0 = blockIdx.x * TO;
-    int th = TO + KH - 1, tw = TO + KW - 1;
-    int tid = threadIdx.y * TO + threadIdx.x;
-    for (int t = tid; t < th * tw; t += TO * TO) {
-        int r = r0 + t / tw, c = c0 + t % tw;
-        in[t / tw][t % tw] = (r < H && c < W) ? A[(size_t)r * W + c] : 0.0f;
+    int i = blockIdx.y * blockDim.y + threadIdx.y;
+    int j = (blockIdx.x * blockDim.x + threadIdx.x) * 4;
+    if (i >= OH || j >= OW) return;
+    float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f, c3 = 0.0f;
+    for (int u = 0; u < KH; ++u) {
+        const float* row = A + (size_t)(i + u) * W;
+        float a = row[j], b = row[min(j + 1, W - 1)], c = row[min(j + 2, W - 1)];
+        for (int v = 0; v < KW; ++v) {
+            float d = row[min(j + v + 3, W - 1)], f = filt[u * KW + v];
+            c0 += a * f; c1 += b * f; c2 += c * f; c3 += d * f;
+            a = b; b = c; c = d;
+        }
     }
-    for (int t = tid; t < KH * KW; t += TO * TO) f[t] = F[t];
-    __syncthreads();
-    int i = r0 + threadIdx.y, j = c0 + threadIdx.x;
-    if (i < OH && j < OW) {
-        float acc = 0.0f;
-        for (int u = 0; u < KH; ++u)
-            for (int v = 0; v < KW; ++v)
-                acc += in[threadIdx.y + u][threadIdx.x + v] * f[u * KW + v];
-        C[(size_t)i * OW + j] = acc;
-    }
+    float* out = C + (size_t)i * OW + j;
+    out[0] = c0;
+    if (j + 1 < OW) out[1] = c1;
+    if (j + 2 < OW) out[2] = c2;
+    if (j + 3 < OW) out[3] = c3;
 }
 
 extern "C" void solve(const float* A, const float* F, float* C, int H, int W, int KH, int KW) {
-    dim3 threads(TO, TO);
-    dim3 blocks((W - KW + 1 + TO - 1) / TO, (H - KH + 1 + TO - 1) / TO);
-    conv2d_kernel<<<blocks, threads>>>(A, F, C, H, W, KH, KW);
+    cudaMemcpyToSymbol(filt, F, KH * KW * sizeof(float), 0, cudaMemcpyDeviceToDevice);
+    dim3 threads(32, 8);
+    dim3 blocks((W - KW + 1 + 127) / 128, (H - KH + 1 + 7) / 8);
+    conv2d_kernel<<<blocks, threads>>>(A, C, H, W, KH, KW);
     cudaDeviceSynchronize();
 }

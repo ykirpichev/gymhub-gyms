@@ -51,7 +51,7 @@ C[i, j] = sum over u in [0, KH), v in [0, KW) of A[i + u, j + v] * F[u, v]
 
 Each output is independent, so one thread per output is the natural split. Use a 2D grid: `blockIdx.y` and `threadIdx.y` pick the row, `blockIdx.x` and `threadIdx.x` pick the column. Put `x` on columns so neighbouring threads read neighbouring addresses.
 
-Each input pixel is read by up to `KH * KW` different threads. Caches catch much of that, but you can do better by having a block load its tile of `A` into shared memory once. A block that writes a `16 × 16` patch of `C` needs a `(16 + KH - 1) × (16 + KW - 1)` patch of `A`: the tile plus a border, called the halo.
+Each input pixel is read by up to `KH * KW` different threads. The cache catches much of that. There are two ways to help it. A thread can write several neighbouring outputs and keep the inputs they share in registers. Or a block can load its tile of `A` into shared memory once. A block that writes a `16 × 16` patch of `C` needs a `(16 + KH - 1) × (16 + KW - 1)` patch of `A`: the tile plus a border, called the halo. Bench both ways: only one of them reduces the number of loads.
 
 Every thread reads the same filter value at the same time. Constant memory is built for exactly that: one read, broadcast to the whole warp.
 

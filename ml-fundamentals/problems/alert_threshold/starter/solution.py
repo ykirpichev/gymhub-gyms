@@ -5,6 +5,6 @@ def solve(
     review_cost: float,
     catch_rate: float,
     capacity: int,
-) -> list:
+) -> list[float | int | None]:
     """Return [threshold or None, expected_cost, reviewed]."""
     raise NotImplementedError

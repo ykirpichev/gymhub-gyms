@@ -5,6 +5,6 @@ def solve(
     lam: float,
     gamma: float,
     min_child: float,
-) -> list | None:
+) -> list[int | float | bool] | None:
     """Return [feature, threshold, missing_left, gain] or None."""
     raise NotImplementedError

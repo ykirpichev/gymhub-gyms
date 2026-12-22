@@ -1,12 +1,22 @@
 import numpy as np
 
 
-def log_softmax(z):
+def log_softmax(z: np.ndarray) -> np.ndarray:
     z = z - z.max(axis=1, keepdims=True)
     return z - np.log(np.exp(z).sum(axis=1, keepdims=True))
 
 
-def solve(X, y, X_val, y_val, classes, epochs, batch, lr, decay):
+def solve(
+    X: list[list[float]],
+    y: list[int],
+    X_val: list[list[float]],
+    y_val: list[int],
+    classes: int,
+    epochs: int,
+    batch: int,
+    lr: float,
+    decay: float,
+) -> list[list[list[float]] | list[float]]:
     X, y = np.asarray(X, float), np.asarray(y)
     X_val, y_val = np.asarray(X_val, float), np.asarray(y_val)
 

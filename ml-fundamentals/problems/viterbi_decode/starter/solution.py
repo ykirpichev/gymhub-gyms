@@ -6,6 +6,6 @@ def solve(
     move: list[list[float]],
     emit: list[list[float]],
     seen: list[int],
-) -> list:
+) -> list[list[int] | float]:
     """Return [path, log_prob]."""
     raise NotImplementedError

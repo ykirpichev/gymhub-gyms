@@ -9,6 +9,6 @@ def solve(
     V: list[list[float]],
     widths: list[int],
     ridge: float,
-) -> list:
+) -> list[list[float] | int]:
     """Return [train_errors, test_errors, worst_width]."""
     raise NotImplementedError

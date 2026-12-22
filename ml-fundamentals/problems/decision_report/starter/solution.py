@@ -9,5 +9,5 @@ def solve(
     cost_fp: float,
     cost_fn: float,
     resamples: list[list[int]],
-) -> dict:
+) -> dict[str, float | str | bool | list[float]]:
     raise NotImplementedError

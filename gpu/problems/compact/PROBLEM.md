@@ -46,11 +46,81 @@ count[0] = len(kept)
 
 A map kernel knows where each output goes. Here the position of an output depends on **how many earlier elements were kept**, which no thread knows on its own. That number is an *exclusive prefix sum* of the 0/1 keep flags:
 
-```
-X      3  -1   0  2.5  -7   4
-flag   1   0   0   1    0   1
-scan   0   1   1   1    2   2      exclusive prefix sum of flag = output index of each kept element
-```
+<figure class="diagram"><svg viewBox="0 0 680 232" width="680" role="img" aria-label="Compaction: flags, exclusive scan, scatter">
+<text x="108" y="35" class="d-text" text-anchor="end">X</text>
+<text x="108" y="87" class="d-text" text-anchor="end">keep?</text>
+<text x="108" y="139" class="d-text" text-anchor="end">scan</text>
+<text x="108" y="217" class="d-text" text-anchor="end">Y</text>
+<rect x="120" y="18" width="56" height="26" rx="0" class="d-a"/>
+<text x="148.0" y="35.0" class="d-text" text-anchor="middle">3</text>
+<rect x="120" y="70" width="56" height="26" rx="0" class="d-a"/>
+<text x="148.0" y="87.0" class="d-text" text-anchor="middle">1</text>
+<rect x="120" y="122" width="56" height="26" rx="0" class="d-a"/>
+<text x="148.0" y="139.0" class="d-text" text-anchor="middle">0</text>
+<path d="M148,150 L148,196" class="d-line" marker-end="url(#d-arrow)"/>
+<rect x="176" y="18" width="56" height="26" rx="0" class="d-fill"/>
+<text x="204.0" y="35.0" class="d-text" text-anchor="middle">-1</text>
+<rect x="176" y="70" width="56" height="26" rx="0" class="d-fill"/>
+<text x="204.0" y="87.0" class="d-text" text-anchor="middle">0</text>
+<rect x="176" y="122" width="56" height="26" rx="0" class="d-fill"/>
+<text x="204.0" y="139.0" class="d-muted" text-anchor="middle">1</text>
+<rect x="232" y="18" width="56" height="26" rx="0" class="d-fill"/>
+<text x="260.0" y="35.0" class="d-text" text-anchor="middle">0</text>
+<rect x="232" y="70" width="56" height="26" rx="0" class="d-fill"/>
+<text x="260.0" y="87.0" class="d-text" text-anchor="middle">0</text>
+<rect x="232" y="122" width="56" height="26" rx="0" class="d-fill"/>
+<text x="260.0" y="139.0" class="d-muted" text-anchor="middle">1</text>
+<rect x="288" y="18" width="56" height="26" rx="0" class="d-a"/>
+<text x="316.0" y="35.0" class="d-text" text-anchor="middle">2.5</text>
+<rect x="288" y="70" width="56" height="26" rx="0" class="d-a"/>
+<text x="316.0" y="87.0" class="d-text" text-anchor="middle">1</text>
+<rect x="288" y="122" width="56" height="26" rx="0" class="d-a"/>
+<text x="316.0" y="139.0" class="d-text" text-anchor="middle">1</text>
+<path d="M316,150 L204,196" class="d-line" marker-end="url(#d-arrow)"/>
+<rect x="344" y="18" width="56" height="26" rx="0" class="d-fill"/>
+<text x="372.0" y="35.0" class="d-text" text-anchor="middle">-7</text>
+<rect x="344" y="70" width="56" height="26" rx="0" class="d-fill"/>
+<text x="372.0" y="87.0" class="d-text" text-anchor="middle">0</text>
+<rect x="344" y="122" width="56" height="26" rx="0" class="d-fill"/>
+<text x="372.0" y="139.0" class="d-muted" text-anchor="middle">2</text>
+<rect x="400" y="18" width="56" height="26" rx="0" class="d-a"/>
+<text x="428.0" y="35.0" class="d-text" text-anchor="middle">4</text>
+<rect x="400" y="70" width="56" height="26" rx="0" class="d-a"/>
+<text x="428.0" y="87.0" class="d-text" text-anchor="middle">1</text>
+<rect x="400" y="122" width="56" height="26" rx="0" class="d-a"/>
+<text x="428.0" y="139.0" class="d-text" text-anchor="middle">2</text>
+<path d="M428,150 L260,196" class="d-line" marker-end="url(#d-arrow)"/>
+<rect x="456" y="18" width="56" height="26" rx="0" class="d-fill"/>
+<text x="484.0" y="35.0" class="d-text" text-anchor="middle">-2</text>
+<rect x="456" y="70" width="56" height="26" rx="0" class="d-fill"/>
+<text x="484.0" y="87.0" class="d-text" text-anchor="middle">0</text>
+<rect x="456" y="122" width="56" height="26" rx="0" class="d-fill"/>
+<text x="484.0" y="139.0" class="d-muted" text-anchor="middle">3</text>
+<rect x="512" y="18" width="56" height="26" rx="0" class="d-a"/>
+<text x="540.0" y="35.0" class="d-text" text-anchor="middle">8</text>
+<rect x="512" y="70" width="56" height="26" rx="0" class="d-a"/>
+<text x="540.0" y="87.0" class="d-text" text-anchor="middle">1</text>
+<rect x="512" y="122" width="56" height="26" rx="0" class="d-a"/>
+<text x="540.0" y="139.0" class="d-text" text-anchor="middle">3</text>
+<path d="M540,150 L316,196" class="d-line" marker-end="url(#d-arrow)"/>
+<rect x="120" y="200" width="56" height="26" rx="0" class="d-a"/>
+<text x="148.0" y="217.0" class="d-text" text-anchor="middle">3</text>
+<rect x="176" y="200" width="56" height="26" rx="0" class="d-a"/>
+<text x="204.0" y="217.0" class="d-text" text-anchor="middle">2.5</text>
+<rect x="232" y="200" width="56" height="26" rx="0" class="d-a"/>
+<text x="260.0" y="217.0" class="d-text" text-anchor="middle">4</text>
+<rect x="288" y="200" width="56" height="26" rx="0" class="d-a"/>
+<text x="316.0" y="217.0" class="d-text" text-anchor="middle">8</text>
+<rect x="344" y="200" width="56" height="26" rx="0" class="d-box"/>
+<text x="372.0" y="217.0" class="d-muted" text-anchor="middle">0</text>
+<rect x="400" y="200" width="56" height="26" rx="0" class="d-box"/>
+<text x="428.0" y="217.0" class="d-muted" text-anchor="middle">0</text>
+<rect x="456" y="200" width="56" height="26" rx="0" class="d-box"/>
+<text x="484.0" y="217.0" class="d-muted" text-anchor="middle">0</text>
+<rect x="512" y="200" width="56" height="26" rx="0" class="d-box"/>
+<text x="540.0" y="217.0" class="d-muted" text-anchor="middle">0</text>
+</svg>
+<figcaption>The scan counts the kept values before each position. For a kept value, that count is its place in Y. The rest of Y is filled with 0, and count is 4.</figcaption></figure>
 
 So compaction is: flags, scan, scatter. The interesting part is doing the scan cheaply at three scales.
 

@@ -1,0 +1,13 @@
+{
+  "title": "Subtract what you already knew",
+  "difficulty": "easy",
+  "summary": "Use last month's spending to shrink the error bar of this month's test.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "CUPED",
+    "variance reduction",
+    "covariate",
+    "regression adjustment"
+  ]
+}

@@ -1,14 +1,13 @@
 {
-  "title": "Bias, variance and the data you train on",
+  "title": "Bias and variance are measurable",
   "difficulty": "easy",
-  "summary": "A lesson: under- and overfitting, regularization, and the data problems that hurt more than the model.",
+  "summary": "Refit two models on many training sets and split their error into bias, variance and noise.",
   "kind": "lesson",
-  "minutes": 8,
+  "minutes": 7,
   "concepts": [
-    "bias-variance",
+    "bias",
+    "variance",
     "regularization",
-    "overfitting",
-    "data leakage",
-    "class imbalance"
+    "learning curves"
   ]
 }

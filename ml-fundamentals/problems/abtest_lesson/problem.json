@@ -1,0 +1,13 @@
+{
+  "title": "Size the test before you start",
+  "difficulty": "easy",
+  "summary": "Simulate an A/B test with no effect and look at it every day.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "A/B testing",
+    "power",
+    "sample size",
+    "peeking"
+  ]
+}

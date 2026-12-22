@@ -1,0 +1,14 @@
+{
+  "title": "The mix changed, the classes did not",
+  "difficulty": "easy",
+  "summary": "Correct a model's probabilities for a new base rate.",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "covariate shift",
+    "label shift",
+    "concept drift",
+    "base rate",
+    "Bayes rule"
+  ]
+}

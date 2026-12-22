@@ -1,0 +1,13 @@
+{
+  "title": "Draw the double descent curve",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "double descent",
+    "random features",
+    "minimum-norm least squares",
+    "ridge"
+  ]
+}

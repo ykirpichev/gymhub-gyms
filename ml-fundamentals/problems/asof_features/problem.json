@@ -1,0 +1,13 @@
+{
+  "title": "Build features without the future",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "point-in-time join",
+    "windows",
+    "prefix sums",
+    "training-serving skew"
+  ]
+}

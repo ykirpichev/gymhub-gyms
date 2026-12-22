@@ -1,20 +1,33 @@
-# Trees, ensembles and gradient descent
+# One split at a time
 
-**A decision tree** splits the data again and again on one feature and a threshold. At each node it picks the split that most reduces **impurity**. For classification, the Gini impurity of a node with class proportions $p_k$ is $G = 1 - \sum_k p_k^2$, which is 0 for a pure node; entropy, $-\sum_k p_k \log p_k$, behaves similarly. A split's quality is the parent's impurity minus the size-weighted impurity of its children. For regression, the impurity is the variance. Trees are easy to read and need no feature scaling, but a deep tree memorizes its training set: limit its depth or minimum leaf size, or prune it.
+```python
+def gini(labels):
+    n = len(labels)
+    return 1 - sum((labels.count(c) / n) ** 2 for c in set(labels))
 
-**Ensembles** fix the variance of single trees:
 
-- **Bagging** trains many trees on bootstrap samples and averages them. A **random forest** also picks a random subset of features at each split, so the trees are less alike and averaging cancels more of the noise. Bagging lowers variance.
-- **Boosting** trains trees one after another, each fitting what the ensemble so far gets wrong. In **gradient boosting**, each new tree fits the negative gradient of the loss (the residuals, for squared error), and its predictions are added with a small learning rate. Boosting lowers bias; too many rounds overfit, so use early stopping.
+age = [22, 25, 31, 38, 47, 52]
+churn = ["yes", "yes", "no", "no", "no", "yes"]
 
-**Gradient descent** moves the parameters against the gradient: $\theta \leftarrow \theta - \eta \nabla L(\theta)$. The learning rate $\eta$ is the knob that matters most: too large diverges, too small crawls. Variants:
+parent = gini(churn)
+for i in range(1, 6):
+    left, right = churn[:i], churn[i:]                 # age is already sorted
+    after = (len(left) * gini(left) + len(right) * gini(right)) / 6
+    print(f"age < {(age[i - 1] + age[i]) / 2}: gain {parent - after:.3f}")
+```
 
-| Optimizer | Idea |
-|---|---|
-| SGD | a gradient from a mini-batch: noisy but cheap |
-| Momentum | keep a running average of gradients and step along it, smoothing zig-zags |
-| AdaGrad / RMSProp | divide each coordinate's step by the root of its recent squared gradients |
-| Adam | momentum plus RMSProp-style scaling, with bias correction for the first steps |
+The program prints:
 
-> [!NOTE]
-> Trees are invariant to monotone transformations of a feature, so scaling and log transforms change nothing for them, while they matter a lot for gradient descent on linear models and networks.
+```text
+age < 23.5: gain 0.100
+age < 28.0: gain 0.250
+age < 34.5: gain 0.056
+age < 42.5: gain 0.000
+age < 49.5: gain 0.100
+```
+
+A tree picks the feature and threshold with the largest drop in impurity, splits, and repeats in each child. The search is **greedy**: it takes the best split now and never reconsiders. Regression trees use variance instead of Gini.
+
+Only the order of the values matters, so scaling or taking logs of a feature changes nothing. Trees also find interactions without help: a split on age *below* a split on country applies to that country only.
+
+Left alone, a tree grows until every leaf is pure and has memorized the noise. Limit the depth or the rows per leaf, or average many trees.

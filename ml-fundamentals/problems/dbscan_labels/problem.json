@@ -1,0 +1,12 @@
+{
+  "title": "Find delivery hotspots",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "DBSCAN",
+    "connected components",
+    "breadth-first search"
+  ]
+}

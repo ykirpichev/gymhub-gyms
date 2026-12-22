@@ -1,0 +1,13 @@
+{
+  "title": "Fit a Gaussian mixture",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 45,
+  "concepts": [
+    "Gaussian mixture",
+    "EM algorithm",
+    "log-sum-exp",
+    "numerical stability"
+  ]
+}

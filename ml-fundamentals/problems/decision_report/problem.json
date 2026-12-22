@@ -1,0 +1,13 @@
+{
+  "title": "Write the decision report",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 60,
+  "concepts": [
+    "Platt scaling",
+    "decision threshold",
+    "expected cost",
+    "paired bootstrap"
+  ]
+}

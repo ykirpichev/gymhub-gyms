@@ -1,0 +1,14 @@
+{
+  "title": "Repair a training loop",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "debugging",
+    "momentum",
+    "weight decay",
+    "checkpointing",
+    "mini-batches"
+  ]
+}

@@ -1,16 +1,14 @@
 {
-  "title": "Lesson: what gradient descent actually does",
+  "title": "What one gradient step does",
   "difficulty": "easy",
-  "summary": "A lesson: curvature and the stable learning rate, condition number, momentum, initialization variance, batch size and gradient noise, and the loss curves that each failure produces.",
+  "summary": "Watch the sharpest direction limit the learning rate and the flattest one limit the speed.",
   "kind": "lesson",
-  "minutes": 30,
+  "minutes": 8,
   "concepts": [
     "curvature",
-    "condition number",
     "learning rate",
+    "condition number",
     "momentum",
-    "initialization",
-    "batch size",
-    "loss curves"
+    "Adam"
   ]
 }

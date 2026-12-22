@@ -26,7 +26,7 @@ The courses below are marked `"publish": "upload"` in their `gym.json`: they are
 | Course | What it is | Exercises |
 |---|---|---|
 | [`ml-coding`](ml-coding) | ML coding interview practice in Python and NumPy, CPU only: classic models, data preparation and metrics, language-model mechanics, GenAI building blocks, the control loop around agents | code |
-| [`ml-fundamentals`](ml-fundamentals) | The ML breadth interview: algorithms, optimization, evaluation, unsupervised learning, regularization, data handling, deep learning and statistics | choice, typed answers, written answers |
+| [`ml-fundamentals`](ml-fundamentals) | Train, evaluate and compare models, and know how far to trust the result: 12 chapters with a runnable program in every lesson and 32 Python labs (ridge and lasso, as-of joins, alert thresholds, boosted splits, EM, isotonic calibration, A/B tests, training loops), then a project and an interview round | code, choice, typed answers, written answers |
 | [`llm-fundamentals`](llm-fundamentals) | LLMs and GenAI as breadth: transformer internals, KV cache, MoE, post-training (SFT, DPO, GRPO, RLVR), PEFT, inference, decoding, evaluation, multimodal and diffusion | choice, typed answers, written answers |
 | [`ml-system-design`](ml-system-design) | The ML system design round: a lesson with diagrams opening each track (the answer framework, back-of-the-envelope numbers, data and features, retrieval and ranking, evaluation and experiments, LLM serving with KV cache, batching and cost, RAG), short drills, Python exercises with editorials, then worked designs (a video feed, an LLM chat service) and practice prompts graded by rubric | lessons, choice, typed answers, order, match, code, written answers |
 | [`gpu-interview`](gpu-interview) | GPU kernel, ML performance and ML systems interview prep: the CUDA execution model, memory access patterns, rooflines, kernel algorithms simulated in Python (scans, online softmax, flash attention tiles), low precision and quantization, training at scale and LLM serving, with a lesson opening each track and mock deep-dive questions | lessons, choice, typed answers, fill-in kernels, code, written answers |
@@ -64,7 +64,7 @@ Create an API token on the board (**Gyms → Create a gym → API tokens**), the
 GYMHUB_BOARD=https://<board> GYMHUB_TOKEN=gp_… python -m gymhub.cli gym push gyms/ml-coding --wait
 ```
 
-A machine validates `ml-coding` before it goes live. The two fundamentals courses have no code, so they are checked on the board alone. New gyms start private: open the gym's **Manage** panel to make them public. Written answers are graded by Claude when the board has `ANTHROPIC_API_KEY`; otherwise learners compare their answer with the rubric and mark it themselves.
+A machine validates every course with code before it goes live. New gyms start private: open the gym's **Manage** panel to make them public. Written answers are graded by Claude when the board has `ANTHROPIC_API_KEY`; otherwise learners compare their answer with the rubric and mark it themselves.
 
 To run the machine's checks locally first: `python -m gymhub.cli gym validate gyms/ml-coding`.
 

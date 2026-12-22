@@ -1,0 +1,13 @@
+{
+  "title": "Ridge, and leaving one row out for free",
+  "difficulty": "easy",
+  "summary": "Use the leverage of each row to get its leave-one-out residual without refitting.",
+  "kind": "lesson",
+  "minutes": 8,
+  "concepts": [
+    "ridge regression",
+    "hat matrix",
+    "leverage",
+    "leave-one-out"
+  ]
+}

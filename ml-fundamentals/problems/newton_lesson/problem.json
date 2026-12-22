@@ -1,0 +1,13 @@
+{
+  "title": "Newton's method on logistic regression",
+  "difficulty": "easy",
+  "summary": "Use the curvature p(1 − p) to converge in a few steps, and see why separable data needs a penalty.",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "Newton's method",
+    "Hessian",
+    "separable data",
+    "L2 penalty"
+  ]
+}

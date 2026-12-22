@@ -1,0 +1,13 @@
+{
+  "title": "Estimate this month's class mix",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 35,
+  "concepts": [
+    "label shift",
+    "EM algorithm",
+    "Bayes rule",
+    "unlabeled data"
+  ]
+}

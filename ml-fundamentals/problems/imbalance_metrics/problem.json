@@ -1,9 +1,9 @@
 {
   "title": "99.5% accuracy, no frauds caught",
   "difficulty": "easy",
-  "minutes": 3,
   "summary": "Why accuracy, precision, and recall part ways on a rare class.",
   "kind": "choice",
+  "minutes": 3,
   "choices": [
     {
       "id": "a",
@@ -21,5 +21,6 @@
       "id": "d",
       "text": "Report specificity and the false positive rate. With 99.5% of traffic legitimate, those two numbers describe almost every decision the model makes."
     }
-  ]
+  ],
+  "multiple": false
 }

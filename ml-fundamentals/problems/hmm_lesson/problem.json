@@ -1,0 +1,13 @@
+{
+  "title": "The hidden state behind a sequence",
+  "difficulty": "easy",
+  "summary": "Keep the best path into each state, and compare it with choosing each state alone.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "hidden Markov model",
+    "Viterbi",
+    "dynamic programming",
+    "forward-backward"
+  ]
+}

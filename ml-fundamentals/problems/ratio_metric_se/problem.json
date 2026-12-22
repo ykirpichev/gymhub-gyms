@@ -1,0 +1,13 @@
+{
+  "title": "Test a click-through rate properly",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "delta method",
+    "ratio metric",
+    "A/B testing",
+    "unit of randomization"
+  ]
+}

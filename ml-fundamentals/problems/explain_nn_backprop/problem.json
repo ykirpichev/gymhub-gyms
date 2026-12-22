@@ -1,9 +1,0 @@
-{
-  "title": "A network and the backward pass",
-  "difficulty": "hard",
-  "minutes": 20,
-  "summary": "Feedforward nets, backpropagation, and what depth adds beyond a linear model.",
-  "kind": "essay",
-  "min_words": 80,
-  "max_words": 360
-}

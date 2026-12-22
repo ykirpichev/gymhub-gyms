@@ -1,0 +1,12 @@
+{
+  "title": "A perfect score on random labels",
+  "difficulty": "easy",
+  "summary": "Select features before splitting and get 97% accuracy from pure noise.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "data leakage",
+    "feature selection",
+    "train-test contamination"
+  ]
+}

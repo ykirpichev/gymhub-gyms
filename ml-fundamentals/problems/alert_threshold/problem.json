@@ -1,0 +1,13 @@
+{
+  "title": "Staff a fraud queue",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "decision threshold",
+    "expected cost",
+    "ties",
+    "capacity"
+  ]
+}

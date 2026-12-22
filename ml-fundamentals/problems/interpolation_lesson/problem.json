@@ -1,0 +1,13 @@
+{
+  "title": "More parameters than data",
+  "difficulty": "easy",
+  "summary": "Among all the fits with zero training error, least squares by SVD picks the smallest.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "overparameterization",
+    "minimum-norm solution",
+    "implicit regularization",
+    "double descent"
+  ]
+}

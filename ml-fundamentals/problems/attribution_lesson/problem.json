@@ -1,0 +1,13 @@
+{
+  "title": "Who gets credit for a prediction?",
+  "difficulty": "easy",
+  "summary": "Average a feature's contribution over every order of arrival, and see where importance scores mislead.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "Shapley values",
+    "SHAP",
+    "permutation importance",
+    "impurity importance"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Missing values pick a side",
+  "difficulty": "easy",
+  "summary": "Let the training loss decide where rows without a value go.",
+  "kind": "lesson",
+  "minutes": 4,
+  "concepts": [
+    "missing values",
+    "default direction",
+    "informative missingness"
+  ]
+}

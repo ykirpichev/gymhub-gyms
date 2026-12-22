@@ -1,0 +1,14 @@
+{
+  "title": "Average trees, and test them for free",
+  "difficulty": "easy",
+  "summary": "Bootstrap samples leave out a third of the rows, and correlation limits what averaging can do.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "bagging",
+    "random forest",
+    "bootstrap",
+    "out-of-bag",
+    "correlation"
+  ]
+}

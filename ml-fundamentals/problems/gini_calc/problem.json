@@ -1,8 +1,8 @@
 {
   "title": "Gini of one node",
   "difficulty": "easy",
-  "minutes": 3,
   "summary": "Impurity of a node with two class counts.",
   "kind": "answer",
+  "minutes": 3,
   "placeholder": "Gini, e.g. 0.250"
 }

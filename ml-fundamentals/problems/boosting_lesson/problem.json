@@ -1,16 +1,14 @@
 {
-  "title": "Lesson: trees that learn from their mistakes",
+  "title": "Boosting is gradient descent on predictions",
   "difficulty": "easy",
-  "summary": "A lesson: gradient boosting as functional gradient descent, XGBoost's leaf weights and split gain, histogram splits, random-forest variance, and feature importance and Shapley values done right.",
+  "summary": "Fit small trees to gradients and hessians, with the leaf weight and gain XGBoost uses.",
   "kind": "lesson",
-  "minutes": 30,
+  "minutes": 8,
   "concepts": [
     "gradient boosting",
     "XGBoost",
-    "LightGBM",
-    "random forest",
-    "variance reduction",
-    "feature importance",
-    "SHAP"
+    "leaf weight",
+    "gain",
+    "shrinkage"
   ]
 }

@@ -1,8 +1,13 @@
 {
-  "title": "What learning from data means",
+  "title": "Fit three models, trust one number",
   "difficulty": "easy",
-  "summary": "A lesson: examples, a model, a loss, and data the model never saw.",
+  "summary": "Fit polynomials of three degrees, choose one on validation data and score it once on test data.",
   "kind": "lesson",
-  "minutes": 5,
-  "concepts": ["empirical risk", "generalization"]
+  "minutes": 7,
+  "concepts": [
+    "training loss",
+    "validation",
+    "generalization",
+    "overfitting"
+  ]
 }

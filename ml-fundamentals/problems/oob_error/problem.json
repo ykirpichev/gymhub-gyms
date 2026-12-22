@@ -1,0 +1,13 @@
+{
+  "title": "Score a forest out of bag",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "out-of-bag error",
+    "bootstrap",
+    "majority vote",
+    "incremental counts"
+  ]
+}

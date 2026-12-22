@@ -1,0 +1,12 @@
+{
+  "title": "Estimate the useful batch size",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "gradient noise scale",
+    "batch size",
+    "unbiased estimate"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Three checks before a long run",
+  "difficulty": "easy",
+  "summary": "Check the first loss, a gradient and an overfit batch, in one minute.",
+  "kind": "lesson",
+  "minutes": 7,
+  "concepts": [
+    "debugging",
+    "gradient check",
+    "weight decay",
+    "checkpointing"
+  ]
+}

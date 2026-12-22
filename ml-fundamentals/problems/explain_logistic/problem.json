@@ -1,9 +1,0 @@
-{
-  "title": "Explain logistic regression",
-  "difficulty": "medium",
-  "minutes": 10,
-  "summary": "Sigmoid, logit, and the loss you actually train.",
-  "kind": "essay",
-  "min_words": 70,
-  "max_words": 320
-}

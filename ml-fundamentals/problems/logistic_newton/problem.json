@@ -1,0 +1,13 @@
+{
+  "title": "Fit a churn model in ten steps",
+  "difficulty": "hard",
+  "summary": "",
+  "kind": "code",
+  "minutes": 40,
+  "concepts": [
+    "logistic regression",
+    "Newton's method",
+    "numerical stability",
+    "step halving"
+  ]
+}

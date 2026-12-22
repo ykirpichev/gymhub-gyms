@@ -1,0 +1,12 @@
+{
+  "title": "Calibration when one number is not enough",
+  "difficulty": "easy",
+  "summary": "Repair rates that go the wrong way by pooling neighbours.",
+  "kind": "lesson",
+  "minutes": 5,
+  "concepts": [
+    "isotonic regression",
+    "pool adjacent violators",
+    "monotonicity"
+  ]
+}

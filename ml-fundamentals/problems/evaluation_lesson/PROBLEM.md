@@ -1,28 +1,41 @@
 # Measuring a classifier
 
-A binary classifier's predictions fall into four cells:
+```python
+import numpy as np
 
-| | Predicted positive | Predicted negative |
-|---|---|---|
-| **Actually positive** | true positive (TP) | false negative (FN) |
-| **Actually negative** | false positive (FP) | true negative (TN) |
+y = np.array([1, 1, 0, 1, 0, 0, 0, 0, 0, 0])
+score = np.array([0.95, 0.80, 0.75, 0.40, 0.35, 0.30, 0.20, 0.15, 0.10, 0.05])
 
-Every common metric is a ratio of these cells:
+for threshold in (0.7, 0.4):
+    flagged = score >= threshold
+    tp, fp = np.sum(flagged & (y == 1)), np.sum(flagged & (y == 0))
+    precision, recall, fpr = tp / flagged.sum(), tp / y.sum(), fp / (y == 0).sum()
+    print(f"t={threshold}: precision {precision:.2f}  recall {recall:.2f}  FPR {fpr:.2f}")
 
-- **Precision** $= TP / (TP + FP)$: of what we flagged, how much was right.
-- **Recall** (sensitivity, true positive rate) $= TP / (TP + FN)$: of what was there, how much we found.
-- **Specificity** $= TN / (TN + FP)$; the **false positive rate** is $\text{FPR} = 1 - \text{specificity}$.
-- **F1** $= 2PR / (P + R)$, the harmonic mean, which is low if either is low.
-- **Accuracy** $= (TP + TN) / N$, which is misleading when classes are imbalanced: predicting "negative" for a 1% positive class scores 99%.
+pairs = score[y == 1][:, None] > score[y == 0][None, :]
+print("ROC AUC", round(pairs.mean(), 3))
+```
 
-Most classifiers output a score, and a **threshold** turns it into a decision. Sweeping the threshold traces curves:
+The program prints:
 
-- The **ROC curve** plots the true positive rate against the false positive rate. Its area (**ROC AUC**) is the probability that a random positive scores above a random negative; 0.5 is chance. It ignores class balance.
-- The **precision-recall curve** is more informative when positives are rare, because precision collapses as false positives pile up, while the false positive rate barely moves.
+```text
+t=0.7: precision 0.67  recall 0.67  FPR 0.14
+t=0.4: precision 0.75  recall 1.00  FPR 0.14
+ROC AUC 0.952
+```
 
-For more than two classes, compute a metric per class and average: **macro** averages the per-class numbers equally, **micro** pools all the counts first (so frequent classes dominate).
+| Metric | Question it answers |
+|---|---|
+| precision, `TP / (TP + FP)` | Of the rows we flagged, how many were right? |
+| recall, `TP / (TP + FN)` | Of the real positives, how many did we find? |
+| false positive rate, `FP / (FP + TN)` | Of the real negatives, how many did we bother? |
+| specificity, `1 − FPR` | Of the real negatives, how many did we leave alone? |
+| F1 | the harmonic mean of precision and recall, low if either is low |
+| accuracy | of all rows, how many were right? 99% for "never fraud" when 1% is fraud |
 
-**Model selection** needs data the model never trained on. **k-fold cross-validation** splits the training data into $k$ folds, trains on $k - 1$ and validates on the remaining one, $k$ times, and averages. Use **stratified** folds for imbalanced classes and **grouped** or time-based splits when rows are not independent (the same user, or a time series). Keep a test set aside and look at it once.
+**ROC AUC** is the probability that a random positive outranks a random negative. It ignores how rare positives are. If one row in a thousand is positive, a false positive rate of 1% sounds small but means ten false alarms per positive: use the **precision-recall curve** or precision at the recall you need.
+
+For several classes, *macro* averages the per-class metrics, so a rare class counts as much as a common one; *micro* pools the counts, so common classes dominate.
 
 > [!WARNING]
-> Choosing the threshold, features or hyperparameters on the test set leaks it into the model, and the reported score becomes optimistic.
+> A threshold, a feature or a hyperparameter chosen on the test set leaks it into the model. Tune on validation data and score the test set once.

@@ -1,0 +1,13 @@
+{
+  "title": "Get more out of the same users",
+  "difficulty": "medium",
+  "summary": "",
+  "kind": "code",
+  "minutes": 30,
+  "concepts": [
+    "CUPED",
+    "variance reduction",
+    "missing covariate",
+    "A/B testing"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "How large a batch is worth it?",
+  "difficulty": "easy",
+  "summary": "Measure how much of a mini-batch gradient is signal.",
+  "kind": "lesson",
+  "minutes": 6,
+  "concepts": [
+    "gradient noise",
+    "batch size",
+    "linear scaling rule",
+    "critical batch size"
+  ]
+}

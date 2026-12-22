@@ -30,6 +30,39 @@ conversation 1:  q = [0, 2]   length = 1
     O[1] = [5, 6]
 ```
 
+<figure class="diagram"><svg viewBox="0 0 680 276" width="680" role="img" aria-label="Two warps share the keys of one query and merge their partial results">
+<text x="20" y="18" class="d-text" text-anchor="start">Four keys with scores 2, 1, 3, 0 and values 10, 20, 30, 40. Two warps.</text>
+<rect x="120" y="32" width="60" height="26" rx="0" class="d-a"/>
+<text x="150.0" y="49.0" class="d-text" text-anchor="middle">2.0</text>
+<rect x="120" y="60" width="60" height="26" rx="0" class="d-a"/>
+<text x="150.0" y="77.0" class="d-text" text-anchor="middle">10</text>
+<rect x="180" y="32" width="60" height="26" rx="0" class="d-b"/>
+<text x="210.0" y="49.0" class="d-text" text-anchor="middle">1.0</text>
+<rect x="180" y="60" width="60" height="26" rx="0" class="d-b"/>
+<text x="210.0" y="77.0" class="d-text" text-anchor="middle">20</text>
+<rect x="240" y="32" width="60" height="26" rx="0" class="d-a"/>
+<text x="270.0" y="49.0" class="d-text" text-anchor="middle">3.0</text>
+<rect x="240" y="60" width="60" height="26" rx="0" class="d-a"/>
+<text x="270.0" y="77.0" class="d-text" text-anchor="middle">30</text>
+<rect x="300" y="32" width="60" height="26" rx="0" class="d-b"/>
+<text x="330.0" y="49.0" class="d-text" text-anchor="middle">0.0</text>
+<rect x="300" y="60" width="60" height="26" rx="0" class="d-b"/>
+<text x="330.0" y="77.0" class="d-text" text-anchor="middle">40</text>
+<text x="108" y="49" class="d-text" text-anchor="end">score</text>
+<text x="108" y="77" class="d-text" text-anchor="end">value</text>
+<text x="20" y="117" class="d-text" text-anchor="start">warp 0</text>
+<rect x="80" y="100" width="240" height="26" rx="0" class="d-a"/>
+<text x="200.0" y="117.0" class="d-text" text-anchor="middle">m = 3, l = 1.3679, acc = 33.679</text>
+<text x="350" y="117" class="d-text" text-anchor="start">warp 1</text>
+<rect x="410" y="100" width="240" height="26" rx="0" class="d-b"/>
+<text x="530.0" y="117.0" class="d-text" text-anchor="middle">m = 1, l = 1.3679, acc = 34.715</text>
+<text x="20" y="156" class="d-muted" text-anchor="start">The largest m is 3. Warp 1 measured against 1, so its l and acc shrink by exp(1 - 3) = 0.1353:</text>
+<text x="20" y="184" class="d-text" text-anchor="start">l = 1.3679 + 0.1353 * 1.3679 = 1.5530</text>
+<text x="20" y="208" class="d-text" text-anchor="start">acc = 33.679 + 0.1353 * 34.715 = 38.377</text>
+<text x="20" y="244" class="d-text" text-anchor="start">output = acc / l = 24.711, the same as one softmax over all four keys</text>
+</svg>
+<figcaption>Each warp works as if its keys were the only ones. Before you add the partial sums, bring them to the same maximum.</figcaption></figure>
+
 ## Arguments
 
 | Name     | Type           | Shape       | Role   |

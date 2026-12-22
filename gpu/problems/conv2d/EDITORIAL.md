@@ -1,51 +1,60 @@
 #### The idea
-The 2D version of `conv1d`. A block computes a tile of outputs (say 16 × 16), so it needs an input tile of
-`(16 + KH - 1) × (16 + KW - 1)` values. Load that into shared memory once, load the filter (at most 15 × 15) once,
-then each thread computes one output from shared memory.
+The 2D version of `conv1d`. One thread writes four outputs next to each other. For every filter row it slides over the inputs
+once, with the last three in registers, so each input it loads serves all four outputs. The filter is in constant memory, where
+one read serves a whole warp.
 
 #### A solution
 ```cuda
-#define TO 16                                   // output tile
-#define MAXK 15
+__constant__ float filt[15 * 15];                   // one read serves the whole warp
 
-__global__ void conv2d_kernel(const float* A, const float* F, float* C, int H, int W, int KH, int KW) {
-    __shared__ float in[TO + MAXK - 1][TO + MAXK - 1];
-    __shared__ float f[MAXK * MAXK];
+__global__ void conv2d_kernel(const float* A, float* C, int H, int W, int KH, int KW) {
     int OH = H - KH + 1, OW = W - KW + 1;
-    int r0 = blockIdx.y * TO, c0 = blockIdx.x * TO;
-    int th = TO + KH - 1, tw = TO + KW - 1;
-    int tid = threadIdx.y * TO + threadIdx.x;
-    for (int t = tid; t < th * tw; t += TO * TO) {
-        int r = r0 + t / tw, c = c0 + t % tw;
-        in[t / tw][t % tw] = (r < H && c < W) ? A[(size_t)r * W + c] : 0.0f;
+    int i = blockIdx.y * blockDim.y + threadIdx.y;
+    int j = (blockIdx.x * blockDim.x + threadIdx.x) * 4;
+    if (i >= OH || j >= OW) return;
+    float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f, c3 = 0.0f;
+    for (int u = 0; u < KH; ++u) {
+        const float* row = A + (size_t)(i + u) * W;
+        float a = row[j], b = row[min(j + 1, W - 1)], c = row[min(j + 2, W - 1)];
+        for (int v = 0; v < KW; ++v) {
+            float d = row[min(j + v + 3, W - 1)], f = filt[u * KW + v];
+            c0 += a * f; c1 += b * f; c2 += c * f; c3 += d * f;
+            a = b; b = c; c = d;
+        }
     }
-    for (int t = tid; t < KH * KW; t += TO * TO) f[t] = F[t];
-    __syncthreads();
-    int i = r0 + threadIdx.y, j = c0 + threadIdx.x;
-    if (i < OH && j < OW) {
-        float acc = 0.0f;
-        for (int u = 0; u < KH; ++u)
-            for (int v = 0; v < KW; ++v)
-                acc += in[threadIdx.y + u][threadIdx.x + v] * f[u * KW + v];
-        C[(size_t)i * OW + j] = acc;
-    }
+    float* out = C + (size_t)i * OW + j;
+    out[0] = c0;
+    if (j + 1 < OW) out[1] = c1;
+    if (j + 2 < OW) out[2] = c2;
+    if (j + 3 < OW) out[3] = c3;
 }
 
 extern "C" void solve(const float* A, const float* F, float* C, int H, int W, int KH, int KW) {
-    dim3 threads(TO, TO);
-    dim3 blocks((W - KW + 1 + TO - 1) / TO, (H - KH + 1 + TO - 1) / TO);
-    conv2d_kernel<<<blocks, threads>>>(A, F, C, H, W, KH, KW);
+    cudaMemcpyToSymbol(filt, F, KH * KW * sizeof(float), 0, cudaMemcpyDeviceToDevice);
+    dim3 threads(32, 8);
+    dim3 blocks((W - KW + 1 + 127) / 128, (H - KH + 1 + 7) / 8);
+    conv2d_kernel<<<blocks, threads>>>(A, C, H, W, KH, KW);
     cudaDeviceSynchronize();
 }
 ```
 
 #### What it costs
-`2 · KH · KW` FLOPs per output. With a 3 × 3 filter it is memory-bound; with 15 × 15 it is 450 FLOPs per output and
-compute-bound, and the shared tile is what keeps it so: without it, every input is fetched up to 225 times.
+`2 · KH · KW` FLOPs per output. The benchmark has a 7 × 7 filter and 16.7 million outputs. Times on a Jetson Orin:
+
+| Version | Time |
+| --- | --- |
+| One output per thread, straight from global memory | 35.2 ms |
+| A 16 × 16 block with its input tile and the filter in shared memory | 35.8 ms |
+| Four outputs per thread, filter in global memory | 20.1 ms |
+| The same with the filter in constant memory | 17.5 ms |
+
+The shared tile gains nothing here. The first version does 98 loads per output, and the tile does the same 98 from shared memory.
+The sliding window does `7 · (7 + 3) / 4`, about 18 loads of `A`, and a quarter of the filter reads.
 
 #### Pitfalls
 - Output index arithmetic: `C` has `OW = W - KW + 1` columns, not `W`.
-- Loading the tile with one element per thread only covers 16 × 16; the halo needs the strided loop above.
+- The window looks up to three columns past the last output's inputs. Clamp the column, or the last rows read past the end of `A`.
+- With a shared tile, one element per thread only covers 16 × 16. The halo needs a loop: `for (t = tid; t < th * tw; t += 256)`.
 - Real CNN layers have channels and batches, and libraries turn them into a GEMM (im2col) or use Winograd/FFT.
   Mention it if asked how cuDNN does it.
 

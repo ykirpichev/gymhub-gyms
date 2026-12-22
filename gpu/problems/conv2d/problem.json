@@ -8,5 +8,9 @@
     "halo",
     "shared memory",
     "tiling"
-  ]
+  ],
+  "medals": {
+    "silver": 1,
+    "gold": 1.8
+  }
 }

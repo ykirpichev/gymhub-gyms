@@ -18,8 +18,9 @@ extern "C" void solve(const float* ids, const float* table, float* out, int N, i
 ```
 
 #### What it costs
-`8ND` bytes (read a row, write a row): a pure copy, memory-bound. Copy with `float4` when `D % 4 == 0` to cut the
-instruction count by four. Repeated ids hit L2, so the real read traffic can be lower.
+`8ND` bytes (read a row, write a row): a pure copy, memory-bound. Copying with `float4` cuts the instruction count by
+four, but on a Jetson Orin it changes nothing (4.2 ms both ways): the copy already waits for memory. One thread per token takes
+63 ms there. Repeated ids hit L2, so the real read traffic can be lower.
 
 #### Pitfalls
 - Indexing `table` with the float directly: convert with `(int)ids[i]` first.

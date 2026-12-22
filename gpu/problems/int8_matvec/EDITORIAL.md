@@ -51,7 +51,8 @@ extern "C" void solve(const int8_t* W, const float* scale, const __half* x, floa
 
 #### What it costs
 `N · K` bytes of weights dominate. `x` is re-read by every row, 2 bytes per weight, but it is small and comes from cache;
-staging it in shared memory as FP32 once per block is the next thing to try. If the input is quantized too, the `__dp4a`
+staging it in shared memory as FP32 once per block is the next thing to try. On a Jetson Orin one weight per load takes 3.5 ms.
+Loads of 4, 8 and 16 weights all take 2.4 to 2.5 ms, so the first step matters and the rest does not. If the input is quantized too, the `__dp4a`
 intrinsic does four int8 multiply-adds into an int32 in one instruction.
 
 #### Pitfalls

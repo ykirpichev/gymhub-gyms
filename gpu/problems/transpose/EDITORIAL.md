@@ -29,8 +29,8 @@ extern "C" void solve(const float* A, float* C, int M, int N) {
 ```
 
 #### What it costs
-8 bytes per element, no math: the target is a plain copy's bandwidth. The naive kernel typically reaches a third
-to a half of it; the tiled one gets within 10 to 20 percent.
+8 bytes per element, no math: the target is a plain copy's bandwidth. On a Jetson Orin the naive kernel
+reaches 8% of it (30 ms), whether its reads or its writes are scattered, and the tiled one 51% (4.7 ms).
 
 #### Pitfalls
 - Dropping the `__syncthreads()`: threads read tile entries other threads have not written yet.

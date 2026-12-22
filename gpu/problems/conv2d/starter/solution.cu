@@ -8,8 +8,8 @@ __global__ void conv2d_kernel(const float* A, const float* F, float* C, int H, i
     // 1. Give this thread one output (i, j) and check that it exists. C is smaller than
     //    A.
     // 2. Add up the KH * KW products of the patch of A that starts at (i, j).
-    // 3. When that passes, let the block load its patch of A, border included, into
-    //    shared memory first.
+    // 3. When that passes, let a thread write several neighbouring outputs, so that it
+    //    can use each input it loads more than once.
 }
 
 extern "C" void solve(const float* A, const float* F, float* C, int H, int W, int KH, int KW) {

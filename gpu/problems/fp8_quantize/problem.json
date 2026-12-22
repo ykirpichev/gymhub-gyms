@@ -1,0 +1,16 @@
+{
+  "title": "Quantize to FP8",
+  "difficulty": "medium",
+  "minutes": 35,
+  "summary": "Round scaled FP32 values to the nearest FP8 (E4M3) number and write its 8 bits.",
+  "kind": "code",
+  "concepts": [
+    "FP8",
+    "rounding",
+    "wide loads"
+  ],
+  "medals": {
+    "silver": 2.0,
+    "gold": 4.0
+  }
+}

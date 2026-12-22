@@ -1,0 +1,16 @@
+{
+  "title": "Profile and fix: slow tiles",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "A tiled matmul that is correct but waits for its own shared memory. Find out why and fix it.",
+  "kind": "code",
+  "concepts": [
+    "bank conflicts",
+    "shared memory",
+    "profiling"
+  ],
+  "medals": {
+    "silver": 0.15,
+    "gold": 0.19
+  }
+}

@@ -6,7 +6,21 @@
 
 ## Task
 
-Scale `A` by the number `alpha`, add `B`, and write the result to `C`. The name comes from BLAS: Single-precision A times X Plus Y.
+Multiply every element of `A` by the same number `alpha`, add the matching element of `B`, and write the result to `C`. The name comes from the BLAS library: **S**ingle-precision **A** times **X** **P**lus **Y**. A weight update in training has this shape: new weights = weights − learning rate × gradient.
+
+Do both operations in one kernel. Do not write `alpha * A` to memory first and add `B` later.
+
+## Example
+
+```
+alpha = 2
+A = [1, 2]
+B = [3, 4]
+
+C[0] = 2*1 + 3 = 5
+C[1] = 2*2 + 4 = 8
+C = [5, 8]
+```
 
 ## Arguments
 
@@ -26,15 +40,6 @@ Scale `A` by the number `alpha`, add `B`, and write the result to `C`. The name 
 C[i] = alpha * A[i] + B[i]    for i in [0, N)
 ```
 
-## Example
-
-```
-alpha = 2
-A = [1, 2]
-B = [3, 4]
-C = [2*1 + 3, 2*2 + 4] = [5, 8]
-```
-
 ## How to think about it
 
 Like vector add, every element is independent, so one thread per element works. `alpha` is the same for every thread. It arrives as a kernel argument and needs no memory load per element.
@@ -45,7 +50,7 @@ The kernel is memory-bound: 12 bytes per element for one fused multiply-add. The
 
 The classic bandwidth test. Interviewers expect you to count bytes: two reads and one write per element.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Your SAXPY reaches 60% of the copy bandwidth. What would you check first?
 - Why does an in-place write to `y` still cost a full read and a full write?

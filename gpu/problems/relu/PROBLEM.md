@@ -6,7 +6,18 @@
 
 ## Task
 
-Replace every negative value of `A` with 0 and write the result to `C`. Non-negative values pass through unchanged.
+Copy `A` to `C`, but replace every negative number with 0. Neural networks apply this after almost every linear layer: it lets positive signals through and switches negative ones off.
+
+The structure is the same as in `vector_add`, with one input instead of two. What is new is a decision per element, and the question whether that decision costs anything on a GPU.
+
+## Example
+
+```
+A = [-1, 0, 2]
+C = [ 0, 0, 2]
+```
+
+`-1` is negative, so it becomes 0. `0` and `2` are copied as they are.
 
 ## Arguments
 
@@ -22,13 +33,6 @@ Replace every negative value of `A` with 0 and write the result to `C`. Non-nega
 C[i] = max(A[i], 0)    for i in [0, N)
 ```
 
-## Example
-
-```
-A = [-1, 0, 2]
-C = [ 0, 0, 2]
-```
-
 ## How to think about it
 
 Each output depends only on the input at the same index, so one thread per element is the natural layout. No thread needs anything from another thread.
@@ -41,7 +45,7 @@ The check is exact (`atol=0`). `max` returns one of its inputs unchanged, so the
 
 Asked as a warm-up, usually followed by fusion: where would this ReLU live in a real model?
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Fuse ReLU into the matmul or bias add before it. What does that save, in bytes per element?
 - Write the backward. What does it need from the forward pass?

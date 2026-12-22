@@ -1,7 +1,32 @@
 {
   "title": "Prefix sum",
   "difficulty": "medium",
-  "minutes": 20,
+  "minutes": 35,
   "summary": "Inclusive scan: B[i] = A[0] + A[1] + ... + A[i].",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "scan",
+    "warp shuffles"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.75
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.15,
+      "text": "Build the three kernels from the figure, with one value per thread.\n\n1. Each block scans its own values and writes its total.\n2. Scan the totals. If there are more totals than one block can hold, call your own scan again on them.\n3. Add each block's start to its values.\n\nInside a block, use warp shuffles for the 32 lanes, then a small scan of the warp totals in shared memory."
+    },
+    {
+      "title": "Only sum in the first pass",
+      "target": 0.5,
+      "text": "Your first pass writes all of `B`, and the third pass reads and writes `B` again. That is four trips over the array.\n\n- Let the first pass compute **only the total** of each chunk. It then writes one number per block.\n- Scan the totals.\n- Let the third pass read `A`, start at the chunk's start value, and write `B` once.\n\nNow there are three trips. Also give each thread 16 neighbouring values, so that a block owns 4,096. Load the chunk into shared memory with `float4` loads **along** the array, wait, then let each thread sum its 16 neighbours. Only one number per thread goes through the block scan.\n\nDeclare the shared array as `float4`. A `float` array may start at an address that a `float4` load cannot use."
+    },
+    {
+      "title": "One pass",
+      "target": 0.75,
+      "text": "The two passes over `A` can become one if a block does not wait for all totals, but only for the blocks before it. This is called look-back.\n\nGive each block one 64-bit word, set to 0 before the launch: half of it is a number, the other half says what the number is.\n\n1. A block computes its chunk's total and publishes it as \"total of my chunk\".\n2. It walks back over the earlier blocks and adds up what they published. A word that is still 0 means: read it again.\n3. When it meets a word marked \"total of everything up to here\", it can stop.\n4. It publishes its own \"total of everything up to here\" and finishes its chunk.\n\nOne thread per block does this, while the others wait at a barrier. Declare the words `volatile`, so that every read goes to memory. Write number and mark in **one** 64-bit store, so nobody can see one without the other.\n\nThe method relies on blocks starting roughly in order, which GPUs do in practice."
+    }
+  ]
 }

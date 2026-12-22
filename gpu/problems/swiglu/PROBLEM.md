@@ -6,7 +6,25 @@
 
 ## Task
 
-The feed-forward block of Llama-style models computes a gate and an "up" projection with one matrix multiply, so they arrive packed side by side in one matrix. Each row of `X` holds `cols` gate values followed by `cols` up values. Write `silu(gate) * up` to `Y`.
+The feed-forward block of a Llama-style model computes two things for every output: a value ("up") and a gate that decides how much of the value gets through. Multiply them: `Y = silu(gate) * up`.
+
+Both arrive in one matrix, side by side. Each row of `X` holds `cols` gate values, followed by `cols` up values. So the two inputs of one output sit in the same row, `cols` places apart.
+
+## Example
+
+```
+rows = 2, cols = 2
+           gate   |  up
+X = [[  0,  1,    2,  3],
+     [ -1,  2,  0.5,  4]]
+
+silu(gate) = [[ 0,       0.7311],
+              [-0.2689,  1.7616]]
+Y          = [[ 0,       2.1932],
+              [-0.1345,  7.0464]]
+```
+
+Output `(0, 1)` uses gate `X[0, 1] = 1` and up `X[0, 3] = 3`: `silu(1) = 1 / (1 + exp(-1)) = 0.7311`, times 3 is 2.1932.
 
 ## Arguments
 
@@ -26,18 +44,6 @@ silu(g) = g / (1 + exp(-g))
 Y[r, c] = silu(X[r, c]) * X[r, cols + c]
 ```
 
-## Example
-
-```
-X = [[ 0, 1,   2, 3],          gate = [[ 0, 1],    up = [[2, 3],
-     [-1, 2, 0.5, 4]]                  [-1, 2]]          [0.5, 4]]
-
-silu(gate) = [[ 0,       0.7311],
-              [-0.2689,  1.7616]]
-Y          = [[ 0,       2.1932],
-              [-0.1345,  7.0464]]
-```
-
 ## How to think about it
 
 Written in PyTorch as `F.silu(gate) * up`, this is two kernels: the first writes `silu(gate)` to memory and the second reads it back. A fused kernel reads each input once and writes each output once, which is all a memory-bound operation can do. That is the whole point of the exercise: count the bytes.
@@ -48,7 +54,7 @@ Use one thread per output element. The only trap is `exp(-g)` for very negative 
 
 Tests fusion: gate and up projections, SiLU and a product, done in one memory pass instead of three.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Count the bytes per element fused versus unfused.
 - Why do LLM MLPs use gated units with a hidden size of about 8/3 of the model width?

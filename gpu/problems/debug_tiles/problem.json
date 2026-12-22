@@ -1,0 +1,16 @@
+{
+  "title": "Find the bugs: tiled matmul",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "A tiled matrix multiply with four bugs at its borders. Find them, and prove each fix with a test.",
+  "kind": "code",
+  "concepts": [
+    "tiling",
+    "barriers",
+    "edge cases"
+  ],
+  "medals": {
+    "silver": 0.1,
+    "gold": 0.19
+  }
+}

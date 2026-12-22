@@ -1,7 +1,12 @@
 {
   "title": "Int8 weight matvec",
   "difficulty": "medium",
-  "minutes": 25,
+  "minutes": 30,
   "summary": "y = scale * (W @ x) with int8 weights, per-row scales and an FP16 vector: quantized LLM decoding.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "quantization",
+    "wide loads",
+    "warp shuffles"
+  ]
 }

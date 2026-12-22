@@ -1,7 +1,12 @@
 {
   "title": "2D convolution",
   "difficulty": "medium",
-  "minutes": 25,
+  "minutes": 30,
   "summary": "Valid 2D convolution of an image with a small filter.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "halo",
+    "shared memory",
+    "tiling"
+  ]
 }

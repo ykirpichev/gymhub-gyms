@@ -6,7 +6,17 @@ The scaffold starts as a vector add so the runner works before you change anythi
 
 ## Task
 
-One to three plain sentences: what goes in, what comes out.
+Say it in plain words first: what goes in, what comes out, and where a model or a program uses it. Name what is new compared with the exercises before it.
+
+## Example
+
+```
+A = [1, 2, 3]
+B = [4, 5, 6]
+C = [5, 7, 9]
+```
+
+Then show who does the work: which thread, block or pass produces which part of this result.
 
 ## Arguments
 
@@ -21,14 +31,6 @@ One to three plain sentences: what goes in, what comes out.
 
 ```
 C[i] = A[i] + B[i]
-```
-
-## Example
-
-```
-A = [1, 2, 3]
-B = [4, 5, 6]
-C = [5, 7, 9]
 ```
 
 ## How to think about it

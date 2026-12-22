@@ -60,3 +60,9 @@ tile, with `float4` stores when `C` is a multiple of 4) closes most of the remai
 - Reading `tile[tx][ty]` from an unpadded tile: a 32-way bank conflict that the bench shows as a memory rate stuck
   around half of what it should be.
 - Using the tiled kernel for `C = 3`: 29 of 32 rows of every tile are empty, so most threads do nothing.
+
+#### Follow-up answers
+
+- **Why is the naive kernel slow on the read side but not on the write side? What if you index threads by input element instead?** Threads are numbered along the output, so a warp writes 32 consecutive channels of one pixel, which coalesces, and reads the same pixel from 32 planes, `H·W` floats apart. Numbering threads by input element swaps the problem: the reads coalesce and the writes scatter.
+- **How does the best tile shape change between `C = 3` and `C = 1024`?** With 3 channels a square tile is mostly empty, so make it 3 rows by many pixels, or use one thread per pixel that moves all 3 values. With 1024 channels both directions are long, and a square tile of 32 × 32 or 64 × 64 coalesces both.
+- **Where do bank conflicts appear in your shared-memory tile, and how did you remove them?** On the side that walks down a column of the tile: with 32 columns, all 32 lanes hit the same bank. Padding each row to 33 floats shifts every row by one bank, so the 32 addresses fall in 32 different banks.

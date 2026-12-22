@@ -3,5 +3,35 @@
   "difficulty": "hard",
   "minutes": 70,
   "summary": "Single-head scaled dot-product attention, softmax(Q K^T / sqrt(d)) V.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "online softmax",
+    "tiling"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.67
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.005,
+      "text": "One thread per query row, and three loops over the keys: find the largest score, add up `expf(s - max)`, then add `expf(s - max) / sum * V[j]` into the output row. Recompute the scores in each loop, so that you never store the `N × M` score matrix.\n\nSet the output row to 0 before you add to it."
+    },
+    {
+      "title": "One pass over the keys",
+      "target": 0.04,
+      "text": "Merge the three loops with the running maximum from the example. Keep `m` (largest score so far), `l` (sum of the weights so far) and `acc` (the weighted sum so far, `d` values). When a score raises `m`, multiply `l` and `acc` by `expf(m_old - m_new)`.\n\nStart with `m = -INFINITY`. At the end the output is `acc / l`. You now compute each score once and read `K` and `V` once per query, where the first version computed every score three times."
+    },
+    {
+      "title": "Share the keys, tile the work",
+      "target": 0.25,
+      "text": "Every query still reads all of `K` and `V` for itself. Give a block a tile of 32 queries, and let it bring 32 keys at a time into shared memory for all of them.\n\nFor each tile of keys:\n\n1. Compute the 32 × 32 scores, a small matmul. With 8 × 8 threads, each one computes 4 × 4 of them: the register tiles from `matmul`.\n2. Find the largest score of each query in this tile. The 8 threads that share a query combine their values with 3 shuffle steps.\n3. Update `m` and `l`, and rescale the output, **once per tile** and not once per key.\n4. Multiply the weights with the tile of `V` and add to the output, another small matmul."
+    },
+    {
+      "title": "Tune the inner loops",
+      "target": 0.5,
+      "text": "What is left is mostly two small matmuls per tile. The course's kernel reaches about 0.6x on a Jetson Orin with these:\n\n- Store the `Q` and `K` tiles by column, so that 4 neighbouring queries or keys are one `float4` load.\n- Pass `d` as a template parameter (32, 64, 128), so that the compiler can unroll the loops over it.\n- Reuse the shared memory of the `K` tile for the `V` tile, with a barrier before and after."
+    }
+  ]
 }

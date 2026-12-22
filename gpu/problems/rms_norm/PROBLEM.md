@@ -6,7 +6,20 @@
 
 ## Task
 
-For each row of `X`, divide by the row's root mean square, then multiply column `c` by `weight[c]`. This is the normalization used in Llama, Mistral, Qwen and most recent language models. It is layer norm without the mean and without the bias.
+Bring every row of `X` to the same size. For each row, square all values, take their mean and then the square root: that is the row's root mean square, its typical size. Divide the row by it, then multiply column `c` by a learned `weight[c]`.
+
+This is the normalization in Llama, Mistral, Qwen and most recent language models. It is layer norm without the mean and without the bias, so there is less to compute.
+
+## Example
+
+```
+X      = [[1, 2, 3, 4]]     weight = [1, 1, 2, 0.5]     eps = 1e-6
+
+1. mean of the squares    (1 + 4 + 9 + 16) / 4 = 7.5
+2. one over the root      1 / sqrt(7.5) = 0.36515
+3. scale the row          [0.36515, 0.73030, 1.09545, 1.46059]
+4. times weight           [0.36515, 0.73030, 2.19089, 0.73030]  = Y
+```
 
 ## Arguments
 
@@ -30,15 +43,6 @@ ms      = (1 / cols) * sum over c of X[r, c]^2
 Y[r, c] = X[r, c] / sqrt(ms + eps) * weight[c]
 ```
 
-## Example
-
-```
-X      = [[1, 2, 3, 4]]     weight = [1, 1, 2, 0.5]     eps = 1e-6
-
-ms     = (1 + 4 + 9 + 16) / 4 = 7.5      1 / sqrt(7.5) = 0.36515
-Y      = [[0.36515, 0.73030, 2.19089, 0.73030]]
-```
-
 ## How to think about it
 
 Each row needs one number, the sum of its squares, before any output can be written. So the kernel is a reduction followed by an elementwise pass, like `row_softmax` and `layer_norm`, but with a single reduction instead of two.
@@ -51,7 +55,7 @@ If you did `layer_norm` already, start from it and delete what you do not need.
 
 A memory-bound row reduction that appears in every LLM layer; interviewers look for one read of `X`.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What is the lower bound on time for an 8192 × 4096 FP32 input at 3 TB/s?
 - How would you keep the row in registers between the reduction and the scale?

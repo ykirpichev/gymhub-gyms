@@ -6,7 +6,26 @@
 
 ## Task
 
-Multiply `A` by `B` and write the product to `C`. Each output is the dot product of a row of `A` with a column of `B`.
+Multiply two matrices: `C = A @ B`. To get one number of `C`, take a row of `A` and a column of `B`, multiply them element by element, and add up the products. Most of the time spent in training or running a neural network goes into this operation.
+
+A correct kernel is short. The challenge is speed: the same inputs are needed again and again, and a fast kernel fetches them from slow memory only a few times.
+
+## Example
+
+```
+A = [[1, 2],     B = [[5, 6],
+     [3, 4]]          [7, 8]]
+
+C[0, 0] = row 0 of A · column 0 of B = 1*5 + 2*7 = 19
+C[0, 1] = row 0 of A · column 1 of B = 1*6 + 2*8 = 22
+C[1, 0] = row 1 of A · column 0 of B = 3*5 + 4*7 = 43
+C[1, 1] = row 1 of A · column 1 of B = 3*6 + 4*8 = 50
+
+C = [[19, 22],
+     [43, 50]]
+```
+
+Row 0 of `A` was read twice, once for each column of `C`. With 2048 columns it would be read 2048 times.
 
 ## Arguments
 
@@ -27,26 +46,11 @@ All matrices are row-major. `A[m, k]` is at `A[m * K + k]`, `B[k, n]` is at `B[k
 C[m, n] = sum over k in [0, K) of A[m, k] * B[k, n]
 ```
 
-## Example
-
-```
-A = [[1, 2],     B = [[5, 6],
-     [3, 4]]          [7, 8]]
-
-C[0, 0] = 1*5 + 2*7 = 19
-C[0, 1] = 1*6 + 2*8 = 22
-C[1, 0] = 3*5 + 4*7 = 43
-C[1, 1] = 3*6 + 4*8 = 50
-
-C = [[19, 22],
-     [43, 50]]
-```
-
 ## How to think about it
 
 Every element of `C` is independent, so one thread per output is a correct start. Each one does `K` multiply-adds.
 
-The inputs are heavily shared. Every element of `A` is used by all `N` outputs in its row of `C`, and every element of `B` by all `M` outputs in its column. The naive kernel ignores this and loads two values from global memory for every multiply-add. For the 512 × 512 benchmark that is about 1 GB of loads, while the matrices themselves are 3 MB.
+The inputs are heavily shared. Every element of `A` is used by all `N` outputs in its row of `C`, and every element of `B` by all `M` outputs in its column. The naive kernel ignores this and loads two values from global memory for every multiply-add. For the 2048 × 2048 benchmark that is about 69 GB of loads, while the matrices themselves are 50 MB.
 
 Fast kernels turn that reuse into on-chip reuse. A block loads a tile of `A` and a tile of `B` into shared memory once and every thread in the block reads them many times. Each thread then computes a small patch of `C` from values in registers. Done well, the kernel is limited by arithmetic, not memory. The benchmark reports TFLOP/s, counting `2 * M * N * K` operations.
 
@@ -131,7 +135,7 @@ Fast kernels turn that reuse into on-chip reuse. A block loads a tile of `A` and
 
 The central kernel. Expect the optimization ladder, tile sizes and the roofline numbers.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What are the arithmetic intensity and the roofline time of your size? Is it compute-bound?
 - Walk through: coalescing, shared-memory tiles, register tiles, vectorized loads, double buffering, Tensor Cores.

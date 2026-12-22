@@ -1,7 +1,33 @@
 {
   "title": "MoE grouped matmul",
   "difficulty": "hard",
-  "minutes": 50,
+  "minutes": 60,
   "summary": "Multiply each token by the weight matrix of the expert it was routed to.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "grouped GEMM",
+    "counting sort",
+    "load imbalance"
+  ],
+  "medals": {
+    "silver": 0.4,
+    "gold": 0.9
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.08,
+      "text": "One thread per output `(t, n)`: read the token's expert once, then loop over `k` and add `X[t * K + k] * W[expert * K * N + k * N + n]`.\n\n**Before you bench:** how many times is one weight of expert 0 loaded, if 60 percent of 8,192 tokens use it?"
+    },
+    {
+      "title": "Group the tokens",
+      "target": 0.3,
+      "text": "Tokens of the same expert can share a tile of weights, once they sit next to each other. Move indices, not tokens:\n\n1. Count the tokens of each expert.\n2. Turn the counts into start positions with a scan. There are only a few experts, so the host can do it.\n3. Write each token's index into its expert's range: a list `perm`.\n\nThen run the tiled matmul from `matmul` on every group: row `r` of a tile is token `perm[first + r]`. Cut large groups into tiles of 32 tokens and launch one block per tile, so a popular expert simply gets more blocks."
+    },
+    {
+      "title": "Register tiles",
+      "target": 0.6,
+      "text": "The grouping is cheap, and nearly all the time is now the inner loop of the matmul. Use the kernel from the third step of `matmul`: each thread computes 4 tokens × 4 columns, with one `float4` of `X` and one of the weights per `k`.\n\nThe tile grows to 64 tokens, so expect more half-empty tiles at the ends of the groups. Load the 64 token numbers into shared memory once at the start of the block."
+    }
+  ]
 }

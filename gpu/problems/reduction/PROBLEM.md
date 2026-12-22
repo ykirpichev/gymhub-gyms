@@ -6,7 +6,22 @@
 
 ## Task
 
-Add up every element of `A` and write the total to `out[0]`.
+Add up all the numbers in `A` and write the total to `out[0]`.
+
+So far every thread wrote its own output. Here thousands of threads work towards a single number, so they have to combine their results. Doing that without everybody waiting in line is the point of this exercise, and the pattern returns in softmax, layer norm and every loss function.
+
+## Example
+
+```
+A = [3, 1, 4, 1,   5, 9, 2, 6]        out = [31]
+
+two blocks of 4 threads:
+block 0:   3 + 1 = 4    4 + 1 = 5     then  4 + 5 = 9
+block 1:   5 + 9 = 14   2 + 6 = 8     then  14 + 8 = 22
+together:  9 + 22 = 31
+```
+
+Seven additions, but only three rounds, because additions in the same round do not wait for each other.
 
 ## Arguments
 
@@ -24,19 +39,11 @@ Add up every element of `A` and write the total to `out[0]`.
 out[0] = A[0] + A[1] + ... + A[N - 1]
 ```
 
-Float32 addition is not associative, so a parallel sum can differ slightly from a sequential one. The checker allows `atol = 1e-1` and `rtol = 1e-2`. That still rejects a result that drops part of the vector.
-
-## Example
-
-```
-A = [1, 2, 3, 4]
-pairwise:  (1 + 2) + (3 + 4) = 3 + 7 = 10
-out = [10]
-```
+Float32 addition is not associative, so a parallel sum can differ slightly from a sequential one. The checker allows `atol = 1e-2` and `rtol = 1e-4`: enough for any order of additions, and tight enough to notice a single dropped element.
 
 ## How to think about it
 
-Every element contributes to one shared result, so threads must combine their values. This is the first exercise where they cannot just work alone.
+Every element contributes to one shared result, so threads must combine their values. They cannot just work alone.
 
 Addition can be regrouped. Instead of a chain of `N - 1` dependent adds, add pairs, then pairs of pairs, as a tree. Each level halves the number of values, so the depth is `log2(N)`.
 
@@ -100,7 +107,7 @@ The naive version has every thread do `atomicAdd(out, A[i])`. It is correct, but
 
 Probably the most-asked kernel. Interviewers walk you through the optimization ladder and want the reasons for each step.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Name the steps from the naive tree reduction to a near-peak one, and the bottleneck each fixes.
 - Why must `__syncthreads()` be outside any branch that not all threads take?

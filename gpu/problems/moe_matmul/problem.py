@@ -15,6 +15,15 @@ def reference(X, expert, W, Y, T, E, K, N):
     Y.copy_(out.float())
 
 
+def baseline(X, expert, W, Y, T, E, K, N):
+    """What the benchmark times a solution against: one FP32 cuBLAS matmul per expert, as MoE layers in PyTorch do."""
+    ids = expert.long()
+    for e in range(E):
+        rows = (ids == e).nonzero(as_tuple=True)[0]
+        if rows.numel():
+            Y[rows] = X[rows] @ W[e]
+
+
 def _experts(T, E, seed, skew=False):
     values = cuda_rand(T, seed=seed, low=0.0, high=1.0)
     if skew:
@@ -94,6 +103,8 @@ def build() -> Problem:
             Param("N", "int"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="PyTorch (one matmul per expert)",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

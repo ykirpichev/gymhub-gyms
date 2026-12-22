@@ -3,5 +3,14 @@
   "difficulty": "hard",
   "minutes": 70,
   "summary": "Causal flash attention with FP16 inputs and output: both matmuls on Tensor Cores, the softmax state in FP32.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "Tensor Cores",
+    "online softmax",
+    "mixed precision"
+  ],
+  "medals": {
+    "silver": 0.167,
+    "gold": 0.333
+  }
 }

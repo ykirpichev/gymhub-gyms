@@ -6,7 +6,27 @@
 
 ## Task
 
-Compute a whole linear layer in one kernel: `Y = relu(X @ W.T + b)`, with FP16 inputs and an FP16 output. `W` is stored the way PyTorch stores a layer's weight, one row per **output** feature. The sums are accumulated in FP32; the bias, the ReLU and the conversion back to FP16 happen as the result leaves the kernel, without a separate pass over memory.
+Compute a whole neural network layer in one kernel: `Y = relu(X @ W.T + b)`. That is a matrix multiply, plus a bias per output feature, with negative results set to 0. Inputs and output are FP16, and the sums are kept in FP32.
+
+You could write a separate kernel for each step, but each one would read and write the whole result again. Instead, finish every number while it is still in a register: multiply, add the bias, apply ReLU, convert to FP16, and write it once. This is called a fused epilogue.
+
+`W` is stored the way PyTorch stores a layer's weight, one row per **output** feature.
+
+## Example
+
+```
+X = [[1, 2],      W = [[0.5,  0   ],      b = [1, 0.25]
+     [3, 4]]           [0,   -0.25]]
+
+multiply:   X @ W.T = [[0.5, -0.5 ],
+                       [1.5, -1.0 ]]
+add b:                [[1.5, -0.25],
+                       [2.5, -0.75]]
+ReLU:             Y = [[1.5,  0   ],
+                       [2.5,  0   ]]
+```
+
+The tests use multiples of 16; the example is small to read.
 
 ## Arguments
 
@@ -20,7 +40,7 @@ Compute a whole linear layer in one kernel: `Y = relu(X @ W.T + b)`, with FP16 i
 | `N`  | `int`           |         | size   |
 | `K`  | `int`           |         | size   |
 
-All matrices are row-major. In every test `M`, `N` and `K` are multiples of 16. `X`, `W` and `Y` are `half` and `b` is `float`.
+All matrices are row-major. In every test `M`, `N` and `K` are multiples of 16.
 
 Results must match within `2e-3` (absolute plus relative): room for one FP16 rounding of the output, not for an FP16 accumulator.
 
@@ -30,16 +50,6 @@ Results must match within `2e-3` (absolute plus relative): room for one FP16 rou
 acc[m, n] = sum over k of float(X[m, k]) * float(W[n, k])      accumulated in FP32
 Y[m, n]   = half(max(acc[m, n] + b[n], 0))
 ```
-
-## Example
-
-```
-X = [[1, 2], [3, 4]]      W = [[0.5, 0], [0, -0.25]]      b = [1, 0.25]
-X @ W.T = [[0.5, -0.5], [1.5, -1.0]]
-Y = [[1.5, 0], [2.5, 0]]
-```
-
-(The tests use multiples of 16; the example is small to read.)
 
 ## How to think about it
 
@@ -72,7 +82,7 @@ To see how far the hardware goes, time `torch.relu(X @ W.T + b)` on FP16 tensors
 
 "How would you fuse the bias and activation into the matmul?" is a standard question about inference kernels.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What does fusing the epilogue save, in bytes per output element?
 - Why accumulate in FP32 when both the inputs and the output are FP16?

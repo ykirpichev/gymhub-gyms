@@ -3,5 +3,8 @@
   "difficulty": "easy",
   "minutes": 5,
   "summary": "C = A + B. Already solved, use it to check the toolchain.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "toolchain"
+  ]
 }

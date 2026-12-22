@@ -6,7 +6,20 @@
 
 ## Task
 
-Apply the GELU activation to every element of `X` and write the result to `Y`. Use the tanh approximation, the version used in GPT-2 and many other models.
+Apply the GELU function to every element of `X` and write the results to `Y`. GELU is a smooth version of ReLU: large positive numbers pass through almost unchanged, large negative ones become almost 0, and the switch between the two is a curve instead of a corner.
+
+Use the tanh approximation from the formula below. It is the version in GPT-2 and many other models, and it matches `torch.nn.functional.gelu(x, approximate="tanh")`.
+
+## Example
+
+```
+X         = [-2,      -1,      0,  1,      2     ]
+u         = [-1.8812, -0.8336, 0,  0.8336, 1.8812]
+tanh(u)   = [-0.9546, -0.6824, 0,  0.6824, 0.9546]
+Y         = [-0.0454, -0.1588, 0,  0.8412, 1.9546]
+```
+
+Follow `x = 1` down its column: `u` is 0.8336, its `tanh` is 0.6824, and `0.5 * 1 * (1 + 0.6824) = 0.8412`. ReLU would give 1. For `x = -1`, ReLU would give 0 and GELU gives a small negative number.
 
 ## Arguments
 
@@ -25,15 +38,6 @@ Y[i] = 0.5 * x * (1 + tanh(u))          where x = X[i]
 
 `sqrt(2 / pi)` is about `0.7978845608`. This matches `torch.nn.functional.gelu(x, approximate="tanh")`.
 
-## Example
-
-```
-X         = [-2,      -1,      0,  1,      2     ]
-u         = [-1.8812, -0.8336, 0,  0.8336, 1.8812]
-tanh(u)   = [-0.9546, -0.6824, 0,  0.6824, 0.9546]
-Y         = [-0.0454, -0.1588, 0,  0.8412, 1.9546]
-```
-
 ## How to think about it
 
 Each output depends only on the input at the same index. One thread per element is correct and simple.
@@ -44,7 +48,7 @@ The math is a few multiplies and one `tanh`. That is cheap next to reading and w
 
 Tests whether you know elementwise kernels are memory-bound even with `tanhf` or `erff` in them, and about fast math.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - The exact GELU uses `erf`, the approximation `tanh`. Which would you ship, and how do you check the error?
 - What does `--use_fast_math` change, and when is it unsafe?

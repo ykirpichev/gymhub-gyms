@@ -34,3 +34,9 @@ and a further trick is one histogram per warp.
 - Forgetting to zero `counts` (it starts as NaN) or the shared histogram (shared memory is not initialized).
 - Counting in `float` in shared memory works, but integer counters are exact by construction and faster.
 - Launching one block per 256 elements: then each block merges a whole histogram for very little counting.
+
+#### Follow-up answers
+
+- **Why is a histogram of mostly-equal values much slower than one of uniform values?** Atomics on the same address are done one after another. With uniform values, the 32 lanes of a warp mostly hit different bins. With equal values they all hit one, so each instruction is split into 32 serialized updates.
+- **Privatize the histogram per block in shared memory. When does it stop fitting?** Each resident block needs `bins × 4` bytes, and several blocks share an SM's shared memory. At 256 bins that is 1 KB and no concern. Above roughly 12,000 bins a single block's 48 KB default limit is used up; then sort first, or process the bins in ranges.
+- **Are floating-point atomic sums deterministic? What about integer counts?** Floating-point sums are not: rounding depends on the order, and the order changes from run to run. Integer counts are exact in any order, so they are deterministic.

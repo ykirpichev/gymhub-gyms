@@ -1,7 +1,11 @@
 {
   "title": "Row softmax",
   "difficulty": "medium",
-  "minutes": 20,
+  "minutes": 30,
   "summary": "Softmax over the last dimension of a matrix.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "reduction",
+    "numerics"
+  ]
 }

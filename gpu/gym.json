@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "gpu",
   "title": "CUDA kernels lab",
-  "description": "The lab beside the CUDA course: write real CUDA kernels and run them on a GPU. Each track sits next to the course track of the same name, so you read the lesson there and write the kernels here: indexing warm-ups, gathers and fused activations, coalescing and layout changes, shared-memory tiles, reductions, scans, histograms and compaction, the row-wise kernels behind softmax and normalization, FP16 Tensor Core and int8 kernels, sparse rows, selection and sorting, the grouped matmul of a mixture-of-experts layer, and flash attention. Each exercise is checked against a PyTorch reference and benchmarked against your GPU's memory bandwidth or FLOP/s; the hardest ones add bronze, silver and gold speed targets. For the same kernels in Triton, see the Triton gym.",
+  "description": "The lab beside the CUDA course: write real CUDA kernels and run them on a GPU. Each track sits next to the course track of the same name, so you read the lesson there and write the kernels here: indexing warm-ups, gathers and fused activations, coalescing and layout changes, shared-memory tiles, reductions, scans, histograms and compaction, the row-wise kernels behind softmax and normalization, FP16 Tensor Core and int8 kernels, sparse rows, selection and sorting, the grouped matmul of a mixture-of-experts layer, and flash attention. Each exercise is checked against a PyTorch reference and benchmarked against your GPU's memory bandwidth or FLOP/s; a medal shows how your time compares with PyTorch's on the same GPU. For the same kernels in Triton, see the Triton gym.",
   "sources": [
     {
       "title": "NVIDIA CUDA Samples",
@@ -79,6 +79,10 @@
       "file": "solution.cu"
     }
   ],
+  "medals": {
+    "silver": 0.67,
+    "gold": 1.0
+  },
   "tracks": [
     {
       "name": "Your first kernels",
@@ -89,16 +93,19 @@
         "relu",
         "saxpy",
         "reverse"
-      ]
+      ],
+      "boss": "reverse"
     },
     {
       "name": "How the GPU runs your threads",
-      "summary": "Elementwise and gather kernels where the math, the branches and how many loads are in flight decide the speed. Beside the CUDA course track \"How the GPU runs your threads\".",
+      "summary": "Elementwise and gather kernels where the math, the branches and how many loads are in flight decide the speed, and a loop whose length depends on the data. Beside the CUDA course track \"How the GPU runs your threads\".",
       "exercises": [
         "gelu",
         "embedding",
-        "swiglu"
-      ]
+        "swiglu",
+        "collatz"
+      ],
+      "boss": "collatz"
     },
     {
       "name": "The memory hierarchy",
@@ -107,7 +114,8 @@
         "conv1d",
         "rope",
         "nchw_to_nhwc"
-      ]
+      ],
+      "boss": "nchw_to_nhwc"
     },
     {
       "name": "Shared memory and tiling",
@@ -116,7 +124,8 @@
         "transpose",
         "conv2d",
         "matmul"
-      ]
+      ],
+      "boss": "matmul"
     },
     {
       "name": "Parallel patterns",
@@ -127,18 +136,23 @@
         "matvec",
         "prefix_sum",
         "compact"
-      ]
+      ],
+      "boss": "compact"
     },
     {
       "name": "Performance and profiling",
-      "summary": "Row-wise kernels behind softmax, layer norm, RMSNorm and the loss, measured against memory bandwidth. Beside the CUDA course track \"Performance and profiling\".",
+      "summary": "Row-wise kernels behind softmax, layer norm, RMSNorm and the loss, measured against memory bandwidth, then one slow kernel to profile and one wrong kernel to debug. Beside the CUDA course track \"Performance and profiling\".",
       "exercises": [
         "row_softmax",
         "layer_norm",
         "rms_norm",
         "cross_entropy",
-        "profile_row_sums"
-      ]
+        "profile_row_sums",
+        "debug_dot",
+        "debug_tiles",
+        "profile_tiles"
+      ],
+      "boss": "cross_entropy"
     },
     {
       "name": "Tensor Cores and modern GPUs",
@@ -146,15 +160,19 @@
       "exercises": [
         "gemm_fp16",
         "int8_matvec",
+        "int4_matvec",
+        "fp8_quantize",
         "linear_fp16"
-      ]
+      ],
+      "boss": "linear_fp16"
     },
     {
       "name": "Deep dive: warp-level programming",
       "summary": "A warp per row of a sparse matrix, and what to do when the rows are very different lengths. Beside the CUDA course track \"Deep dive: warp-level programming\".",
       "exercises": [
         "spmv_csr"
-      ]
+      ],
+      "boss": "spmv_csr"
     },
     {
       "name": "Deep dive: scan, sort and select at scale",
@@ -164,14 +182,16 @@
         "sort",
         "merge_sorted",
         "sort_pairs"
-      ]
+      ],
+      "boss": "sort_pairs"
     },
     {
       "name": "Deep dive: GEMM, from tiles to Tensor Cores",
       "summary": "The grouped matmul of a mixture-of-experts layer: many small GEMMs of uneven size in one launch. Beside the CUDA course track \"Deep dive: GEMM, from tiles to Tensor Cores\".",
       "exercises": [
         "moe_matmul"
-      ]
+      ],
+      "boss": "moe_matmul"
     },
     {
       "name": "Capstone projects: softmax, LayerNorm, FlashAttention",
@@ -179,8 +199,11 @@
       "exercises": [
         "attention",
         "causal_attention",
-        "attention_fp16"
-      ]
+        "decode_attention",
+        "attention_fp16",
+        "llama_block"
+      ],
+      "boss": "llama_block"
     }
   ],
   "warmup": [

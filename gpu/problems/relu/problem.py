@@ -24,7 +24,7 @@ def functional_cases():
         "C": cuda_empty(3),
         "N": 3,
     }
-    sizes = [1, 17, 256, 1024]
+    sizes = [1, 17, 256, 1024, 100_003]
     return [known] + [_case(n, index + 1, f"n={n}") for index, n in enumerate(sizes)]
 
 

@@ -1,7 +1,12 @@
 {
   "title": "Matrix transpose",
   "difficulty": "easy",
-  "minutes": 10,
+  "minutes": 25,
   "summary": "C is the transpose of row-major A.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "shared memory",
+    "tiling",
+    "bank conflicts"
+  ]
 }

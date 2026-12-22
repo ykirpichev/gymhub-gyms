@@ -30,7 +30,7 @@ def functional_cases():
         "N": 2,
         "K": 2,
     }
-    shapes = [(1, 1, 1), (2, 3, 4), (17, 19, 13), (64, 64, 64)]
+    shapes = [(1, 1, 1), (2, 3, 4), (17, 19, 13), (64, 64, 64), (200, 333, 129)]
     random_cases = [
         _case(m, n, k, index + 1, f"{m}x{k} @ {k}x{n}") for index, (m, n, k) in enumerate(shapes)
     ]
@@ -38,7 +38,7 @@ def functional_cases():
 
 
 def performance_case(seed: int = 123):
-    return _case(512, 512, 512, seed, "perf")
+    return _case(2048, 2048, 2048, seed, "perf")
 
 
 def traffic(case):

@@ -10,6 +10,14 @@ The starter already computes the right answer: `out[r]` is the sum of row `r` of
 
 Unlike the other exercises, `test` here checks speed as well as correctness. It times your kernel and `torch.sum` on the benchmark input in the same run (medians of 7 runs each, L2 flushed before each) and passes only when your time is at most twice PyTorch's. Because both run on your GPU, the target means the same thing on a laptop card, a Jetson or an H100.
 
+## Example
+
+```
+X = [[1, 2, 3],
+     [-1, 0.5, 4]]
+out = [6, 3.5]
+```
+
 ## Arguments
 
 | Name   | Type           | Shape          | Role   |
@@ -28,14 +36,6 @@ out[r] = X[r][0] + X[r][1] + ... + X[r][cols - 1]
 ```
 
 The checker allows `atol = 1e-2`, `rtol = 1e-4`, so you may add in any order.
-
-## Example
-
-```
-X = [[1, 2, 3],
-     [-1, 0.5, 4]]
-out = [6, 3.5]
-```
 
 ## The workflow
 
@@ -64,7 +64,7 @@ Profiling needs access to the GPU's performance counters. If the summary says it
 
 "Here is a slow kernel and its profile. What is wrong?" is a common GPU interview question. The answer they want has a number in it: how many warps per SM, how many sectors per request, what fraction of peak bandwidth.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - The starter launches 4 blocks of 256 threads for this input. What fraction of an H100's 132 SMs does any work?
 - In the starter, how many bytes apart are the addresses that neighbouring threads of a warp read? How many 32-byte sectors does one warp-wide load touch, and how many of those bytes are used in that instruction?

@@ -29,7 +29,7 @@ def functional_cases():
         "N": 4,
         "K": 3,
     }
-    shapes = [(1, 1), (8, 1), (8, 8), (128, 5), (1000, 7)]
+    shapes = [(1, 1), (8, 1), (8, 8), (128, 5), (1000, 7), (100_003, 33)]
     random_cases = [
         _case(n, k, index + 1, f"n={n},k={k}") for index, (n, k) in enumerate(shapes)
     ]
@@ -37,7 +37,8 @@ def functional_cases():
 
 
 def performance_case(seed: int = 123):
-    return _case(1 << 20, 7, seed, "perf")
+    # 128 MiB moved: far larger than any L2, so the time is not launch cost or cache.
+    return _case(1 << 24, 7, seed, "perf")
 
 
 def traffic(case):

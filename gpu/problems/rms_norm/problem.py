@@ -11,6 +11,11 @@ def reference(X, weight, Y, rows, cols, eps):
     Y.copy_((x * rms * weight.double()).float())
 
 
+def baseline(X, weight, Y, rows, cols, eps):
+    """What the benchmark times a solution against: the same formula in FP32, not the float64 reference."""
+    Y.copy_(X * torch.rsqrt(X.square().mean(dim=1, keepdim=True) + eps) * weight)
+
+
 def _case(rows, cols, seed, name, eps=1e-6, low=-3.0, high=3.0):
     return {
         "_name": name,
@@ -70,6 +75,8 @@ def build() -> Problem:
             Param("eps", "float"),
         ],
         reference=reference,
+        baseline=baseline,
+        baseline_name="PyTorch in FP32",
         functional_cases=functional_cases,
         performance_case=performance_case,
         traffic_bytes=traffic,

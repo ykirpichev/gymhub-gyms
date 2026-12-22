@@ -48,3 +48,9 @@ compute-bound, and the shared tile is what keeps it so: without it, every input 
 - Loading the tile with one element per thread only covers 16 × 16; the halo needs the strided loop above.
 - Real CNN layers have channels and batches, and libraries turn them into a GEMM (im2col) or use Winograd/FFT.
   Mention it if asked how cuDNN does it.
+
+#### Follow-up answers
+
+- **Sketch the shared-memory tile with its halo for a 3×3 filter and a 16×16 block.** 18 × 18 values: 16 × 16 plus a halo of `K - 1 = 2` in each direction. The output at `(r, c)` reads tile rows `r` to `r + 2` and columns `c` to `c + 2`. Neighbouring blocks load the shared border twice.
+- **What is im2col, and what does it cost in memory? When do libraries use implicit GEMM instead?** im2col copies every input window into a column of a matrix, so the convolution becomes one GEMM. It can take up to `KH · KW` times the input's memory. Implicit GEMM never builds that matrix: it computes the input address while loading each tile, and libraries prefer it on GPUs.
+- **Why do GPU convolution libraries prefer channels-last (NHWC) layouts?** The GEMM sums over channels. In NHWC all channels of a pixel are contiguous, so a tile loads with wide, coalesced reads. In NCHW they are `H · W` elements apart.

@@ -1,0 +1,16 @@
+{
+  "title": "Attention with a KV cache",
+  "difficulty": "hard",
+  "minutes": 45,
+  "summary": "One new token per sequence attends to that sequence's cached keys and values, each of its own length.",
+  "kind": "code",
+  "concepts": [
+    "KV cache",
+    "online softmax",
+    "memory-bound"
+  ],
+  "medals": {
+    "silver": 1.0,
+    "gold": 2.0
+  }
+}

@@ -1,7 +1,11 @@
 {
   "title": "Histogram",
   "difficulty": "medium",
-  "minutes": 20,
+  "minutes": 25,
   "summary": "Count how many times each whole number appears in an array.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "atomics",
+    "shared memory"
+  ]
 }

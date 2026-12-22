@@ -3,5 +3,14 @@
   "difficulty": "hard",
   "minutes": 65,
   "summary": "Y = relu(X W^T + b) on Tensor Cores, with the bias, activation and FP16 conversion fused into the GEMM.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "Tensor Cores",
+    "fused epilogue",
+    "WMMA"
+  ],
+  "medals": {
+    "silver": 1.0,
+    "gold": 3.0
+  }
 }

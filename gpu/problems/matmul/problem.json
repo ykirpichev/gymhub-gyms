@@ -1,7 +1,38 @@
 {
   "title": "Matrix multiply",
   "difficulty": "medium",
-  "minutes": 40,
+  "minutes": 45,
   "summary": "C = A @ B for row-major float32 matrices.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "tiling",
+    "register tiles",
+    "compute-bound"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 0.67
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.1,
+      "text": "One thread per output: thread `(m, n)` loops over `k` and adds `A[m * K + k] * B[k * N + n]` in a register, then writes `C[m * N + n]` once. Use a 2D grid of 2D blocks and check `m < M` and `n < N`.\n\n**Before you bench:** every multiply-add loads two floats from global memory. How many bytes is that for 2048 × 2048 × 2048, and how long would your GPU's bandwidth need for them?"
+    },
+    {
+      "title": "Share tiles inside a block",
+      "target": 0.19,
+      "text": "The 1,024 threads of a 32 × 32 block compute a 32 × 32 patch of `C`, so they all need the same 32 rows of `A` and 32 columns of `B`. Load those once:\n\n1. Split `K` into steps of 32. For each step, every thread loads one element of the `A` tile and one of the `B` tile into shared memory.\n2. `__syncthreads()`: the tiles are complete.\n3. Every thread adds its 32 products from shared memory.\n4. `__syncthreads()` again: nobody may overwrite the tiles while someone still reads them.\n\nWrite 0 for elements outside the matrices. Padding then adds nothing to a sum.\n\nDo not expect a big jump. Global traffic drops 32 times, but every multiply-add still needs two loads, now from shared memory. That is the next thing to fix."
+    },
+    {
+      "title": "More outputs per thread",
+      "target": 0.45,
+      "text": "Let one thread compute a 4 × 4 patch of `C` in 16 registers. For one `k` it needs 4 values of `A` and 4 of `B`, and they give **16** multiply-adds. That is 8 loads for 16 products, where there were 32.\n\nLay the tiles out so that each group of 4 is one `float4` load:\n\n- 16 × 16 threads, so the block owns 64 × 64 outputs.\n- `As[k][m]`, that is `A`'s tile **transposed**: the 4 rows one thread needs are neighbours in memory.\n- `Bs[k][n]`: the 4 columns are already neighbours.\n\nNow one `k` costs 2 loads for 16 multiply-adds."
+    },
+    {
+      "title": "Towards PyTorch",
+      "target": 0.67,
+      "text": "This step is open-ended. The course's kernel stops a little below it, at about 0.6x on a Jetson Orin. Ideas, each worth a bench of its own:\n\n- **Prefetch.** Load the next tile into registers before you multiply the current one, so the wait for memory overlaps with the arithmetic.\n- **Bigger patches.** 8 × 8 outputs per thread is 4 loads for 64 multiply-adds, but needs 64 registers for the sums.\n- **Wide global loads.** Fill the tiles with `float4` loads too, with a slower path for sizes that are not multiples of 4.\n\nChange one thing at a time and bet on each result."
+    }
+  ]
 }

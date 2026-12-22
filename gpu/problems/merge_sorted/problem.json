@@ -3,5 +3,25 @@
   "difficulty": "hard",
   "minutes": 65,
   "summary": "Merge two sorted arrays into one with merge path, so that every thread gets an equal share.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "merge path",
+    "load balance"
+  ],
+  "medals": {
+    "silver": 1.0,
+    "gold": 3.0
+  },
+  "ladder": [
+    {
+      "title": "Rank every element",
+      "target": 1.0,
+      "text": "One thread per input value. Its place in `C` is its own index plus the number of values from the other array that come before it, and a binary search counts them.\n\nFor a value of `A`, count the values of `B` that are strictly smaller. For a value of `B`, count the values of `A` that are smaller **or equal**. Swap the two rules or use the same one twice, and equal values collide.\n\n**Before you bench:** this does about 24 search steps for every value. Would you expect it to beat a full sort?"
+    },
+    {
+      "title": "Merge path, a block at a time",
+      "target": 3.0,
+      "text": "Write `split` with the diagonal search from the statement, and test it with one chunk per thread. Then bench it. On a Jetson Orin that version is **slower** than ranking, although it does far less work: neighbouring threads write 64 places apart, so every store is on its own.\n\nSo let a whole block share a chunk of, say, 2,048 outputs:\n\n1. Two threads find the split at the start and at the end of the chunk. These are the only searches in global memory.\n2. All threads load the two pieces into shared memory, side by side.\n3. Each thread calls the same `split` again, now on the shared pieces, for its own 8 outputs, and merges them.\n4. The results go back to shared memory, and then to `C` in one dense run.\n\nThe loads and stores in global memory are now all to neighbours."
+    }
+  ]
 }

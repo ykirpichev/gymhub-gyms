@@ -6,7 +6,22 @@
 
 ## Task
 
-A language model starts by turning each token id into a vector. For each `i`, copy row `ids[i]` of `table` into row `i` of `out`. This is `torch.nn.functional.embedding`.
+A language model starts by turning each token id into a vector: it looks the id up in a big table with one row per word. Do that lookup. For each `i`, copy row `ids[i]` of `table` into row `i` of `out`. PyTorch calls this `torch.nn.functional.embedding`.
+
+There is nothing to compute. The whole exercise is about which thread copies which number, because that decides how fast the GPU can read.
+
+## Example
+
+```
+ids   = [2, 0, 2]        N = 3 tokens
+table = [[ 0,  1],       V = 3 rows, D = 2 numbers per row
+         [10, 11],
+         [20, 21]]
+
+out   = [[20, 21],       row 2 of the table
+         [ 0,  1],       row 0
+         [20, 21]]       row 2 again: ids can repeat
+```
 
 ## Arguments
 
@@ -27,19 +42,6 @@ A language model starts by turning each token id into a vector. For each `i`, co
 out[i, d] = table[ids[i], d]
 ```
 
-## Example
-
-```
-ids   = [2, 0, 2]
-table = [[ 0,  1],
-         [10, 11],
-         [20, 21]]
-
-out   = [[20, 21],
-         [ 0,  1],
-         [20, 21]]
-```
-
 ## How to think about it
 
 There is no arithmetic at all. The kernel is a copy, so its speed is how close it gets to the memory bandwidth.
@@ -52,7 +54,7 @@ The same gather appears inside mixture-of-experts layers, where tokens are group
 
 A gather: each output row copies one table row. The question is about coalescing and the backward pass.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Map threads so a warp copies one row with coalesced loads. What if the row is 4096 floats?
 - Write the backward. Why does it need atomics or a sort when token ids repeat?

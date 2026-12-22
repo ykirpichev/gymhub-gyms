@@ -3,5 +3,9 @@
   "difficulty": "medium",
   "minutes": 30,
   "summary": "Rotate pairs of query features by an angle that depends on the token position.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "indexing",
+    "caches"
+  ]
 }

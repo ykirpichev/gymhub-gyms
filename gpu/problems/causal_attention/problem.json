@@ -3,5 +3,31 @@
   "difficulty": "hard",
   "minutes": 55,
   "summary": "Multi-head causal attention without storing the score matrix, skipping the masked tiles.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "online softmax",
+    "masking",
+    "tiling"
+  ],
+  "medals": {
+    "silver": 0.33,
+    "gold": 1.2
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.1,
+      "text": "One thread per query row of each head. Loop over the keys `0 .. i` with the running maximum from `attention`: keep `m`, `l` and `d` output values, and rescale them when a score raises `m`.\n\nThere is no mask in the code. The loop just ends at the query's own row."
+    },
+    {
+      "title": "A warp per row",
+      "target": 0.33,
+      "text": "Let the 32 lanes of a warp share one query row. Each lane multiplies its columns of `q` and `k`, and a sum over the warp gives the score. Then every lane updates its own columns of the output.\n\nThe loads of a warp now go to neighbours in memory, and each lane keeps only `d / 32` output values in registers."
+    },
+    {
+      "title": "Tiles, and stop at the diagonal",
+      "target": 1.4,
+      "text": "Take the tiled kernel from `attention`: a block owns 32 queries and brings 32 keys at a time into shared memory for all of them. Two changes make it causal:\n\n- **The loop.** The block with queries `q0 .. q0 + 31` stops after the tile of keys that starts at `q0`. Later tiles are not loaded at all.\n- **The mask.** Set a score to `-INFINITY` where the key's row is after the query's row, before you look for the largest score. Only the last tile has such scores.\n\nUse the second grid dimension for the head, and move the four pointers to that head at the start.\n\nIn the diagonal tile, some of the threads have only masked scores. The combined maximum of a row is still a real number, because every query sees itself."
+    }
+  ]
 }

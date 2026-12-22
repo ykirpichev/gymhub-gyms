@@ -8,7 +8,7 @@ Use one thread per pair. With `half = D / 2` and `idx` running over `T * H * hal
 
 ## Hint 2
 
-Launch one thread per rotated pair, `T * H * (D / 2)` threads, rather than one per element of `X`: each pair writes two outputs.
+Look at what the memory system sees. A warp's 32 lanes take consecutive `i`, so their loads of `a`, of `b` and of the table are three separate runs of consecutive floats, and all three coalesce. The tables are read again by every head of a token, and those reads hit the cache. If your bandwidth is low, check that `i` (not `h` or `t`) is the index that changes fastest from thread to thread.
 
 ## Hint 3
 

@@ -32,8 +32,12 @@ __global__ void rms_norm_kernel(const float* X, const float* weight, float* Y, i
     float r = rsqrtf(block_sum(q) / cols + eps);
     for (int c = threadIdx.x; c < cols; c += blockDim.x) y[c] = x[c] * r * weight[c];
 }
+
+extern "C" void solve(const float* X, const float* weight, float* Y, int rows, int cols, float eps) {
+    rms_norm_kernel<<<rows, 256>>>(X, weight, Y, cols, eps);
+    cudaDeviceSynchronize();
+}
 ```
-Launch `rows` blocks of 256 threads.
 
 #### What it costs
 8 bytes per element; memory-bound. In a real model RMSNorm is fused with the residual add before it (read `x` and
@@ -43,3 +47,9 @@ tensor twice.
 #### Pitfalls
 - Using the mean of `x` instead of the mean of `x²`.
 - Low-precision inputs: in BF16 models the sum of squares is still accumulated in FP32.
+
+#### Follow-up answers
+
+- **What is the lower bound on time for an 8192 × 4096 FP32 input at 3 TB/s?** Each element is read once and written once: `8192 × 4096 × 8` bytes is 268 MB, so about 0.09 ms at 3 TB/s.
+- **How would you keep the row in registers between the reduction and the scale?** Give each row to a block of 256 threads, so each thread owns 16 of the 4096 columns. Load them into a small array whose loop bounds are compile-time constants, reduce, then scale and store from that array. The row is then read once and does not depend on L1 keeping it.
+- **Fuse the residual add with the norm (`x = x + residual; y = rmsnorm(x)`). What do you write back?** Both `x + residual`, because the next residual connection needs it, and the normalized `y`. That is two reads and two writes, 16 bytes per element, against 20 for the two separate kernels.

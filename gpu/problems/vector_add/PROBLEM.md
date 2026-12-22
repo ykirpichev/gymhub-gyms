@@ -6,7 +6,26 @@
 
 ## Task
 
-Add two vectors element by element and write the result to `C`.
+Add two arrays of `N` numbers, element by element. It is the "hello world" of GPU programming: on a CPU you would write one loop, and here you write the *body* of that loop and start one thread for every element.
+
+You write two things. The kernel is what a single thread does: work out which element is yours, check that it exists, add. `solve` starts enough threads and waits for them.
+
+## Example
+
+```
+A = [1, 2, 3]
+B = [4, 5, 6]
+C = [5, 7, 9]
+```
+
+Suppose blocks had only 2 threads. Three elements need 2 blocks, which is 4 threads:
+
+| Block | Thread | Element `i` | What it does |
+| ----- | ------ | ----------- | ------------ |
+| 0     | 0      | 0           | `C[0] = 1 + 4` |
+| 0     | 1      | 1           | `C[1] = 2 + 5` |
+| 1     | 0      | 2           | `C[2] = 3 + 6` |
+| 1     | 1      | 3           | nothing: there is no element 3 |
 
 ## Arguments
 
@@ -23,14 +42,6 @@ Add two vectors element by element and write the result to `C`.
 C[i] = A[i] + B[i]    for i in [0, N)
 ```
 
-## Example
-
-```
-A = [1, 2, 3]
-B = [4, 5, 6]
-C = [5, 7, 9]
-```
-
 ## How to think about it
 
 Every output depends on one element of `A` and one of `B`, and on nothing else. There is nothing to share, so give each element its own thread.
@@ -43,7 +54,7 @@ There is almost no arithmetic: one add per 12 bytes moved. The speed limit is me
 
 The opener of many kernel rounds: write it on paper with the index, the bounds check and the launch configuration, then say why it can't beat memory bandwidth.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - What is the arithmetic intensity, and the lowest time for 2^28 floats at 3 TB/s?
 - How would you size the grid: one thread per element, or a grid-stride loop with a few blocks per SM?

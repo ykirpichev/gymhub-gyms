@@ -1,0 +1,12 @@
+{
+  "title": "Find the bugs: dot product",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "A dot product kernel with four bugs. Find them by reading, then prove each fix with a test.",
+  "kind": "code",
+  "concepts": [
+    "race conditions",
+    "barriers",
+    "atomics"
+  ]
+}

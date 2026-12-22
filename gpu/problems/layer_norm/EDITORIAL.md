@@ -38,8 +38,12 @@ __global__ void layer_norm_kernel(const float* X, const float* gamma, const floa
     for (int c = threadIdx.x; c < cols; c += blockDim.x)
         y[c] = (x[c] - mean) * rstd * gamma[c] + beta[c];
 }
+
+extern "C" void solve(const float* X, const float* gamma, const float* beta, float* Y, int rows, int cols, float eps) {
+    layer_norm_kernel<<<rows, 256>>>(X, gamma, beta, Y, cols, eps);
+    cudaDeviceSynchronize();
+}
 ```
-Launch `rows` blocks of 256 threads.
 
 #### What it costs
 Memory-bound: 8 bytes per element plus `gamma` and `beta`, which every row shares and which stay in cache.
@@ -52,3 +56,9 @@ numbers when the mean is big compared with the spread, and loses most of its dig
 - Dividing by `cols - 1`: layer norm uses the population variance.
 - Putting `eps` outside the square root changes the result for small variances.
 - Forgetting that `gamma` and `beta` index by column, not by row.
+
+#### Follow-up answers
+
+- **Compute mean and variance in one pass. Which formula is numerically safe? (Welford, or a two-pass in registers.)** Welford's method, which updates the mean and the sum of squared deviations together, and whose partial results can be merged across threads. `E[x²] - E[x]²` subtracts two large, close numbers and loses digits when the mean is large. If the row is already in registers, two passes over them are just as safe and cost no traffic.
+- **What does the backward need from the forward pass, to avoid recomputing?** The normalized values (or `x`, the mean and the reciprocal standard deviation), plus `gamma`. Saving one `rstd` per row is cheap, and with it the normalized row can be rebuilt from `x` or from the output.
+- **What changes for RMSNorm, and why do recent LLMs prefer it?** RMSNorm drops the mean and the shift: one reduction and one parameter vector. It is cheaper, it fuses more easily with its neighbours, and models trained with it reach about the same quality.

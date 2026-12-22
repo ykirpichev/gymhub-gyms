@@ -1,0 +1,16 @@
+{
+  "title": "Collatz step counts",
+  "difficulty": "medium",
+  "minutes": 30,
+  "summary": "Loops of different lengths in one warp: measure what divergence costs, then make the loops shorter.",
+  "kind": "code",
+  "concepts": [
+    "divergence",
+    "int32",
+    "bit tricks"
+  ],
+  "medals": {
+    "silver": 20,
+    "gold": 70
+  }
+}

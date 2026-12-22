@@ -6,7 +6,22 @@
 
 ## Task
 
-For each row of `X`, subtract the row's mean and divide by its standard deviation. Then multiply column `c` by `gamma[c]` and add `beta[c]`. Write the result to `Y`. This is `torch.nn.functional.layer_norm` over the last dimension.
+Bring every row of `X` to the same scale. For each row, subtract its mean and divide by its standard deviation, so the row is centred on 0 with a spread of 1. Then multiply column `c` by `gamma[c]` and add `beta[c]`: two learned numbers per column that let the model choose its own scale again.
+
+This is `torch.nn.functional.layer_norm` over the last dimension. Transformers apply it in every layer.
+
+## Example
+
+```
+X     = [[1, 2, 3, 4]]
+gamma = [1, 1, 2, 2]     beta = [0, 0, 0, 1]     eps = 1e-5
+
+1. mean                (1 + 2 + 3 + 4) / 4 = 2.5
+2. minus the mean      [-1.5, -0.5, 0.5, 1.5]
+3. variance            (2.25 + 0.25 + 0.25 + 2.25) / 4 = 1.25
+4. divide by 1.1180    [-1.3416, -0.4472, 0.4472, 1.3416]
+5. gamma and beta      [-1.3416, -0.4472, 0.8944, 3.6833]  = Y
+```
 
 ## Arguments
 
@@ -34,17 +49,6 @@ Y[r, c] = (X[r, c] - mean) / sqrt(var + eps) * gamma[c] + beta[c]
 
 The variance divides by `cols`, not `cols - 1`. `eps` keeps the division safe when a row is constant (then `var` is 0 and `Y[r, c] = beta[c]`).
 
-## Example
-
-```
-X     = [[1, 2, 3, 4]]
-gamma = [1, 1, 2, 2]     beta = [0, 0, 0, 1]     eps = 1e-5
-
-mean = 2.5    var = 1.25    sqrt(var + eps) = 1.1180
-normalized = [-1.3416, -0.4472, 0.4472, 1.3416]
-Y     = [[-1.3416, -0.4472, 0.8944, 3.6833]]
-```
-
 ## How to think about it
 
 Rows are independent. Within a row, every output needs two numbers that depend on the whole row: the mean and the variance. So the work per row is: reduce to get the mean, reduce again to get the variance, then one elementwise pass to write `Y`.
@@ -57,7 +61,7 @@ Watch the precision. `var = E[x^2] - mean^2` needs only one pass, but it subtrac
 
 Asked as a fused, memory-bound kernel: one block per row, mean and variance, then normalize.
 
-Follow-ups to answer out loud once your kernel passes:
+**Follow-ups** (answered in the worked solution). Try each one out loud once your kernel passes:
 
 - Compute mean and variance in one pass. Which formula is numerically safe? (Welford, or a two-pass in registers.)
 - What does the backward need from the forward pass, to avoid recomputing?

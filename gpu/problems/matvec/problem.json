@@ -3,5 +3,9 @@
   "difficulty": "medium",
   "minutes": 20,
   "summary": "y = A @ x for a row-major M x K matrix.",
-  "kind": "code"
+  "kind": "code",
+  "concepts": [
+    "warp shuffles",
+    "coalescing"
+  ]
 }

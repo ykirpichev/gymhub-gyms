@@ -3,10 +3,17 @@
 // A holds N whole numbers in [0, bins) stored as floats.
 // counts[b] = how many times b appears in A.
 __global__ void histogram_kernel(const float* A, float* counts, int N, int bins) {
-    // Your code: which element(s) this thread owns, the bounds check, and the work.
+    // Your code:
+    // 1. Find this thread's element and turn it into a bin number with (int).
+    // 2. Add 1 to that bin so that no update gets lost when other threads hit the same
+    //    bin.
+    // 3. When that passes, count into a histogram in shared memory first, and add the
+    //    block's counts to the global ones once.
 }
 
 extern "C" void solve(const float* A, float* counts, int N, int bins) {
-    // Your code: choose the block size and a grid that covers the whole problem, launch the kernel(s)
-    // with <<<grid, block>>>, then wait for them with cudaDeviceSynchronize().
+    // Your code:
+    // 1. Set counts to zero.
+    // 2. Launch enough blocks to cover N elements.
+    // 3. Call cudaDeviceSynchronize(), so the result is complete when solve() returns.
 }

@@ -14,19 +14,16 @@ __device__ float dot8(unsigned w, float4 a, float4 b) {
            ((int)(w >> 24 & 15) - 8) * b.z + ((int)(w >> 28) - 8) * b.w;
 }
 
-// One warp per row. A group is 32 weights = 16 bytes = one uint4 load, so each lane takes whole groups.
+// One warp per row. Each lane takes 8 neighbouring weights, so a warp covers 256 in one step.
 __global__ void int4_kernel(const uint8_t* W, const float* scale, const float* x, float* y, int M, int N) {
     int row = blockIdx.x * (blockDim.x / 32) + threadIdx.x / 32, lane = threadIdx.x % 32;
     if (row >= M) return;                         // the same for the whole warp
-    int groups = N / 32;
-    const uint4* w = (const uint4*)(W + (size_t)row * (N / 2));
-    const float* s = scale + (size_t)row * groups;
+    const unsigned* w = (const unsigned*)(W + (size_t)row * (N / 2));
+    const float* s = scale + (size_t)row * (N / 32);
+    const float4* v = (const float4*)x;
     float acc = 0.0f;
-    for (int g = lane; g < groups; g += 32) {
-        uint4 q = w[g];
-        const float4* v = (const float4*)(x + g * 32);
-        acc += s[g] * (dot8(q.x, v[0], v[1]) + dot8(q.y, v[2], v[3]) + dot8(q.z, v[4], v[5]) + dot8(q.w, v[6], v[7]));
-    }
+    for (int i = lane; i < N / 8; i += 32)
+        acc += s[i / 4] * dot8(w[i], v[2 * i], v[2 * i + 1]);     // four lanes share a group and its scale
     acc = warp_sum(acc);
     if (lane == 0) y[row] = acc;
 }

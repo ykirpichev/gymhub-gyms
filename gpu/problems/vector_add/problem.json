@@ -8,5 +8,9 @@
     "kernel launch",
     "bounds check",
     "memory-bound"
-  ]
+  ],
+  "medals": {
+    "silver": 0.6,
+    "gold": 0.9
+  }
 }

@@ -10,7 +10,19 @@
     "wide loads"
   ],
   "medals": {
-    "silver": 3.0,
-    "gold": 9.0
-  }
+    "silver": 8,
+    "gold": 22
+  },
+  "ladder": [
+    {
+      "title": "One weight per lane",
+      "target": 10,
+      "text": "One warp per row, as in `int8_matvec`. Lane `l` takes weights `l`, `l + 32`, `l + 64` and so on. For each one it loads the byte, picks the right half, subtracts 8, and multiplies by `x` and by the scale of the group.\n\nPyTorch has to unpack the whole matrix into floats first, so even this version is much faster.\n\n**Before you bench:** how often is each byte of `W` loaded, and how often each scale?"
+    },
+    {
+      "title": "One word per lane",
+      "target": 22,
+      "text": "A lane that loads one byte for one weight uses four bits of it. Load a 32-bit word instead: that is 8 weights, and the 8 values of `x` that go with them are two `float4` loads.\n\n- A warp now covers 256 neighbouring weights in one step, and all its loads go to neighbours, in `W` and in `x`.\n- Four lanes share a group. Each lane multiplies its sum of 8 by the group's scale once.\n\nYou could go on and give each lane a whole group with one 16-byte load. Try it. On a Jetson Orin it is three times slower than words. Look at the addresses of `x` that the 32 lanes load at the same moment."
+    }
+  ]
 }

@@ -9,7 +9,7 @@ __global__ void int4_kernel(const uint8_t* W, const float* scale, const float* x
     // 2. Unpack a weight: pick the right half of its byte, then subtract 8.
     // 3. Add up weight * x over a group of 32, then multiply by the group's scale.
     // 4. Combine the threads' sums and write y[row].
-    // When it passes, load a whole group with one 16-byte load.
+    // When it passes, try more than one weight per load, and bench each version.
 }
 
 extern "C" void solve(const uint8_t* W, const float* scale, const float* x, float* y, int M, int N) {

@@ -8,5 +8,9 @@
     "profiling",
     "coalescing",
     "occupancy"
-  ]
+  ],
+  "medals": {
+    "silver": 0.6,
+    "gold": 0.9
+  }
 }

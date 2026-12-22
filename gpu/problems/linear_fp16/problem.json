@@ -12,5 +12,22 @@
   "medals": {
     "silver": 1.0,
     "gold": 3.0
-  }
+  },
+  "ladder": [
+    {
+      "title": "Correct first",
+      "target": 0.7,
+      "text": "One warp per 16 × 16 tile of `Y`, with fragments loaded straight from global memory. Load the `W` fragment as `col_major` from `W + n0 * K + k0`, with leading dimension `K`.\n\nAfter the loop over `K`, store the accumulator to shared memory. Then each lane adds the bias, applies ReLU, converts to FP16 and writes `Y`."
+    },
+    {
+      "title": "Share the tiles in a block",
+      "target": 1.4,
+      "text": "Every warp loads its own tiles, so the same rows of `X` are read again for every tile column of `Y`.\n\nLet a block of 512 threads own a 128 × 128 tile of `Y`. For each step of 16 along `K` it needs 128 × 16 values of `X` and as many of `W`. That is one 16-byte load for each thread.\n\n1. Fill both tiles in shared memory, then wait at a barrier.\n2. Each of the 16 warps owns 32 × 32 outputs, as 2 × 2 accumulator fragments. Two fragments of `X` and two of `W` give four products.\n3. Wait again before the tiles are overwritten.\n\nIssue the loads for the next step before you multiply the current tiles."
+    },
+    {
+      "title": "Towards cuBLAS",
+      "target": 3,
+      "text": "This step is open-ended. The course's kernel stops before it, at about 1.8x on a Jetson Orin.\n\n- Give the block two pairs of tiles in shared memory. One is filled while the other is multiplied, with `cuda::memcpy_async` and a `cuda::pipeline`.\n- Use steps of 32 along `K`, so there are half as many barriers.\n- Give each warp more accumulator fragments, so that each loaded fragment is used more often."
+    }
+  ]
 }

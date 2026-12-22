@@ -47,3 +47,9 @@ converge faster and expose the support vectors, the points with margin ≤ 1 tha
 - Regularising the bias.
 - Forgetting `1/N` on the hinge part but keeping it on the loss, so the gradient and the objective disagree.
 - Multiplying `y` by `X` row-wise and summing with a Python loop.
+
+#### Follow-up answers
+
+- **How does the kernel trick extend this to non-linear boundaries, and what does it cost at scale?** Replace dot products with a kernel `k(x, z)`, which acts as a dot product in a larger space. Training then works on an `N × N` kernel matrix, and prediction needs every support vector, so it does not scale to millions of rows.
+- **What does the regularization strength do to the margin?** A larger `λ` shrinks `‖w‖`, which widens the margin `2 / ‖w‖` and accepts more violations. A small `λ` fits the training points more tightly.
+- **Why are only the support vectors needed at prediction time?** At the optimum, `w` is a weighted sum of training points, and points strictly outside the margin have weight 0. Removing them changes nothing.

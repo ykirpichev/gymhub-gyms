@@ -1,7 +1,5 @@
 # Scaled dot-product attention
 
-A padded query has no valid keys. Build the attention weights and output so that one bad row cannot poison the rest of the batch.
-
 Write `solve(q, k, v, mask=None)`.
 
 - `q`: queries, shape `(..., Lq, d_k)`.
@@ -33,13 +31,9 @@ solve(q=[[1, 0], [0, 1]], k=[[1, 0], [0, 1]], v=[[1, 2], [3, 4]],
 
 Query 1 scores both keys: `[0, 1] / sqrt(2)`, so its weights are `softmax([0, 0.7071]) = [0.3302, 0.6698]`.
 
-**Interview focus:** Q/K/V shapes and batched matmuls, the `1/sqrt(d_k)` scale, masking before a max-subtracted softmax, and fully masked rows.
+The LLM gym's [`causal_attention`](#/gym/llm/causal_attention) is the batched GPU version.
 
-## This version and the other one
-
-This is the CPU interview version in NumPy: any leading batch shape, an explicit boolean mask, and both the output and the weights returned. The LLM gym's `causal_attention` is the GPU version: causal only, batched CUDA tensors, benchmarked, and it returns just the output.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why divide by sqrt(d_k)?
 - What is the memory of the score matrix at 32K tokens, and how does flash attention avoid it?

@@ -25,9 +25,7 @@ solve(3, 4)
 
 Channels 2 and 3 use frequency `1 / 10000^(2/4) = 0.01`.
 
-**Interview focus:** alternating sine/cosine channels that share a frequency, the `2i / d` exponent, odd widths, and building the matrix with broadcasting instead of loops.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why can a fixed offset be expressed as a linear function of the encoding?
 - How do RoPE and ALiBi differ from adding an encoding?

@@ -26,3 +26,7 @@ def solve(query: list[float], docs: list[list[float]], k: int, block_size: int) 
         winners, scores = candidates[order], values[order]
     return winners.tolist()
 ```
+
+#### Follow-up answers
+
+- **If a shard sends its local top `k`, can the global search ever need its next result? State the tie rule your argument relies on.** No. A row outside its shard's top `k` has `k` rows of the same shard ahead of it. They are ahead of it globally too, as long as every shard uses the same total order: score descending, then id ascending.

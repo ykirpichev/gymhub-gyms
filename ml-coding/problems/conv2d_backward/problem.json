@@ -1,0 +1,13 @@
+{
+  "title": "Backpropagate through a convolution",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Compute input, filter and bias gradients for a strided, padded batch convolution.",
+  "kind": "code",
+  "concepts": [
+    "convolution",
+    "backpropagation",
+    "stride",
+    "padding"
+  ]
+}

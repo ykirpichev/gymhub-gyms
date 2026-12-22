@@ -1,0 +1,13 @@
+{
+  "title": "Repair an evaluation report",
+  "difficulty": "medium",
+  "minutes": 25,
+  "summary": "Find the bugs that make a classifier's loss, accuracy, recall and F1 disagree with a hand count.",
+  "kind": "code",
+  "concepts": [
+    "debugging",
+    "evaluation",
+    "macro F1",
+    "masking"
+  ]
+}

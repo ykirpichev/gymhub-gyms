@@ -28,9 +28,7 @@ solve([[2, 0], [0, 1], [-1, -1]], [1, 1, -1], lam=0.1, lr=0.5, steps=2)
 
 In step 1 every margin is 0, so all three samples are violations: `w = [0.5, 0.3333]`, `b = 0.1667`. In step 2 the first sample has margin `1.1667 ≥ 1` and drops out.
 
-**Interview focus:** the hinge loss, which samples are margin violations (`< 1`, not `<= 1`), the regularization gradient `λw` (not applied to `b`), and the 1/N in the mean.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How does the kernel trick extend this to non-linear boundaries, and what does it cost at scale?
 - What does the regularization strength do to the margin?

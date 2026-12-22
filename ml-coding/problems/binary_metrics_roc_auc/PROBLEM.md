@@ -1,7 +1,5 @@
 # Binary metrics and ROC-AUC
 
-Compare the precision and recall at a fixed threshold with the ranking quality measured by ROC-AUC.
-
 Write `solve(y_true, scores, threshold)` for a binary classifier evaluated on `N` examples.
 
 - `y_true`: `N` integer labels, each `0` or `1`.
@@ -22,9 +20,7 @@ solve([0, 0, 1, 1, 1, 0], [0.1, 0.4, 0.35, 0.8, 0.4, 0.2], 0.4)
 
 The positive scored 0.4 ties the negative scored 0.4: that pair adds 1/2, so AUC = 7.5 / 9.
 
-**Interview focus:** zero denominators, tied scores, and AUC as a rank statistic (Mann-Whitney U) computed in O(N log N) rather than over all pairs.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you pick a decision threshold for a fraud model where a missed fraud costs 50 times a false alarm?
 - When is PR AUC more informative than ROC AUC?

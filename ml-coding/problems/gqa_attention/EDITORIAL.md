@@ -13,8 +13,6 @@ Real kernels never materialize the repeated keys: each query head reads its grou
 of GQA (the cache and its bandwidth shrink by `Hq / G`). The diagonal row of the mask is never fully masked, so the
 softmax never sees a row of only `-inf`; with left padding it can, and implementations then special-case it to zeros.
 
-**Interview focus:** the head-to-group mapping, the mask, and stability.
-
 #### Worked solution
 
 ```python

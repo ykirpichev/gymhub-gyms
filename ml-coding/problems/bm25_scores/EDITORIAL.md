@@ -11,8 +11,6 @@ exactly 1, so the first test's score is the idf, `ln(1 + 1.5 / 1.5) = ln 2`.
 divided by the relative length. In a real engine the inverted index stores, per term, the list of documents with
 their frequencies, so a query only touches the documents that contain at least one of its terms.
 
-**Interview focus:** idf, saturation and length normalization; why BM25 survives next to embeddings.
-
 #### Worked solution
 
 ```python

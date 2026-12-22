@@ -41,9 +41,7 @@ solve(plan, tools, 6) ->
 
 The tests also record every tool call, so calling a tool for a skipped step fails even if the trace looks right.
 
-**Interview focus:** validating the whole plan before acting, a bounded step count, explicit data dependencies, partial failure that does not cascade into independent steps, and a structured trace.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you run independent steps in parallel?
 - A step fails halfway through. When should the agent re-plan, and when stop?

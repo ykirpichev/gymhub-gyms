@@ -1,75 +1,82 @@
 # Lesson: from a query to a ranked list
 
-**Interview warm-up**
-
-Two shards return documents with equal scores. The service concatenates whichever shard responds first, then uses a stable sort by score alone. What order does a stable sort preserve when scores tie?
-
-Retrieval-augmented generation, web search, ads and feed recommendation all share one architecture: a cheap stage
-that narrows millions of items to hundreds, then more expensive stages that reorder them.
+Search, recommendation and RAG share a shape: cheap stages cut millions of items to hundreds, and expensive stages reorder them.
 
 ```mermaid
 flowchart TB
-  Q["query or user"] --> R1["sparse retrieval (BM25)"]
-  Q --> R2["dense retrieval (ANN over embeddings)"]
+  Q["query"] --> R1["keyword search (BM25)"]
+  Q --> R2["vector search (approximate)"]
   R1 --> F["fusion (RRF)"]
   R2 --> F
-  F --> RR["reranker (cross-encoder or ranking model)"]
-  RR --> D["diversify / business rules (MMR)"]
+  F --> RR["reranker"]
+  RR --> D["diversify (MMR)"]
   D --> OUT["top results"]
 ```
 
-##### Sparse retrieval: BM25
+This program shows why the order of equal scores must be defined, and what an approximate index gives up.
 
-BM25 scores a document `D` for a query `Q` as a sum over the query terms:
+```python
+import numpy as np
 
-$$\text{score}(D, Q) = \sum_{t \in Q} \text{idf}(t) \cdot \frac{f(t, D)\,(k_1 + 1)}{f(t, D) + k_1\left(1 - b + b \frac{|D|}{\text{avgdl}}\right)}$$
+a = [(0.9, "d7"), (0.8, "d2")]
+b = [(0.9, "d1"), (0.8, "d5")]
+for shards in (a + b, b + a):  # whichever shard answers first
+    by_score = sorted(shards, key=lambda s: -s[0])
+    by_both = sorted(shards, key=lambda s: (-s[0], s[1]))
+    print([d for _, d in by_score[:2]], [d for _, d in by_both[:2]])
 
-with $\text{idf}(t) = \ln\left(1 + \frac{N - n_t + 0.5}{n_t + 0.5}\right)$, where `N` is the number of documents, `n_t`
-the number that contain `t`, `f(t, D)` the count of `t` in `D`, and typically `k1 = 1.2`, `b = 0.75`. Compared with
-TF-IDF it **saturates** the term frequency (the tenth occurrence adds little) and **normalizes length** (`b`). It is
-hard to beat on exact terms: names, codes, rare words. That is why hybrid search keeps it next to embeddings.
+rng = np.random.default_rng(0)
+items, query = rng.normal(size=(5000, 16)), rng.normal(size=16)
+centers = items[:50]
+cell = ((items[:, None] - centers) ** 2).sum(-1).argmin(1)
+distance = ((items - query) ** 2).sum(1)
+exact = set(np.argsort(distance)[:10])
+nearest_cells = np.argsort(((centers - query) ** 2).sum(1))
+for nprobe in (1, 5, 20):
+    seen = np.flatnonzero(np.isin(cell, nearest_cells[:nprobe]))
+    found = set(seen[np.argsort(distance[seen])[:10]])
+    print(f"nprobe {nprobe}: scanned {len(seen)}, recall@10 {len(found & exact) / 10}")
+```
 
-##### Dense retrieval and approximate search
+The program prints:
 
-An encoder maps queries and items into one vector space, and relevance is a dot product or cosine. Exact search is a
-matrix-vector product over every item: fine for a million, too slow for a billion. Approximate nearest neighbour
-indexes trade a little recall for orders of magnitude of speed:
+```text
+['d7', 'd1'] ['d1', 'd7']
+['d1', 'd7'] ['d1', 'd7']
+nprobe 1: scanned 112, recall@10 0.1
+nprobe 5: scanned 883, recall@10 0.7
+nprobe 20: scanned 2475, recall@10 1.0
+```
 
-- **IVF** (inverted file): cluster the items with k-means into `nlist` cells. At query time, find the `nprobe` closest
-  centroids and search only their cells. `nprobe` is the recall/speed knob.
-- **PQ** (product quantization): split each vector into `m` sub-vectors and replace each by the id of the nearest of
-  256 sub-centroids: one byte per sub-vector, so a 768-dimensional float vector (3 KB) becomes `m = 96` bytes. The
-  distance from a query is approximated by a sum of `m` table lookups (**asymmetric distance computation**: the query
-  is not quantized, only the items).
-- **HNSW**: a layered proximity graph walked greedily from an entry point. Excellent recall at low latency, but the
-  graph lives in memory and is costly to update. `efSearch` is its knob.
+Sorting by score alone keeps arrival order for ties, so the page changes between two identical requests. An id as a second key fixes it. In the index, probing more cells costs more scans and finds more of the true neighbours.
 
-Measure an ANN index by **recall@k**: the share of the true top-k it returns, at a given latency.
+##### Keyword search: BM25
+
+$$\text{score}(D, Q) = \sum_{t \in Q} \ln\left(1 + \frac{N - n_t + 0.5}{n_t + 0.5}\right) \cdot \frac{f(t, D)\,(k_1 + 1)}{f(t, D) + k_1\left(1 - b + b \frac{|D|}{\text{avgdl}}\right)}$$
+
+`N` is the number of documents, `n_t` how many contain `t`, and `f(t, D)` the count in `D`. Compared with TF-IDF, repeated terms saturate (`k1`) and long documents are discounted (`b`). It is hard to beat on names, codes and rare words.
+
+##### Vector search
+
+Exact search is one matrix product, which is fine up to about a million vectors. Beyond that, indexes trade recall for speed.
+
+| Index | Idea | Turning the knob up |
+|---|---|---|
+| IVF | cluster the items, search the nearest cells | more `nprobe`: more items scanned, higher recall |
+| PQ | cut vectors into `m` parts, store one code per part, add up `m` table lookups | more `m`: longer codes, smaller error |
+| HNSW | walk a layered graph of neighbours | more `efSearch`: a wider beam, higher recall |
+
+Report recall@k together with the latency at which it was measured.
 
 ##### Fusing and diversifying
 
-Scores from BM25 and a dense model live on different scales, so adding them is meaningless without calibration.
-**Reciprocal rank fusion** uses only ranks: $\text{RRF}(d) = \sum_{\text{lists}} 1 / (k + \text{rank}(d))$ with
-`k = 60`. It is robust and needs no tuning.
+BM25 scores and cosines have different scales. **Reciprocal rank fusion** adds `1 / (k + rank)` over the lists, usually with `k = 60`. **MMR** picks the item with the largest `lam * relevance - (1 - lam) * similarity to what is already picked`, so that ten copies of one page do not fill the results.
 
-The best ten results are often ten near-duplicates. **Maximal marginal relevance** picks greedily the item maximizing
-$\lambda \cdot \text{rel}(d) - (1 - \lambda) \max_{s \in S} \text{sim}(d, s)$: relevant, but unlike what is
-already selected.
+##### Training the encoder
 
-##### Training a two-tower model
-
-A two-tower (dual encoder) model embeds queries and items separately so items can be indexed offline. It is trained
-with a softmax over a batch: for `B` pairs `(q_i, d_i)`, the logits are `S = Q D^T / τ` and the loss is the
-cross-entropy of each row with its diagonal entry. Every other item in the batch is a free **negative**. Larger batches
-mean more negatives, which is why contrastive training likes huge batches.
-
-In-batch negatives are sampled by popularity (popular items appear in many pairs), so the model learns to *demote*
-popular items. The **logQ correction** subtracts the log of each item's sampling probability from its logit, turning
-the batch softmax into an estimate of the full softmax over the catalog. Hard negatives (items that look relevant but
-are not) teach finer distinctions, and false negatives among them are the usual source of label noise.
+A two-tower model learns from a batch of matching pairs: row `i` of `Q @ D.T / tau` should peak at column `i`, and the other items are negatives. Popular items appear as negatives more often and are pushed down unfairly. The **logQ correction** subtracts the log of each item's sampling probability from its column.
 
 ##### Where to go next
-- *Okapi BM25* in Robertson and Zaragoza's *The Probabilistic Relevance Framework*; *Product Quantization for Nearest
-  Neighbor Search* (Jégou et al.); the FAISS wiki for IVF and PQ in practice.
-- *Sampling-Bias-Corrected Neural Modeling for Large Corpus Item Recommendations* (Yi et al.) for the logQ correction.
-- The ML system design course designs these systems end to end.
+- *The Probabilistic Relevance Framework* (Robertson and Zaragoza) for BM25.
+- *Product Quantization for Nearest Neighbor Search* (Jégou et al.) and the FAISS wiki.
+- The [ML system design course](#/gym/ml-system-design) designs these systems end to end.

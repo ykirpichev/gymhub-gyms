@@ -1,27 +1,45 @@
 # How an ML coding round works
 
-**Interview warm-up**
+You get 30 to 45 minutes, Python and NumPy, and a model or metric to write from its definition. A solution can be right on the example and still fail on numbers the interviewer has ready. This program shows the two failures that come up most.
 
-A classifier scores two labels 2,000 points apart. The target is the lower-scoring one. How would you keep the loss finite if the target probability rounded to zero?
+```python
+import numpy as np
 
-In an ML coding round you implement a model or a metric from its definition, usually in Python and NumPy, in 30–45 minutes, without scikit-learn or PyTorch. The interviewer is checking three things: that you know the math, that you can turn it into correct, vectorized code, and that you handle the edge cases a real implementation must.
+# 1. The loss of a confident mistake
+scores = np.array([1000.0, -1000.0])  # the correct class is 1
+shifted = scores - scores.max()
+p = np.exp(shifted) / np.exp(shifted).sum()
+with np.errstate(divide="ignore"):
+    print("log of the probability:", -np.log(p[1]))
+print("from the scores:", np.log(np.exp(shifted).sum()) - shifted[1])
 
-#### A routine for coding tasks
+# 2. A silent broadcast
+prediction = np.array([[1.0], [2.0], [3.0]])  # N x 1
+target = np.array([1.0, 2.0, 3.0])            # N
+error = prediction - target
+print("error shape:", error.shape, "MSE:", round((error**2).mean(), 3))
+```
 
-1. **Restate the inputs and outputs with shapes.** "`X` is `N × D`, `y` is `N`, I return weights of length `D` and a scalar bias." Ask about anything unspecified: ties, empty inputs, the dtype of the labels.
-2. **Write the math first**, as a comment: the prediction, the loss, the gradient. For logistic regression: $p = \sigma(Xw + b)$, $\nabla_w = X^\top (p - y) / N$.
-3. **Write the shortest correct version**, vectorized where it is natural: matrix products instead of loops over rows, broadcasting instead of loops over features.
-4. **Run the example by hand** or in your head, then try an edge case: one row, a constant feature, all one class, a cluster that loses all its points.
-5. **Say the complexity** and what you would change at scale.
+The program prints:
 
-#### Checks worth explaining
+```text
+log of the probability: inf
+from the scores: 2000.0
+error shape: (3, 3) MSE: 1.333
+```
 
-- For cross-entropy, compute log probabilities directly from shifted logits. Clipping a probability before taking its log can hide a large loss.
-- Validating inputs that would otherwise fail silently (mismatched lengths, `k > N`).
-- Deterministic tie-breaking, stated out loud.
-- Separating `fit` from `predict` and never fitting preprocessing on test data.
+The probability of class 1 rounded to 0, and its logarithm is lost. Computed from the shifted scores, the loss is exact. In the second part every prediction is perfect, yet the MSE is 1.333, because `N × 1` minus `N` compares every prediction with every target.
 
-> [!TIP]
-> After you pass, give yourself 60 seconds to explain your time and memory costs. Describe a test that would catch a plausible wrong solution.
+#### A routine that works under time pressure
 
-The tracks go from classic models to data and evaluation, then language-model mechanics, generative-AI building blocks and the control loop around agents. The PyTorch and NumPy course drills the tensor skills these exercises lean on.
+1. **Say the shapes.** "`X` is `N × D`, `y` is `N`, I return `D` weights and a bias." Ask about ties, empty input and label types.
+2. **Write the formulas as a comment**: prediction, loss, gradient.
+3. **Write the shortest correct version.** Use matrix products where they are natural.
+4. **Run one example you can check by hand**, then one edge case: a single row, a constant column, an empty cluster.
+5. **State the cost**, and what you would change for 100 times the data.
+
+Three habits prevent most failures. Compute log probabilities from logits, not from probabilities. Update all parameters from the same predictions. Never let test data influence anything you fit.
+
+#### The exercises
+
+Each statement fixes the details that would make results differ, such as tie rules and factors of 2. The tests check them. Hints open one at a time, and the worked solution also answers the follow-up questions an interviewer would ask next.

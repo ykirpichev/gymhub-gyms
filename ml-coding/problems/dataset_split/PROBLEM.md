@@ -26,9 +26,7 @@ solve(9, [1/3, 1/3, 1/3], [0, 0, 0, 1, 1, 1, 2, 2, 2], 1)
 
 Which index of a class lands in train depends on the seed. The grader checks disjointness, the sizes, the per-class rules, that the same seed repeats, and that members of a class are spread by the shuffle. It does not expect one particular permutation.
 
-**Interview focus:** Disjoint indices, class balance, and a reproducible split so a later fit uses only the training rows.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - The same user appears in many rows. How do you split now?
 - How do you split a time series?

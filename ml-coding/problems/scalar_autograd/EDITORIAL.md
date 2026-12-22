@@ -16,8 +16,6 @@ their input. A real framework saves exactly these tensors, which is why activati
 
 Time and memory are linear in the length of the tape: one forward and one backward visit per node.
 
-**Interview focus:** the `+=` and why it is the chain rule; what is saved for backward.
-
 **Follow-ups:** How would you extend this to tensors? (Each op gets a VJP, and gradients of broadcast inputs are
 unbroadcast.) How does `torch.no_grad()` save memory? (No tape, so no saved activations.)
 

@@ -42,13 +42,9 @@ KVCache.memory_bytes(1, 1, 4, 8, 1, "float32")
 
 `d = 4`, so the scale is `1/2`. The first query dots the keys as `[1, 0]`, and the scores are `[0.5, 0]`. After the append the second query scores `[0, 0, 0.5]` against the three cached keys. `get()` then has shape `(1, 3, 4)`.
 
-**Interview focus:** Cache shape, capacity, prefill versus decode, memory growth.
+The LLM gym's [`kv_cache_decode`](#/gym/llm/kv_cache_decode) decodes a whole batch on a GPU.
 
-## This version and the other one
-
-This is the CPU interview version: one sequence, an append-only class, and the validation an interviewer asks about. The LLM gym's `kv_cache_decode` is the GPU version: one decode step for a batch of sequences of different lengths in a padded cache, benchmarked.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How many bytes per token does the cache take for your model's shapes, and how does grouped-query attention change that?
 - How does a paged cache avoid reserving memory for the maximum length?

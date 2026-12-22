@@ -100,3 +100,9 @@ rare categories into the unknown bucket so it gets trained.
 - Filling a missing category with the unknown slot instead of the mode (a legitimate choice, but not this spec).
 - No unknown column at all: the first unseen category in production raises a `KeyError`.
 - Treating `True`/`False` as numbers, since `bool` is a subclass of `int` in Python.
+
+#### Follow-up answers
+
+- **A category has a million distinct values. What do you do instead of one-hot?** Hash the values into a fixed number of buckets, learn an embedding, or replace each value by a statistic such as its frequency or its smoothed target mean. Group rare values into one bucket first.
+- **How does target encoding leak, and how do you prevent it?** The mean for a category includes the row's own label, so the feature reveals the target. Compute it out of fold: each row gets the mean from the other folds. Smooth rare categories towards the global mean.
+- **Which models need one-hot encoding and which don't?** Linear models, k-NN and networks without an embedding need it, because an integer code invents an order. Tree libraries often split on category sets directly, and embeddings take the integer code itself.

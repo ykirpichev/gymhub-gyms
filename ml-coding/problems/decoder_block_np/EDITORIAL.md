@@ -20,8 +20,6 @@ value vector projected.
 - Normalizing the residual stream in place, so that the addition uses the normalized `x`.
 - Softmax over the wrong axis (queries instead of keys): the rows of `P` must sum to 1.
 
-**Interview focus:** shapes at every step, the two residual additions, the causal mask.
-
 **Follow-ups:** Where does RoPE go? (On `Q` and `K` after the split.) What would you cache for decoding? (`K` and `V`
 per layer, `H × T × d` each.) What changes for training? (Dropout, and saving activations for backward.)
 

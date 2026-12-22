@@ -12,6 +12,6 @@ solve([1., 0.], [[2., 9.], [1., 0.], [2., 0.], [3., 0.]], 2, 2) → [3, 0]
 
 Vectorize scoring inside each block. Beyond the input, store only the current block, its scores and up to `k` previous winners. Avoid converting the entire document list to an array.
 
-#### Interview follow-up
+**Follow-up** (answered in the worked solution)
 
-If a shard sends its local top `k`, can the global search ever need its next result? State the tie rule your argument relies on.
+- If a shard sends its local top `k`, can the global search ever need its next result? State the tie rule your argument relies on.

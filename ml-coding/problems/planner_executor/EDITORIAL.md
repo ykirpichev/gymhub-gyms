@@ -120,3 +120,9 @@ LLMCompiler-style executors cut latency.
 - `re.search` instead of `re.fullmatch`, which treats `"total: $a.output"` as a reference.
 - Skipping every step after a failure instead of only the ones that depend on it.
 - Calling the tool for a skipped step (the tests record calls).
+
+#### Follow-up answers
+
+- **How would you run independent steps in parallel?** Start every step whose dependencies are finished, up to a limit. When a step ends, reduce the waiting count of its dependents and start those that reach zero.
+- **A step fails halfway through. When should the agent re-plan, and when stop?** Retry transient errors first. Re-plan if the failure is information the planner can use, such as a missing file, and pass on the results so far. Stop when a side effect may have happened, or when the re-plan budget is used up.
+- **How do you stop a plan from calling a dangerous tool?** Enforce it in the executor, not in the prompt: an allowlist per run, checked arguments, approval for tools with side effects, and credentials limited to what the task needs.

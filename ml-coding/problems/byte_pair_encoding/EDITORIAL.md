@@ -79,3 +79,9 @@ real encoders instead rank merges and repeatedly apply the best-ranked pair pres
 - Overlapping replacements: `a a a` merged with `(a, a)` must become `aa a`, not `aa aa`.
 - Breaking ties by insertion order of a dict instead of the stated rule.
 - Applying merges to new words in frequency order instead of learned order.
+
+#### Follow-up answers
+
+- **Why do production tokenizers work on bytes rather than characters?** The 256 byte values cover every possible text, so there is no unknown token. A character vocabulary must either list all of Unicode or lose some input.
+- **How would you make training fast on a large corpus?** Keep a count per pair, an index from each pair to the words that contain it, and a heap of candidates. A merge then updates only the words that contain the merged pair.
+- **What does a larger vocabulary cost the model?** Embedding and output matrices grow by `V × D` each, and every step computes `V` logits. In return, texts become shorter. Very rare tokens are also badly trained.

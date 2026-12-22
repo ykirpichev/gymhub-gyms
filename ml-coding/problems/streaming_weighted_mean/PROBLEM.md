@@ -24,10 +24,8 @@ m.update([10.0], [1.0])
 m.result() -> 2.0
 ```
 
-**Interview focus:** Weight by sample count, mergeable state, empty state.
+**Follow-ups** (answered in the worked solution)
 
-**Follow-ups** to answer out loud once your solution passes:
-
-- Extend it to a streaming variance. (Welford's algorithm.)
+- Extend it to a streaming variance.
 - How would you merge states computed on different machines?
-- How would you make recent values count more? (An exponential moving average.)
+- How would you make recent values count more?

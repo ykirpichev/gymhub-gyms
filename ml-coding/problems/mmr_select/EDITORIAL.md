@@ -8,8 +8,6 @@ makes it `O(k · n)`, because adding one item only requires `max(old, sim[i][new
 appears as determinantal point processes in feed ranking and as "don't retrieve five chunks of the same paragraph"
 in RAG.
 
-**Interview focus:** the greedy loop, the incremental max, and choosing `lam`.
-
 #### Worked solution
 
 ```python

@@ -25,10 +25,8 @@ solve([[0, 10], [1, 10], [2, 10], [3, 11]], 1)
 
 The cloud is almost horizontal, but the column means are about `(1.5, 10.25)`. Centering is what makes the first component point along the variation rather than toward the origin. The figures are rounded to 6 decimals.
 
-**Interview focus:** centering, ordering components by variance, and the explained-variance ratio.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why compute PCA with an SVD of the centered data instead of the covariance matrix?
 - How do you choose the number of components?
-- When is PCA a bad idea? (Non-linear structure, features on different scales, supervised goals.)
+- When is PCA a bad idea?

@@ -52,3 +52,9 @@ and skips whole masked tiles, which also halves the work for causal attention.
   wrong against the spec, and a padding row with **no** valid key becomes `nan` after softmax in many implementations.
 - Assuming right padding and using lengths: left padding and holes break it.
 - Returning an int or float mask instead of bool.
+
+#### Follow-up answers
+
+- **How do you combine a causal mask with a padding mask, and what dtype is cheapest?** Combine them with a logical and. A bool mask costs one byte per entry, a float32 mask four. Without padding you need no stored mask at all: fused kernels take a causal flag.
+- **What does a sliding-window mask look like, and why does it cap the KV cache?** Allow `i - w < j <= i`. A key older than `w` steps can never be read again, so a ring buffer of `w` entries holds the whole cache for that layer.
+- **How does a prefix-LM mask differ from a causal one?** Tokens of the prefix all see one another, and only the tokens after it are causal: allow `j <= i` or `j < prefix_length`.

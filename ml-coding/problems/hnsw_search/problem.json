@@ -1,0 +1,13 @@
+{
+  "title": "Search an HNSW graph",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Walk a layered proximity graph with a beam, counting distance computations and skipping deleted items.",
+  "kind": "code",
+  "concepts": [
+    "HNSW",
+    "best-first search",
+    "heaps",
+    "approximate search"
+  ]
+}

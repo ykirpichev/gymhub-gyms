@@ -86,3 +86,9 @@ work in agent frameworks.
 - Rejecting `3` for a `number` (JSON numbers include integers), or accepting `3.0` for an `integer`.
 - `True in [1, 2]` is `True` in Python; the enum check has to compare types too.
 - Reporting several errors for one name, or listing them in the order they were found instead of sorted.
+
+#### Follow-up answers
+
+- **How would you return errors so the model can correct its call?** Return all of them at once, each with the path, what was expected and what arrived. The model can then fix the call in one turn.
+- **How do you validate nested objects and arrays?** Recurse with a path: `items` describes each element and `properties` each field, so an error can point at `orders[2].price`. Limit the depth and size.
+- **Why is `True` a dangerous value for an integer field in Python?** `bool` is a subclass of `int`, so `isinstance(True, int)` holds and `True == 1`. A quantity of `True` would pass and act as 1.

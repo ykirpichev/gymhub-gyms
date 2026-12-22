@@ -82,3 +82,9 @@ broadcast, `O(P·N)` memory: 10⁵ positives and 10⁵ negatives is a 10¹⁰-en
 - Returning `nan` or raising on a zero denominator instead of `0.0`.
 - Computing AUC when only one class is present, where it is undefined.
 - `score > threshold` instead of `>=`.
+
+#### Follow-up answers
+
+- **How would you pick a decision threshold for a fraud model where a missed fraud costs 50 times a false alarm?** Minimize the expected cost. With calibrated probabilities, flag a transaction when `50 · p > 1 - p`, so when `p > 1/51 ≈ 0.02`. Without calibration, sweep the thresholds on validation data and take the cheapest.
+- **When is PR AUC more informative than ROC AUC?** When positives are rare and you care about them. With 0.1% positives, a false positive rate of 1% looks excellent on a ROC curve and still means about ten false alarms per real case.
+- **Your AUC is 0.99 offline and the model fails in production. What do you suspect first?** Leakage: a feature that is only known after the outcome, or the same user on both sides of the split. Then a difference between the offline and online feature code, then drift.

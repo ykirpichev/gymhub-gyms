@@ -51,3 +51,9 @@ so training starts exactly at the pretrained model.
 - Forming `B @ A` in the forward pass of every step.
 - Shape mistakes: `A` maps `in → r`, `B` maps `r → out`, so `ΔW = B @ A`, not `A @ B`.
 - Counting biases in the parameter totals.
+
+#### Follow-up answers
+
+- **How many trainable parameters does rank 8 add to a 4096 × 4096 layer?** `8 · (4096 + 4096) = 65,536`, about 0.4% of the 16.8 million frozen weights.
+- **Why initialize B to zero?** The adapter then adds exactly 0, so training starts at the pretrained model. `A` stays random: with both at 0, neither would receive a gradient.
+- **Merge the adapter into the weight, or keep it separate? When would you do each?** Merge for serving a single adapter, since it removes the extra products. Keep it separate to switch adapters per request over one base model, or when the base is quantized and merging would round the update away.

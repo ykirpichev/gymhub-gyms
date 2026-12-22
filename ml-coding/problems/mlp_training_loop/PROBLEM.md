@@ -1,6 +1,6 @@
 # A training loop you can check
 
-A classifier makes one very confident mistake and the logged loss jumps to infinity. Build a full-batch training loop that records a finite loss even when a target probability rounds to zero. Compute log probabilities from shifted logits in float64.
+Train a two-layer classifier with full-batch gradient descent. The logged loss must stay finite even when the probability of a target rounds to zero, so compute log probabilities from shifted logits, in float64.
 
 - `X`: `N × D` inputs; `y`: `N` class labels in `0 .. C-1`.
 - `W1` (`D × H`), `b1` (`H`), `W2` (`H × C`), `b2` (`C`): the initial parameters.

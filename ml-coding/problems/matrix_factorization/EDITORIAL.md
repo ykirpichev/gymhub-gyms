@@ -47,3 +47,9 @@ it); SGD is simpler and works for any differentiable loss.
   seen.
 - Computing the RMSE over the whole matrix.
 - Modifying `P` and `Q` in place when the caller passed arrays.
+
+#### Follow-up answers
+
+- **How do you recommend for a brand-new user with no ratings?** There is no factor to use. Start with popular items or a model on user attributes, and ask for a few ratings. With the item factors fixed, a user's vector is then a small least-squares problem.
+- **How would you handle implicit feedback (clicks) instead of explicit ratings?** A missing click is not a dislike. Weight observed pairs strongly and unobserved ones weakly, or train on sampled negatives with a ranking loss such as BPR.
+- **How does alternating least squares differ from this gradient update?** ALS fixes the item factors and solves exactly for each user, then the reverse. It has no learning rate, every user can be solved in parallel, and it suits implicit data where all cells have a weight. SGD is simpler and handles other losses.

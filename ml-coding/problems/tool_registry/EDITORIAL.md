@@ -133,3 +133,9 @@ and nothing a model writes can bypass the approval gate, since `fn` is only reac
 - Letting a tool exception escape and kill the agent loop.
 - Required parameters computed from the schema instead of from the function's defaults.
 - Accepting `bool` as `integer`.
+
+#### Follow-up answers
+
+- **How would you version tools when their signatures change?** Add optional fields without a new version. For a breaking change, register a new name and keep the old one until no stored conversation uses it. Log the version with every call.
+- **Which tools should need human approval, and how do you enforce it?** Those that spend money, delete, publish or contact people. The registry refuses the call unless it receives an approval bound to that exact tool and those arguments, which the model cannot create.
+- **How do you keep a tool's description short enough for the context and still precise?** One sentence on what it does, one on when not to use it, and constraints in the schema. Show only the tools the task needs, and measure how often the wrong one is chosen.

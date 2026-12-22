@@ -1,0 +1,13 @@
+{
+  "title": "Repair a decoder with a KV cache",
+  "difficulty": "hard",
+  "minutes": 40,
+  "summary": "Find the bugs that make cached generation drift from a full forward pass.",
+  "kind": "code",
+  "concepts": [
+    "debugging",
+    "KV cache",
+    "RoPE",
+    "grouped-query attention"
+  ]
+}

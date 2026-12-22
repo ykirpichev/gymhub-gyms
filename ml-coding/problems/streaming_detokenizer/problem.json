@@ -1,0 +1,13 @@
+{
+  "title": "Stream text with stop strings",
+  "difficulty": "hard",
+  "minutes": 35,
+  "summary": "Turn a stream of byte tokens into text without emitting broken characters or part of a stop string.",
+  "kind": "code",
+  "concepts": [
+    "detokenization",
+    "UTF-8",
+    "stop strings",
+    "streaming"
+  ]
+}

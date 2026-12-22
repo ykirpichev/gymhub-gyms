@@ -8,8 +8,6 @@ The third and fourth tests show the failure mode: a query on the border of two c
 in the other cell. Raising `nprobe` fixes it at the cost of speed. In production you sweep `nprobe` and plot recall@k
 against latency, and you pick the cheapest point that meets the recall target.
 
-**Interview focus:** where IVF loses recall, and the `nprobe` trade-off.
-
 #### Worked solution
 
 ```python

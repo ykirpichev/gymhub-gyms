@@ -63,3 +63,9 @@ summary length grows with `k`. Prefix sums make each candidate's suffix cost `O(
 - Evicting the newest messages instead of the oldest.
 - Reordering output so pinned messages are not first.
 - Mutating the input dicts, which the next `build` call reuses.
+
+#### Follow-up answers
+
+- **How would you decide what goes into the summary?** Keep what later turns depend on: decisions, constraints, open tasks, identifiers and unanswered questions. A fixed template makes omissions visible, and exact values should be copied, not paraphrased.
+- **When is retrieval over past messages better than a summary?** When the needed detail cannot be known in advance, or must be exact. A summary is always present but loses details. Many systems use both.
+- **How do you count tokens consistently with the model's tokenizer?** Use the tokenizer of the deployed model on the fully rendered request, including the chat template and tool definitions. Leave room for the reply.

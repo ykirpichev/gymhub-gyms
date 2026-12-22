@@ -10,8 +10,6 @@ near the peak and anneals smoothly at the end, which in practice beats step deca
 the peak) keeps late steps useful. Recent large runs also use **warmup-stable-decay**: flat at the peak, then a short
 decay, which makes it cheap to continue training from a checkpoint taken before the decay.
 
-**Interview focus:** off-by-one at the warmup boundary; the reason for warmup with Adam.
-
 #### Worked solution
 
 ```python

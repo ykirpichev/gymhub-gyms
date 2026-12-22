@@ -40,3 +40,9 @@ that a fused cross-entropy (or an online softmax) avoids materialising when `C` 
 - Forgetting `keepdims=True`, so `x - m` broadcasts `(N, C) − (N,)` the wrong way or fails.
 - Returning the summed loss instead of the mean, or a 0-d array instead of a Python `float`.
 - Not checking label range: NumPy's negative indexing silently reads the last class for `-1`.
+
+#### Follow-up answers
+
+- **Derive the gradient with respect to the logits.** `∂L/∂z_j = p_j - 1[j = y]`, divided by `N` for a mean over the batch. The logsumexp term gives `p_j`, and the term `-z_y` gives the `-1`.
+- **Add label smoothing. What does it change in the loss and the gradient?** The target becomes `(1 - ε)` on the label plus `ε / C` on every class. The gradient is `p` minus that target, so it reaches zero at finite logits.
+- **How would you compute this for a vocabulary of 150K without storing all probabilities?** The loss needs only the target's logit and a logsumexp, which can be accumulated over chunks of the vocabulary. For the gradient, recompute the probabilities chunk by chunk.

@@ -51,3 +51,9 @@ standardise features in practice.
 - Updating `w` and then computing `b`'s gradient from the new `w`.
 - Looping over rows in Python: correct, and hundreds of times slower than `X.T @ err`.
 - Returning `steps` losses instead of `steps + 1`.
+
+#### Follow-up answers
+
+- **When would you use the closed-form solution instead, and when can't you?** With up to a few thousand features, solving the normal equations or a QR factorization is faster and has no learning rate. It costs `O(N D² + D³)`, so it fails for very wide data and for losses other than squared error.
+- **What happens with two perfectly correlated features?** `XᵀX` is singular: many weight pairs give the same predictions. Gradient descent from zero finds the one with the smallest norm. A little L2 makes the solution unique.
+- **How do you pick the learning rate, and what does feature scaling do to convergence?** Try values on a log scale and keep the largest that decreases the loss. Descent diverges above `2 / λ_max` of the Hessian, and its speed depends on `λ_max / λ_min`. Scaling the features brings the two closer.

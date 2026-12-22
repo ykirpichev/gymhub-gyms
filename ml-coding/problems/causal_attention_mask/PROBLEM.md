@@ -24,13 +24,9 @@ solve([[True, True, True], [True, True, False]])
            [False, False, False]]])
 ```
 
-**Interview focus:** query/key axis semantics (rows are queries), `j <= i` rather than `j < i`, combining causal and padding masks by broadcasting, and the True-means-attend convention.
+The LLM gym's [`causal_attention`](#/gym/llm/causal_attention) applies a mask like this on a GPU.
 
-## This version and the other one
-
-This is the CPU interview version in NumPy, and it is only the mask: padding anywhere in the row, and the exact True/False layout. The LLM gym's `causal_attention` is the GPU version: one batched causal attention pass over CUDA tensors, benchmarked.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How do you combine a causal mask with a padding mask, and what dtype is cheapest?
 - What does a sliding-window mask look like, and why does it cap the KV cache?

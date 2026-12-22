@@ -1,9 +1,9 @@
 {
   "title": "Lesson: building something bigger than one function",
   "difficulty": "easy",
-  "summary": "A lesson: how to build a multi-part ML project so that it is right the first time: references, tiny cases, invariants, and a report.",
+  "summary": "A lesson: three checks that need no reference implementation, building from verified parts, and reporting the result.",
   "kind": "lesson",
-  "minutes": 15,
+  "minutes": 8,
   "concepts": [
     "testing ML code",
     "reference implementations",

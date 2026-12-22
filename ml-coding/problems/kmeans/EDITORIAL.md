@@ -71,3 +71,9 @@ new seed with probability proportional to its squared distance from the nearest 
 - Not assigning once more after the last update, so the labels describe the previous centroids.
 - Checking convergence on the labels only: the centroids can still move after the labels stop changing.
 - Mutating the caller's `centroids` list in place.
+
+#### Follow-up answers
+
+- **How would you choose k?** Plot inertia against `k` and look for the bend, or compare silhouette scores. If the clusters feed another system, choose the `k` that works best there. Inertia alone always prefers more clusters.
+- **Explain k-means++ initialization and why it helps.** Pick the first centre at random, then each next one with probability proportional to its squared distance from the nearest centre so far. The starts are spread out, so fewer runs end in a poor local optimum.
+- **Your features have very different scales. What happens, and what do you do?** The feature with the largest range decides every distance. Standardize first, or weight the features on purpose.

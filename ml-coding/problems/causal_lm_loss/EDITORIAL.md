@@ -12,8 +12,6 @@ ignored ones, and divide by the number of kept targets.
 - In gradient accumulation, averaging per micro-batch and then over micro-batches weights short micro-batches more
   than a single big batch would. Sum the losses and divide by the total number of kept tokens instead.
 
-**Interview focus:** the shift, the ignore mask, the denominator.
-
 #### Worked solution
 
 ```python

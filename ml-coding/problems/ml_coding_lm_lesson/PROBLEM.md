@@ -1,21 +1,53 @@
 # Language-model mechanics in NumPy
 
-**Interview warm-up**
+A model that generates one token at a time must reproduce what it computed on the whole sequence during training. This program checks that for one attention head.
 
-A sequence has two real tokens and one padding token. The mask below filters keys but forgets to filter queries. Which axis names the token asking the question?
+```python
+import numpy as np
 
-This track builds the pieces of a language model from their definitions, small enough to write in an interview.
+rng = np.random.default_rng(0)
+q, k, v = rng.normal(size=(3, 5, 4))  # 5 tokens, width 4
 
-**From counts to vectors.** **TF-IDF** weights a term's count in a document by how rare it is across documents, $\text{tf}(t, d) \cdot \log \frac{N}{\text{df}(t)}$ (libraries add smoothing), so common words matter less. It is still a strong retrieval baseline.
+def attend(q, k, v, mask):
+    scores = np.where(mask, q @ k.T / np.sqrt(q.shape[-1]), -np.inf)
+    w = np.exp(scores - scores.max(axis=-1, keepdims=True))
+    return w / w.sum(axis=-1, keepdims=True) @ v
 
-**Attention.** $\operatorname{softmax}(QK^\top / \sqrt{d_k} + M)\,V$. The mask $M$ is 0 where attention is allowed and $-\infty$ where it is not: above the diagonal for **causal** decoding, and on padding positions. Apply it before the softmax, subtract the row max for stability, and decide what a fully masked row returns.
+full = attend(q, k, v, np.tri(5, dtype=bool))
+steps = [attend(q[t : t + 1], k[: t + 1], v[: t + 1], True) for t in range(5)]
+print("cached equals full:", np.allclose(full, np.concatenate(steps)))
 
-**Tokenization.** **BPE** training counts adjacent symbol pairs across the corpus, merges the most frequent pair everywhere, and repeats. The output is the ordered merge list; encoding new text replays the merges in order. Ties and the order of merges are where implementations differ, so they are spelled out in the exercise.
+changed = k.copy()
+changed[4] += 100  # a later token changes
+again = attend(q, changed, v, np.tri(5, dtype=bool))
+print("rows that moved:", np.flatnonzero(~np.isclose(full, again).all(axis=1)))
+```
 
-**Positions.** Sinusoidal encodings give position $p$ the vector with $\sin(p / 10000^{2i/d})$ in even dimensions and $\cos$ in odd ones: each pair of dimensions rotates at its own frequency, and a fixed offset is a linear map.
+The program prints:
 
-**Sampling.** From logits: divide by the temperature, then **top-k** keeps the $k$ largest, **top-p** keeps the smallest set of tokens whose probabilities reach $p$ (sorted descending, always keeping the first), renormalize, and sample with the given generator.
+```text
+cached equals full: True
+rows that moved: [4]
+```
 
-**The KV cache.** When decoding token $t$, keys and values of tokens ${0 \ldots t-1}$ are unchanged, so they are appended to a cache instead of recomputed. Attention for the new token uses one query against the whole cache: $O(t)$ work per step instead of $O(t^2)$.
+Only the row of the changed token moved. That is what a causal mask promises, and changing a later token is how you test it.
 
-**Padding and batching.** Sequences of different lengths are padded to a common length with an attention mask that hides the padding. Grouping similar lengths into the same batch (bucketing) wastes less compute on padding.
+#### Masks
+
+In `scores[i, j]`, row `i` is the token that asks and column `j` the token it looks at. A **causal** mask allows `j <= i`. A **padding** mask must hide the padded columns. Rows of padded queries still produce an output, so exclude them from the loss as well. A row with no allowed position gives `0 / 0`; decide what it returns.
+
+#### The KV cache
+
+Keys and values of earlier tokens never change, so a decode step computes one query and reuses the rest. Step `t` costs `O(t)` instead of `O(t²)`. Positions and masks must count the cached tokens too, which is where cached decoders usually break.
+
+#### Tokenizers
+
+Byte-pair encoding starts from characters or bytes. Training counts adjacent pairs, merges the most frequent one everywhere, and repeats. Encoding replays the merges in the order they were learned. The tie rule is part of the tokenizer.
+
+#### Sampling
+
+Divide the logits by the temperature, keep the `k` largest, then keep the smallest set that reaches probability `p`, renormalize, and draw. Changing the order of these steps changes the result.
+
+#### Batches
+
+Rows of different lengths need padding, and padding wastes compute. Sort by length to reduce it, or pack several documents into a row with a mask that keeps them apart.

@@ -29,9 +29,7 @@ solve(X=[[1, 2], [-1, 0.5]], y=[0, 1],
 
 Here `z1 = [[1, 1.5], [-0.375, 2]]`: hidden unit 0 is off for the second sample, so that sample adds nothing to `dW1[:, 0]` or `db1[0]`.
 
-**Interview focus:** caching the forward values, the softmax cross-entropy gradient `(softmax - onehot) / N`, gradient flow through the ReLU mask, bias gradients as sums over the batch, and matching every gradient's shape to its parameter.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you check your gradients numerically?
 - What changes with a sigmoid hidden layer instead of ReLU, and why do deep sigmoid networks train slowly?

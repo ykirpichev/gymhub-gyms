@@ -28,9 +28,7 @@ solve(policy_chosen=[-12, -20, -8], policy_rejected=[-15, -18, -9],
 
 `z = [1, -1, 0.5]`, so the loss is `(0.3133 + 1.3133 + 0.4741) / 3`.
 
-**Interview focus:** policy-minus-reference log-probability gaps, which side is chosen, the role of `beta`, and a numerically stable log-sigmoid.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why does DPO need a frozen reference model?
 - What does `beta` control, and what happens when it is too small?

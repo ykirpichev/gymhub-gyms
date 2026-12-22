@@ -38,3 +38,9 @@ evaluate the model twice. Distilled models (guidance distillation) bake a fixed 
 - Returning both halves of the stacked batch.
 - Swapping the halves (conditional is first here; check the convention in any codebase you work in).
 - Writing `cond + w·(cond − uncond)`, which is guidance scale `w + 1`.
+
+#### Follow-up answers
+
+- **What happens to diversity and image quality as the guidance scale grows?** Samples match the prompt better and vary less. At large scales colours saturate and details look artificial, because the extrapolated prediction leaves the range the network was trained on.
+- **How is the model trained so one network gives both predictions?** The condition is replaced by an empty one for a random share of the training examples, often 10 to 20%. The same weights learn both predictions.
+- **How many network evaluations does guidance add per step, and how could you avoid them?** Two instead of one, usually run as a batch of double size. Guidance distillation trains a network to output the guided result in one evaluation. Another saving is to guide only some of the steps.

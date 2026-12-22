@@ -13,8 +13,6 @@ statistics, so every parameter decays at the same rate `lr · wd`.
 The test with gradients 1 and 1000 shows the other half of Adam: both coordinates move by the same amount, because
 Adam normalizes by the running RMS of each coordinate's gradient.
 
-**Interview focus:** the bias correction and its step index; L2 versus decoupled decay.
-
 #### Worked solution
 
 ```python

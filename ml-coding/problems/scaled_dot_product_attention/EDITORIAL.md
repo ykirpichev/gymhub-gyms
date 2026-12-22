@@ -50,3 +50,9 @@ FlashAttention removes: it streams over key blocks with an online softmax and ne
 - Masking with a large negative number such as `-1e9`: fine in float32 usually, but with scores up to `1e6` it is not
   far enough, and in float16 it overflows.
 - `k.T` on a batched array: it reverses **all** axes, not just the last two.
+
+#### Follow-up answers
+
+- **Why divide by sqrt(d_k)?** For independent entries with variance 1, the dot product has variance `d_k`. Without the division, scores grow with the width, the softmax saturates and its gradient vanishes.
+- **What is the memory of the score matrix at 32K tokens, and how does flash attention avoid it?** `32,768²` is about 1.07 billion entries, or 4 GiB per head in float32. FlashAttention works tile by tile in on-chip memory and keeps only running results, so the matrix is never stored.
+- **How does multi-head attention reshape the tensors?** `(B, T, D)` becomes `(B, T, H, d)` and is transposed to `(B, H, T, d)`. The heads act as another batch axis. Afterwards, transpose back before joining the last two axes.

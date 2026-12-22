@@ -210,17 +210,27 @@ def functional_cases():
             ["prefill", [[[1.0, 2.0]]], [[[3.0, 4.0]]]],
             ["append", [[1.0, 0.0], [0.0, 1.0]], [[1.0, 0.0], [0.0, 1.0]]],
         ]},
+        {"_name": "a query for one head of two", "capacity": 2, "ops": [
+            ["prefill", [[[1.0, 0.0]], [[0.0, 1.0]]], [[[1.0, 2.0]], [[3.0, 4.0]]]],
+            ["attention", [[1.0, 0.0]]],
+        ]},
+        {"_name": "one head appended to a cache of two", "capacity": 2, "ops": [
+            ["prefill", [[[1.0, 0.0]], [[0.0, 1.0]]], [[[1.0, 2.0]], [[3.0, 4.0]]]],
+            ["append", [[1.0, 0.0]], [[5.0, 6.0]]],
+        ]},
         {"_name": "get on an empty cache", "capacity": 2, "ops": [["get"]]},
         {"_name": "attention on an empty cache", "capacity": 2, "ops": [["attention", [[1.0, 0.0]]]]},
         {"_name": "memory bytes by dtype", "capacity": 1, "ops": [
             ["memory", 2, 4, 8, 16, 2, "float32"],
             ["memory", 2, 4, 8, 16, 2, "float16"],
             ["memory", 2, 4, 8, 16, 2, "float64"],
+            ["memory", 2, 4, 8, 0, 2, "float32"],
         ]},
         {"_name": "unknown dtype", "capacity": 1, "ops": [
             ["memory", 1, 1, 1, 1, 1, "float32"],
             ["memory", 1, 1, 1, 1, 1, "not-a-dtype"],
         ]},
+        {"_name": "a negative size", "capacity": 1, "ops": [["memory", 1, 1, 4, -8, 1, "float32"]]},
         {"_name": "capacity 0", "capacity": 0, "ops": []},
     ]
 

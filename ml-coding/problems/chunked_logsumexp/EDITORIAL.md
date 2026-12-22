@@ -22,3 +22,7 @@ def solve(chunks: list[list[float]]) -> float:
         total = np.logaddexp(total, local)
     return float(total)
 ```
+
+#### Follow-up answers
+
+- **If two workers send only one number each, what should they send? How can you combine those messages?** Each worker sends the logsumexp of its own scores. Combine two of them with `max(a, b) + log1p(exp(-abs(a - b)))`, which is `np.logaddexp(a, b)`. A worker without scores sends `-inf`.

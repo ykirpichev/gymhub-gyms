@@ -7,8 +7,6 @@ lists beats one that is first in only one list. A small `k` makes first place ma
 RRF needs no score calibration, which is why it is the default way to combine BM25 and dense retrieval. A learned
 fusion (a ranker that sees both scores as features) does better once you have labels.
 
-**Interview focus:** why ranks instead of scores.
-
 #### Worked solution
 
 ```python

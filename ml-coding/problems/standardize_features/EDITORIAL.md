@@ -74,3 +74,9 @@ weights; recomputing them on serving traffic is a classic training/serving skew 
 - Sample std (`ddof = 1`) when the spec asks for population std.
 - Dividing a constant column by 0, or leaving the centered test value instead of 0.
 - Modifying the input lists in place.
+
+#### Follow-up answers
+
+- **Why fit the scaler on training data only?** Test statistics would leak into the features, and a prediction would depend on which other rows are in the batch. In production there is often only one row.
+- **Which models need standardized features, and which don't care?** Models that use distances, gradients or penalties: k-NN, SVM, PCA, regularized linear models, networks. Trees only compare a feature with a threshold, so they don't care.
+- **How would you standardize a feature with heavy outliers?** Subtract the median and divide by the interquartile range, which a few extreme values cannot move. Alternatives are clipping at training quantiles or a log transform.

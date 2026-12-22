@@ -44,9 +44,7 @@ solve(script, tools, 4, 3) ->
 
 The tests also record every real tool call. The proposal that trips the loop is not one of them, and neither is an unknown tool.
 
-**Interview focus:** a hard step budget, detecting a repeated identical tool call, feeding an unknown tool back once as an observation, and a trace a reviewer can replay.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you budget by tokens or wall time instead of steps?
 - The model calls the same tool with slightly different arguments forever. How do you detect it?

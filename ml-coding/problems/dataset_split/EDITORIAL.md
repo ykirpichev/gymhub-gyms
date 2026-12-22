@@ -177,3 +177,9 @@ def _allocate(class_sizes: dict[Label, int], sizes: list[int], n: int) -> dict[L
 - Splitting rows that are not independent. If a user has many rows, or rows are ordered in time, split by user or by
   time instead; a random row split leaks the future or the same person into validation.
 - Using the global random state, so the split changes between runs.
+
+#### Follow-up answers
+
+- **The same user appears in many rows. How do you split now?** Split the users, then give each row the side of its user. Otherwise the model can recognize a user it has seen.
+- **How do you split a time series?** Cut by time: train on the past, validate on the next period, test on the last. Leave a gap when labels arrive late or features look back over a window.
+- **Why stratify, and when can stratification fail?** It keeps class proportions equal, which matters for rare classes. It fails when a class has fewer rows than there are splits, and it does not replace grouping by user.

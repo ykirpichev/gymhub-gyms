@@ -26,9 +26,7 @@ solve(img=[[1, 0], [0, 1]], txt=[[2, 0], [1, 1]], temperature=1.0)
 
 Here `logits = [[1, 0.7071], [0, 0.7071]]`: image → text gives `0.4791`, text → image gives `0.5032`. Note `[2, 0]` normalizes to `[1, 0]`.
 
-**Interview focus:** normalizing the embeddings, the temperature, using the rest of the batch as negatives, a stable log-softmax, and including both directions.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why does a larger batch usually help this loss?
 - What does the temperature do, and why is it sometimes learned?

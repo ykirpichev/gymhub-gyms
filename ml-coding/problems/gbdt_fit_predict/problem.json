@@ -1,0 +1,13 @@
+{
+  "title": "Train a histogram-boosted tree model",
+  "difficulty": "hard",
+  "minutes": 60,
+  "summary": "Fit binned second-order boosted trees for binary classification and score new rows.",
+  "kind": "code",
+  "concepts": [
+    "gradient boosting",
+    "histograms",
+    "second-order gains",
+    "trees"
+  ]
+}

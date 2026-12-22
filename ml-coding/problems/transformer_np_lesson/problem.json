@@ -3,7 +3,7 @@
   "difficulty": "easy",
   "summary": "A lesson: the shapes through a Llama-style block, how heads are split and grouped, rotary positions, RMSNorm and SwiGLU, and the loss with its shift.",
   "kind": "lesson",
-  "minutes": 30,
+  "minutes": 14,
   "concepts": [
     "transformer",
     "multi-head attention",

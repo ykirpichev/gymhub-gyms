@@ -25,9 +25,7 @@ solve([[0, 0, 5], [0, 1, 3], [1, 0, 4]], P=[[1], [1]], Q=[[1], [0.5]], lr=0.1, l
 
 The first triple has `e = 5 - 1·1 = 4`, so `P[0] = 1 + 0.1·(4·1 - 0.1·1) = 1.39`. `Q[0]` uses the old `P[0] = 1` and also becomes `1.39`.
 
-**Interview focus:** training and evaluating on observed entries only, L2 regularization on the factors, the latent rank `k`, updating both factors from pre-update values, and why cold-start users and items get no signal.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How do you recommend for a brand-new user with no ratings?
 - How would you handle implicit feedback (clicks) instead of explicit ratings?

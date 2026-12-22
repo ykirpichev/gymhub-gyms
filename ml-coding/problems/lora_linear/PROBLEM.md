@@ -26,13 +26,9 @@ solve(x=[[1, 2]], W=[[1, 0], [0, 1], [1, 1]], b=[0, 0, 1],
 
 Here `r = 2`, so the scale is `4 / 2 = 2`. (At this toy size LoRA trains more values than full fine-tuning; for `in = out = 4096`, `r = 8` it trains 0.4 % of them.)
 
-**Interview focus:** matrix shapes and transposes, the `alpha / r` scaling, counting the parameter savings, and merging the adapter into the base weight.
+The LLM gym's [`lora_linear`](#/gym/llm/lora_linear) is the GPU version, where the order of the products decides the time.
 
-## This version and the other one
-
-This is the CPU interview version in NumPy: the forward pass, the merged weight and the parameter counts. The LLM gym's `lora_linear` is the GPU version: the forward pass only, on CUDA tensors, with a benchmark that rewards the cheap order of the products.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How many trainable parameters does rank 8 add to a 4096 × 4096 layer?
 - Why initialize B to zero?

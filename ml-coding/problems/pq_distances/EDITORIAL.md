@@ -10,8 +10,6 @@ second error and is rarely used. **OPQ** rotates the space first so that the sub
 **IVF-PQ** encodes the residual to the cell's centroid instead of the raw vector, which is how billion-scale indexes
 are built.
 
-**Interview focus:** memory per vector, the lookup table, and where the error comes from.
-
 #### Worked solution
 
 ```python

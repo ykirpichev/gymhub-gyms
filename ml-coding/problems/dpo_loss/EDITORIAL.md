@@ -49,3 +49,9 @@ needs a reward model, a value model and online sampling.
 - Using per-token mean log-probs when the method calls for the summed log-prob of the whole response.
 - Forgetting the reference model, which removes the KL anchor and lets the policy drift.
 - Counting a tie as a correct preference in the accuracy.
+
+#### Follow-up answers
+
+- **Why does DPO need a frozen reference model?** The loss rewards moving relative to it. Without the reference, the policy could lower the loss by making rejected answers arbitrarily unlikely, with nothing to hold back damage to the rest of the model.
+- **What does `beta` control, and what happens when it is too small?** How strongly the policy is held near the reference. With a small `beta`, the loss keeps improving until the log-ratios are large, so the policy drifts far from the reference and may degrade.
+- **What failure modes of DPO have been reported, and what do variants such as IPO or SimPO change?** The probability of the chosen response can fall along with the rejected one, and answers tend to grow longer. IPO replaces the log-sigmoid with a squared loss around a target margin, so it stops pushing. SimPO drops the reference and uses length-normalized log-probabilities with a margin.

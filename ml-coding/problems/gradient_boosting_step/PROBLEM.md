@@ -39,9 +39,7 @@ solve([[1.0, 5.0], [2.0, 3.0], [3.0, 4.0], [4.0, 1.0]], [1.0, 2.0, 6.0, 7.0], [2
 
 Residuals are `[-1, 0, 2, 3]`. Feature 0 at 2.5 puts the first two on the left (mean `-0.5`) and the last two on the right (mean `2.5`). Learning rate `0.5` moves `F` by half of that.
 
-**Interview focus:** negative gradients of squared loss, a one-split weak learner, and learning-rate shrinkage.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How does the next step change for logistic loss instead of squared loss?
 - What do the learning rate and the number of trees trade off?

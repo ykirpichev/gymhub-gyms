@@ -25,9 +25,7 @@ solve(queries=[[1, 0], [0, 0]], docs=[[0, 2], [3, 3], [5, 0], [1, 0]], k=3)
 
 Documents 2 and 3 tie for the first query, so 2 comes first. The second query is all zeros, so every score is 0 and the order is by index.
 
-**Interview focus:** normalizing both sides, top-k ordering with deterministic ties, zero vectors, and how an approximate index (IVF, HNSW) would trade exactness for speed at scale.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - How would you chunk the documents, and what overlap would you use?
 - When does hybrid search (keyword plus vector) beat vector search alone?

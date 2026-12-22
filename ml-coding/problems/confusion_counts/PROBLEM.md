@@ -13,6 +13,6 @@ solve([1, 1, 1, 0], [2, 2, 1, 0], 3)
 
 Use a vectorized reduction. Avoid a Python loop over the examples and avoid a one-hot matrix per example.
 
-#### Interview follow-up
+**Follow-up** (answered in the worked solution)
 
-How could you verify the total number of examples and the number classified correctly without inspecting every cell?
+- How could you verify the total number of examples and the number classified correctly without inspecting every cell?

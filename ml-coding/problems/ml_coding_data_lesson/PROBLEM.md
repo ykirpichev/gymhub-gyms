@@ -1,17 +1,56 @@
 # Data handling and metrics in code
 
-**Interview warm-up**
+Most wrong results in ML come from the code around the model. This program scales two test batches with a model that never changes.
 
-A model predicts different values for the same inputs when the test batch changes, even though the weights are fixed. Which values would be available when training finishes?
+```python
+import numpy as np
 
-Half of real ML code is not the model: it is splitting, transforming and scoring data. Interviewers use these exercises to see whether you avoid the subtle bugs.
+train = np.array([0.0, 2.0])
 
-**Metrics from counts.** Build the confusion matrix first, then every metric is a ratio of its cells. Decide what to return when a denominator is zero (no predicted positives means precision is undefined; libraries return 0 with a warning). **ROC AUC** is the probability that a random positive outscores a random negative, so it can be computed by sorting the scores once and counting, $O(N \log N)$, with ties counting one half. Multi-class metrics come in **macro** (average per class) and **micro** (pool counts) flavours.
+def leaky(batch):
+    center = np.concatenate([train, batch]).mean()  # sees the test batch
+    return batch - center
 
-**Sampling.** **Reservoir sampling** keeps a uniform sample of $k$ items from a stream of unknown length in one pass: keep the first $k$, then replace a random slot with item $i$ with probability $k / i$. **Stratified** sampling keeps class proportions; **weighted** sampling draws with given probabilities (`np.random.default_rng(seed).choice(..., p=w)`). Seed the generator you are given; never the global one.
+def clean(batch):
+    return batch - train.mean()                     # fitted on training data only
 
-**Splits without leakage.** Shuffle with a seed, then split. Rows that belong together (the same user, the same session, near-duplicate texts) go to the same side, or the validation score measures memorization. Time series split by time.
+for batch in (np.array([4.0]), np.array([4.0, 60.0])):
+    print("leaky:", leaky(batch)[0], " clean:", clean(batch)[0])
 
-**Fit on train, apply everywhere.** Standardization, imputation and category vocabularies are *fitted*: compute the mean and standard deviation (or the category list) on the training rows only, then apply those numbers to validation and test. Handle what training never saw: a zero variance column (divide by 1 instead), a category that appears only at test time (an "unknown" bucket).
+y = np.array([0, 0, 1, 1])
+score = np.array([0.1, 0.4, 0.35, 0.8])
+pairs = score[y == 1][:, None] - score[y == 0]
+print("ROC AUC:", ((pairs > 0) + 0.5 * (pairs == 0)).mean())
+```
 
-**Streaming statistics.** Means and variances over a stream use running updates (Welford's algorithm) instead of storing everything; a weighted mean keeps a running weighted sum and a running total weight.
+The program prints:
+
+```text
+leaky: 2.0  clean: 3.0
+leaky: -12.5  clean: 3.0
+ROC AUC: 0.75
+```
+
+The same input `4.0` gets two different values from the leaky version, depending on what else is in the batch.
+
+#### Fit on training data, apply everywhere
+
+Means, standard deviations, category lists and imputation values are fitted. Compute them on the training rows and store them. Decide what happens to a column with zero variance and to a category that training never saw.
+
+#### Split by the unit that repeats
+
+If one user has many rows, or one text has many copies, all of them go to the same side. Otherwise the test measures memory. Data with a time axis is split by time.
+
+#### Metrics are counts
+
+Build the confusion matrix first, and every threshold metric is a ratio of its cells. Agree on the value of a ratio with denominator 0. Add up counts over batches and divide once: a mean of batch means changes with the batch size.
+
+ROC AUC is the probability that a random positive scores higher than a random negative, with ties counting one half. The program checks every pair, which is `O(N²)`. Ranks from one sort give the same number in `O(N log N)`.
+
+#### Sampling and streams
+
+- **Reservoir sampling** keeps `k` items from a stream of unknown length. Item `i`, counting from 1, enters with probability `k / i` and replaces a random slot.
+- **Stratified** sampling keeps class proportions. **Weighted** sampling follows given weights.
+- For running statistics, keep sums that can be merged: total weight and weighted total for a mean.
+
+Use the seeded generator you are given, never the global one.

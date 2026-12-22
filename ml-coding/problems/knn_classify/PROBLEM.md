@@ -1,7 +1,5 @@
 # k-nearest neighbours classifier
 
-Handle ties deterministically when selecting neighbors and when counting votes.
-
 Write `solve(X_train, y_train, X_test, k)` that labels each test point by a majority vote of its `k` nearest training points.
 
 - `X_train`: an `N × D` list of lists (or array) of floats. `N ≥ 1`, `D ≥ 1`.
@@ -23,10 +21,8 @@ solve([[0, 0], [1, 0], [0, 1], [5, 5], [6, 5]], [0, 0, 1, 1, 1], [[0.2, 0.1], [5
 -> array([0, 1])
 ```
 
-**Interview focus:** vectorised pairwise distances (`‖a‖² + ‖b‖² − 2a·b`), selecting the top `k`, deterministic tie-breaking, and the `O(M·N)` time and memory cost of brute force.
+**Follow-ups** (answered in the worked solution)
 
-**Follow-ups** to answer out loud once your solution passes:
-
-- N is ten million. How do you make queries fast? (KD-trees for low dimensions, approximate indexes for high.)
+- N is ten million. How do you make queries fast?
 - Why does k-NN degrade in high dimensions?
 - How would you weight neighbours by distance?

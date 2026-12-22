@@ -11,8 +11,6 @@ axes stay. The result has exactly the input's shape, which is the invariant ever
   backward pass then goes wrong silently.
 - An axis where both sizes are 1 must not be summed (nothing to sum, but `keepdims` handling differs).
 
-**Interview focus:** knowing *why* the gradient is a sum, and keeping the shape invariant.
-
 #### Worked solution
 
 ```python

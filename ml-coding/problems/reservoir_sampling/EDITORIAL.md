@@ -42,3 +42,9 @@ give each item the key `u^(1/w)` with `u` uniform and keep the `k` largest keys 
 - `randrange(i)` instead of `randrange(i + 1)`: off by one, and the bias shows up in the frequency test.
 - Appending instead of replacing, so the list grows past `k`.
 - Creating the generator from the global `random`, so the same seed does not reproduce the sample.
+
+#### Follow-up answers
+
+- **Prove that each item ends up in the sample with probability k/N.** Item `i > k` enters with probability `k / i`. At a later step `j` it is evicted with probability `(k / j) · (1 / k) = 1 / j`, so it survives with `(j - 1) / j`. The product from `i + 1` to `N` telescopes to `i / N`, which gives `k / N`. The first `k` items enter with certainty and survive with `k / N`.
+- **How would you sample with weights in one pass?** Give each item the key `u^(1 / w)` with `u` uniform in `(0, 1)` and keep the `k` largest keys in a heap (Efraimidis and Spirakis).
+- **How would you merge reservoirs from several machines?** Each machine sends its reservoir and its count. Draw `k` times: choose a machine with probability proportional to its remaining count, take a random unused item from its reservoir, and lower that count by one.

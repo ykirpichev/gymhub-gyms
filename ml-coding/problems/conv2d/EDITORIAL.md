@@ -65,3 +65,9 @@ FFT transforms for 3×3 and large filters.
 - Forgetting the floor in the output size, or computing it before padding.
 - Padding the channel axis too.
 - A four-deep Python loop over `c, i, j` and the window: right, and very slow for real images.
+
+#### Follow-up answers
+
+- **How many multiply-adds does a 3×3 convolution with 64 input and 128 output channels do on a 56×56 image?** With stride 1 and padding 1: `3 · 3 · 64 · 128 · 56 · 56`, about 231 million.
+- **How would you write it as a matrix product (im2col), and what does that cost in memory?** Copy each input patch into a column, giving a matrix of `C_in·kH·kW` rows and one column per output position, then multiply by the weights reshaped to `C_out × C_in·kH·kW`. The patch matrix holds up to `kH·kW` copies of each input value.
+- **What do dilation and groups change? What is a depthwise convolution?** Dilation spaces out the filter's samples, which widens the view with the same weights. Groups split the channels into independent convolutions and divide the cost by the number of groups. Depthwise is one group per input channel.

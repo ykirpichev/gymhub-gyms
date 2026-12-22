@@ -33,9 +33,7 @@ run("charge", other_fn, ConnectionError) -> the same dict; other_fn is not calle
 
 The tests record every delay passed to `sleep`, every call to `fn`, and every side effect `fn` records before it returns or raises.
 
-**Interview focus:** separating transient errors from permanent ones, capped exponential backoff, and suppressing a duplicate key so the side effect happens once.
-
-**Follow-ups** to answer out loud once your solution passes:
+**Follow-ups** (answered in the worked solution)
 
 - Why add random jitter to the backoff?
 - Where should the idempotency keys be stored, and for how long?

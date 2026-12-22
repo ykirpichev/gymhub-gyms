@@ -50,3 +50,9 @@ FlashAttention's varlen API) and by continuous batching.
 - Truncating from the left (keeping the end) when the spec says to keep the beginning. Both exist in practice; for
   chat models people often keep the end of the conversation.
 - `np.array(sequences)` on ragged lists, which builds an object array or raises.
+
+#### Follow-up answers
+
+- **Why pad on the right for training and on the left for batched generation?** Generation appends after the last position, so with left padding every row's last real token sits in the same column. In training, right padding keeps positions starting at 0 and the loss mask handles the rest.
+- **How do bucketing by length or sequence packing reduce wasted compute?** Bucketing puts similar lengths together, so rows are padded only to a close maximum. Packing places several sequences into one row and needs a mask and positions that restart at each boundary.
+- **What goes wrong if the padding mask is missing in attention, or in the loss?** In attention, real tokens mix in padding, so the output depends on the batch. In the loss, the model is trained to predict padding, and the average looks better than it is.

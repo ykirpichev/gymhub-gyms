@@ -46,6 +46,8 @@ extern "C" void solve(const float* X, float scale, uint8_t* Y, int N) {
 5 bytes per element and about a dozen integer operations. With `float4` loads and `uchar4` stores it takes 5.4 ms for 33 million
 values on a Jetson Orin, 4.4 times faster than the PyTorch version, which scales, clamps and casts in separate kernels.
 
+With one value per thread, the same conversion takes 9.5 ms.
+
 #### Pitfalls
 - Dropping the 20 bits without rounding. Every value then moves towards 0, and in a matmul these errors add up.
 - `roundf` in the small range: it rounds halfway cases away from 0. `rintf` rounds them to even.

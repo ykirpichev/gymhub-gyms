@@ -20,7 +20,28 @@ __device__ float block_sum(float v) {
     return total;
 }
 
-__global__ void rms_norm_kernel(const float* X, const float* weight, float* Y, int cols, float eps) {
+// Reads X once: a thread keeps its values in registers between the sum and the scale.
+__global__ void rms_norm_once(const float* X, const float* weight, float* Y, int cols, float eps) {
+    const float4* x = reinterpret_cast<const float4*>(X + (size_t)blockIdx.x * cols);
+    const float4* w = reinterpret_cast<const float4*>(weight);
+    float4* y = reinterpret_cast<float4*>(Y + (size_t)blockIdx.x * cols);
+    float4 keep[4];
+    float q = 0.0f;
+    for (int k = 0, c = threadIdx.x; k < 4; k++, c += blockDim.x)
+        if (c < cols / 4) {
+            float4 v = keep[k] = x[c];
+            q += v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
+        }
+    float r = rsqrtf(block_sum(q) / cols + eps);
+    for (int k = 0, c = threadIdx.x; k < 4; k++, c += blockDim.x)
+        if (c < cols / 4) {
+            float4 v = keep[k], g = w[c];
+            y[c] = make_float4(v.x * r * g.x, v.y * r * g.y, v.z * r * g.z, v.w * r * g.w);
+        }
+}
+
+// For any other width.
+__global__ void rms_norm_twice(const float* X, const float* weight, float* Y, int cols, float eps) {
     const float* x = X + (size_t)blockIdx.x * cols;
     float* y = Y + (size_t)blockIdx.x * cols;
     float q = 0.0f;
@@ -30,6 +51,7 @@ __global__ void rms_norm_kernel(const float* X, const float* weight, float* Y, i
 }
 
 extern "C" void solve(const float* X, const float* weight, float* Y, int rows, int cols, float eps) {
-    rms_norm_kernel<<<rows, 256>>>(X, weight, Y, cols, eps);
+    if (cols % 4 == 0 && cols <= 4096) rms_norm_once<<<rows, 256>>>(X, weight, Y, cols, eps);
+    else rms_norm_twice<<<rows, 256>>>(X, weight, Y, cols, eps);
     cudaDeviceSynchronize();
 }

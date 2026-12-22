@@ -8,5 +8,17 @@
     "elementwise",
     "float literals",
     "numerics"
+  ],
+  "ladder": [
+    {
+      "title": "Float all the way",
+      "target": 1.3,
+      "text": "One thread per element. Write every constant with an `f`, and use `tanhf`.\n\nTry it once without: a single `double` constant turns the arithmetic around it into `double`. The result is still right, so no test will tell you."
+    },
+    {
+      "title": "Four values per load",
+      "target": 1.75,
+      "text": "Load a `float4`, apply the formula to its four values and store a `float4`. Handle the last `N % 4` elements on their own."
+    }
   ]
 }

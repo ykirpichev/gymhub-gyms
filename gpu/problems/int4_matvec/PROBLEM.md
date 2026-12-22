@@ -52,13 +52,15 @@ y[m]    = sum over groups g of  scale[m, g] * (sum over n in group g of w(m, n) 
 
 ## How to think about it
 
-Start with one warp per row, as in `int8_matvec`. Then look at the sizes: a group of 32 weights is **16 bytes**, exactly one `uint4` load. So give each thread whole groups. It loads a group once, unpacks it in registers, multiplies the group's sum by its scale once, and moves on to the group 32 further.
+Start with one warp per row, as in `int8_matvec`, and one weight per lane. Two neighbouring lanes then load the same byte, and every weight needs its scale.
 
-Compare that with a thread that handles single weights. It loads each byte twice, and it needs the scale for every weight.
+A lane can take more. Eight weights fit in one 32-bit load, and a whole group of 32 in one 16-byte load. The lane unpacks them in registers and multiplies their sum by the scale once.
+
+More weights per lane means fewer loads of `W`. But what happens to the loads of `x`? Write down which addresses of `x` the 32 lanes read at the same moment, for one weight, for 8 and for 32 weights per lane. Then bench more than one version.
 
 The weights take `M * N / 2` bytes. The scales add a quarter of that, so they are not free. `x` is small and stays in the cache.
 
-Reading is only half the story here. Every weight needs a shift, a mask, a subtraction, a conversion and a multiply-add. After the bench, look at the share of the copy peak: is your kernel waiting for memory, or for the arithmetic?
+Reading is only half the story here. Every weight needs a shift, a mask, a subtraction, a conversion and a multiply-add. After the bench, look at the share of the copy peak: is your kernel close to the limit of the memory, or is it waiting for something else?
 
 ## In an interview
 

@@ -8,5 +8,9 @@
     "race conditions",
     "barriers",
     "atomics"
-  ]
+  ],
+  "medals": {
+    "silver": 0.5,
+    "gold": 0.75
+  }
 }

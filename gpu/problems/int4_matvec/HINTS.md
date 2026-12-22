@@ -8,12 +8,12 @@ First version: one thread per row. For each `n`, read `W[row + n / 2]`, shift by
 
 ## Hint 2
 
-One warp per row next. Let lane `l` take groups `l`, `l + 32`, ... and add the lanes with `__shfl_down_sync` at the end.
+One warp per row next. Let lane `l` take weights `l`, `l + 32`, ... and add the lanes with `__shfl_down_sync` at the end.
 
 ## Hint 3
 
-Load a group as one `uint4`. Each of its four 32-bit words holds 8 weights: weight `i` of a word is `(int)(w >> (4 * i) & 15) - 8`. Load the matching 8 values of `x` as two `float4`.
+Let a lane take 8 neighbouring weights with one 32-bit load. Weight `i` of the word `w` is `(int)(w >> (4 * i) & 15) - 8`. Load the matching 8 values of `x` as two `float4`.
 
 ## Hint 4
 
-Add up a group without its scale, then multiply the group's sum by `scale` once. That is one extra multiply for 32 weights.
+Add up the 8 products without the scale, then multiply their sum by the group's `scale` once. Word `i` of a row belongs to group `i / 4`.

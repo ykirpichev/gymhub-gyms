@@ -12,5 +12,22 @@
   "medals": {
     "silver": 0.167,
     "gold": 0.333
-  }
+  },
+  "ladder": [
+    {
+      "title": "Scores on Tensor Cores",
+      "target": 0.1,
+      "text": "One warp per 16 query rows. For each tile of 16 keys, up to the diagonal:\n\n1. Compute the 16 × 16 scores with Tensor Cores, along `d` in steps of 16. Load `K` as a `col_major` fragment. The accumulator is FP32.\n2. Store the scores to shared memory. One lane per query row does the mask, the maximum, the exponentials, and the update of `m` and `l`, all in FP32.\n3. Rescale the output rows and add `P V` with ordinary FP32 arithmetic.\n\nHow this compares with PyTorch depends a lot on your GPU. On a Jetson Orin this version is already faster. On GPUs where PyTorch uses its fused FP16 attention, it is far behind."
+    },
+    {
+      "title": "Both products on Tensor Cores",
+      "target": 0.167,
+      "text": "Step 3 is now the slow part. Convert `P` to FP16 in shared memory and multiply it with the tile of `V` on Tensor Cores.\n\nThe output accumulator can stay in FP32 fragments, in registers. The difficulty is the rescale, because WMMA does not tell you which lane holds which element. But `alpha` is exactly 1 when no row of the tile found a new maximum, and after a few key tiles that is almost always so. Check it with `__any_sync`. Only when some row did find one, store the fragments, rescale them, and load them again.\n\nMake `d / 16` a template parameter, so that the loops over fragments have a fixed length."
+    },
+    {
+      "title": "Several warps, one copy of the keys",
+      "target": 0.333,
+      "text": "This step is open-ended. The course's kernel stops before it.\n\nEach warp still loads every key and value tile for itself. Let a block of four warps own 64 query rows. The block brings each tile of `K` and `V` into shared memory once, and all four warps read it there. That is a quarter of the global loads.\n\nThen start loading the next tile while the warps compute, as in `gemm_fp16`."
+    }
+  ]
 }

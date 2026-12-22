@@ -11,6 +11,23 @@
   ],
   "medals": {
     "silver": 1.0,
-    "gold": 2.0
-  }
+    "gold": 2.5
+  },
+  "ladder": [
+    {
+      "title": "One warp per conversation",
+      "target": 0.6,
+      "text": "Take the loop of `attention`: one warp per query, and lane `c` owns columns `c`, `c + 32` and so on. The loop over the keys ends at `length[b]`.\n\nIt is correct. **Before you bench:** how many warps does the benchmark start, and how many can your GPU run at the same time?"
+    },
+    {
+      "title": "Split the keys between warps",
+      "target": 1.8,
+      "text": "Use a block of 8 warps per conversation. Warp `w` takes keys `w`, `w + 8`, `w + 16` and so on, and keeps its own `m`, `l` and `acc`.\n\nAt the end each warp writes these to shared memory. After a barrier, bring all of them to the largest `m` and add them, as in the statement. A warp without keys still has `m = -INFINITY`, so it adds 0."
+    },
+    {
+      "title": "More loads in flight",
+      "target": 2.9,
+      "text": "The kernel is limited by memory, but it uses only a third of the copy bandwidth on a Jetson Orin. Each warp asks for one key, waits, computes, and only then asks for the next.\n\n- Load four floats per lane with one `float4` load. With `d <= 128`, one load per lane covers a whole key. The tests also have sizes such as `d = 7`, so keep a slower path for a `d` that is not a multiple of 4.\n- Take four keys and their values per step, and issue all eight loads before you use the first one.\n- Find the largest of the four scores first. Then `l` and `acc` are rescaled once for four keys."
+    }
+  ]
 }
